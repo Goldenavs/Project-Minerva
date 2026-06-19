@@ -1,0 +1,14 @@
+using System;
+
+namespace ASI.Basecode.Services.ServiceModels
+{
+    public class AdminLogViewModel
+    {
+        public long Id { get; set; }
+        public Guid UserId { get; set; }
+        public string Action { get; set; }
+        public string TargetEntity { get; set; }
+        public string TargetID { get; set; }
+        public DateTime Timestamp { get; set; }
+    }
+}
