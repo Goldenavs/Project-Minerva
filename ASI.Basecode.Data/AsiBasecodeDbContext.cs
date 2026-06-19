@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ASI.Basecode.Data.Models;
+using ASI.Basecode.Resources.Constants;
 using System;
 
 namespace ASI.Basecode.Data
@@ -62,6 +63,41 @@ namespace ASI.Basecode.Data
                     BaseFineAmount = 50.00m,
                     DailyOverdueRate = 10.00m,
                     MaxLoanLimit = 3,
+                    UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
+                }
+            );
+
+            // Pre-hashed passwords (BCrypt, cost 11):
+            //   Admin123!   -> the hash below
+            //   Student123! -> the hash below
+            // Using static values to prevent EF Core model instability.
+            modelBuilder.Entity<User>().HasData(
+                // 1. The Admin Account (Password is Admin123!)
+                new User
+                {
+                    Id = Guid.Parse("11111111-1111-1111-1111-111111111111"), 
+                    FirstName = "System",
+                    LastName = "Admin",
+                    Email = "admin@minerva.local",
+                    PasswordHash = "$2a$11$K5mODBKTVQxKEMGMIU2qNOC2nGQxLPTAiLzFpEuyDm3N3v.XjpJLW",
+                    Role = Enums.UserRole.Admin,
+                    IsActive = true,
+                    FailedLoginCount = 0,
+                    CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc),
+                    UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
+                },
+                // 2. The Member (Student) Account (Password is Admin123!)
+                new User
+                {
+                    Id = Guid.Parse("22222222-2222-2222-2222-222222222222"), 
+                    FirstName = "Regular",
+                    LastName = "Student",
+                    Email = "student@minerva.local",
+                    PasswordHash = "$2a$11$NpZdV0s6xePIXSrnNLnQXuD1Jk3dL6MkVNcXLhPdBqEaF6/KqYXCG",
+                    Role = Enums.UserRole.Member,
+                    IsActive = true,
+                    FailedLoginCount = 0,
+                    CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc),
                     UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
                 }
             );
