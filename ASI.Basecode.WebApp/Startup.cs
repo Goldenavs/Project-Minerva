@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Data;
+using ASI.Basecode.Data;
 using ASI.Basecode.Resources.Constants;
 using ASI.Basecode.Services.Manager;
 using ASI.Basecode.WebApp.Authentication;
@@ -68,7 +68,7 @@ namespace ASI.Basecode.WebApp
                 ClockSkew = TimeSpan.Zero
             };
 
-            PasswordManager.SetUp(this.Configuration.GetSection("TokenAuthentication"));
+
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         }
 
