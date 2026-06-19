@@ -9,15 +9,19 @@ namespace ASI.Basecode.WebApp
     {
         private void ConfigureAutoMapper()
         {
-            this._services.AddAutoMapper(typeof(AutoMapperProfileConfiguration));
-        }
-
-        private class AutoMapperProfileConfiguration : Profile
-        {
-            public AutoMapperProfileConfiguration()
+            this._services.AddAutoMapper(cfg =>
             {
-                CreateMap<UserViewModel, User>();
-            }
+                cfg.AddProfile<MinervaMapperProfile>();
+            });
+        }
+    }
+
+    public class MinervaMapperProfile : Profile
+    {
+        public MinervaMapperProfile()
+        {
+            CreateMap<PersonViewModel, Person>().ReverseMap();
+            CreateMap<UserViewModel, User>().ReverseMap();           
         }
     }
 }
