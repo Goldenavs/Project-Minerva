@@ -38,6 +38,7 @@ namespace ASI.Basecode.WebApp
 
             // Repositories
             this._services.AddScoped<IUserRepository, UserRepository>();
+            this._services.AddScoped<IPersonRepository, PersonRepository>();
 
             // Manager Class
             this._services.AddScoped<SignInManager>();
