@@ -389,6 +389,34 @@ namespace ASI.Basecode.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@minerva.local",
+                            FailedLoginCount = 0,
+                            FirstName = "System",
+                            IsActive = true,
+                            LastName = "Admin",
+                            PasswordHash = "$2a$11$capUbvlx7T08WOj2phe/SuW2UwPAZvJOWEqOAb8WUPddt9J29barm",
+                            Role = 1,
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222222"),
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "student@minerva.local",
+                            FailedLoginCount = 0,
+                            FirstName = "Regular",
+                            IsActive = true,
+                            LastName = "Student",
+                            PasswordHash = "$2a$11$l1vcJWlLwAqmfhI9WrQ1POWrSBRx4eFLZRPIBbAmU.OJ7z7GyreFa",
+                            Role = 0,
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("ASI.Basecode.Data.Models.AdminLog", b =>
