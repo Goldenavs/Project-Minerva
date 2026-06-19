@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.Manager;
@@ -22,25 +22,29 @@ namespace ASI.Basecode.Services.Services
             _repository = repository;
         }
 
-        public LoginResult AuthenticateUser(Guid Id, string password, ref User user)
+        public LoginResult AuthenticateUser(string email, string password, ref User user)
         {
             user = new User();
-            var passwordKey = PasswordManager.EncryptPassword(password);
-            user = _repository.GetUsers().Where(x => x.Id == Id &&
-                                                     x.PasswordHash == passwordKey).FirstOrDefault();
+            var foundUser = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
 
-            return user != null ? LoginResult.Success : LoginResult.Failed;
+            if (foundUser != null && PasswordManager.VerifyPassword(password, foundUser.PasswordHash))
+            {
+                user = foundUser;
+                return LoginResult.Success;
+            }
+            
+            return LoginResult.Failed;
         }
 
         public void AddUser(UserViewModel model)
         {
             var user = new User();
-            if (!_repository.UserExists(model.Id))
+            if (!_repository.UserExistsByEmail(model.Email))
             {
                 _mapper.Map(model, user);
-                user.PasswordHash = PasswordManager.EncryptPassword(model.Password);
-                user.CreatedAt = DateTime.Now;
-                user.UpdatedAt = DateTime.Now;
+                user.PasswordHash = PasswordManager.HashPassword(model.Password);
+                user.CreatedAt = DateTime.UtcNow;
+                user.UpdatedAt = DateTime.UtcNow;
 
                 _repository.AddUser(user);
             }
