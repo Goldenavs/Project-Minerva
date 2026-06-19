@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Data.Models;
 using Basecode.Data.Repositories;
 using System;
@@ -23,6 +23,11 @@ namespace ASI.Basecode.Data.Repositories
         public bool UserExists(Guid Id)
         {
             return this.GetDbSet<User>().Any(x => x.Id == Id);
+        }
+
+        public bool UserExistsByEmail(string email)
+        {
+            return this.GetDbSet<User>().Any(x => x.Email == email);
         }
 
         public void AddUser(User user)
