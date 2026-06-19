@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Data.Models;
+using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.Manager;
 using ASI.Basecode.Services.ServiceModels;
@@ -85,10 +85,10 @@ namespace ASI.Basecode.WebApp.Controllers
 
             //User user = null;
 
-            User user = new() { Id = 0, UserId = "0", Name = "Name", Password = "Password" };
+            User user = new() { Id = Guid.Empty, FirstName = "Name", LastName = "User", Email = "user@test.com", PasswordHash = "Password" };
             
             await this._signInManager.SignInAsync(user);
-            this._session.SetString("UserName", model.UserId);
+            this._session.SetString("UserName", model.Email);
 
             return RedirectToAction("Index", "Home");
 

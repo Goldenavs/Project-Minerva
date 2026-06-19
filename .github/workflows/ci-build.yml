@@ -1,0 +1,36 @@
+name: Minerva GitFlow CI
+on:
+  push:
+    branches: 
+      - main
+      - develop
+      - 'feature/**'
+      - 'release/**'
+      - 'hotfix/**'
+  pull_request:
+    branches: 
+      - main
+      - develop
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+    # Step A: Download the latest code
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    # Step B: Install the C# Compiler
+    - name: Setup .NET 10
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    # Step C: Restore all NuGet packages using the Solution file
+    - name: Restore NuGet Packages
+      run: dotnet restore ASI.Basecode.sln
+
+    # Step D: THE TEST. Attempt to compile the code.
+    - name: Compile the Application
+      run: dotnet build ASI.Basecode.sln --no-restore --configuration Release

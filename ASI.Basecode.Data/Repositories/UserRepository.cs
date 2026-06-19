@@ -15,15 +15,14 @@ namespace ASI.Basecode.Data.Repositories
         {
 
         }
-
         public IQueryable<User> GetUsers()
         {
             return this.GetDbSet<User>();
         }
 
-        public bool UserExists(string userId)
+        public bool UserExists(Guid Id)
         {
-            return this.GetDbSet<User>().Any(x => x.UserId == userId);
+            return this.GetDbSet<User>().Any(x => x.Id == Id);
         }
 
         public void AddUser(User user)

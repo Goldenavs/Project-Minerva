@@ -1,17 +1,43 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+using ASI.Basecode.Resources.Constants;
 
 namespace ASI.Basecode.Data.Models
 {
-    public partial class User
+    [Index(nameof(Email), IsUnique = true)]
+    public class User
     {
-        public int Id { get; set; }
-        public string UserId { get; set; }
-        public string Name { get; set; }
-        public string Password { get; set; }
-        public string CreatedBy { get; set; }
-        public DateTime CreatedTime { get; set; }
-        public string UpdatedBy { get; set; }
-        public DateTime UpdatedTime { get; set; }
+        [Key]
+        public Guid Id { get; set; }
+    
+        #nullable enable
+        public string FirstName { get; set; } = null!;
+        public string LastName { get; set; } = null!;
+        public string Email { get; set; } = null!;
+        public string PasswordHash { get; set; } = null!;
+        
+        public string? PhoneNumber { get; set; }
+        public string? Address { get; set; }
+        
+        public Enums.UserRole Role { get; set; }
+        public bool IsActive { get; set; }
+        public int FailedLoginCount { get; set; }
+        
+        public string? EmailVerificationToken { get; set; }
+        public DateTime? EmailTokenExpiry { get; set; }
+        public string? PasswordResetToken { get; set; }
+        public DateTime? PasswordTokenExpiry { get; set; }
+        
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+        public DateTime? LastLoginAt { get; set; }
+
+        // Navigation Properties
+        public List<Loan> LoanHistory { get; set; } = new();
+        public List<Fine> Fines { get; set; } = new();
+        public List<Review> Reviews { get; set; } = new();
+        public List<AdminLog> AdminLogs { get; set; } = new();
     }
 }

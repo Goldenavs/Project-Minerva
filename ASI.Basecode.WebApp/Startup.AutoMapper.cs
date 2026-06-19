@@ -1,24 +1,27 @@
-﻿using AutoMapper;
-using ASI.Basecode.Data.Models;
+﻿using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.ServiceModels;
+using AutoMapper;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace ASI.Basecode.WebApp
 {
-    // AutoMapper configuration
     internal partial class StartupConfigurer
     {
-        /// <summary>
-        /// Configure auto mapper
-        /// </summary>
+        private readonly ILoggerFactory _loggerFactory;
+
+        internal StartupConfigurer(ILoggerFactory loggerFactory)
+        {
+            _loggerFactory = loggerFactory;
+        }
+
         private void ConfigureAutoMapper()
         {
-            var mapperConfiguration = new MapperConfiguration(config =>
+            this._services.AddAutoMapper(cfg =>
             {
-                config.AddProfile(new AutoMapperProfileConfiguration());
+                cfg.AddProfile<AutoMapperProfileConfiguration>();
             });
-
-            this._services.AddSingleton<IMapper>(sp => mapperConfiguration.CreateMapper());
         }
 
         private class AutoMapperProfileConfiguration : Profile

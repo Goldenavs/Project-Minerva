@@ -1,4 +1,4 @@
-﻿@using static ASI.Basecode.Resources.Views.Screen
+@using static ASI.Basecode.Resources.Views.Screen
 
 <!DOCTYPE html>
 <html lang="en">
@@ -10,17 +10,18 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/main.css" />
     <link rel="stylesheet" href="~/css/style.css" />
+    <link rel="stylesheet" href="~/css/minerva.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
     @RenderSection("Styles", required: false)
 </head>
-<body>
+<body class="bg-minerva-bg text-minerva-main">
     @Html.Partial("_Header")
     <div class="container">
         <main role="main">
             @RenderBody()
         </main>
     </div>
-    <footer class="border-top footer text-muted">
+    <footer class="border-top footer text-muted bg-minerva-surface text-minerva-muted border-minerva-accent">
         <div class="container">
             @Copyright
         </div>

@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Minerva Semantic Color Palette
+   ========================================================================== 
+   
+   Usage with Bootstrap:
+   - CSS Variables:  color: var(--minerva-accent);  background: var(--minerva-bg);
+   - Utility classes: class="bg-minerva-bg text-minerva-main"
+   - Bootstrap overrides: .btn-minerva, .btn-outline-minerva, .card-minerva, etc.
+   
+   ========================================================================== */
+
+/* ---------- 1. CSS Custom Properties (The Palette) ---------- */
+:root {
+    /* Background & Surface */
+    --minerva-bg: #1C1C2E;
+    --minerva-surface: #2E3250;
+
+    /* Brand Accent */
+    --minerva-accent: #E8611A;
+    --minerva-accent-hover: #d0560f;
+
+    /* Text */
+    --minerva-text-main: #FFFFFF;
+    --minerva-text-muted: rgba(255, 255, 255, 0.7);
+
+    /* Borders */
+    --minerva-border: rgba(255, 255, 255, 0.2);
+
+    /* Status Indicators */
+    --minerva-success: #4ade80;
+    --minerva-danger: #f87171;
+    --minerva-warning: #fb923c;
+}
+
+
+/* ---------- 2. Background Utilities ---------- */
+.bg-minerva-bg      { background-color: var(--minerva-bg) !important; }
+.bg-minerva-surface  { background-color: var(--minerva-surface) !important; }
+.bg-minerva-accent   { background-color: var(--minerva-accent) !important; }
+.bg-minerva-success  { background-color: var(--minerva-success) !important; }
+.bg-minerva-danger   { background-color: var(--minerva-danger) !important; }
+.bg-minerva-warning  { background-color: var(--minerva-warning) !important; }
+
+
+/* ---------- 3. Text Utilities ---------- */
+.text-minerva-main   { color: var(--minerva-text-main) !important; }
+.text-minerva-muted  { color: var(--minerva-text-muted) !important; }
+.text-minerva-accent { color: var(--minerva-accent) !important; }
+.text-minerva-success{ color: var(--minerva-success) !important; }
+.text-minerva-danger { color: var(--minerva-danger) !important; }
+.text-minerva-warning{ color: var(--minerva-warning) !important; }
+
+
+/* ---------- 4. Border Utilities ---------- */
+.border-minerva      { border-color: var(--minerva-border) !important; }
+.border-minerva-accent { border-color: var(--minerva-accent) !important; }
+
+
+/* ---------- 5. Bootstrap Button Overrides ---------- */
+
+/* Solid accent button: class="btn btn-minerva" */
+.btn-minerva {
+    background-color: var(--minerva-accent);
+    border-color: var(--minerva-accent);
+    color: #fff;
+}
+.btn-minerva:hover,
+.btn-minerva:focus {
+    background-color: var(--minerva-accent-hover);
+    border-color: var(--minerva-accent-hover);
+    color: #fff;
+}
+.btn-minerva:active {
+    background-color: #b84a10;
+    border-color: #b84a10;
+    color: #fff;
+}
+
+/* Outline accent button: class="btn btn-outline-minerva" */
+.btn-outline-minerva {
+    background-color: transparent;
+    border-color: var(--minerva-accent);
+    color: var(--minerva-accent);
+}
+.btn-outline-minerva:hover,
+.btn-outline-minerva:focus {
+    background-color: var(--minerva-accent);
+    border-color: var(--minerva-accent);
+    color: #fff;
+}
+
+
+/* ---------- 6. Bootstrap Card Override ---------- */
+/* Use class="card card-minerva" for a dark-themed card */
+.card-minerva {
+    background-color: var(--minerva-surface);
+    border-color: var(--minerva-border);
+    color: var(--minerva-text-main);
+}
+.card-minerva .card-header {
+    background-color: var(--minerva-bg);
+    border-bottom-color: var(--minerva-border);
+    color: var(--minerva-text-main);
+}
+.card-minerva .card-footer {
+    background-color: var(--minerva-bg);
+    border-top-color: var(--minerva-border);
+    color: var(--minerva-text-muted);
+}
+
+
+/* ---------- 7. Form Control Override ---------- */
+/* Use class="form-control form-control-minerva" for dark inputs */
+.form-control-minerva {
+    background-color: var(--minerva-bg);
+    border-color: var(--minerva-border);
+    color: var(--minerva-text-main);
+}
+.form-control-minerva::placeholder {
+    color: var(--minerva-text-muted);
+    opacity: 0.6;
+}
+.form-control-minerva:focus {
+    background-color: var(--minerva-bg);
+    border-color: var(--minerva-accent);
+    color: var(--minerva-text-main);
+    box-shadow: 0 0 0 0.2rem rgba(232, 97, 26, 0.25);
+}
+
+
+/* ---------- 8. Badge Utilities ---------- */
+.badge-minerva       { background-color: var(--minerva-accent); color: #fff; }
+.badge-minerva-success { background-color: var(--minerva-success); color: #1C1C2E; }
+.badge-minerva-danger  { background-color: var(--minerva-danger); color: #fff; }
+.badge-minerva-warning { background-color: var(--minerva-warning); color: #1C1C2E; }
+
+
+/* ---------- 9. Toastr Overrides ---------- */
+#toast-container > div {
+    border-radius: 0.5rem !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3) !important;
+    font-family: inherit !important;
+    opacity: 1 !important;
+}
+#toast-container > .toast-success {
+    background-color: var(--minerva-success) !important;
+}
+#toast-container > .toast-error {
+    background-color: var(--minerva-danger) !important;
+}
+#toast-container > .toast-warning {
+    background-color: var(--minerva-warning) !important;
+}
+#toast-container > .toast-info {
+    background-color: var(--minerva-accent) !important;
+}
+.toast-progress {
+    background-color: rgba(255, 255, 255, 0.4) !important;
+}
