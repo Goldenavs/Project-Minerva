@@ -2,11 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <TargetFramework>net10.0</TargetFramework>
     <TypeScriptToolsVersion>4.4</TypeScriptToolsVersion>
     <UserSecretsId>872bac6a-ed64-4226-a559-064bd37b166e</UserSecretsId>
-	<TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-	<NoWarn>NU1901;NU1903</NoWarn>
 	<TreatWarningsAsErrors>false</TreatWarningsAsErrors>
 	<NoWarn>NU1901;NU1903</NoWarn>
   </PropertyGroup>
@@ -14,7 +11,6 @@
   <ItemGroup>
     <None Remove="appsettings.json.rej" />
   </ItemGroup>
-  
   
   <ItemGroup>
     <PackageReference Include="AutoMapper" Version="16.1.1" />
@@ -46,9 +42,7 @@
     <ProjectReference Include="..\ASI.Basecode.Services\ASI.Basecode.Services.csproj" />
   </ItemGroup>
     
-    
   <ItemGroup>
     <Folder Include="wwwroot\img\" />
   </ItemGroup>
 </Project>
-
