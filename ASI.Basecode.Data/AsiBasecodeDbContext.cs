@@ -72,30 +72,32 @@ namespace ASI.Basecode.Data
             //   Student123! -> the hash below
             // Using static values to prevent EF Core model instability.
             modelBuilder.Entity<User>().HasData(
-                // 1. The Admin Account (Password is Admin123!)
+                // 1. The Admin Account (Password is admin123)
                 new User
                 {
                     Id = Guid.Parse("11111111-1111-1111-1111-111111111111"), 
                     FirstName = "System",
                     LastName = "Admin",
-                    Email = "admin@minerva.local",
-                    PasswordHash = "$2a$11$K5mODBKTVQxKEMGMIU2qNOC2nGQxLPTAiLzFpEuyDm3N3v.XjpJLW",
+                    Email = "admin@admin.com",
+                    PasswordHash = "$2a$11$FZrWL3nHzpkLqTh20AZlwOP0s/dqzoSMJb4QBkCcguCiLO/4.QyCm",
                     Role = Enums.UserRole.Admin,
                     IsActive = true,
+                    IsEmailVerified = true,
                     FailedLoginCount = 0,
                     CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc),
                     UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
                 },
-                // 2. The Member (Student) Account (Password is Admin123!)
+                // 2. The Member Account (Password is member123)
                 new User
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222222"), 
                     FirstName = "Regular",
-                    LastName = "Student",
-                    Email = "student@minerva.local",
-                    PasswordHash = "$2a$11$NpZdV0s6xePIXSrnNLnQXuD1Jk3dL6MkVNcXLhPdBqEaF6/KqYXCG",
+                    LastName = "Member",
+                    Email = "member@member.com",
+                    PasswordHash = "$2a$11$pw4yJXIxNdXrp84zV3bSJe/Fe8IRIis30wMPkHNVK3y/jZSRLo4Tq",
                     Role = Enums.UserRole.Member,
                     IsActive = true,
+                    IsEmailVerified = true,
                     FailedLoginCount = 0,
                     CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc),
                     UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
