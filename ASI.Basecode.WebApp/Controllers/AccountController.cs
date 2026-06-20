@@ -98,6 +98,11 @@ namespace ASI.Basecode.WebApp.Controllers
                 
                 return RedirectToAction("Index", "Home");
             }
+            else if (loginResult == LoginResult.LockedOut)
+            {
+                TempData["ErrorMessage"] = "Your account has been locked due to too many failed attempts. Please check your email.";
+                return View(model);
+            }
             else
             {
                 TempData["ErrorMessage"] = "Incorrect Email or Password";
@@ -107,18 +112,19 @@ namespace ASI.Basecode.WebApp.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public IActionResult Register()
+        public IActionResult Signup()
         {
             return View();
         }
 
         [HttpPost]
         [AllowAnonymous]
-        public IActionResult Register(UserViewModel model)
+        public IActionResult Signup(UserViewModel model)
         {
             try
             {
                 _userService.AddUser(model);
+                TempData["SuccessMessage"] = "Account created successfully. Please check your email to verify your account.";
                 return RedirectToAction("Login", "Account");
             }
             catch(InvalidDataException ex)

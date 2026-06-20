@@ -1,4 +1,4 @@
-﻿namespace ASI.Basecode.Resources.Constants
+namespace ASI.Basecode.Resources.Constants
 {
     /// <summary>
     /// Class for enumerated values
@@ -29,6 +29,7 @@
         {
             Success = 0,
             Failed = 1,
+            LockedOut = 2
         }
     }
 }

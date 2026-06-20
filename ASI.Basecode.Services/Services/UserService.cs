@@ -27,10 +27,33 @@ namespace ASI.Basecode.Services.Services
             user = new User();
             var foundUser = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
 
-            if (foundUser != null && PasswordManager.VerifyPassword(password, foundUser.PasswordHash))
+            if (foundUser != null)
             {
-                user = foundUser;
-                return LoginResult.Success;
+                if (!foundUser.IsActive)
+                {
+                    return LoginResult.LockedOut;
+                }
+
+                if (PasswordManager.VerifyPassword(password, foundUser.PasswordHash))
+                {
+                    foundUser.FailedLoginCount = 0;
+                    foundUser.LastLoginAt = DateTime.UtcNow;
+                    _repository.UpdateUser(foundUser);
+                    
+                    user = foundUser;
+                    return LoginResult.Success;
+                }
+                else
+                {
+                    foundUser.FailedLoginCount++;
+                    if (foundUser.FailedLoginCount >= 5)
+                    {
+                        foundUser.IsActive = false;
+                        foundUser.PasswordResetToken = Guid.NewGuid().ToString();
+                        foundUser.PasswordTokenExpiry = DateTime.UtcNow.AddHours(1);
+                    }
+                    _repository.UpdateUser(foundUser);
+                }
             }
             
             return LoginResult.Failed;
@@ -43,6 +66,10 @@ namespace ASI.Basecode.Services.Services
             {
                 _mapper.Map(model, user);
                 user.PasswordHash = PasswordManager.HashPassword(model.Password);
+                user.IsActive = true;
+                user.IsEmailVerified = false;
+                user.EmailVerificationToken = Guid.NewGuid().ToString();
+                user.EmailTokenExpiry = DateTime.UtcNow.AddHours(24);
                 user.CreatedAt = DateTime.UtcNow;
                 user.UpdatedAt = DateTime.UtcNow;
 
