@@ -357,6 +357,9 @@ namespace ASI.Basecode.Data.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsEmailVerified")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime?>("LastLoginAt")
                         .HasColumnType("datetime2");
 
@@ -395,12 +398,13 @@ namespace ASI.Basecode.Data.Migrations
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Email = "admin@minerva.local",
+                            Email = "admin@admin.com",
                             FailedLoginCount = 0,
                             FirstName = "System",
                             IsActive = true,
+                            IsEmailVerified = true,
                             LastName = "Admin",
-                            PasswordHash = "$2a$11$capUbvlx7T08WOj2phe/SuW2UwPAZvJOWEqOAb8WUPddt9J29barm",
+                            PasswordHash = "$2a$11$FZrWL3nHzpkLqTh20AZlwOP0s/dqzoSMJb4QBkCcguCiLO/4.QyCm",
                             Role = 1,
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -408,12 +412,13 @@ namespace ASI.Basecode.Data.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
                             CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Email = "student@minerva.local",
+                            Email = "member@member.com",
                             FailedLoginCount = 0,
                             FirstName = "Regular",
                             IsActive = true,
-                            LastName = "Student",
-                            PasswordHash = "$2a$11$l1vcJWlLwAqmfhI9WrQ1POWrSBRx4eFLZRPIBbAmU.OJ7z7GyreFa",
+                            IsEmailVerified = true,
+                            LastName = "Member",
+                            PasswordHash = "$2a$11$pw4yJXIxNdXrp84zV3bSJe/Fe8IRIis30wMPkHNVK3y/jZSRLo4Tq",
                             Role = 0,
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
