@@ -20,7 +20,7 @@
     </div>
     <ul class="dropdown-menu dropdown-menu-end avatar-dropdown-menu">
         <li>
-            <a class="dropdown-item avatar-dropdown-item" href="/Profile/Index">
+            <a class="dropdown-item avatar-dropdown-item" href="@(ViewData["ProfileUrl"] ?? "/Profile/Index")">
                 <lucide-icon name="user" size="18"></lucide-icon> My Profile
             </a>
         </li>
