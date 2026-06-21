@@ -4,99 +4,172 @@
     ViewData["Title"] = "Home";
 }
 
-<div class="text-center mt-5 pt-5 mb-5">
-    <h1 class="hero-title">
-        <span class="text-gradient">Discover Infinite</span><br />
-        <span class="text-gradient">Knowledge</span>
-    </h1>
-    <p class="hero-subtitle">
-        Access a universe of literary excellence powered by next-generation technology
-    </p>
+<!-- ==================== HERO SECTION ==================== -->
+<div class="container">
+    <section class="hero-section text-center">
+        <h1 class="hero-title">
+            <span class="text-gradient"><em>Discover Infinite</em></span><br />
+            <span class="text-gradient"><em>Knowledge</em></span>
+        </h1>
+        <p class="hero-subtitle">
+            A modern library management system built for students, faculty, and staff.
+        </p>
+        <div class="hero-buttons">
+            <a href="/Account/Login" class="btn-browse-catalog" id="btn-browse-catalog">
+                Browse Catalog
+                <lucide-icon name="arrow-right" size="18"></lucide-icon>
+            </a>
+            <a href="/Account/Signup" class="btn-create-account" id="btn-create-account">
+                Create Account
+            </a>
+        </div>
+    </section>
 
-    <div class="search-container mb-5">
-        <input type="text" class="search-input" placeholder="Search 100,000+ books, authors, journals..." />
-        <button class="search-btn">
-            <lucide-icon name="search"></lucide-icon>
-        </button>
-    </div>
-</div>
+    <!-- ==================== STATS ROW ==================== -->
+    <section class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <lucide-icon name="book-open" size="22"></lucide-icon>
+            </div>
+            <div class="stat-number">1,248</div>
+            <div class="stat-label">Catalog Titles</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <lucide-icon name="hash" size="22"></lucide-icon>
+            </div>
+            <div class="stat-number">4,712</div>
+            <div class="stat-label">Physical Copies</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <lucide-icon name="users" size="22"></lucide-icon>
+            </div>
+            <div class="stat-number">2,847</div>
+            <div class="stat-label">Active Members</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <lucide-icon name="trending-up" size="22"></lucide-icon>
+            </div>
+            <div class="stat-number">8</div>
+            <div class="stat-label">Genres</div>
+        </div>
+    </section>
 
-<div class="row g-4 mb-5 pb-5">
-    <!-- Card 1: Large -->
-    <div class="col-lg-7">
-        <div class="feature-card">
+    <!-- ==================== FEATURE CARDS - TOP ROW ==================== -->
+    <section class="feature-grid-top">
+        <!-- 50,000+ Premium Titles Card -->
+        <div class="feature-card feature-card-large">
             <div class="feature-icon-wrapper icon-orange">
-                <lucide-icon name="book-open"></lucide-icon>
+                <lucide-icon name="book-open" size="22"></lucide-icon>
             </div>
-            <h2 class="card-large-title text-white">50,000+<br/>Premium Titles</h2>
-            <p class="feature-text w-75">
-                Explore our vast collection spanning every genre, from timeless classics to cutting-edge contemporary works
+            <h2 class="feature-card-big-number">50,000+</h2>
+            <h3 class="feature-card-big-title">Premium Titles</h3>
+            <p class="feature-text">
+                From timeless classics to cutting-edge contemporary works across every genre.
             </p>
-            <div class="graphic-tilted">
-                <div class="graphic-text">FEATURED<br/>COLLECTION</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Card 2: Medium/Wide -->
-    <div class="col-lg-5">
-        <div class="feature-card d-flex flex-column justify-content-between">
-            <div>
-                <span class="badge-new">NEW</span>
-                <div class="feature-icon-wrapper icon-brown">
-                    <lucide-icon name="clock"></lucide-icon>
+            <div class="book-list-preview">
+                <div class="book-list-item">
+                    <div>
+                        <div class="book-title">The Midnight Garden</div>
+                        <div class="book-author">Clara Ossi</div>
+                    </div>
+                    <div class="book-rating">
+                        <lucide-icon name="star" size="14"></lucide-icon>
+                        <span>4.8</span>
+                    </div>
                 </div>
-                <h3 class="feature-title">Always Open</h3>
-                <p class="feature-text">
-                    24/7 digital access to reserve, borrow, and read from anywhere in the world
-                </p>
-            </div>
-            <div class="d-flex gap-2 mt-4">
-                <div style="height: 4px; width: 40px; background-color: #f9a826; border-radius: 2px;"></div>
-                <div style="height: 4px; width: 40px; background-color: #f9a826; border-radius: 2px;"></div>
-                <div style="height: 4px; width: 40px; background-color: #e8611a; border-radius: 2px;"></div>
-                <div style="height: 4px; width: 40px; background-color: rgba(255,255,255,0.1); border-radius: 2px;"></div>
-                <div style="height: 4px; width: 40px; background-color: rgba(255,255,255,0.1); border-radius: 2px;"></div>
+                <div class="book-list-item">
+                    <div>
+                        <div class="book-title">Leaf & Light</div>
+                        <div class="book-author">Tom Ridge</div>
+                    </div>
+                    <div class="book-rating">
+                        <lucide-icon name="star" size="14"></lucide-icon>
+                        <span>4.5</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Card 3 -->
-    <div class="col-md-4">
-        <div class="feature-card d-flex align-items-center p-4">
-            <div class="feature-icon-wrapper icon-purple mb-0 me-3" style="width:40px; height:40px;">
-                <lucide-icon name="users" size="20"></lucide-icon>
+        <!-- 24/7 Access Card -->
+        <div class="feature-card feature-card-access">
+            <span class="badge-always-open">ALWAYS OPEN</span>
+            <div class="feature-icon-wrapper icon-brown">
+                <lucide-icon name="clock" size="22"></lucide-icon>
             </div>
-            <div>
-                <h4 class="text-white fs-6 mb-1 fw-bold">Community</h4>
-                <p class="text-muted small mb-0">Join 50K+ readers</p>
+            <h2 class="feature-card-big-number">24/7</h2>
+            <h3 class="feature-card-big-title">Access</h3>
+            <p class="feature-text">
+                Reserve, borrow, and manage your loans anytime — no closing time, no queue.
+            </p>
+            <div class="availability-bar">
+                <div class="availability-label">
+                    <span>System Availability</span>
+                    <span>99.9%</span>
+                </div>
+                <div class="availability-track">
+                    <div class="availability-segment filled"></div>
+                    <div class="availability-segment filled"></div>
+                    <div class="availability-segment filled"></div>
+                    <div class="availability-segment filled"></div>
+                    <div class="availability-segment filled"></div>
+                    <div class="availability-segment filled"></div>
+                    <div class="availability-segment filled"></div>
+                    <div class="availability-segment"></div>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Card 4 -->
-    <div class="col-md-4">
-        <div class="feature-card d-flex align-items-center p-4">
-            <div class="feature-icon-wrapper icon-blue mb-0 me-3" style="width:40px; height:40px;">
-                <lucide-icon name="trending-up" size="20"></lucide-icon>
+    <!-- ==================== FEATURE CARDS - BOTTOM ROW ==================== -->
+    <section class="feature-grid-bottom">
+        <!-- Browse by Genre -->
+        <div class="feature-card feature-card-small">
+            <div class="feature-icon-wrapper icon-pink">
+                <lucide-icon name="hash" size="22"></lucide-icon>
             </div>
-            <div>
-                <h4 class="text-white fs-6 mb-1 fw-bold">Trending Now</h4>
-                <p class="text-muted small mb-0">Popular picks</p>
+            <h4 class="feature-small-title">Browse by Genre</h4>
+            <div class="genre-tags">
+                <span class="genre-tag">Fiction</span>
+                <span class="genre-tag">Non-Fiction</span>
+                <span class="genre-tag">Science</span>
+                <span class="genre-tag">History</span>
+                <span class="genre-tag">Biography</span>
+                <span class="genre-tag">Technology</span>
             </div>
         </div>
-    </div>
 
-    <!-- Card 5 -->
-    <div class="col-md-4">
-        <div class="feature-card d-flex align-items-center p-4">
-            <div class="feature-icon-wrapper icon-green mb-0 me-3" style="width:40px; height:40px;">
-                <lucide-icon name="shield-check" size="20"></lucide-icon>
+        <!-- Reader Community -->
+        <div class="feature-card feature-card-small">
+            <div class="feature-icon-wrapper icon-teal">
+                <lucide-icon name="users" size="22"></lucide-icon>
             </div>
-            <div>
-                <h4 class="text-white fs-6 mb-1 fw-bold">Secure</h4>
-                <p class="text-muted small mb-0">Protected access</p>
+            <h4 class="feature-small-title">Reader Community</h4>
+            <p class="feature-text-sm">Join 2,847 active members</p>
+            <div class="community-avatars">
+                <span class="avatar avatar-red">BD</span>
+                <span class="avatar avatar-green">SM</span>
+                <span class="avatar avatar-blue">RC</span>
+                <span class="avatar avatar-purple">PN</span>
+                <span class="avatar avatar-orange">MC</span>
+                <span class="avatar-more">+2,842 more</span>
             </div>
         </div>
-    </div>
+
+        <!-- Secure & Private -->
+        <div class="feature-card feature-card-small">
+            <div class="feature-icon-wrapper icon-green-bright">
+                <lucide-icon name="shield-check" size="22"></lucide-icon>
+            </div>
+            <h4 class="feature-small-title">Secure & Private</h4>
+            <p class="feature-text-sm">Your data, protected</p>
+            <ul class="security-list">
+                <li><span class="dot dot-green"></span> Encrypted accounts</li>
+                <li><span class="dot dot-green"></span> Role-based access</li>
+                <li><span class="dot dot-green"></span> Audit trail</li>
+            </ul>
+        </div>
+    </section>
 </div>
