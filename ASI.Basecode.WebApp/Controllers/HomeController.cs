@@ -1,9 +1,11 @@
-﻿using ASI.Basecode.WebApp.Mvc;
+using ASI.Basecode.WebApp.Mvc;
 using AutoMapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Authorization;
+using System.Linq;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
@@ -32,8 +34,22 @@ namespace ASI.Basecode.WebApp.Controllers
         /// Returns Home View.
         /// </summary>
         /// <returns> Home View </returns>
+        [AllowAnonymous]
         public IActionResult Index()
         {
+            if (User.Identity.IsAuthenticated)
+
+            {
+                var role = User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value;
+                if (role == "Admin")
+                {
+                    return RedirectToAction("Dashboard", "Admin");
+                }
+                else if (role == "Member")
+                {
+                    return RedirectToAction("Index", "Catalog");
+                }
+            }
             return View();
         }
     }
