@@ -8,31 +8,36 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="~/css/minerva.css" />
+    <link rel="stylesheet" href="~/css/member.css" />
 </head>
-<body>
+<body class="bg-minerva-bg text-minerva-main">
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary border-bottom">
-            <div class="container-fluid">
-                <span class="navbar-brand">Project Minerva</span>
-                <div class="ms-auto d-flex align-items-center">
-                    @await Html.PartialAsync("_MemberNav")
-                    <div class="ms-3">
-                        @await Html.PartialAsync("_AvatarDropdown")
-                    </div>
-                </div>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-minerva-bg border-bottom border-minerva member-navbar">
+            <div class="container-fluid px-0">
+                @await Html.PartialAsync("_MemberNav")
             </div>
         </nav>
     </header>
 
-    <div class="container-fluid p-4">
-        @RenderBody()
-    </div>
+    <div class="d-flex member-layout-wrapper">
+        @{
+            bool hideSidebar = ViewData["HideSidebar"] as bool? ?? false;
+        }
+        @if (!hideSidebar)
+        {
+            <!-- Sidebar -->
+            <aside class="border-end border-minerva d-none d-lg-block">
+                @await Html.PartialAsync("_GenreSidebar")
+            </aside>
+        }
 
-    <footer class="footer mt-auto py-3 bg-light border-top">
-        <div class="container text-center">
-            <span class="text-muted">&copy; 2026 - Project Minerva</span>
-        </div>
-    </footer>
+        <!-- Main Content -->
+        <main class="flex-grow-1 p-4 bg-minerva-bg">
+            <div class="container-fluid">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

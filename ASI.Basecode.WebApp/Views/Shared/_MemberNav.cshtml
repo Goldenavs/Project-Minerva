@@ -1,18 +1,6 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.MemberNavViewModel *@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="/Catalog/Index" style="color: #f9a826;">PROJECT MINERVA</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#memberNavbar" aria-controls="memberNavbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="memberNavbar">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link text-danger" href="/Account/SignOutUser">
-                        <lucide-icon name="log-out" size="16" style="margin-right:0.25rem; vertical-align:text-bottom;"></lucide-icon> Logout
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
+<a class="navbar-brand text-minerva-accent" href="/Catalog/Index" style="font-weight: 700; letter-spacing: 1px;">PROJECT MINERVA</a>
+<div class="ms-auto d-flex align-items-center">
+    <a href="/Catalog/Index" class="member-nav-link me-4">Catalog</a>
+    <a href="/Loan/Index" class="member-nav-link me-4">My Loans</a>
+    @await Html.PartialAsync("_AvatarDropdown")
+</div>

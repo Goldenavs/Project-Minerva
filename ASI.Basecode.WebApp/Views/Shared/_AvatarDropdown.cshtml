@@ -1,2 +1,34 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.AvatarDropdownViewModel *@
-<div>Avatar Dropdown Partial</div>
+@{
+    var userName = User.Identity?.Name ?? "User Name";
+    var initials = "UN";
+    if (!string.IsNullOrEmpty(userName))
+    {
+        var parts = userName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length >= 2)
+        {
+            initials = $"{parts[0][0]}{parts[parts.Length - 1][0]}".ToUpper();
+        }
+        else if (parts.Length == 1)
+        {
+            initials = $"{parts[0][0]}".ToUpper();
+        }
+    }
+}
+<div class="dropdown">
+    <div class="avatar-circle" data-bs-toggle="dropdown" aria-expanded="false">
+        @initials
+    </div>
+    <ul class="dropdown-menu dropdown-menu-end avatar-dropdown-menu">
+        <li>
+            <a class="dropdown-item avatar-dropdown-item" href="/Profile/Index">
+                <lucide-icon name="user" size="18"></lucide-icon> My Profile
+            </a>
+        </li>
+        <li><hr class="dropdown-divider avatar-dropdown-divider"></li>
+        <li>
+            <a class="dropdown-item avatar-dropdown-item text-minerva-danger" href="/Account/SignOutUser">
+                <lucide-icon name="log-out" size="18"></lucide-icon> Sign Out
+            </a>
+        </li>
+    </ul>
+</div>
