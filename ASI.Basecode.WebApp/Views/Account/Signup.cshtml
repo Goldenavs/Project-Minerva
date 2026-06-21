@@ -1,76 +1,126 @@
 @using ASI.Basecode.Services.ServiceModels
 @model UserViewModel
 @{
-    ViewBag.LoginView = true;
-    ViewData["Title"] = "Signup Page";
+    Layout = null;
+    ViewData["Title"] = "Sign Up";
 }
-@section styles {
-    <link rel="stylesheet" href="~/css/login.css" />
-}
-<div class="container py-5 h-100 register-box">
-    <div class="row d-flex justify-content-center align-items-center h-100">
-        <div class="col-xl-10">
-            <div class="card rounded-3 card-minerva">
-                <div class="row g-0">
-                    <div class="card-body p-md-5 mx-md-4">
 
-                        <div class="text-center">
-                            <img src="~/img/asi-logo-invert.svg"
-                                 style="width: 185px;" alt="logo">
-                        </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - Project Minerva</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Toastr CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+    <!-- Minerva Design System -->
+    <link rel="stylesheet" href="~/css/minerva.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-page">
 
-                        <form method="post" action="/Account/Signup">
-                            <div class="form-outline mb-4">
-                                <label class="form-label" for="email">Email</label>
-                                <input type="email" id="email" class="form-control form-control-minerva"
-                                       asp-for="Email" placeholder="Enter email" />
-                                <span asp-validation-for="Email" class="text-minerva-danger"></span>
-                            </div>
-                            <div class="form-outline mb-4">
-                                <label class="form-label" for="firstName">First Name</label>
-                                <input type="text" id="firstName" class="form-control form-control-minerva"
-                                       asp-for="FirstName" placeholder="Enter first name" />
-                                <span asp-validation-for="FirstName" class="text-minerva-danger"></span>
-                            </div>
-                            <div class="form-outline mb-4">
-                                <label class="form-label" for="lastName">Last Name</label>
-                                <input type="text" id="lastName" class="form-control form-control-minerva"
-                                       asp-for="LastName" placeholder="Enter last name" />
-                                <span asp-validation-for="LastName" class="text-minerva-danger"></span>
-                            </div>
-                            <div class="form-outline mb-4">
-                                <label class="form-label" for="password">Password</label>
-                                <input type="password" id="password" class="form-control form-control-minerva"
-                                       asp-for="Password" placeholder="Enter password" />
-                                <span asp-validation-for="Password" class="text-minerva-danger"></span>
-                            </div>
-                            <div class="form-outline mb-4">
-                                <label class="form-label" for="confirmpassword">Confirm Password</label>
-                                <input type="password" id="confirmpassword" class="form-control form-control-minerva" 
-                                       asp-for="ConfirmPassword" placeholder="Confirm Password" />
-                                <span asp-validation-for="ConfirmPassword" class="text-minerva-danger"></span>
-                            </div>
-                            <div class="text-center pt-1 mb-5 pb-1 d-flex flex-column align-items-center">
-                                <button class="btn btn-minerva btn-block login-btn mb-3" type="submit">
-                                    Sign Up
-                                </button>
-                                <a asp-controller="Account" asp-action="Login" class="text-minerva-muted">
-                                    &#8592 Back
-                                </a>
-                            </div>
-                        </form>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <!-- Brand -->
+            <div class="auth-brand">Project Minerva</div>
+
+            <!-- Heading -->
+            <h1 class="auth-heading">Create Account</h1>
+            <p class="auth-subheading">Join the Minerva community today</p>
+
+            <!-- Signup Form -->
+            <form method="post" action="/Account/Signup" id="signupForm">
+                <div class="auth-field">
+                    <label class="auth-label" for="signupEmail">Email Address</label>
+                    <div class="auth-input-wrapper">
+                        <lucide-icon name="mail" size="18" class="auth-input-icon"></lucide-icon>
+                        <input type="email" id="signupEmail" class="auth-input"
+                               asp-for="Email" placeholder="you@example.com" />
                     </div>
+                    <span asp-validation-for="Email" class="auth-validation-error"></span>
                 </div>
-            </div>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="signupFirstName">First Name</label>
+                    <div class="auth-input-wrapper">
+                        <lucide-icon name="user" size="18" class="auth-input-icon"></lucide-icon>
+                        <input type="text" id="signupFirstName" class="auth-input"
+                               asp-for="FirstName" placeholder="Juan" />
+                    </div>
+                    <span asp-validation-for="FirstName" class="auth-validation-error"></span>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="signupLastName">Last Name</label>
+                    <div class="auth-input-wrapper">
+                        <lucide-icon name="user" size="18" class="auth-input-icon"></lucide-icon>
+                        <input type="text" id="signupLastName" class="auth-input"
+                               asp-for="LastName" placeholder="Dela Cruz" />
+                    </div>
+                    <span asp-validation-for="LastName" class="auth-validation-error"></span>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="signupPassword">Password</label>
+                    <div class="auth-input-wrapper">
+                        <lucide-icon name="lock" size="18" class="auth-input-icon"></lucide-icon>
+                        <input type="password" id="signupPassword" class="auth-input"
+                               asp-for="Password" placeholder="••••••••" />
+                    </div>
+                    <span asp-validation-for="Password" class="auth-validation-error"></span>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="signupConfirmPassword">Confirm Password</label>
+                    <div class="auth-input-wrapper">
+                        <lucide-icon name="shield-check" size="18" class="auth-input-icon"></lucide-icon>
+                        <input type="password" id="signupConfirmPassword" class="auth-input"
+                               asp-for="ConfirmPassword" placeholder="••••••••" />
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="auth-validation-error"></span>
+                </div>
+
+                <button class="auth-submit-btn" type="submit" id="signup-submit-btn">
+                    <span>Create Account</span>
+                </button>
+
+                <div class="auth-bottom-row">
+                    <span>Already have an account?</span>
+                    <a asp-controller="Account" asp-action="Login" class="auth-bottom-link" id="back-to-login-link">Sign In</a>
+                </div>
+            </form>
         </div>
     </div>
-</div>
-@section scripts {
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
     <script>
+        lucide.createIcons();
+
+        // Configure Toastr options
+        toastr.options = {
+            positionClass: "toast-top-center",
+            timeOut: 3000,
+            closeButton: true,
+            progressBar: true
+        };
+
         // Check for error message and display Toastr notification
         var errorMessage = '@TempData["ErrorMessage"]';
         if (errorMessage) {
             toastr.error(errorMessage);
         }
     </script>
-}
+</body>
+</html>

@@ -1,6 +1,55 @@
 @{
-    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    Layout = null;
     ViewData["Title"] = "Verify Email";
 }
 
-<h1>Verify Email</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Email - Project Minerva</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Minerva Design System -->
+    <link rel="stylesheet" href="~/css/minerva.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-page">
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <!-- Brand -->
+            <div class="auth-brand">Project Minerva</div>
+
+            <!-- Error State (since success redirects to login) -->
+            <div class="auth-success-icon" style="background: rgba(220, 53, 69, 0.1); color: #dc3545;">
+                <lucide-icon name="x-circle" size="28"></lucide-icon>
+            </div>
+            
+            <h1 class="auth-heading">Verification Failed</h1>
+            <p class="auth-subheading">
+                The verification link is invalid or has expired. Please try registering again or requesting a new verification link.
+            </p>
+
+            <div class="text-center" style="margin-top: 2rem;">
+                <a asp-controller="Account" asp-action="Login" class="auth-secondary-btn" id="back-to-login-btn">
+                    <lucide-icon name="arrow-left" size="16"></lucide-icon>
+                    <span>Back to Login</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
