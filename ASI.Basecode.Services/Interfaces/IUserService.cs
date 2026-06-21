@@ -8,6 +8,9 @@ namespace ASI.Basecode.Services.Interfaces
     public interface IUserService
     {
         LoginResult AuthenticateUser(string email, string password, ref User user);
-        void AddUser(UserViewModel model);
+        string AddUser(UserViewModel model);
+        string GeneratePasswordResetToken(string email);
+        bool ResetPassword(string email, string plainToken, string newPassword);
+        bool VerifyEmail(string email, string plainToken);
     }
 }

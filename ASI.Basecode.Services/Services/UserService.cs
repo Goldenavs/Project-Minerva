@@ -34,6 +34,11 @@ namespace ASI.Basecode.Services.Services
                     return LoginResult.LockedOut;
                 }
 
+                if (!foundUser.IsEmailVerified)
+                {
+                    return LoginResult.EmailNotVerified;
+                }
+
                 if (PasswordManager.VerifyPassword(password, foundUser.PasswordHash))
                 {
                     foundUser.FailedLoginCount = 0;
@@ -49,8 +54,7 @@ namespace ASI.Basecode.Services.Services
                     if (foundUser.FailedLoginCount >= 5)
                     {
                         foundUser.IsActive = false;
-                        foundUser.PasswordResetToken = Guid.NewGuid().ToString();
-                        foundUser.PasswordTokenExpiry = DateTime.UtcNow.AddHours(1);
+                        // For auto lockout token, you could generate one here, but we will let them use Forgot Password
                     }
                     _repository.UpdateUser(foundUser);
                 }
@@ -59,7 +63,7 @@ namespace ASI.Basecode.Services.Services
             return LoginResult.Failed;
         }
 
-        public void AddUser(UserViewModel model)
+        public string AddUser(UserViewModel model)
         {
             var user = new User();
             if (!_repository.UserExistsByEmail(model.Email))
@@ -68,17 +72,74 @@ namespace ASI.Basecode.Services.Services
                 user.PasswordHash = PasswordManager.HashPassword(model.Password);
                 user.IsActive = true;
                 user.IsEmailVerified = false;
-                user.EmailVerificationToken = Guid.NewGuid().ToString();
+                
+                var plainToken = TokenManager.GenerateSecureToken();
+                user.EmailVerificationToken = TokenManager.HashTokenWithSHA256(plainToken);
                 user.EmailTokenExpiry = DateTime.UtcNow.AddHours(24);
+                
                 user.CreatedAt = DateTime.UtcNow;
                 user.UpdatedAt = DateTime.UtcNow;
 
                 _repository.AddUser(user);
+                
+                return plainToken;
             }
             else
             {
                 throw new InvalidDataException(Resources.Messages.Errors.UserExists);
             }
+        }
+
+        public string GeneratePasswordResetToken(string email)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
+            if (user != null)
+            {
+                var plainToken = TokenManager.GenerateSecureToken();
+                user.PasswordResetToken = TokenManager.HashTokenWithSHA256(plainToken);
+                user.PasswordTokenExpiry = DateTime.UtcNow.AddHours(1);
+                _repository.UpdateUser(user);
+                return plainToken;
+            }
+            return null;
+        }
+
+        public bool ResetPassword(string email, string plainToken, string newPassword)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
+            if (user != null && !string.IsNullOrEmpty(user.PasswordResetToken) && user.PasswordTokenExpiry > DateTime.UtcNow)
+            {
+                var hashedToken = TokenManager.HashTokenWithSHA256(plainToken);
+                if (user.PasswordResetToken == hashedToken)
+                {
+                    user.PasswordHash = PasswordManager.HashPassword(newPassword);
+                    user.PasswordResetToken = null;
+                    user.PasswordTokenExpiry = null;
+                    user.FailedLoginCount = 0;
+                    user.IsActive = true; // Unlock account if it was locked out
+                    _repository.UpdateUser(user);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public bool VerifyEmail(string email, string plainToken)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
+            if (user != null && !user.IsEmailVerified && !string.IsNullOrEmpty(user.EmailVerificationToken) && user.EmailTokenExpiry > DateTime.UtcNow)
+            {
+                var hashedToken = TokenManager.HashTokenWithSHA256(plainToken);
+                if (user.EmailVerificationToken == hashedToken)
+                {
+                    user.IsEmailVerified = true;
+                    user.EmailVerificationToken = null;
+                    user.EmailTokenExpiry = null;
+                    _repository.UpdateUser(user);
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }
