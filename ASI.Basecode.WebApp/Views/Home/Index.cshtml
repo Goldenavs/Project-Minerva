@@ -1,8 +1,102 @@
+@* Expected Model: ASI.Basecode.WebApp.Models.LandingPageViewModel *@
 @{
-    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4 text-minerva-main">Welcome</h1>
-    <p class="text-minerva-muted">Learn about <a href="https://docs.microsoft.com/aspnet/core" class="text-minerva-accent">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mt-5 pt-5 mb-5">
+    <h1 class="hero-title">
+        <span class="text-gradient">Discover Infinite</span><br />
+        <span class="text-gradient">Knowledge</span>
+    </h1>
+    <p class="hero-subtitle">
+        Access a universe of literary excellence powered by next-generation technology
+    </p>
+
+    <div class="search-container mb-5">
+        <input type="text" class="search-input" placeholder="Search 100,000+ books, authors, journals..." />
+        <button class="search-btn">
+            <i data-lucide="search"></i>
+        </button>
+    </div>
+</div>
+
+<div class="row g-4 mb-5 pb-5">
+    <!-- Card 1: Large -->
+    <div class="col-lg-7">
+        <div class="feature-card">
+            <div class="feature-icon-wrapper icon-orange">
+                <i data-lucide="book-open"></i>
+            </div>
+            <h2 class="card-large-title text-white">50,000+<br/>Premium Titles</h2>
+            <p class="feature-text w-75">
+                Explore our vast collection spanning every genre, from timeless classics to cutting-edge contemporary works
+            </p>
+            <div class="graphic-tilted">
+                <div class="graphic-text">FEATURED<br/>COLLECTION</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 2: Medium/Wide -->
+    <div class="col-lg-5">
+        <div class="feature-card d-flex flex-column justify-content-between">
+            <div>
+                <span class="badge-new">NEW</span>
+                <div class="feature-icon-wrapper icon-brown">
+                    <i data-lucide="clock"></i>
+                </div>
+                <h3 class="feature-title">Always Open</h3>
+                <p class="feature-text">
+                    24/7 digital access to reserve, borrow, and read from anywhere in the world
+                </p>
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <div style="height: 4px; width: 40px; background-color: #f9a826; border-radius: 2px;"></div>
+                <div style="height: 4px; width: 40px; background-color: #f9a826; border-radius: 2px;"></div>
+                <div style="height: 4px; width: 40px; background-color: #e8611a; border-radius: 2px;"></div>
+                <div style="height: 4px; width: 40px; background-color: rgba(255,255,255,0.1); border-radius: 2px;"></div>
+                <div style="height: 4px; width: 40px; background-color: rgba(255,255,255,0.1); border-radius: 2px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-4">
+        <div class="feature-card d-flex align-items-center p-4">
+            <div class="feature-icon-wrapper icon-purple mb-0 me-3" style="width:40px; height:40px;">
+                <i data-lucide="users" style="width:20px; height:20px;"></i>
+            </div>
+            <div>
+                <h4 class="text-white fs-6 mb-1 fw-bold">Community</h4>
+                <p class="text-muted small mb-0">Join 50K+ readers</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="col-md-4">
+        <div class="feature-card d-flex align-items-center p-4">
+            <div class="feature-icon-wrapper icon-blue mb-0 me-3" style="width:40px; height:40px;">
+                <i data-lucide="trending-up" style="width:20px; height:20px;"></i>
+            </div>
+            <div>
+                <h4 class="text-white fs-6 mb-1 fw-bold">Trending Now</h4>
+                <p class="text-muted small mb-0">Popular picks</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="col-md-4">
+        <div class="feature-card d-flex align-items-center p-4">
+            <div class="feature-icon-wrapper icon-green mb-0 me-3" style="width:40px; height:40px;">
+                <i data-lucide="shield-check" style="width:20px; height:20px;"></i>
+            </div>
+            <div>
+                <h4 class="text-white fs-6 mb-1 fw-bold">Secure</h4>
+                <p class="text-muted small mb-0">Protected access</p>
+            </div>
+        </div>
+    </div>
 </div>
