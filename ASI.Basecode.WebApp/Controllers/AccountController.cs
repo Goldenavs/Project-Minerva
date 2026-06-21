@@ -102,9 +102,14 @@ namespace ASI.Basecode.WebApp.Controllers
                 
                 return RedirectToAction("Index", "Home");
             }
+            else if (loginResult == LoginResult.EmailNotVerified)
+            {
+                TempData["ErrorMessage"] = "Please verify your email address before logging in.";
+                return View(model);
+            }
             else if (loginResult == LoginResult.LockedOut)
             {
-                TempData["ErrorMessage"] = "Your account has been locked due to too many failed attempts. Please check your email.";
+                TempData["ErrorMessage"] = "Your account has been locked due to too many failed attempts. Please use Forgot Password to reset it.";
                 return View(model);
             }
             else
@@ -123,11 +128,16 @@ namespace ASI.Basecode.WebApp.Controllers
 
         [HttpPost]
         [AllowAnonymous]
-        public IActionResult Signup(UserViewModel model)
+        public async Task<IActionResult> Signup(UserViewModel model)
         {
             try
             {
-                _userService.AddUser(model);
+                var token = _userService.AddUser(model);
+                
+                var verifyLink = Url.Action("VerifyEmail", "Account", new { email = model.Email, token = token }, Request.Scheme);
+                await _emailService.SendEmailAsync(model.Email, "Verify Your Email - Project Minerva", 
+                    $"Please verify your email address by clicking here: <a href='{verifyLink}'>Verify Email</a>");
+                
                 TempData["SuccessMessage"] = "Account created successfully. Please check your email to verify your account.";
                 return RedirectToAction("Login", "Account");
             }
@@ -166,11 +176,15 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                // In a real application, you would generate a secure token here.
-                var resetLink = Url.Action("ResetPassword", "Account", new { email = model.Email, token = "mock-reset-token" }, Request.Scheme);
+                var plainToken = _userService.GeneratePasswordResetToken(model.Email);
+                if (!string.IsNullOrEmpty(plainToken))
+                {
+                    var resetLink = Url.Action("ResetPassword", "Account", new { email = model.Email, token = plainToken }, Request.Scheme);
+                    await _emailService.SendEmailAsync(model.Email, "Reset Your Password - Project Minerva", 
+                        $"Please reset your password by clicking here: <a href='{resetLink}'>Reset Password</a>");
+                }
                 
-                await _emailService.SendEmailAsync(model.Email, "Reset Your Password", $"Please reset your password by clicking here: <a href='{resetLink}'>link</a>");
-                
+                // We always say EmailSent = true to prevent email enumeration attacks
                 model.EmailSent = true;
             }
             return View(model);
@@ -193,9 +207,16 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                // In a real application, you would validate the token and update the user's password here.
-                TempData["SuccessMessage"] = "Your password has been reset successfully. Please log in.";
-                return RedirectToAction("Login", "Account");
+                var success = _userService.ResetPassword(model.Email, model.Token, model.NewPassword);
+                if (success)
+                {
+                    TempData["SuccessMessage"] = "Your password has been reset successfully. Please log in.";
+                    return RedirectToAction("Login", "Account");
+                }
+                else
+                {
+                    ModelState.AddModelError("", "Invalid or expired token. Please try requesting a new password reset.");
+                }
             }
             return View(model);
         }
@@ -204,7 +225,20 @@ namespace ASI.Basecode.WebApp.Controllers
         [AllowAnonymous]
         public IActionResult VerifyEmail(string token, string email)
         {
-            // In a real application, you would validate the token and mark the user's email as verified.
+            if (string.IsNullOrEmpty(token) || string.IsNullOrEmpty(email))
+            {
+                TempData["ErrorMessage"] = "Invalid verification link.";
+                return RedirectToAction("Login", "Account");
+            }
+
+            var success = _userService.VerifyEmail(email, token);
+            if (success)
+            {
+                TempData["SuccessMessage"] = "Your email has been successfully verified! You can now log in.";
+                return RedirectToAction("Login", "Account");
+            }
+            
+            // If verification fails, show an error on the VerifyEmail page
             return View();
         }
     }
