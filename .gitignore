@@ -197,3 +197,7 @@ $RECYCLE.BIN/
 node_modules
 */src/*/Scripts/**/*.js
 */src/*/Scripts/**/*.js.map
+
+# Book Covers
+wwwroot/images/book-covers/*
+!wwwroot/images/book-covers/placeholder.png
