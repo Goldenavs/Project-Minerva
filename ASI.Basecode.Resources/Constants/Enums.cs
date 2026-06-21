@@ -23,7 +23,8 @@ namespace ASI.Basecode.Resources.Constants
         {
             Success = 0,
             Failed = 1,
-            LockedOut = 2
+            LockedOut = 2,
+            EmailNotVerified = 3
         }
     }
 }
