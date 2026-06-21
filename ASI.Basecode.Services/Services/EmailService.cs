@@ -15,9 +15,6 @@ namespace ASI.Basecode.Services.Services
             _configuration = configuration;
         }
 
-        /// <summary>
-        /// Sends an email asynchronously using SMTP settings from configuration.
-        /// </summary>
         public async Task SendEmailAsync(string toEmail, string subject, string body)
         {
             var smtpSettings = _configuration.GetSection("SmtpSettings");
