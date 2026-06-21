@@ -7,8 +7,10 @@ namespace ASI.Basecode.WebApp.TagHelpers
     public class LucideIconTagHelper : TagHelper
     {
         public string Name { get; set; } = string.Empty;
+        #nullable enable
         public int? Size { get; set; }
         public string? Color { get; set; }
+        #nullable disable
 
         public override void Process(TagHelperContext context, TagHelperOutput output)
         {
