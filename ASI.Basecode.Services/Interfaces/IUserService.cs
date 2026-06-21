@@ -10,6 +10,7 @@ namespace ASI.Basecode.Services.Interfaces
         LoginResult AuthenticateUser(string email, string password, ref User user);
         string AddUser(UserViewModel model);
         string GeneratePasswordResetToken(string email);
+        string GenerateEmailVerificationToken(string email);
         bool ResetPassword(string email, string plainToken, string newPassword);
         bool VerifyEmail(string email, string plainToken);
     }

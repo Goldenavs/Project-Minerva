@@ -104,6 +104,20 @@ namespace ASI.Basecode.Services.Services
             return null;
         }
 
+        public string GenerateEmailVerificationToken(string email)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
+            if (user != null && !user.IsEmailVerified)
+            {
+                var plainToken = TokenManager.GenerateSecureToken();
+                user.EmailVerificationToken = TokenManager.HashTokenWithSHA256(plainToken);
+                user.EmailTokenExpiry = DateTime.UtcNow.AddHours(24);
+                _repository.UpdateUser(user);
+                return plainToken;
+            }
+            return null;
+        }
+
         public bool ResetPassword(string email, string plainToken, string newPassword)
         {
             var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);

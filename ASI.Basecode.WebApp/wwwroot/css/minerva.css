@@ -750,7 +750,9 @@
 
 /* --- Forgot password link row --- */
 .auth-forgot-row {
-    text-align: right;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 1.5rem;
     margin-top: -0.25rem;
 }

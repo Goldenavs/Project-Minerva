@@ -1,0 +1,73 @@
+@model ASI.Basecode.WebApp.Models.ResendVerificationViewModel
+@{
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Resend Verification Email";
+}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <!-- Brand -->
+        <div class="auth-brand">Project Minerva</div>
+
+        @if (Model != null && Model.EmailSent)
+        {
+            <!-- Success State -->
+            <div class="auth-success-icon">
+                <lucide-icon name="mail-check" size="28"></lucide-icon>
+            </div>
+            <h1 class="auth-heading">Check Your Email</h1>
+            <p class="auth-subheading">
+                If an unverified account exists with that email, we've sent a new verification link. Please check your inbox and follow the instructions.
+            </p>
+            <p class="auth-success-text">
+                Didn't receive the email? Check your spam folder or try again.
+            </p>
+            <a asp-controller="Account" asp-action="ResendVerification" class="auth-secondary-btn" id="try-again-btn">
+                <lucide-icon name="refresh-cw" size="16"></lucide-icon>
+                <span>Try Again</span>
+            </a>
+            <div class="text-center">
+                <a asp-controller="Account" asp-action="Login" class="auth-back-link" id="back-to-login-link">
+                    <lucide-icon name="arrow-left" size="16"></lucide-icon>
+                    <span>Back to Login</span>
+                </a>
+            </div>
+        }
+        else
+        {
+            <!-- Form State -->
+            <div style="text-align:center; margin-bottom:1.5rem;">
+                <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg, rgba(249,168,38,0.15), rgba(232,97,26,0.08));border:1px solid rgba(249,168,38,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto;color:#f9a826;">
+                    <lucide-icon name="mail-warning" size="24"></lucide-icon>
+                </div>
+            </div>
+            <h1 class="auth-heading">Resend Verification</h1>
+            <p class="auth-subheading">
+                Enter your email address and we'll send you a new link to verify your account.
+            </p>
+
+            <form method="post" asp-controller="Account" asp-action="ResendVerification" id="resendVerificationForm">
+                <div class="auth-field">
+                    <label class="auth-label" for="resendEmail">Email Address</label>
+                    <div class="auth-input-wrapper">
+                        <lucide-icon name="mail" size="18" class="auth-input-icon"></lucide-icon>
+                        <input type="email" id="resendEmail" class="auth-input"
+                               asp-for="Email" placeholder="you@example.com" required />
+                    </div>
+                    <span asp-validation-for="Email" class="auth-validation-error"></span>
+                </div>
+
+                <button class="auth-submit-btn" type="submit" id="resend-submit-btn">
+                    <span>Send Verification Link</span>
+                </button>
+
+                <div class="text-center">
+                    <a asp-controller="Account" asp-action="Login" class="auth-back-link" id="back-to-login-link">
+                        <lucide-icon name="arrow-left" size="16"></lucide-icon>
+                        <span>Back to Login</span>
+                    </a>
+                </div>
+            </form>
+        }
+    </div>
+</div>

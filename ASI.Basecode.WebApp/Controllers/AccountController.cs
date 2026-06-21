@@ -61,10 +61,6 @@ namespace ASI.Basecode.WebApp.Controllers
             this._emailService = emailService;
         }
 
-        /// <summary>
-        /// Login Method
-        /// </summary>
-        /// <returns>Created response view</returns>
         [HttpGet]
         [AllowAnonymous]
         public ActionResult Login()
@@ -75,12 +71,6 @@ namespace ASI.Basecode.WebApp.Controllers
             return this.View();
         }
 
-        /// <summary>
-        /// Authenticate user and signs the user in when successful.
-        /// </summary>
-        /// <param name="model">The model.</param>
-        /// <param name="returnUrl">The return URL.</param>
-        /// <returns> Created response view </returns>
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> Login(LoginViewModel model, string returnUrl)
@@ -104,7 +94,7 @@ namespace ASI.Basecode.WebApp.Controllers
             }
             else if (loginResult == LoginResult.EmailNotVerified)
             {
-                TempData["ErrorMessage"] = "Please verify your email address before logging in.";
+                TempData["ErrorMessage"] = "Please verify your email address. If you need a new link, click 'Resend Verification Email' below.";
                 return View(model);
             }
             else if (loginResult == LoginResult.LockedOut)
@@ -158,10 +148,6 @@ namespace ASI.Basecode.WebApp.Controllers
             return View();
         }
 
-        /// <summary>
-        /// Sign Out current account and return login view.
-        /// </summary>
-        /// <returns>Created response view</returns>
         [AllowAnonymous]
         public async Task<IActionResult> SignOutUser()
         {
@@ -196,7 +182,6 @@ namespace ASI.Basecode.WebApp.Controllers
                     await _emailService.SendEmailAsync(model.Email, "Reset Your Password - Project Minerva", emailBody);
                 }
                 
-                // We always say EmailSent = true to prevent email enumeration attacks
                 model.EmailSent = true;
             }
             return View(model);
@@ -250,43 +235,75 @@ namespace ASI.Basecode.WebApp.Controllers
                 return RedirectToAction("Login", "Account");
             }
             
-            // If verification fails, show an error on the VerifyEmail page
             return View();
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult ResendVerification()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> ResendVerification(ResendVerificationViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var token = _userService.GenerateEmailVerificationToken(model.Email);
+                if (!string.IsNullOrEmpty(token))
+                {
+                    var verifyLink = Url.Action("VerifyEmail", "Account", new { email = model.Email, token = token }, Request.Scheme);
+                    var emailBody = GetStyledEmailTemplate(
+                        "Verify Your Email", 
+                        "We received a request to resend your verification link. Please verify your email address to activate your account and begin your journey.", 
+                        verifyLink, 
+                        "Verify Email"
+                    );
+                    
+                    await _emailService.SendEmailAsync(model.Email, "Verify Your Email - Project Minerva", emailBody);
+                }
+                
+                // Always set EmailSent = true to prevent email enumeration
+                model.EmailSent = true;
+            }
+            return View(model);
         }
 
         private string GetStyledEmailTemplate(string title, string message, string actionUrl, string actionText)
         {
             return $@"
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset='utf-8' />
-    <link rel='preconnect' href='https://fonts.googleapis.com'>
-    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-    <link href='https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap' rel='stylesheet'>
-</head>
-<body style=""margin: 0; padding: 0; background-color: #121212; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #ffffff; text-align: center;"">
-    <table width=""100%"" cellpadding=""0"" cellspacing=""0"" border=""0"" style=""background-color: #121212; width: 100%;"">
-        <tr>
-            <td align=""center"" style=""padding: 40px 20px;"">
-                <table width=""100%"" cellpadding=""0"" cellspacing=""0"" border=""0"" style=""max-width: 500px; background-color: #1e1e1e; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);"">
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset='utf-8' />
+                <link rel='preconnect' href='https://fonts.googleapis.com'>
+                <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+                <link href='https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap' rel='stylesheet'>
+            </head>
+            <body style=""margin: 0; padding: 0; background-color: #121212; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #ffffff; text-align: center;"">
+                <table width=""100%"" cellpadding=""0"" cellspacing=""0"" border=""0"" style=""background-color: #121212; width: 100%;"">
                     <tr>
-                        <td align=""center"" style=""padding: 40px 32px;"">
-                            <h2 style=""margin: 0 0 16px 0; color: #ffffff; font-size: 24px; font-weight: 600;"">{title}</h2>
-                            <p style=""margin: 0 0 32px 0; color: #b3b3b3; font-size: 16px; line-height: 1.5;"">{message}</p>
-                            <a href=""{actionUrl}"" style=""display: inline-block; background: linear-gradient(135deg, #f9a826, #e8611a); color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 16px; text-align: center;"">{actionText}</a>
-                            <p style=""margin: 32px 0 0 0; color: #666666; font-size: 14px; line-height: 1.5;"">
-                                If you did not request this, please ignore this email.<br/>
-                                <strong style=""color: #888888;"">Project Minerva Team</strong>
-                            </p>
+                        <td align=""center"" style=""padding: 40px 20px;"">
+                            <table width=""100%"" cellpadding=""0"" cellspacing=""0"" border=""0"" style=""max-width: 500px; background-color: #1e1e1e; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);"">
+                                <tr>
+                                    <td align=""center"" style=""padding: 40px 32px;"">
+                                        <h2 style=""margin: 0 0 16px 0; color: #ffffff; font-size: 24px; font-weight: 600;"">{title}</h2>
+                                        <p style=""margin: 0 0 32px 0; color: #b3b3b3; font-size: 16px; line-height: 1.5;"">{message}</p>
+                                        <a href=""{actionUrl}"" style=""display: inline-block; background: linear-gradient(135deg, #f9a826, #e8611a); color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 16px; text-align: center;"">{actionText}</a>
+                                        <p style=""margin: 32px 0 0 0; color: #666666; font-size: 14px; line-height: 1.5;"">
+                                            If you did not request this, please ignore this email.<br/>
+                                            <strong style=""color: #888888;"">Project Minerva Team</strong>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
                         </td>
                     </tr>
                 </table>
-            </td>
-        </tr>
-    </table>
-</body>
-</html>";
+            </body>
+            </html>";
         }
     }
 }
