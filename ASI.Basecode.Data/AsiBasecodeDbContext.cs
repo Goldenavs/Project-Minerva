@@ -67,15 +67,7 @@ namespace ASI.Basecode.Data
                 }
             );
 
-            modelBuilder.Entity<Genre>().HasData(
-                new Genre { Id = 1, Name = "Fiction", Description = "Novels, short stories, and imaginative narratives", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
-                new Genre { Id = 2, Name = "Non-Fiction", Description = "Factual works based on real events and information", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
-                new Genre { Id = 3, Name = "Science", Description = "Natural sciences, physics, biology, and chemistry", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
-                new Genre { Id = 4, Name = "History", Description = "Historical accounts, world events, and civilizations", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
-                new Genre { Id = 5, Name = "Biography", Description = "Life stories of notable individuals", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
-                new Genre { Id = 6, Name = "Technology", Description = "Computing, engineering, and digital innovation", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
-                new Genre { Id = 7, Name = "Classics", Description = "Timeless and enduring literary works", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) }
-            );
+
 
             // Pre-hashed passwords (BCrypt, cost 11):
             //   Admin123!   -> the hash below

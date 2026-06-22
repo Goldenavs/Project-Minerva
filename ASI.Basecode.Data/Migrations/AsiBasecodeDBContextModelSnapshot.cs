@@ -219,7 +219,6 @@ namespace ASI.Basecode.Data.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Novels, short stories, and imaginative narratives",
                             Name = "Fiction",
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -227,7 +226,6 @@ namespace ASI.Basecode.Data.Migrations
                         {
                             Id = 2,
                             CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Factual works based on real events and information",
                             Name = "Non-Fiction",
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -235,40 +233,70 @@ namespace ASI.Basecode.Data.Migrations
                         {
                             Id = 3,
                             CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Natural sciences, physics, biology, and chemistry",
-                            Name = "Science",
+                            Name = "Mystery",
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 4,
                             CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Historical accounts, world events, and civilizations",
-                            Name = "History",
+                            Name = "Fantasy",
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 5,
                             CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Life stories of notable individuals",
-                            Name = "Biography",
+                            Name = "Science Fiction",
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 6,
                             CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Computing, engineering, and digital innovation",
-                            Name = "Technology",
+                            Name = "Biography",
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 7,
                             CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Timeless and enduring literary works",
-                            Name = "Classics",
+                            Name = "History",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Romance",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Horror",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Thriller",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Self-Help",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Poetry",
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
