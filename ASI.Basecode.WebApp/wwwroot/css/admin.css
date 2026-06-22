@@ -30,3 +30,23 @@
     background-color: rgba(232, 97, 26, 0.15); /* Tint of accent */
     color: var(--minerva-accent);
 }
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes listFadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(16px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.animate-list-item {
+    opacity: 0;
+    animation: listFadeInUp 0.4s ease-out forwards;
+}
