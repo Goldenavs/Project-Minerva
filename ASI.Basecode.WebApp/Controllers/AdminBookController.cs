@@ -234,5 +234,26 @@ namespace ASI.Basecode.WebApp.Controllers
             _bookService.UpdateBookCopyStatus(copyId, status);
             return RedirectToAction("Details", new { id = bookId });
         }
+
+        [HttpPost]
+        public IActionResult BulkImport(Microsoft.AspNetCore.Http.IFormFile file)
+        {
+            if (file != null && file.Length > 0)
+            {
+                try
+                {
+                    using (var stream = file.OpenReadStream())
+                    {
+                        _bookService.BulkImportBooks(stream);
+                    }
+                    TempData["SuccessMessage"] = "Books imported successfully.";
+                }
+                catch (Exception ex)
+                {
+                    TempData["ErrorMessage"] = $"Error importing books: {ex.Message}";
+                }
+            }
+            return RedirectToAction("Index");
+        }
     }
 }
