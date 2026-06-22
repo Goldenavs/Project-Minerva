@@ -18,12 +18,12 @@ namespace ASI.Basecode.Data.Repositories
 
         public IQueryable<Book> GetBooks()
         {
-            return this.GetDbSet<Book>();
+            return this.GetDbSet<Book>().Where(x => !x.IsDeleted);
         }
 
         public Book GetBookById(int id)
         {
-            return this.GetDbSet<Book>().FirstOrDefault(x => x.Id == id);
+            return this.GetDbSet<Book>().FirstOrDefault(x => x.Id == id && !x.IsDeleted);
         }
 
         public void AddBook(Book book)
@@ -40,7 +40,9 @@ namespace ASI.Basecode.Data.Repositories
 
         public void DeleteBook(Book book)
         {
-            this.GetDbSet<Book>().Remove(book);
+            book.IsDeleted = true;
+            book.DeletedAt = DateTime.UtcNow;
+            this.GetDbSet<Book>().Update(book);
             UnitOfWork.SaveChanges();
         }
 
