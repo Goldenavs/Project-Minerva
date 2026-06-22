@@ -13,5 +13,11 @@ namespace ASI.Basecode.Services.ServiceModels
         public DateTime PublishedDate { get; set; }
         public string CoverImageURL { get; set; }
         public int GenreId { get; set; }
+        public string Genre { get; set; }
+        public int? PublicationYear { get; set; }
+        public decimal Price { get; set; }
+        public bool IsAvailable { get; set; }
+        public int Quantity { get; set; }
+        public int AvailableCopies { get; set; }
     }
 }
