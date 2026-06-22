@@ -25,5 +25,11 @@ namespace ASI.Basecode.Services.ServiceModels
         public decimal Price { get; set; }
         
         public string Description { get; set; }
+        
+        public string Publisher { get; set; }
+        
+        public string CoverImageURL { get; set; }
+        
+        public int InitialCopyCount { get; set; }
     }
 }

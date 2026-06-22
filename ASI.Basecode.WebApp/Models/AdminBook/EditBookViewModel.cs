@@ -41,6 +41,10 @@ namespace ASI.Basecode.WebApp.Models.AdminBook
         [Display(Name = "Initial Copy Count")]
         public int InitialCopyCount { get; set; }
 
+        [Required(ErrorMessage = "Price is required.")]
+        [Range(0, double.MaxValue, ErrorMessage = "Price must be a positive value.")]
+        public decimal Price { get; set; }
+
         public List<SelectListItem> GenreOptions { get; set; }
     }
 }

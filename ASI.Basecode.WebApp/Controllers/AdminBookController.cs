@@ -1,3 +1,4 @@
+using System;
 using Microsoft.AspNetCore.Mvc;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.WebApp.Models.AdminBook;
@@ -127,9 +128,70 @@ namespace ASI.Basecode.WebApp.Controllers
                 viewModel.PublishedDate = new System.DateTime(book.PublicationYear ?? System.DateTime.Now.Year, 1, 1);
                 viewModel.GenreId = book.GenreId;
                 viewModel.CoverImageURL = book.CoverImageURL;
+                viewModel.Price = book.ReplacementPrice;
             }
 
             return View(viewModel);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(EditBookViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
+                { 
+                    Value = g.Id.ToString(), 
+                    Label = g.Name 
+                }).ToList();
+                return View(model);
+            }
+
+            var serviceModel = new ASI.Basecode.Services.ServiceModels.EditBookViewModel
+            {
+                BookId = model.Id ?? 0,
+                Title = model.Title,
+                Author = model.Author,
+                ISBN = model.ISBN,
+                GenreId = model.GenreId,
+                PublicationYear = model.PublishedDate.Year,
+                Publisher = model.Publisher,
+                CoverImageURL = model.CoverImageURL,
+                Price = model.Price,
+                Description = model.Description,
+                InitialCopyCount = model.InitialCopyCount
+            };
+
+            try
+            {
+                if (model.Id.HasValue && model.Id.Value > 0)
+                {
+                    _bookService.UpdateBook(serviceModel);
+                }
+                else
+                {
+                    _bookService.CreateBook(serviceModel);
+                }
+                return RedirectToAction("Index");
+            }
+            catch (Exception)
+            {
+                // Handle error
+                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
+                { 
+                    Value = g.Id.ToString(), 
+                    Label = g.Name 
+                }).ToList();
+                ModelState.AddModelError("", "An error occurred while saving the book.");
+                return View(model);
+            }
+        }
+
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            _bookService.DeleteBook(id);
+            return RedirectToAction("Index");
         }
     }
 }

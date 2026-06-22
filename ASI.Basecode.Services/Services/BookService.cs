@@ -130,12 +130,19 @@ namespace ASI.Basecode.Services.Services
                 GenreId = model.GenreId,
                 ReplacementPrice = model.Price,
                 Description = model.Description,
+                Publisher = model.Publisher,
+                CoverImageURL = model.CoverImageURL,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
                 IsDeleted = false
             };
 
             _bookRepository.AddBook(book);
+
+            if (model.InitialCopyCount > 0)
+            {
+                this.AddBookCopies(book.Id, model.InitialCopyCount);
+            }
         }
 
         public void UpdateBook(EditBookViewModel model)
@@ -151,9 +158,16 @@ namespace ASI.Basecode.Services.Services
             book.GenreId = model.GenreId;
             book.ReplacementPrice = model.Price;
             book.Description = model.Description;
+            book.Publisher = model.Publisher;
+            book.CoverImageURL = model.CoverImageURL;
             book.UpdatedAt = DateTime.UtcNow;
 
             _bookRepository.UpdateBook(book);
+
+            if (model.InitialCopyCount > 0)
+            {
+                this.AddBookCopies(book.Id, model.InitialCopyCount);
+            }
         }
 
         public void DeleteBook(int bookId)
