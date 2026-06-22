@@ -1,1 +1,12 @@
-<div>Setting Field Partial</div>
+@model ASI.Basecode.WebApp.Models.SettingFieldViewModel
+<div class="mb-3">
+    <label for="@Model.Name" class="form-label text-minerva-muted small mb-1">
+        @if (!string.IsNullOrEmpty(Model.Icon))
+        {
+            <i data-lucide="@Model.Icon" style="width:14px;height:14px;" class="me-1"></i>
+        }
+        @Model.Label
+    </label>
+    <input type="@Model.InputType" class="form-control form-control-minerva profile-editable-field"
+           id="@Model.Name" name="@Model.Name" value="@Model.Value" readonly />
+</div>

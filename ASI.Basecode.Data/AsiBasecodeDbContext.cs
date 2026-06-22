@@ -28,13 +28,13 @@ namespace ASI.Basecode.Data
 
             modelBuilder.Entity<Book>()
                 .Property(b => b.ReplacementPrice).HasColumnType("decimal(18,2)");
-            
+
             modelBuilder.Entity<Fine>()
                 .Property(f => f.Amount).HasColumnType("decimal(18,2)");
-            
+
             modelBuilder.Entity<SystemSettings>()
                 .Property(s => s.BaseFineAmount).HasColumnType("decimal(18,2)");
-            
+
             modelBuilder.Entity<SystemSettings>()
                 .Property(s => s.DailyOverdueRate).HasColumnType("decimal(18,2)");
 
@@ -67,15 +67,24 @@ namespace ASI.Basecode.Data
                 }
             );
 
+            modelBuilder.Entity<Genre>().HasData(
+                new Genre { Id = 1, Name = "Fiction", Description = "Novels, short stories, and imaginative narratives", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
+                new Genre { Id = 2, Name = "Non-Fiction", Description = "Factual works based on real events and information", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
+                new Genre { Id = 3, Name = "Science", Description = "Natural sciences, physics, biology, and chemistry", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
+                new Genre { Id = 4, Name = "History", Description = "Historical accounts, world events, and civilizations", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
+                new Genre { Id = 5, Name = "Biography", Description = "Life stories of notable individuals", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
+                new Genre { Id = 6, Name = "Technology", Description = "Computing, engineering, and digital innovation", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) },
+                new Genre { Id = 7, Name = "Classics", Description = "Timeless and enduring literary works", CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc), UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc) }
+            );
+
             // Pre-hashed passwords (BCrypt, cost 11):
             //   Admin123!   -> the hash below
             //   Student123! -> the hash below
             // Using static values to prevent EF Core model instability.
             modelBuilder.Entity<User>().HasData(
-                // 1. The Admin Account (Password is admin123)
                 new User
                 {
-                    Id = Guid.Parse("11111111-1111-1111-1111-111111111111"), 
+                    Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
                     FirstName = "System",
                     LastName = "Admin",
                     Email = "admin@admin.com",
@@ -87,10 +96,9 @@ namespace ASI.Basecode.Data
                     CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc),
                     UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
                 },
-                // 2. The Member Account (Password is member123)
                 new User
                 {
-                    Id = Guid.Parse("22222222-2222-2222-2222-222222222222"), 
+                    Id = Guid.Parse("22222222-2222-2222-2222-222222222222"),
                     FirstName = "Regular",
                     LastName = "Member",
                     Email = "member@member.com",

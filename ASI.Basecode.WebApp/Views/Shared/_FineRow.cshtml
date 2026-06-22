@@ -1,2 +1,13 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.FineViewModel *@
-<div>Fine Row Partial</div>
+@model ASI.Basecode.WebApp.Models.FineViewModel
+<div class="d-flex justify-content-between align-items-start py-2 border-bottom border-minerva">
+    <div>
+        <div class="text-minerva-main">@Model.BookTitle</div>
+        <div class="text-minerva-muted small">@Model.FineType · @Model.CreatedAt.ToString("yyyy-MM-dd")</div>
+    </div>
+    <div class="text-end">
+        <div class="text-minerva-main fw-semibold">@Model.Amount.ToString("C")</div>
+        <span class="badge @(Model.IsPaid ? "badge-minerva-success" : "badge-minerva-danger") rounded-pill">
+            @(Model.IsPaid ? "Paid" : "Unpaid")
+        </span>
+    </div>
+</div>

@@ -1,2 +1,22 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.GenreViewModel *@
-<div>Genre Row Partial</div>
+@model ASI.Basecode.WebApp.Models.GenreViewModel
+<a href="/Catalog/Index?genreId=@Model.Id" class="genre-link @(Model.IsActive ? "active" : "")">
+    <i data-lucide="@GetGenreIcon(Model.Name)" style="width: 20px; height: 20px;"></i>
+    @Model.Name
+</a>
+
+@functions {
+    string GetGenreIcon(string name)
+    {
+        return name?.ToLower() switch
+        {
+            "fiction" => "book-open",
+            "non-fiction" => "globe",
+            "science" => "flask-conical",
+            "history" => "landmark",
+            "biography" => "user",
+            "technology" => "cpu",
+            "classics" => "library",
+            _ => "tag"
+        };
+    }
+}

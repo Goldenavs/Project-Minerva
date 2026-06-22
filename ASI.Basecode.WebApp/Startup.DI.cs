@@ -33,11 +33,13 @@ namespace ASI.Basecode.WebApp
             this._services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             // Services
+            this._services.AddScoped<IGenreService, GenreService>();
             this._services.TryAddSingleton<TokenValidationParametersFactory>();
             this._services.AddScoped<IUserService, UserService>();
             this._services.AddScoped<IEmailService, EmailService>();
 
             // Repositories
+            this._services.AddScoped<IGenreRepository, GenreRepository>();
             this._services.AddScoped<IUserRepository, UserRepository>();
 
             // Manager Class

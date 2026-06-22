@@ -1,1 +1,23 @@
-<div>Fine Breakdown Panel Partial</div>
+@model ASI.Basecode.WebApp.Models.FineBreakdownViewModel
+@using System.Linq
+<div class="card card-minerva mb-4" style="border-radius:16px; border:1px solid rgba(255,255,255,0.10); box-shadow:0 20px 60px 0 rgba(0,0,0,0.50);">
+    <div class="card-body" style="padding:24px;">
+        <h5 class="text-minerva-main mb-3">Fines &amp; Penalties</h5>
+        @if (Model.Fines == null || !Model.Fines.Any())
+        {
+            <p class="text-minerva-muted mb-0">No fines on record.</p>
+        }
+        else
+        {
+            foreach (var fine in Model.Fines)
+            {
+                @await Html.PartialAsync("_FineRow", fine)
+            }
+            <hr class="border-minerva" />
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="text-minerva-main fw-semibold">Total Unpaid</span>
+                <span class="text-minerva-danger fw-bold">@Model.TotalUnpaid.ToString("C")</span>
+            </div>
+        }
+    </div>
+</div>

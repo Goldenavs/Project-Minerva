@@ -44,7 +44,7 @@ namespace ASI.Basecode.Services.Services
                     foundUser.FailedLoginCount = 0;
                     foundUser.LastLoginAt = DateTime.UtcNow;
                     _repository.UpdateUser(foundUser);
-                    
+
                     user = foundUser;
                     return LoginResult.Success;
                 }
@@ -59,7 +59,7 @@ namespace ASI.Basecode.Services.Services
                     _repository.UpdateUser(foundUser);
                 }
             }
-            
+
             return LoginResult.Failed;
         }
 
@@ -72,16 +72,16 @@ namespace ASI.Basecode.Services.Services
                 user.PasswordHash = PasswordManager.HashPassword(model.Password);
                 user.IsActive = true;
                 user.IsEmailVerified = false;
-                
+
                 var plainToken = TokenManager.GenerateSecureToken();
                 user.EmailVerificationToken = TokenManager.HashTokenWithSHA256(plainToken);
                 user.EmailTokenExpiry = DateTime.UtcNow.AddHours(24);
-                
+
                 user.CreatedAt = DateTime.UtcNow;
                 user.UpdatedAt = DateTime.UtcNow;
 
                 _repository.AddUser(user);
-                
+
                 return plainToken;
             }
             else
@@ -154,6 +154,47 @@ namespace ASI.Basecode.Services.Services
                 }
             }
             return false;
+        }
+
+        public User GetUserById(Guid id)
+        {
+            return _repository.GetUsers().FirstOrDefault(x => x.Id == id);
+        }
+
+        public bool UpdateUserInfo(Guid id, string email, string phoneNumber, string address)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Id == id);
+            if (user == null)
+            {
+                return false;
+            }
+
+            if (!string.Equals(user.Email, email, StringComparison.OrdinalIgnoreCase)
+                && _repository.UserExistsByEmail(email))
+            {
+                throw new InvalidDataException(Resources.Messages.Errors.UserExists);
+            }
+
+            user.Email = email;
+            user.PhoneNumber = phoneNumber;
+            user.Address = address;
+            user.UpdatedAt = DateTime.UtcNow;
+            _repository.UpdateUser(user);
+            return true;
+        }
+
+        public bool ChangePassword(Guid id, string currentPassword, string newPassword)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Id == id);
+            if (user == null || !PasswordManager.VerifyPassword(currentPassword, user.PasswordHash))
+            {
+                return false;
+            }
+
+            user.PasswordHash = PasswordManager.HashPassword(newPassword);
+            user.UpdatedAt = DateTime.UtcNow;
+            _repository.UpdateUser(user);
+            return true;
         }
     }
 }

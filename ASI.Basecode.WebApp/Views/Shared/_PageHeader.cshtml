@@ -1,1 +1,8 @@
-<div>Page Header Partial</div>
+@model ASI.Basecode.WebApp.Models.PageHeaderViewModel
+<div class="mb-4">
+    <h2 class="text-minerva-main fw-bold mb-1">@Model.Title</h2>
+    @if (!string.IsNullOrEmpty(Model.Subtitle))
+    {
+        <p class="text-minerva-muted mb-0">@Model.Subtitle</p>
+    }
+</div>

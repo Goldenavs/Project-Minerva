@@ -1,1 +1,11 @@
-<div>Status Badge Partial</div>
+@model string
+@{
+    var css = (Model ?? "").ToLower() switch
+    {
+        "active" => "badge-minerva-success",
+        "suspended" => "badge-minerva-danger",
+        "locked" => "badge-minerva-warning",
+        _ => "badge-minerva"
+    };
+}
+<span class="badge @css rounded-pill px-3 py-2">@Model</span>

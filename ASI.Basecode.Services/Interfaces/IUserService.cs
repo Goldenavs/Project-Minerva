@@ -13,5 +13,8 @@ namespace ASI.Basecode.Services.Interfaces
         string GenerateEmailVerificationToken(string email);
         bool ResetPassword(string email, string plainToken, string newPassword);
         bool VerifyEmail(string email, string plainToken);
+        User GetUserById(Guid id);
+        bool UpdateUserInfo(Guid id, string email, string phoneNumber, string address);
+        bool ChangePassword(Guid id, string currentPassword, string newPassword);
     }
 }

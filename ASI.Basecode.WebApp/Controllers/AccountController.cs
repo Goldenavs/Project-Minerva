@@ -84,12 +84,12 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 await this._signInManager.SignInAsync(user);
                 this._session.SetString("UserName", $"{user.FirstName} {user.LastName}");
-                
+
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 {
                     return Redirect(returnUrl);
                 }
-                
+
                 return RedirectToAction("Index", "Home");
             }
             else if (loginResult == LoginResult.EmailNotVerified)
@@ -123,25 +123,25 @@ namespace ASI.Basecode.WebApp.Controllers
             try
             {
                 var token = _userService.AddUser(model);
-                
+
                 var verifyLink = Url.Action("VerifyEmail", "Account", new { email = model.Email, token = token }, Request.Scheme);
                 var emailBody = GetStyledEmailTemplate(
-                    "Verify Your Email", 
-                    "Welcome to Project Minerva! Please verify your email address to activate your account and begin your journey.", 
-                    verifyLink, 
+                    "Verify Your Email",
+                    "Welcome to Project Minerva! Please verify your email address to activate your account and begin your journey.",
+                    verifyLink,
                     "Verify Email"
                 );
-                
+
                 await _emailService.SendEmailAsync(model.Email, "Verify Your Email - Project Minerva", emailBody);
-                
+
                 TempData["SuccessMessage"] = "Account created successfully. Please check your email to verify your account.";
                 return RedirectToAction("Login", "Account");
             }
-            catch(InvalidDataException ex)
+            catch (InvalidDataException ex)
             {
                 TempData["ErrorMessage"] = ex.Message;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 TempData["ErrorMessage"] = Resources.Messages.Errors.ServerError;
             }
@@ -173,15 +173,15 @@ namespace ASI.Basecode.WebApp.Controllers
                 {
                     var resetLink = Url.Action("ResetPassword", "Account", new { email = model.Email, token = plainToken }, Request.Scheme);
                     var emailBody = GetStyledEmailTemplate(
-                        "Reset Your Password", 
-                        "We received a request to reset the password for your Project Minerva account. Click the button below to securely choose a new one.", 
-                        resetLink, 
+                        "Reset Your Password",
+                        "We received a request to reset the password for your Project Minerva account. Click the button below to securely choose a new one.",
+                        resetLink,
                         "Reset Password"
                     );
-                    
+
                     await _emailService.SendEmailAsync(model.Email, "Reset Your Password - Project Minerva", emailBody);
                 }
-                
+
                 model.EmailSent = true;
             }
             return View(model);
@@ -234,7 +234,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 TempData["SuccessMessage"] = "Your email has been successfully verified! You can now log in.";
                 return RedirectToAction("Login", "Account");
             }
-            
+
             return View();
         }
 
@@ -256,15 +256,15 @@ namespace ASI.Basecode.WebApp.Controllers
                 {
                     var verifyLink = Url.Action("VerifyEmail", "Account", new { email = model.Email, token = token }, Request.Scheme);
                     var emailBody = GetStyledEmailTemplate(
-                        "Verify Your Email", 
-                        "We received a request to resend your verification link. Please verify your email address to activate your account and begin your journey.", 
-                        verifyLink, 
+                        "Verify Your Email",
+                        "We received a request to resend your verification link. Please verify your email address to activate your account and begin your journey.",
+                        verifyLink,
                         "Verify Email"
                     );
-                    
+
                     await _emailService.SendEmailAsync(model.Email, "Verify Your Email - Project Minerva", emailBody);
                 }
-                
+
                 // Always set EmailSent = true to prevent email enumeration
                 model.EmailSent = true;
             }

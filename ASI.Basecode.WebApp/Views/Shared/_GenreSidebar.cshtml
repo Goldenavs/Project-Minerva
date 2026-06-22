@@ -1,13 +1,32 @@
+@inject ASI.Basecode.Services.Interfaces.IGenreService GenreService
+@using ASI.Basecode.WebApp.Models
+@{
+    var genres = GenreService.GetAllGenres();
+    int? selectedGenreId = null;
+    if (int.TryParse(Context.Request.Query["genreId"], out var parsedId))
+    {
+        selectedGenreId = parsedId;
+    }
+}
 <div class="genre-sidebar p-4">
     <div class="genre-sidebar-header mb-4">
         BROWSE BY GENRE
     </div>
-    
+
     <div class="genre-list">
-        <a href="/Catalog/Index" class="genre-link active">
-            <lucide-icon name="compass" size="20"></lucide-icon>
+        <a href="/Catalog/Index" class="genre-link @(selectedGenreId == null ? "active" : "")">
+            <i data-lucide="compass" style="width: 20px; height: 20px;"></i>
             All
         </a>
-        <!-- Other genres can be dynamically rendered here in the future -->
+
+        @foreach (var genre in genres)
+        {
+            @await Html.PartialAsync("_GenreRow", new GenreViewModel
+            {
+                Id = genre.Id,
+                Name = genre.Name,
+                IsActive = selectedGenreId == genre.Id
+            })
+        }
     </div>
 </div>
