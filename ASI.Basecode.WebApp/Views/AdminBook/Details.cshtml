@@ -26,10 +26,10 @@
     var totalCount = Model?.TotalCopies ?? 0;
 
     // Fallbacks if backend doesn't provide them yet
-    var coverUrl = book?.CoverImageURL ?? Url.Content("~/images/placeholder.png");
-    var genre = "Fiction";
-    var edition = "1st Edition";
-    var replacementPrice = "29.99";
+    var coverUrl = string.IsNullOrEmpty(book?.CoverImageURL) ? Url.Content("~/images/placeholder.png") : book.CoverImageURL;
+    var genre = book?.Genre ?? "Fiction";
+    var edition = book?.Edition ?? "1st Edition";
+    var replacementPrice = book?.Price.ToString("0.00") ?? "29.99";
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
@@ -114,7 +114,7 @@
                             </div>
                             <div>
                                 <div class="text-white-50" style="font-size: 0.75rem;">Publication Year</div>
-                                <div class="text-white small fw-bold">@(book?.PublishedDate.Year.ToString() ?? "N/A")</div>
+                                <div class="text-white small fw-bold">@(book?.PublicationYear?.ToString() ?? "N/A")</div>
                             </div>
                         </div>
                     </div>
@@ -203,11 +203,15 @@
                             <span class="text-white-50 small">@(string.IsNullOrEmpty(copy.ConditionRemarks) ? "—" : copy.ConditionRemarks)</span>
                         </div>
                         <div class="col-2 d-flex justify-content-end">
-                            <select style="-webkit-appearance: none; appearance: none; padding: 0.375rem 0.75rem; font-size: 0.75rem; font-weight: 700; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1); background-color: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); cursor: pointer; transition: all 0.2s;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.outline='none'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
-                                <option value="Available" style="background-color: var(--minerva-surface); color: white;" selected="@(copy.Status == Enums.BookStatus.Available)">Available</option>
-                                <option value="Unavailable" style="background-color: var(--minerva-surface); color: white;" selected="@(copy.Status != Enums.BookStatus.Available)">Unavailable</option>
-                                <option value="Discontinued" style="background-color: var(--minerva-surface); color: white;">Discontinued</option>
-                            </select>
+                            <form asp-action="ChangeCopyStatus" method="post" class="m-0 p-0">
+                                <input type="hidden" name="copyId" value="@copy.Id" />
+                                <input type="hidden" name="bookId" value="@copy.BookId" />
+                                <select name="status" onchange="this.form.submit()" style="-webkit-appearance: none; appearance: none; padding: 0.375rem 0.75rem; font-size: 0.75rem; font-weight: 700; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1); background-color: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); cursor: pointer; transition: all 0.2s;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.outline='none'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+                                    <option value="Available" style="background-color: var(--minerva-surface); color: white;" selected="@(copy.Status == Enums.BookStatus.Available)">Available</option>
+                                    <option value="Unavailable" style="background-color: var(--minerva-surface); color: white;" selected="@(copy.Status == Enums.BookStatus.Unavailable)">Unavailable</option>
+                                    <option value="Discontinued" style="background-color: var(--minerva-surface); color: white;" selected="@(copy.Status == Enums.BookStatus.Discontinued)">Discontinued</option>
+                                </select>
+                            </form>
                         </div>
                     </div>
                 }
@@ -234,19 +238,23 @@
             New accession numbers will be auto-generated and registered as <span class="fw-bold" style="color: #4ade80;">Available</span>.
         </p>
         
-        <div class="mb-4">
-            <label class="form-label text-white-50 small fw-bold">Number of copies to add</label>
-            <input type="number" id="addCopiesCount" min="1" max="50" value="1" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
-        </div>
-        
-        <div class="d-flex gap-2">
-            <button type="button" class="btn flex-grow-1 text-white fw-bold" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
-                Add Copies
-            </button>
-            <button type="button" onclick="document.getElementById('addCopiesModal').classList.remove('d-flex'); document.getElementById('addCopiesModal').classList.add('d-none');" class="btn flex-grow-1 text-white fw-bold" style="background-color: transparent; border: 1px solid rgba(255,255,255,0.1); transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='transparent'">
-                Cancel
-            </button>
-        </div>
+        <form asp-action="AddCopies" method="post">
+            <input type="hidden" name="bookId" value="@(book?.Id ?? 0)" />
+            
+            <div class="mb-4">
+                <label class="form-label text-white-50 small fw-bold">Number of copies to add</label>
+                <input type="number" name="addCopiesCount" id="addCopiesCount" min="1" max="50" value="1" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn flex-grow-1 text-white fw-bold" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
+                    Add Copies
+                </button>
+                <button type="button" onclick="document.getElementById('addCopiesModal').classList.remove('d-flex'); document.getElementById('addCopiesModal').classList.add('d-none');" class="btn flex-grow-1 text-white fw-bold" style="background-color: transparent; border: 1px solid rgba(255,255,255,0.1); transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='transparent'">
+                    Cancel
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 
