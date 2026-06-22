@@ -1,0 +1,18 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<a class="navbar-brand text-minerva-accent" href="/Admin/Dashboard" style="font-weight: 700; letter-spacing: 1px;">PROJECT MINERVA</a>
+<div class="ms-auto d-flex align-items-center">
+    <a href="/Admin/Dashboard" class="admin-nav-link me-2 @(controller == "Admin" && action == "Dashboard" ? "active" : "")">Dashboard</a>
+    <a href="/AdminBook/Index" class="admin-nav-link me-2 @(controller == "AdminBook" ? "active" : "")">Books</a>
+    <a href="/AdminMember/Index" class="admin-nav-link me-2 @(controller == "AdminMember" ? "active" : "")">Members</a>
+    <a href="/Admin/Reports" class="admin-nav-link me-2 @(controller == "Admin" && action == "Reports" ? "active" : "")">Reports</a>
+    <a href="/Admin/AuditTrail" class="admin-nav-link me-2 @(controller == "Admin" && action == "AuditTrail" ? "active" : "")">Audit Trail</a>
+    <a href="/Admin/Settings" class="admin-nav-link me-4 @(controller == "Admin" && action == "Settings" ? "active" : "")">Settings</a>
+    
+    @{
+        ViewData["ProfileUrl"] = "/Admin/Profile";
+    }
+    @await Html.PartialAsync("_AvatarDropdown", ViewData)
+</div>

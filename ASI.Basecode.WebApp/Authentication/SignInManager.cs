@@ -85,7 +85,7 @@ namespace ASI.Basecode.WebApp.Authentication
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString(), ClaimValueTypes.String, Const.Issuer),
                 new Claim(ClaimTypes.Name, $"{user.FirstName} {user.LastName}", ClaimValueTypes.String, Const.Issuer),
-
+                new Claim(ClaimTypes.Role, user.Role.ToString(), ClaimValueTypes.String, Const.Issuer),
                 new Claim("UserId", user.Id.ToString(), ClaimValueTypes.String, Const.Issuer),
                 new Claim("UserName", $"{user.FirstName} {user.LastName}", ClaimValueTypes.String, Const.Issuer),
             };

@@ -1,29 +1,195 @@
-.gradient-custom-2 {
-    /* fallback for old browsers */
-    background: #ff0000; /* Red */
-    /* Chrome 10-25, Safari 5.1-6 */
-    background: -webkit-linear-gradient(to right, #ff0000, #000000); /* Red, Black */
-    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-    background: linear-gradient(to right, #ff0000, #000000); /* Red, Black */
+/* ==========================================================================
+   Login Page — Project Minerva
+   Glassmorphism dark theme matching the landing page aesthetic
+   ========================================================================== */
+
+/* --- Full-page background --- */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    background-color: #1a1b26;
+    background-image:
+        radial-gradient(circle at 30% 50%, rgba(232, 97, 26, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(46, 50, 80, 0.6) 0%, transparent 50%);
+    padding: 2rem;
 }
 
-.login-btn {
-    width: 180px;
+/* --- Card wrapper --- */
+.login-wrapper {
+    width: 100%;
+    max-width: 440px;
 }
 
-.register-box {
-    width: 600px;
+.login-card {
+    background: rgba(46, 50, 80, 0.45);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 2.75rem 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
-@media (min-width: 768px) {
-    .gradient-form {
-        height: 100vh !important;
+/* --- Brand --- */
+.login-brand {
+    text-align: center;
+    color: #f9a826;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 1.75rem;
+}
+
+/* --- Headings --- */
+.login-heading {
+    text-align: center;
+    color: #ffffff;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.login-subheading {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+/* --- Form fields --- */
+.login-field {
+    margin-bottom: 1.25rem;
+}
+
+.login-label {
+    display: block;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.login-input-wrapper {
+    position: relative;
+}
+
+.login-input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+}
+
+.login-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 0.85rem 1rem 0.85rem 2.75rem;
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+.login-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.login-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(232, 97, 26, 0.5);
+    box-shadow: 0 0 0 3px rgba(232, 97, 26, 0.12);
+}
+
+.login-validation-error {
+    display: block;
+    color: #f87171;
+    font-size: 0.78rem;
+    margin-top: 0.35rem;
+    min-height: 1rem;
+}
+
+/* --- Forgot password --- */
+.login-forgot-row {
+    text-align: right;
+    margin-bottom: 1.5rem;
+    margin-top: -0.25rem;
+}
+
+.login-forgot-link {
+    color: #f9a826;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.login-forgot-link:hover {
+    color: #e8611a;
+    text-decoration: underline;
+}
+
+/* --- Submit button --- */
+.login-submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #f9a826, #e8611a);
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 1.5rem;
+}
+
+.login-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232, 97, 26, 0.35);
+}
+
+.login-submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(232, 97, 26, 0.25);
+}
+
+/* --- Sign up row --- */
+.login-signup-row {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.88rem;
+}
+
+.login-signup-link {
+    color: #f9a826;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 0.3rem;
+    transition: color 0.2s ease;
+}
+
+.login-signup-link:hover {
+    color: #e8611a;
+    text-decoration: underline;
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
     }
-}
 
-@media (min-width: 769px) {
-    .gradient-custom-2 {
-        border-top-right-radius: .3rem;
-        border-bottom-right-radius: .3rem;
+    .login-heading {
+        font-size: 1.5rem;
     }
 }

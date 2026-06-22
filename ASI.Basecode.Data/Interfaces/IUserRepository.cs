@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Data.Models;
+using ASI.Basecode.Data.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +11,8 @@ namespace ASI.Basecode.Data.Interfaces
     {
         IQueryable<User> GetUsers();
         bool UserExists(Guid Id);
+        bool UserExistsByEmail(string email);
         void AddUser(User user);
+        void UpdateUser(User user);
     }
 }

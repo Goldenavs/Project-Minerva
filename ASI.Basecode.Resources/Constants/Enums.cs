@@ -1,8 +1,5 @@
-﻿namespace ASI.Basecode.Resources.Constants
+namespace ASI.Basecode.Resources.Constants
 {
-    /// <summary>
-    /// Class for enumerated values
-    /// </summary>
     public class Enums
     {
         //Minerva Enums
@@ -12,9 +9,8 @@
         public enum FineStatus    { Unpaid = 0, Paid = 1, Waived = 2 }
         public enum FineType      { LateReturn = 0, LostBook = 1 }
         public enum ReminderStatus { None = 0, DueSoon = 1, Overdue = 2 }
-        /// <summary>
-        /// API Result Status
-        /// </summary>
+        
+        //API Result Status
         public enum Status
         {
             Success,
@@ -22,13 +18,13 @@
             CustomErr,
         }
 
-        /// <summary>
-        /// Login Result
-        /// </summary>
+        //Login Result
         public enum LoginResult
         {
             Success = 0,
             Failed = 1,
+            LockedOut = 2,
+            EmailNotVerified = 3
         }
     }
 }

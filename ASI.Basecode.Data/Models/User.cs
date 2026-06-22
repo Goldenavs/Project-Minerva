@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +23,7 @@ namespace ASI.Basecode.Data.Models
         
         public Enums.UserRole Role { get; set; }
         public bool IsActive { get; set; }
+        public bool IsEmailVerified { get; set; } = false;
         public int FailedLoginCount { get; set; }
         
         public string? EmailVerificationToken { get; set; }

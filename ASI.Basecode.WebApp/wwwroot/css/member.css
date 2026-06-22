@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Member Layout Styles
+   ========================================================================== */
+
+/* Layout Structure */
+.member-layout-wrapper {
+    min-height: calc(100vh - 60px); /* Adjust based on navbar height */
+}
+
+/* Navbar specific */
+.member-navbar {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    height: 60px;
+}
+
+.member-nav-link {
+    color: var(--minerva-text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.member-nav-link:hover {
+    color: var(--minerva-accent);
+}
+
+/* Sidebar specific */
+.genre-sidebar {
+    width: 250px;
+    background-color: var(--minerva-bg);
+    min-height: 100%;
+}
+
+.genre-sidebar-header {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--minerva-text-muted);
+    text-transform: uppercase;
+}
+
+.genre-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    color: var(--minerva-text-muted);
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.genre-link:hover {
+    color: var(--minerva-text-main);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.genre-link.active {
+    background-color: var(--minerva-accent);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(232, 97, 26, 0.3);
+}
+
+.genre-link lucide-icon {
+    margin-right: 1rem;
+}
+
+/* Avatar Circle */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(232, 97, 26, 0.2); /* Tint of accent */
+    border: 2px solid rgba(232, 97, 26, 0.5); /* Accent border */
+    color: var(--minerva-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.avatar-circle:hover {
+    background-color: rgba(232, 97, 26, 0.3);
+    border-color: var(--minerva-accent);
+}
+
+/* Custom Dropdown Menu for Avatar */
+.avatar-dropdown-menu {
+    background-color: var(--minerva-surface);
+    border: 1px solid var(--minerva-border);
+    border-radius: 12px;
+    padding: 0.5rem 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    min-width: 180px;
+    margin-top: 0.5rem;
+}
+
+.avatar-dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 1.25rem;
+    color: var(--minerva-text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.avatar-dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--minerva-text-main);
+}
+
+.avatar-dropdown-item lucide-icon {
+    margin-right: 0.75rem;
+}
+
+.avatar-dropdown-divider {
+    border-top: 1px solid var(--minerva-border);
+    margin: 0.5rem 0;
+}

@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Admin Layout Styles
+   ========================================================================== */
+
+.admin-layout-wrapper {
+    min-height: calc(100vh - 60px);
+}
+
+.admin-navbar {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    height: 60px;
+}
+
+.admin-nav-link {
+    color: var(--minerva-text-main);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.admin-nav-link:hover {
+    color: var(--minerva-accent);
+}
+
+.admin-nav-link.active {
+    background-color: rgba(232, 97, 26, 0.15); /* Tint of accent */
+    color: var(--minerva-accent);
+}
