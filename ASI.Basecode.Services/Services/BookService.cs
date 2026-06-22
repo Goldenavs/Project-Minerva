@@ -7,6 +7,10 @@ using System.Web;
 using System.Linq;
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Globalization;
+using CsvHelper;
+using CsvHelper.Configuration;
 using static ASI.Basecode.Resources.Constants.Enums;
 using Microsoft.EntityFrameworkCore;
 
@@ -209,6 +213,77 @@ namespace ASI.Basecode.Services.Services
                 copy.UpdatedAt = DateTime.UtcNow;
                 _bookRepository.UpdateBookCopy(copy);
             }
+        }
+
+        public void BulkImportBooks(Stream csvStream)
+        {
+            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+            {
+                HasHeaderRecord = true,
+                HeaderValidated = null,
+                MissingFieldFound = null,
+            };
+
+            using var reader = new StreamReader(csvStream);
+            using var csv = new CsvReader(reader, config);
+
+            var records = csv.GetRecords<BookCsvRecord>().ToList();
+            if (!records.Any()) return;
+
+            var existingGenres = _genreRepository.GetGenres().ToList();
+            var booksToAdd = new List<Book>();
+
+            foreach (var record in records)
+            {
+                var genre = existingGenres.FirstOrDefault(g => g.Name.Equals(record.GenreName, StringComparison.OrdinalIgnoreCase));
+                if (genre == null)
+                {
+                    genre = new Genre
+                    {
+                        Name = record.GenreName,
+                        Description = $"{record.GenreName} books",
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    };
+                    _genreRepository.AddGenre(genre);
+                    existingGenres.Add(genre);
+                }
+
+                var book = new Book
+                {
+                    Title = record.Title,
+                    Author = record.Author,
+                    ISBN = record.ISBN,
+                    Edition = record.Edition,
+                    Publisher = record.Publisher,
+                    PublicationYear = record.PublicationYear,
+                    Description = record.Description,
+                    ReplacementPrice = record.ReplacementPrice,
+                    CoverImageURL = record.CoverImageURL,
+                    Genre = genre, // EF Core will map by reference if new or existing
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow,
+                    IsDeleted = false,
+                    Copies = new List<BookCopy>()
+                };
+
+                int initialCopies = record.InitialCopyCount > 0 ? record.InitialCopyCount : 1;
+                for (int i = 0; i < initialCopies; i++)
+                {
+                    book.Copies.Add(new BookCopy
+                    {
+                        AccessionNumber = Guid.NewGuid().ToString().Substring(0, 8).ToUpper(),
+                        Status = BookStatus.Available,
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow,
+                        IsDeleted = false
+                    });
+                }
+
+                booksToAdd.Add(book);
+            }
+
+            _bookRepository.AddBooks(booksToAdd);
         }
     }
 }
