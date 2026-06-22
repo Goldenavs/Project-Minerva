@@ -255,5 +255,20 @@ namespace ASI.Basecode.WebApp.Controllers
             }
             return RedirectToAction("Index");
         }
+        [HttpGet]
+        public IActionResult ExportCsv(string searchQuery, int? genreFilterId, Enums.BookAvailabilityStatus? statusFilter)
+        {
+            try
+            {
+                var fileBytes = _bookService.ExportBooksCsv(searchQuery, genreFilterId, statusFilter);
+                var fileName = $"BookInventory_{DateTime.UtcNow:yyyyMMddHHmmss}.csv";
+                return File(fileBytes, "text/csv", fileName);
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Error exporting books: {ex.Message}";
+                return RedirectToAction("Index");
+            }
+        }
     }
 }
