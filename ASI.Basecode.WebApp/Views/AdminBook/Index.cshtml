@@ -17,10 +17,10 @@
                 <i data-lucide="upload" style="width: 16px; height: 16px;"></i>
                 Bulk Import
             </button>
-            <button class="btn btn-dark d-flex align-items-center gap-2" style="background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.1);">
+            <a href="@Url.Action("ExportCsv", "AdminBook", new { searchQuery = Model?.SearchQuery, genreFilterId = Model?.GenreFilterId, statusFilter = Model?.StatusFilter })" class="btn btn-dark d-flex align-items-center gap-2" style="background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.1); text-decoration: none;">
                 <i data-lucide="download" style="width: 16px; height: 16px;"></i>
                 Export CSV
-            </button>
+            </a>
             <a asp-controller="AdminBook" asp-action="Edit" class="btn text-white fw-bold d-flex align-items-center gap-2" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
                 <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
                 Add Book
