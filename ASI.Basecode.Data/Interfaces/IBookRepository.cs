@@ -15,5 +15,7 @@ namespace ASI.Basecode.Data.Interfaces
         void UpdateBook(Book book);
         void DeleteBook(Book book);
         void AddBookCopies(IEnumerable<BookCopy> copies);
+        BookCopy GetBookCopyById(Guid id);
+        void UpdateBookCopy(BookCopy copy);
     }
 }

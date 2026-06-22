@@ -51,5 +51,16 @@ namespace ASI.Basecode.Data.Repositories
             this.GetDbSet<BookCopy>().AddRange(copies);
             UnitOfWork.SaveChanges();
         }
+
+        public BookCopy GetBookCopyById(Guid id)
+        {
+            return this.GetDbSet<BookCopy>().FirstOrDefault(x => x.Id == id && !x.IsDeleted);
+        }
+
+        public void UpdateBookCopy(BookCopy copy)
+        {
+            this.GetDbSet<BookCopy>().Update(copy);
+            UnitOfWork.SaveChanges();
+        }
     }
 }

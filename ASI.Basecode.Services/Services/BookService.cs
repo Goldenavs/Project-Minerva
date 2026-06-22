@@ -68,6 +68,7 @@ namespace ASI.Basecode.Services.Services
                 Title = b.Title,
                 Author = b.Author,
                 ISBN = b.ISBN,
+                Edition = b.Edition,
                 PublicationYear = b.PublicationYear,
                 Genre = b.Genre?.Name,
                 GenreId = b.GenreId,
@@ -126,6 +127,7 @@ namespace ASI.Basecode.Services.Services
                 Title = model.Title,
                 Author = model.Author,
                 ISBN = model.ISBN,
+                Edition = model.Edition,
                 PublicationYear = model.PublicationYear,
                 GenreId = model.GenreId,
                 ReplacementPrice = model.Price,
@@ -154,6 +156,7 @@ namespace ASI.Basecode.Services.Services
             book.Title = model.Title;
             book.Author = model.Author;
             book.ISBN = model.ISBN;
+            book.Edition = model.Edition;
             book.PublicationYear = model.PublicationYear;
             book.GenreId = model.GenreId;
             book.ReplacementPrice = model.Price;
@@ -195,6 +198,17 @@ namespace ASI.Basecode.Services.Services
                 });
             }
             _bookRepository.AddBookCopies(copies);
+        }
+
+        public void UpdateBookCopyStatus(Guid copyId, BookStatus status)
+        {
+            var copy = _bookRepository.GetBookCopyById(copyId);
+            if (copy != null)
+            {
+                copy.Status = status;
+                copy.UpdatedAt = DateTime.UtcNow;
+                _bookRepository.UpdateBookCopy(copy);
+            }
         }
     }
 }

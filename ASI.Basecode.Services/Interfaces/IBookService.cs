@@ -13,5 +13,6 @@ namespace ASI.Basecode.Services.Interfaces
         void UpdateBook(EditBookViewModel model);
         void DeleteBook(int bookId);
         void AddBookCopies(int bookId, int numberOfCopies);
+        void UpdateBookCopyStatus(Guid copyId, BookStatus status);
     }
 }   
