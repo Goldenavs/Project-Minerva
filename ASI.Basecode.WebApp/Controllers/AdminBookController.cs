@@ -200,7 +200,6 @@ namespace ASI.Basecode.WebApp.Controllers
             }
             catch (Exception)
             {
-                // Handle error
                 model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
                 { 
                     Value = g.Id.ToString(), 

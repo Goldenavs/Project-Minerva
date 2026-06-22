@@ -31,7 +31,6 @@ namespace ASI.Basecode.Services.Services
 
         public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page)
         {
-            // Includes are required here to evaluate copies properly. Assuming the repo returns an IQueryable<Book>
             var books = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
             
             if (!string.IsNullOrEmpty(search))
@@ -260,7 +259,7 @@ namespace ASI.Basecode.Services.Services
                     Description = record.Description,
                     ReplacementPrice = record.ReplacementPrice,
                     CoverImageURL = record.CoverImageURL,
-                    Genre = genre, // EF Core will map by reference if new or existing
+                    Genre = genre,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow,
                     IsDeleted = false,
