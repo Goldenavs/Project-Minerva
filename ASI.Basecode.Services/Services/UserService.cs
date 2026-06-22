@@ -54,7 +54,6 @@ namespace ASI.Basecode.Services.Services
                     if (foundUser.FailedLoginCount >= 5)
                     {
                         foundUser.IsActive = false;
-                        // For auto lockout token, you could generate one here, but we will let them use Forgot Password
                     }
                     _repository.UpdateUser(foundUser);
                 }
@@ -130,7 +129,7 @@ namespace ASI.Basecode.Services.Services
                     user.PasswordResetToken = null;
                     user.PasswordTokenExpiry = null;
                     user.FailedLoginCount = 0;
-                    user.IsActive = true; // Unlock account if it was locked out
+                    user.IsActive = true; 
                     _repository.UpdateUser(user);
                     return true;
                 }

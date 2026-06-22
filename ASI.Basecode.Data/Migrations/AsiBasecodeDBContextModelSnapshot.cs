@@ -213,6 +213,92 @@ namespace ASI.Basecode.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Genres");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Fiction",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Non-Fiction",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Mystery",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Fantasy",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Science Fiction",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Biography",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "History",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Romance",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Horror",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Thriller",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Self-Help",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Poetry",
+                            UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("ASI.Basecode.Data.Models.Loan", b =>
