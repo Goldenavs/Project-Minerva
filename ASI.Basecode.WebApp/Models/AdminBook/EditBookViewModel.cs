@@ -1,0 +1,46 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
+namespace ASI.Basecode.WebApp.Models.AdminBook
+{
+    public class EditBookViewModel
+    {
+        public int? Id { get; set; }
+
+        [Required(ErrorMessage = "Title is required.")]
+        [StringLength(200, ErrorMessage = "Title cannot exceed 200 characters.")]
+        public string Title { get; set; }
+
+        [Required(ErrorMessage = "Author is required.")]
+        [StringLength(100, ErrorMessage = "Author cannot exceed 100 characters.")]
+        public string Author { get; set; }
+
+        [StringLength(1000, ErrorMessage = "Description cannot exceed 1000 characters.")]
+        public string Description { get; set; }
+
+        [Required(ErrorMessage = "ISBN is required.")]
+        [StringLength(20, ErrorMessage = "ISBN cannot exceed 20 characters.")]
+        public string ISBN { get; set; }
+
+        [Required(ErrorMessage = "Publisher is required.")]
+        [StringLength(100, ErrorMessage = "Publisher cannot exceed 100 characters.")]
+        public string Publisher { get; set; }
+
+        [Required(ErrorMessage = "Published Date is required.")]
+        [Display(Name = "Published Date")]
+        public DateTime PublishedDate { get; set; }
+
+        [Required(ErrorMessage = "Genre is required.")]
+        [Display(Name = "Genre")]
+        public int GenreId { get; set; }
+
+        public string CoverImageURL { get; set; }
+
+        [Display(Name = "Initial Copy Count")]
+        public int InitialCopyCount { get; set; }
+
+        public List<SelectListItem> GenreOptions { get; set; }
+    }
+}

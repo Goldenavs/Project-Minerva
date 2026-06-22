@@ -5,6 +5,7 @@ namespace ASI.Basecode.Resources.Constants
         //Minerva Enums
         public enum UserRole      { Member = 0, Admin = 1 }
         public enum BookStatus    { Available = 0, Unavailable = 1, Discontinued = 2 }
+        public enum BookAvailabilityStatus { Available = 0, AllBorrowed = 1, Discontinued = 2 }
         public enum LoanStatus    { Active = 0, Returned = 1, Overdue = 2, Lost = 3 }
         public enum FineStatus    { Unpaid = 0, Paid = 1, Waived = 2 }
         public enum FineType      { LateReturn = 0, LostBook = 1 }
