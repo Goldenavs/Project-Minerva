@@ -32,6 +32,12 @@ namespace ASI.Basecode.Data.Repositories
             UnitOfWork.SaveChanges();
         }
 
+        public void AddBooks(IEnumerable<Book> books)
+        {
+            this.GetDbSet<Book>().AddRange(books);
+            UnitOfWork.SaveChanges();
+        }
+
         public void UpdateBook(Book book)
         {
             this.GetDbSet<Book>().Update(book);

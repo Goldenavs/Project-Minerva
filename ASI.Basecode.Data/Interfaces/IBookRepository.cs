@@ -12,6 +12,7 @@ namespace ASI.Basecode.Data.Interfaces
         IQueryable<Book> GetBooks();
         Book GetBookById(int id);
         void AddBook(Book book);
+        void AddBooks(IEnumerable<Book> books);
         void UpdateBook(Book book);
         void DeleteBook(Book book);
         void AddBookCopies(IEnumerable<BookCopy> copies);
