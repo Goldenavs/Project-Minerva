@@ -20,20 +20,16 @@
     </header>
 
     <div class="d-flex member-layout-wrapper">
-        @{
-            bool hideSidebar = ViewData["HideSidebar"] as bool? ?? false;
-        }
-        @if (!hideSidebar)
-        {
-            <!-- Sidebar -->
-            <aside class="border-end border-minerva d-none d-lg-block">
-                @await Html.PartialAsync("_GenreSidebar")
-            </aside>
-        }
-
         <!-- Main Content -->
         <main class="flex-grow-1 p-4 bg-minerva-bg">
             <div class="container-fluid">
+                @{
+                    bool hideSidebar = ViewData["HideSidebar"] as bool? ?? false;
+                }
+                @if (!hideSidebar)
+                {
+                    @await Html.PartialAsync("_GenreSidebar")
+                }
                 @RenderBody()
             </div>
         </main>

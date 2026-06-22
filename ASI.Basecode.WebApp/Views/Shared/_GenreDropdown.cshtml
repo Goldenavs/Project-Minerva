@@ -1,0 +1,48 @@
+@inject ASI.Basecode.Services.Interfaces.IGenreService GenreService
+@using ASI.Basecode.WebApp.Models
+@{
+    var genres = GenreService.GetGenres();
+    int? selectedGenreId = null;
+    if (int.TryParse(Context.Request.Query["genreId"], out var parsedId))
+    {
+        selectedGenreId = parsedId;
+    }
+}
+<div class="member-header mb-4">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1 text-minerva-main" style="font-size: 2rem;">Good Morning, <span class="text-minerva-accent">Sarah</span></h2>
+        <p class="text-minerva-muted" style="font-size: 0.95rem;">Discover your next great read</p>
+    </div>
+
+    <div class="d-flex gap-3 align-items-center mb-4">
+        <div class="position-relative flex-grow-1">
+            <i data-lucide="search" class="position-absolute top-50 translate-middle-y text-minerva-muted" style="left: 1.25rem; width: 18px; height: 18px;"></i>
+            <input type="text" class="form-control form-control-minerva rounded-pill border-0" 
+                   placeholder="Search by title or author..." 
+                   style="background-color: var(--minerva-surface); padding-left: 3rem; padding-top: 0.75rem; padding-bottom: 0.75rem;">
+        </div>
+        
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary d-flex align-items-center gap-2 rounded-pill border-0 text-minerva-muted" 
+                    type="button" data-bs-toggle="dropdown" aria-expanded="false" 
+                    style="background-color: var(--minerva-surface); padding: 0.75rem 1.5rem;">
+                Genre <i data-lucide="chevron-down" style="width: 18px; height: 18px;"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end bg-minerva-surface border-minerva shadow" style="max-height: 300px; overflow-y: auto;">
+                <li>
+                    <a class="dropdown-item d-flex align-items-center gap-2 @(selectedGenreId == null ? "active" : "")" href="/Catalog/Index">
+                        <i data-lucide="compass" style="width: 16px; height: 16px;"></i> All
+                    </a>
+                </li>
+                @foreach (var genre in genres)
+                {
+                    <li>
+                        <a class="dropdown-item @(selectedGenreId == genre.Id ? "active" : "")" href="/Catalog/Index?genreId=@genre.Id">
+                            @genre.Name
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
