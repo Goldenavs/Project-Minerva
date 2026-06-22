@@ -3,21 +3,6 @@
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Book Inventory";
-
-    // ==============================================================
-    // TODO: REMOVE THIS DUMMY DATA ONCE BACKEND IS DONE (just added this so i can navigate)
-    // ==============================================================
-    var displayBooks = Model?.Books;
-    if (displayBooks == null || !displayBooks.Any())
-    {
-        displayBooks = new List<ASI.Basecode.WebApp.Models.Shared.BookSummaryItem>
-        {
-            new ASI.Basecode.WebApp.Models.Shared.BookSummaryItem { BookId = 1, Title = "The Great Novel", Author = "Jane Smith", ISBN = "978-1234567890", Genre = "Fiction", TotalCopies = 5, AvailableCopies = 3 },
-            new ASI.Basecode.WebApp.Models.Shared.BookSummaryItem { BookId = 2, Title = "Advanced C#", Author = "John Doe", ISBN = "978-0987654321", Genre = "Technology", TotalCopies = 2, AvailableCopies = 0 },
-            new ASI.Basecode.WebApp.Models.Shared.BookSummaryItem { BookId = 3, Title = "Lost History", Author = "Alice Brown", ISBN = "978-1122334455", Genre = "History", TotalCopies = 0, AvailableCopies = 0 }
-        };
-    }
-    // ==============================================================
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
@@ -80,10 +65,10 @@
 
     <!-- Book Rows -->
     <div class="d-flex flex-column gap-1">
-        @if (displayBooks != null && displayBooks.Any())
+        @if (Model?.Books != null && Model.Books.Any())
         {
             var delay = 0.1;
-            foreach (var book in displayBooks)
+            foreach (var book in Model.Books)
             {
                 var isAvailable = book.AvailableCopies > 0;
                 var isDiscontinued = book.TotalCopies == 0;
