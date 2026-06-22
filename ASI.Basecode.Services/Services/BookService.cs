@@ -285,5 +285,65 @@ namespace ASI.Basecode.Services.Services
 
             _bookRepository.AddBooks(booksToAdd);
         }
+
+        public byte[] ExportBooksCsv(string search, int? genreId, BookAvailabilityStatus? status)
+        {
+            var books = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                search = System.Web.HttpUtility.UrlDecode(search).ToLower();
+                books = books.Where(b => b.Title.ToLower().Contains(search) || 
+                                         b.Author.ToLower().Contains(search) || 
+                                         (b.ISBN != null && b.ISBN.Contains(search)));
+            }
+
+            if (genreId.HasValue)
+            {
+                books = books.Where(b => b.GenreId == genreId);
+            }
+
+            if (status.HasValue)
+            {
+                if (status.Value == BookAvailabilityStatus.Available)
+                {
+                    books = books.Where(b => b.Copies.Any(c => c.Status == BookStatus.Available && !c.IsDeleted));
+                }
+                else if (status.Value == BookAvailabilityStatus.AllBorrowed)
+                {
+                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) && 
+                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status != BookStatus.Available));
+                }
+                else if (status.Value == BookAvailabilityStatus.Discontinued)
+                {
+                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) && 
+                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued));
+                }
+            }
+
+            var exportRecords = books.ToList().Select(b => new BookExportCsvRecord
+            {
+                Title = b.Title,
+                Author = b.Author,
+                ISBN = b.ISBN,
+                Edition = b.Edition,
+                Publisher = b.Publisher,
+                PublicationYear = b.PublicationYear,
+                Description = b.Description,
+                ReplacementPrice = b.ReplacementPrice,
+                GenreName = b.Genre?.Name,
+                CoverImageURL = b.CoverImageURL,
+                TotalQuantity = b.Copies.Count(c => !c.IsDeleted),
+                AvailableQuantity = b.Copies.Count(c => c.Status == BookStatus.Available && !c.IsDeleted)
+            }).ToList();
+
+            using var memoryStream = new MemoryStream();
+            using var writer = new StreamWriter(memoryStream);
+            using var csv = new CsvWriter(writer, CultureInfo.InvariantCulture);
+
+            csv.WriteRecords(exportRecords);
+            writer.Flush();
+            return memoryStream.ToArray();
+        }
     }
 }
