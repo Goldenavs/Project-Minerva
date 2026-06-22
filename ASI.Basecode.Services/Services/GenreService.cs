@@ -1,6 +1,10 @@
-﻿using ASI.Basecode.Data.Interfaces;
-using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.Interfaces;
+using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Models;
+using ASI.Basecode.Services.ServiceModels;
+using Microsoft.Extensions.Configuration;
+using System.Net;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -8,16 +12,67 @@ namespace ASI.Basecode.Services.Services
 {
     public class GenreService : IGenreService
     {
-        private readonly IGenreRepository _repository;
+        private readonly IConfiguration _configuration;
+        private readonly IGenreRepository _genreRepository;
 
-        public GenreService(IGenreRepository repository)
+        public GenreService(IConfiguration configuration, IGenreRepository genreRepository)
         {
-            _repository = repository;
+            _configuration = configuration;
+            _genreRepository = genreRepository;
         }
 
-        public List<Genre> GetAllGenres()
+        public List<GenreViewModel> GetGenres()
         {
-            return _repository.GetGenres().OrderBy(g => g.Name).ToList();
+            var genres = _genreRepository.GetGenres().ToList();
+            return genres.Select(g => new GenreViewModel
+            {
+                Id = g.Id,
+                Name = g.Name,
+                Description = g.Description
+            }).ToList();
+        }
+
+        public void AddGenre(GenreViewModel model)
+        {
+            var genre = new Genre
+            {
+                Name = model.Name,
+                Description = model.Description
+            };
+            _genreRepository.AddGenre(genre);
+        }
+
+        public void UpdateGenre(GenreViewModel model)
+        {
+            var genre = _genreRepository.GetGenreById(model.Id);
+            if (genre != null)
+            {
+                genre.Name = model.Name;
+                genre.Description = model.Description;
+                _genreRepository.UpdateGenre(genre);
+            }
+        }
+
+        public void DeleteGenre(int genreId)
+        {
+            var genre = _genreRepository.GetGenreById(genreId);
+            if (genre != null)
+            {
+                _genreRepository.DeleteGenre(genre);
+            }
+        }
+
+        public GenreViewModel GetGenreById(int genreId)
+        {
+            var genre = _genreRepository.GetGenreById(genreId);
+            if (genre == null) return null;
+
+            return new GenreViewModel
+            {
+                Id = genre.Id,
+                Name = genre.Name,
+                Description = genre.Description
+            };
         }
     }
 }

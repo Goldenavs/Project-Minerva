@@ -1,0 +1,20 @@
+using System;
+using ASI.Basecode.Data.Models;
+using ASI.Basecode.Services.ServiceModels;
+using static ASI.Basecode.Resources.Constants.Enums;
+
+namespace ASI.Basecode.Services.Interfaces
+{
+    public interface IBookService
+    {
+        BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page);
+        AdminBookDetailViewModel GetBookDetails(int bookId);
+        void CreateBook(EditBookViewModel model);
+        void UpdateBook(EditBookViewModel model);
+        void DeleteBook(int bookId);
+        void AddBookCopies(int bookId, int numberOfCopies);
+        void UpdateBookCopyStatus(Guid copyId, BookStatus status);
+        void BulkImportBooks(System.IO.Stream csvStream);
+        byte[] ExportBooksCsv(string search, int? genreId, BookAvailabilityStatus? status);
+    }
+}   

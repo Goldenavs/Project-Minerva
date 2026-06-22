@@ -1,7 +1,272 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.AdminBookDetailViewModel *@
+@model ASI.Basecode.WebApp.Models.AdminBook.AdminBookDetailViewModel
+@using ASI.Basecode.Resources.Constants
+
 @{
+    // notes:
+    // Pass the ViewModel: Their AdminBookController.Details action currently returns an empty View().
+    // They need to fetch the book and copies from the database and pass the AdminBookDetailViewModel.
+
+    // Missing Properties: The backend's BookViewModel is missing Edition, Genre, ReplacementPrice,
+    // and the CoverImageURL might be empty. Tell them to add those properties to their model, and then
+    // they can safely delete the fallback variables I put at the very top of Details.cshtml.
+
+    // "Add Copies" Modal: The modal UI is fully functional, but the "Add Copies" button itself
+    // doesn't submit anything yet. The backend dev needs to wrap those inputs in a
+    // <form asp-action="AddCopies" method="post"> (or use AJAX) to handle the actual creation of new copies.
+
+    // "Change" Status Dropdown: The <select> dropdown for the book status looks great, but they'll need
+    // to wrap it in a small form or use JavaScript/AJAX to update the database when a new status is selected.
+
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Book Details";
+
+    var book = Model?.BookDetails;
+    var copies = Model?.Copies ?? new List<ASI.Basecode.Services.ServiceModels.BookCopyViewModel>();
+    var availableCount = Model?.AvailableCopies ?? 0;
+    var totalCount = Model?.TotalCopies ?? 0;
+
+    // Fallbacks if backend doesn't provide them yet
+    var coverUrl = string.IsNullOrEmpty(book?.CoverImageURL) ? Url.Content("~/images/placeholder.png") : book.CoverImageURL;
+    var genre = book?.Genre ?? "Fiction";
+    var edition = book?.Edition ?? "1st Edition";
+    var replacementPrice = book?.Price.ToString("0.00") ?? "29.99";
 }
 
-<h1>Book Details</h1>
+<div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
+    <!-- Back -->
+    <a asp-action="Index" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none mb-4" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
+        <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+        <span class="small fw-bold">Back to Book Inventory</span>
+    </a>
+
+    <!-- Top — Book Info -->
+    <div class="row g-4 mb-5">
+        <!-- Cover -->
+        <div class="col-12 col-md-3">
+            <div class="position-relative rounded-4 overflow-hidden w-100" style="aspect-ratio: 5/7; box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);">
+                <img src="@coverUrl" alt="@(book?.Title ?? "Unknown Title")" class="w-100 h-100 object-fit-cover" />
+            </div>
+        </div>
+
+        <!-- Details -->
+        <div class="col-12 col-md-9 d-flex flex-column justify-content-between">
+            <div>
+                <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                    <div>
+                        <span class="badge rounded-pill d-inline-flex align-items-center gap-1 mb-3" style="background-color: rgba(232,97,26,0.15); border: 1px solid rgba(232,97,26,0.3); color: var(--minerva-accent); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">
+                            <i data-lucide="tag" style="width: 12px; height: 12px;"></i>
+                            @genre
+                        </span>
+                        <h1 class="display-6 fw-bold text-white mb-2" style="letter-spacing: -0.02em;">@(book?.Title ?? "Unknown Title")</h1>
+                        <p class="fs-5 text-white-50 fw-medium">by @(book?.Author ?? "Unknown Author")</p>
+                    </div>
+                    <a asp-action="Edit" asp-route-id="@book?.Id" class="btn text-white fw-bold d-flex align-items-center gap-2 flex-shrink-0" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
+                        <i data-lucide="edit" style="width: 16px; height: 16px;"></i>
+                        Edit Book
+                    </a>
+                </div>
+
+                <p class="text-white-50 mb-4" style="line-height: 1.6; max-width: 800px;">@(book?.Description ?? "No description available.")</p>
+
+                <!-- Metadata grid -->
+                <div class="row g-3">
+                    <!-- ISBN -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                                <i data-lucide="hash" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="text-white-50" style="font-size: 0.75rem;">ISBN</div>
+                                <div class="text-white small fw-bold">@(book?.ISBN ?? "N/A")</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Edition -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                                <i data-lucide="book-open" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="text-white-50" style="font-size: 0.75rem;">Edition</div>
+                                <div class="text-white small fw-bold">@edition</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Publisher -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                                <i data-lucide="building-2" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="text-white-50" style="font-size: 0.75rem;">Publisher</div>
+                                <div class="text-white small fw-bold">@(book?.Publisher ?? "N/A")</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Publication Year -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                                <i data-lucide="calendar-days" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="text-white-50" style="font-size: 0.75rem;">Publication Year</div>
+                                <div class="text-white small fw-bold">@(book?.PublicationYear?.ToString() ?? "N/A")</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Replacement Price -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                                <i data-lucide="dollar-sign" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="text-white-50" style="font-size: 0.75rem;">Replacement Price</div>
+                                <div class="text-white small fw-bold">$@replacementPrice</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Total Copies -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                                <i data-lucide="layers" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="text-white-50" style="font-size: 0.75rem;">Total Copies</div>
+                                <div class="text-white small fw-bold">@availableCount of @totalCount available</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copies Table -->
+    <div class="rounded-4 overflow-hidden mb-5 animate-list-item" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 20px 60px rgba(0,0,0,0.4); animation-delay: 0.1s;">
+        <!-- Table Header -->
+        <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+            <div>
+                <h2 class="h5 text-white fw-bold mb-1">Physical Copies</h2>
+                <p class="text-white-50 small mb-0">@totalCount copies registered &middot; @availableCount available</p>
+            </div>
+            <button type="button" onclick="document.getElementById('addCopiesModal').classList.remove('d-none'); document.getElementById('addCopiesModal').classList.add('d-flex');" class="btn text-white fw-bold d-flex align-items-center gap-2" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
+                <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                Add Copies
+            </button>
+        </div>
+
+        <!-- Column Labels -->
+        <div class="row align-items-center px-4 py-2 m-0 text-white-50 small fw-bold" style="background-color: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.05); letter-spacing: 0.1em; text-transform: uppercase;">
+            <div class="col-3">Accession No.</div>
+            <div class="col-3">Status</div>
+            <div class="col-4">Condition Remarks</div>
+            <div class="col-2 text-end">Change</div>
+        </div>
+
+        <!-- Copy Rows -->
+        <div class="d-flex flex-column">
+            @if (copies.Any())
+            {
+                foreach (var copy in copies)
+                {
+                    <div class="row align-items-center px-4 py-3 m-0 border-bottom" style="border-color: rgba(255,255,255,0.05) !important; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.02)'" onmouseout="this.style.backgroundColor='transparent'">
+                        <div class="col-3">
+                            <span class="text-white font-monospace small">@copy.AccessionNumber</span>
+                        </div>
+                        <div class="col-3">
+                            @{
+                                var statusText = "Available";
+                                var statusBg = "rgba(74,222,128,0.1)";
+                                var statusBorder = "rgba(74,222,128,0.3)";
+                                var statusColor = "#4ade80";
+
+                                if (copy.Status != Enums.BookStatus.Available)
+                                {
+                                    statusText = "Unavailable";
+                                    statusBg = "rgba(232,97,26,0.1)";
+                                    statusBorder = "rgba(232,97,26,0.3)";
+                                    statusColor = "var(--minerva-accent)";
+                                }
+                            }
+                            <span class="badge rounded-pill d-inline-flex align-items-center gap-2 py-1 px-2" style="background-color: @statusBg; border: 1px solid @statusBorder; color: @statusColor;">
+                                <div class="rounded-circle" style="width: 6px; height: 6px; background-color: @statusColor;"></div>
+                                @statusText
+                            </span>
+                        </div>
+                        <div class="col-4">
+                            <span class="text-white-50 small">@(string.IsNullOrEmpty(copy.ConditionRemarks) ? "—" : copy.ConditionRemarks)</span>
+                        </div>
+                        <div class="col-2 d-flex justify-content-end">
+                            <form asp-action="ChangeCopyStatus" method="post" class="m-0 p-0">
+                                <input type="hidden" name="copyId" value="@copy.Id" />
+                                <input type="hidden" name="bookId" value="@copy.BookId" />
+                                <select name="status" onchange="this.form.submit()" style="-webkit-appearance: none; appearance: none; padding: 0.375rem 0.75rem; font-size: 0.75rem; font-weight: 700; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1); background-color: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); cursor: pointer; transition: all 0.2s;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.outline='none'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+                                    <option value="Available" style="background-color: var(--minerva-surface); color: white;" selected="@(copy.Status == Enums.BookStatus.Available)">Available</option>
+                                    <option value="Unavailable" style="background-color: var(--minerva-surface); color: white;" selected="@(copy.Status == Enums.BookStatus.Unavailable)">Unavailable</option>
+                                    <option value="Discontinued" style="background-color: var(--minerva-surface); color: white;" selected="@(copy.Status == Enums.BookStatus.Discontinued)">Discontinued</option>
+                                </select>
+                            </form>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center text-white-50 py-5">
+                    <p class="mb-0">No physical copies registered yet.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Add Copies Modal -->
+<div id="addCopiesModal" class="d-none position-fixed top-0 start-0 w-100 h-100 z-3 align-items-center justify-content-center px-3" style="z-index: 1050 !important;">
+    <!-- Backdrop -->
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px);" onclick="document.getElementById('addCopiesModal').classList.remove('d-flex'); document.getElementById('addCopiesModal').classList.add('d-none');"></div>
+    
+    <!-- Modal Content -->
+    <div class="position-relative rounded-4 p-4" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 80px rgba(0,0,0,0.7); width: 100%; max-width: 400px; animation: modalFadeIn 0.2s ease-out;">
+        <h3 class="text-white fw-bold mb-1 fs-5">Add Physical Copies</h3>
+        <p class="text-white-50 small mb-4">
+            New accession numbers will be auto-generated and registered as <span class="fw-bold" style="color: #4ade80;">Available</span>.
+        </p>
+        
+        <form asp-action="AddCopies" method="post">
+            <input type="hidden" name="bookId" value="@(book?.Id ?? 0)" />
+            
+            <div class="mb-4">
+                <label class="form-label text-white-50 small fw-bold">Number of copies to add</label>
+                <input type="number" name="addCopiesCount" id="addCopiesCount" min="1" max="50" value="1" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn flex-grow-1 text-white fw-bold" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
+                    Add Copies
+                </button>
+                <button type="button" onclick="document.getElementById('addCopiesModal').classList.remove('d-flex'); document.getElementById('addCopiesModal').classList.add('d-none');" class="btn flex-grow-1 text-white fw-bold" style="background-color: transparent; border: 1px solid rgba(255,255,255,0.1); transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='transparent'">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    @@keyframes modalFadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95) translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+</style>
