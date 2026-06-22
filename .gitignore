@@ -200,4 +200,3 @@ node_modules
 
 # Book Covers
 wwwroot/images/book-covers/*
-!wwwroot/images/book-covers/placeholder.png
