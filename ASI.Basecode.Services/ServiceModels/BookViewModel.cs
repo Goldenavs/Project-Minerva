@@ -10,7 +10,7 @@ namespace ASI.Basecode.Services.ServiceModels
         public string Description { get; set; }
         public string ISBN { get; set; }
         public string Publisher { get; set; }
-        public DateTime PublishedDate { get; set; }
+        public string Edition { get; set; }
         public string CoverImageURL { get; set; }
         public int GenreId { get; set; }
         public string Genre { get; set; }

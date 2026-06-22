@@ -15,6 +15,8 @@ namespace ASI.Basecode.Services.ServiceModels
         
         public string ISBN { get; set; }
         
+        public string Edition { get; set; }
+        
         [Required]
         public int GenreId { get; set; }
         
