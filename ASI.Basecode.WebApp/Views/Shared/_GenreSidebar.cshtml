@@ -1,7 +1,7 @@
 @inject ASI.Basecode.Services.Interfaces.IGenreService GenreService
 @using ASI.Basecode.WebApp.Models
 @{
-    var genres = GenreService.GetAllGenres();
+    var genres = GenreService.GetGenres();
     int? selectedGenreId = null;
     if (int.TryParse(Context.Request.Query["genreId"], out var parsedId))
     {
