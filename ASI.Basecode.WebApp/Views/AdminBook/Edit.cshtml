@@ -5,7 +5,6 @@
     // notes:
     // 1. To trigger the "Edit" UI, simply pass an EditBookViewModel with an Id.
     // 2. To trigger the "Add" UI, pass an empty EditBookViewModel without an Id.
-    // 3. Please add 'Edition' and 'ReplacementPrice' to EditBookViewModel as they are currently just standard HTML inputs here.
     // ==============================================================
 
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -17,7 +16,7 @@
     var inputStyle = "background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; padding: 0.75rem 1rem; transition: all 0.2s; backdrop-filter: blur(12px);";
 }
 
-<div class="max-w-4xl mx-auto px-4 px-lg-5 animate-list-item" style="animation-delay: 0s;">
+<div class="max-w-4xl mx-auto animate-list-item" style="animation-delay: 0s;">
     <!-- Back -->
     <a asp-action="Index" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none mb-4" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
         <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
@@ -61,11 +60,11 @@
 
                 <!-- Upload Area -->
                 <div id="coverUploadArea">
-                    <label id="dropZone" class="d-block w-100 rounded-4 p-5 text-center text-white-50" style="border: 2px dashed rgba(255,255,255,0.2); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.borderColor='rgba(232,97,26,0.5)'" onmouseout="if(!this.classList.contains('dragover')) this.style.borderColor='rgba(255,255,255,0.2)'">
-                        <input type="file" id="coverFileInput" name="CoverImageFile" accept="image/*" class="d-none" />
-                        <i id="uploadIcon" data-lucide="upload" style="width: 40px; height: 40px; opacity: 0.4; margin-bottom: 0.5rem; transition: color 0.2s;"></i>
-                        <p id="uploadText" class="mb-1 small" style="opacity: 0.6; transition: all 0.2s;">Click to upload or drag and drop</p>
-                        <p id="uploadSubtext" class="mb-0" style="font-size: 0.75rem; opacity: 0.3;">PNG, JPG up to 5MB</p>
+                    <label class="d-block w-100 rounded-4 p-5 text-center text-white-50" style="border: 2px dashed rgba(255,255,255,0.2); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.borderColor='rgba(232,97,26,0.5)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)'">
+                        <input type="file" name="CoverImageFile" accept="image/*" class="d-none" />
+                        <i data-lucide="upload" style="width: 40px; height: 40px; opacity: 0.4; margin-bottom: 0.5rem;"></i>
+                        <p class="mb-1 small" style="opacity: 0.6;">Click to upload or drag and drop</p>
+                        <p class="mb-0" style="font-size: 0.75rem; opacity: 0.3;">PNG, JPG up to 5MB</p>
                     </label>
                 </div>
 
@@ -223,76 +222,4 @@
         }
     `;
     document.head.appendChild(style);
-
-    // Drag and Drop Logic
-    document.addEventListener('DOMContentLoaded', function() {
-        // Prevent default browser behavior for the entire window to stop accidental file opens
-        window.addEventListener('dragover', function(e) { e.preventDefault(); }, false);
-        window.addEventListener('drop', function(e) { e.preventDefault(); }, false);
-
-        const dropZone = document.getElementById('dropZone');
-        const fileInput = document.getElementById('coverFileInput');
-        const uploadText = document.getElementById('uploadText');
-        const uploadSubtext = document.getElementById('uploadSubtext');
-        const uploadIcon = document.getElementById('uploadIcon');
-
-        if (dropZone && fileInput) {
-            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-                dropZone.addEventListener(eventName, preventDefaults, false);
-            });
-
-            function preventDefaults(e) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
-
-            ['dragenter', 'dragover'].forEach(eventName => {
-                dropZone.addEventListener(eventName, () => {
-                    dropZone.classList.add('dragover');
-                    dropZone.style.borderColor = 'var(--minerva-accent)';
-                    dropZone.style.backgroundColor = 'rgba(232,97,26,0.05)';
-                }, false);
-            });
-
-            ['dragleave', 'drop'].forEach(eventName => {
-                dropZone.addEventListener(eventName, () => {
-                    dropZone.classList.remove('dragover');
-                    dropZone.style.borderColor = 'rgba(255,255,255,0.2)';
-                    dropZone.style.backgroundColor = 'transparent';
-                }, false);
-            });
-
-            dropZone.addEventListener('drop', handleDrop, false);
-
-            function handleDrop(e) {
-                const dt = e.dataTransfer;
-                const files = dt.files;
-                if (files.length > 0) {
-                    fileInput.files = files;
-                    updateFileInfo(files[0]);
-                }
-            }
-
-            fileInput.addEventListener('change', function(e) {
-                if (this.files && this.files.length > 0) {
-                    updateFileInfo(this.files[0]);
-                }
-            });
-
-            function updateFileInfo(file) {
-                uploadText.textContent = 'Selected: ' + file.name;
-                uploadText.style.color = 'var(--minerva-accent)';
-                uploadText.style.fontWeight = 'bold';
-                uploadText.style.opacity = '1';
-                
-                const sizeKB = (file.size / 1024).toFixed(1);
-                uploadSubtext.textContent = `Size: ${sizeKB} KB`;
-                
-                if(uploadIcon) {
-                    uploadIcon.style.color = 'var(--minerva-accent)';
-                    uploadIcon.style.opacity = '1';
-                }
-            }
-        }
-    });
 </script>
