@@ -1,1 +1,25 @@
-<div>Bulk Import Modal Partial</div>
+<div class="modal fade" id="bulkImportModal" tabindex="-1" aria-labelledby="bulkImportModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form asp-controller="AdminBook" asp-action="BulkImport" method="post" enctype="multipart/form-data">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bulkImportModalLabel">Bulk Import Books</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="csvFile" class="form-label">Upload CSV File</label>
+                        <input class="form-control" type="file" id="csvFile" name="file" accept=".csv" required>
+                        <div class="form-text">
+                            Expected columns: Title, Author, ISBN, Edition, Publisher, PublicationYear, Description, ReplacementPrice, GenreName, InitialCopyCount, CoverImageURL
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-primary">Import</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
