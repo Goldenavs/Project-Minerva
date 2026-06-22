@@ -12,11 +12,13 @@ namespace ASI.Basecode.WebApp.Controllers
     {
         private readonly IBookService _bookService;
         private readonly IGenreService _genreService;
+        private readonly Microsoft.AspNetCore.Hosting.IWebHostEnvironment _env;
 
-        public AdminBookController(IBookService bookService, IGenreService genreService)
+        public AdminBookController(IBookService bookService, IGenreService genreService, Microsoft.AspNetCore.Hosting.IWebHostEnvironment env)
         {
             _bookService = bookService;
             _genreService = genreService;
+            _env = env;
         }
 
         public IActionResult Index(string searchQuery, int? genreFilterId, Enums.BookAvailabilityStatus? statusFilter, int page = 1)
@@ -73,6 +75,7 @@ namespace ASI.Basecode.WebApp.Controllers
                     Title = book.Title,
                     Author = book.Author,
                     ISBN = book.ISBN,
+                    Edition = book.Edition,
                     Description = book.Description,
                     Publisher = book.Publisher,
                     PublicationYear = book.PublicationYear,
@@ -124,8 +127,9 @@ namespace ASI.Basecode.WebApp.Controllers
                 viewModel.Author = book.Author;
                 viewModel.Description = book.Description;
                 viewModel.ISBN = book.ISBN;
+                viewModel.Edition = book.Edition;
                 viewModel.Publisher = book.Publisher;
-                viewModel.PublishedDate = new System.DateTime(book.PublicationYear ?? System.DateTime.Now.Year, 1, 1);
+                viewModel.PublicationYear = book.PublicationYear ?? System.DateTime.Now.Year;
                 viewModel.GenreId = book.GenreId;
                 viewModel.CoverImageURL = book.CoverImageURL;
                 viewModel.Price = book.ReplacementPrice;
@@ -147,14 +151,34 @@ namespace ASI.Basecode.WebApp.Controllers
                 return View(model);
             }
 
+            if (model.CoverImageFile != null && model.CoverImageFile.Length > 0)
+            {
+                var uploadsFolder = System.IO.Path.Combine(_env.WebRootPath, "images", "book-covers");
+                if (!System.IO.Directory.Exists(uploadsFolder))
+                {
+                    System.IO.Directory.CreateDirectory(uploadsFolder);
+                }
+
+                var uniqueFileName = Guid.NewGuid().ToString() + System.IO.Path.GetExtension(model.CoverImageFile.FileName);
+                var filePath = System.IO.Path.Combine(uploadsFolder, uniqueFileName);
+
+                using (var fileStream = new System.IO.FileStream(filePath, System.IO.FileMode.Create))
+                {
+                    model.CoverImageFile.CopyTo(fileStream);
+                }
+
+                model.CoverImageURL = "/images/book-covers/" + uniqueFileName;
+            }
+
             var serviceModel = new ASI.Basecode.Services.ServiceModels.EditBookViewModel
             {
                 BookId = model.Id ?? 0,
                 Title = model.Title,
                 Author = model.Author,
                 ISBN = model.ISBN,
+                Edition = model.Edition,
                 GenreId = model.GenreId,
-                PublicationYear = model.PublishedDate.Year,
+                PublicationYear = model.PublicationYear,
                 Publisher = model.Publisher,
                 CoverImageURL = model.CoverImageURL,
                 Price = model.Price,
@@ -192,6 +216,23 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             _bookService.DeleteBook(id);
             return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public IActionResult AddCopies(int bookId, int addCopiesCount)
+        {
+            if (addCopiesCount > 0)
+            {
+                _bookService.AddBookCopies(bookId, addCopiesCount);
+            }
+            return RedirectToAction("Details", new { id = bookId });
+        }
+
+        [HttpPost]
+        public IActionResult ChangeCopyStatus(Guid copyId, int bookId, Enums.BookStatus status)
+        {
+            _bookService.UpdateBookCopyStatus(copyId, status);
+            return RedirectToAction("Details", new { id = bookId });
         }
     }
 }
