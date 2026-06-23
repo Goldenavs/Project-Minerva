@@ -65,36 +65,10 @@ namespace ASI.Basecode.WebApp.Controllers
                 return NotFound();
             }
 
-            var book = serviceModel.Book;
-            
             var viewModel = new AdminBookDetailViewModel
             {
-                BookDetails = new ASI.Basecode.Services.ServiceModels.BookViewModel
-                {
-                    Id = book.Id,
-                    Title = book.Title,
-                    Author = book.Author,
-                    ISBN = book.ISBN,
-                    Edition = book.Edition,
-                    Description = book.Description,
-                    Publisher = book.Publisher,
-                    PublicationYear = book.PublicationYear,
-                    Price = book.ReplacementPrice,
-                    CoverImageURL = book.CoverImageURL,
-                    Genre = book.Genre?.Name,
-                    GenreId = book.GenreId,
-                    IsAvailable = book.Copies.Any(c => c.Status == Enums.BookStatus.Available && !c.IsDeleted),
-                    Quantity = book.Copies.Count(c => !c.IsDeleted),
-                    AvailableCopies = book.Copies.Count(c => c.Status == Enums.BookStatus.Available && !c.IsDeleted)
-                },
-                Copies = book.Copies.Select(c => new ASI.Basecode.Services.ServiceModels.BookCopyViewModel
-                {
-                    Id = c.Id,
-                    BookId = c.BookId,
-                    AccessionNumber = c.AccessionNumber,
-                    Status = c.Status,
-                    ConditionRemarks = c.ConditionRemarks
-                }).ToList(),
+                BookDetails = serviceModel.Book,
+                Copies = serviceModel.Copies,
                 TotalCopies = serviceModel.TotalCopies,
                 AvailableCopies = serviceModel.AvailableCopies
             };
@@ -132,7 +106,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 viewModel.PublicationYear = book.PublicationYear ?? System.DateTime.Now.Year;
                 viewModel.GenreId = book.GenreId;
                 viewModel.CoverImageURL = book.CoverImageURL;
-                viewModel.Price = book.ReplacementPrice;
+                viewModel.Price = book.Price;
             }
 
             return View(viewModel);
