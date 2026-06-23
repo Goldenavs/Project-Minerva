@@ -28,9 +28,28 @@
             Status = ASI.Basecode.Resources.Constants.Enums.LoanStatus.Active 
         }
     };
+
+    var dummyFines = new List<ASI.Basecode.Services.ServiceModels.FineViewModel>
+    {
+        new ASI.Basecode.Services.ServiceModels.FineViewModel { 
+            Id = Guid.NewGuid(), BookTitle = "The Great Novel", Amount = 12.50m, 
+            FineType = ASI.Basecode.Resources.Constants.Enums.FineType.LateReturn, 
+            Status = ASI.Basecode.Resources.Constants.Enums.FineStatus.Unpaid, CreatedAt = new DateTime(2026, 5, 10) 
+        },
+        new ASI.Basecode.Services.ServiceModels.FineViewModel { 
+            Id = Guid.NewGuid(), BookTitle = "Mystery Tales", Amount = 24.99m, 
+            FineType = ASI.Basecode.Resources.Constants.Enums.FineType.LostBook, 
+            Status = ASI.Basecode.Resources.Constants.Enums.FineStatus.Unpaid, CreatedAt = new DateTime(2026, 4, 30) 
+        }
+    };
     
     var displayMember = Model?.MemberInfo ?? dummyMember;
     var displayLoans = Model?.ActiveLoans ?? dummyLoans;
+    var displayFines = Model?.Fines ?? dummyFines;
+    var unpaidFines = displayFines.Where(f => f.Status.ToString() == "Unpaid").ToList();
+    var totalUnpaid = Model?.TotalUnpaidFines > 0 ? Model.TotalUnpaidFines : unpaidFines.Sum(f => f.Amount);
+    var finesCleared = totalUnpaid == 0;
+
     var initials = $"{displayMember.FirstName?[0]}{displayMember.LastName?[0]}";
     // --- END DUMMY DATA ---
 }
@@ -165,9 +184,97 @@
             </section>
         </div>
 
-        <!-- RIGHT — Fines (Next chunk will go here) -->
-        <div class="col-lg-5" id="fines-chunk">
-            <!-- Next chunk will go here -->
+        <!-- RIGHT — Fines -->
+        <div class="col-lg-5">
+            <section class="rounded-4 p-4 border sticky-top" style="background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.05) !important; top: 2rem;">
+                <h2 class="text-white fw-bold mb-2 d-flex align-items-center gap-2 fs-5">
+                    <i data-lucide="dollar-sign" style="color: var(--minerva-accent); width: 18px; height: 18px;"></i>
+                    Outstanding Fines
+                </h2>
+
+                <!-- Total -->
+                <div class="fw-black tracking-tight mt-3 mb-1" 
+                     style="font-size: 3rem; line-height: 1; color: @(finesCleared ? "#4ade80" : "#f87171"); text-shadow: @(finesCleared ? "0 0 30px rgba(74,222,128,0.4)" : "0 0 30px rgba(248,113,113,0.4)");">
+                    $@totalUnpaid.ToString("0.00")
+                </div>
+                <p class="text-white-50 small mb-4">
+                    @unpaidFines.Count unpaid charge@(unpaidFines.Count != 1 ? "s" : "")
+                </p>
+
+                <!-- Fine breakdown -->
+                @if (displayFines.Count > 0)
+                {
+                    <div class="rounded-3 p-3 mb-4" style="background-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="text-white-50 fw-bold tracking-widest text-uppercase mb-3" style="font-size: 0.7rem; letter-spacing: 0.1em;">Breakdown</div>
+                        
+                        <div class="d-flex flex-column gap-3">
+                            @foreach (var fine in displayFines)
+                            {
+                                var isUnpaid = fine.Status.ToString() == "Unpaid";
+                                var fineTypeColor = fine.FineType.ToString() == "LateReturn" ? "text-warning" : "text-danger";
+                                var fineTypeLabel = fine.FineType.ToString() == "LateReturn" ? "Late Return" : "Lost Book";
+                                
+                                <div class="d-flex align-items-start justify-content-between gap-3">
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="text-white-50 small text-truncate">@fine.BookTitle</div>
+                                        <div class="d-flex align-items-center gap-2 mt-1">
+                                            <span class="fw-bold @fineTypeColor" style="font-size: 0.7rem;">@fineTypeLabel</span>
+                                            <span class="text-white-50" style="font-size: 0.7rem;">@fine.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-end flex-shrink-0">
+                                        <div class="fw-bold @(isUnpaid ? "text-white" : "text-white-50 text-decoration-line-through")" style="font-size: 0.875rem;">
+                                            $@fine.Amount.ToString("0.00")
+                                        </div>
+                                        @{
+                                            var fineStatusStyle = fine.Status.ToString() == "Unpaid" ? "text-danger bg-danger bg-opacity-10 border-danger" :
+                                                                  fine.Status.ToString() == "Paid" ? "text-success bg-success bg-opacity-10 border-success" :
+                                                                  "text-white-50 bg-white bg-opacity-10 border-secondary";
+                                        }
+                                        <span class="badge rounded-pill border @fineStatusStyle mt-1">
+                                            @fine.Status
+                                        </span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="border-top mt-3 pt-3 d-flex align-items-center justify-content-between" style="border-color: rgba(255,255,255,0.1) !important;">
+                            <span class="text-white fw-bold small">Total Unpaid</span>
+                            <span class="fw-black small @(totalUnpaid > 0 ? "text-danger" : "text-success")">
+                                $@totalUnpaid.ToString("0.00")
+                            </span>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-white-50 small mb-4">No fines on record.</p>
+                }
+
+                <!-- CTA -->
+                @if (finesCleared)
+                {
+                    <div class="w-100 py-3 rounded-3 d-flex align-items-center justify-content-center gap-2 bg-success bg-opacity-10 border border-success">
+                        <i data-lucide="check-circle" class="text-success" style="width: 18px; height: 18px;"></i>
+                        <span class="text-success fw-black">Account in Good Standing</span>
+                    </div>
+                }
+                else
+                {
+                    <form asp-action="ClearFines" asp-route-id="@displayMember.Id" method="post" class="w-100 m-0">
+                        <button type="submit" class="w-100 py-3 rounded-3 d-flex align-items-center justify-content-center gap-2 transition-all fw-black border-0 text-white"
+                                style="background: linear-gradient(135deg, var(--minerva-accent) 0%, #ff7a2e 100%); box-shadow: 0 8px 32px rgba(232,97,26,0.4);"
+                                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='none'">
+                            <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
+                            <span>Clear Fines & Restore Account</span>
+                        </button>
+                    </form>
+                    <p class="text-white-50 text-center mt-3 mb-0" style="font-size: 0.75rem;">
+                        Waives all outstanding fines and reactivates borrowing privileges.
+                    </p>
+                }
+            </section>
         </div>
     </div>
 </div>
