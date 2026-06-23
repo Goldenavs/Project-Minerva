@@ -7,6 +7,7 @@ using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.WebApp.Models.Shared;
 using AutoMapper;
 using Microsoft.Extensions.Configuration;
+using static ASI.Basecode.Resources.Constants.Enums;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
@@ -62,10 +63,10 @@ namespace ASI.Basecode.WebApp.Controllers
             var loans = _loanService.GetLoansByUserId(id);
             var fines = _fineService.GetFinesByUserId(id);
 
-            var activeLoans = loans.Where(l => l.Status == ASI.Basecode.Resources.Constants.Enums.LoanStatus.Active || l.Status == ASI.Basecode.Resources.Constants.Enums.LoanStatus.Overdue).ToList();
-            var loanHistory = loans.Where(l => l.Status == ASI.Basecode.Resources.Constants.Enums.LoanStatus.Returned || l.Status == ASI.Basecode.Resources.Constants.Enums.LoanStatus.Lost).ToList();
+            var activeLoans = loans.Where(l => l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue).ToList();
+            var loanHistory = loans.Where(l => l.Status == LoanStatus.Returned || l.Status == LoanStatus.Lost).ToList();
 
-            var totalUnpaidFines = fines.Where(f => f.Status == ASI.Basecode.Resources.Constants.Enums.FineStatus.Unpaid).Sum(f => f.Amount);
+            var totalUnpaidFines = fines.Where(f => f.Status == FineStatus.Unpaid).Sum(f => f.Amount);
 
             var memberDetailViewModel = new MemberDetailViewModel
             {
