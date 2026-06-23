@@ -33,7 +33,7 @@
     {
         new ASI.Basecode.Services.ServiceModels.FineViewModel { 
             Id = Guid.NewGuid(), BookTitle = "The Great Novel", Amount = 12.50m, 
-            FineType = ASI.Basecode.Resources.Constants.Enums.FineType.LateReturn, 
+            FineType = ASI.Basecode.Resources.Constants.Enums.FineType.Overdue, 
             Status = ASI.Basecode.Resources.Constants.Enums.FineStatus.Unpaid, CreatedAt = new DateTime(2026, 5, 10) 
         },
         new ASI.Basecode.Services.ServiceModels.FineViewModel { 
@@ -211,8 +211,8 @@
                             @foreach (var fine in displayFines)
                             {
                                 var isUnpaid = fine.Status.ToString() == "Unpaid";
-                                var fineTypeColor = fine.FineType.ToString() == "LateReturn" ? "text-warning" : "text-danger";
-                                var fineTypeLabel = fine.FineType.ToString() == "LateReturn" ? "Late Return" : "Lost Book";
+                                var fineTypeColor = fine.FineType.ToString() == "Overdue" ? "text-warning" : "text-danger";
+                                var fineTypeLabel = fine.FineType.ToString() == "Overdue" ? "Late Return" : "Lost Book";
                                 
                                 <div class="d-flex align-items-start justify-content-between gap-3">
                                     <div class="flex-grow-1 min-w-0">
