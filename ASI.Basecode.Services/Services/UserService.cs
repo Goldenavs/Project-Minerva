@@ -8,6 +8,7 @@ using System;
 using System.IO;
 using System.Linq;
 using static ASI.Basecode.Resources.Constants.Enums;
+using System.Collections.Generic;
 
 namespace ASI.Basecode.Services.Services
 {
@@ -151,6 +152,52 @@ namespace ASI.Basecode.Services.Services
                 }
             }
             return false;
+        }
+
+        public (IEnumerable<MemberSummaryItem> Data, int TotalPages, int TotalCount) GetMembers(string search, string statusFilter, int page, int pageSize = 10)
+        {
+            var query = _repository.GetUsers().Where(u => u.Role == UserRole.Member).Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.Include(u => u.LoanHistory).Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.Include(u => u.Fines).AsQueryable();
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                search = search.ToLower();
+                query = query.Where(u => (u.FirstName + " " + u.LastName).ToLower().Contains(search) || u.Email.ToLower().Contains(search));
+            }
+
+            if (!string.IsNullOrEmpty(statusFilter))
+            {
+                if (statusFilter.Equals("Active", StringComparison.OrdinalIgnoreCase))
+                {
+                    query = query.Where(u => u.IsActive);
+                }
+                else if (statusFilter.Equals("Inactive", StringComparison.OrdinalIgnoreCase))
+                {
+                    query = query.Where(u => !u.IsActive);
+                }
+            }
+
+            var totalCount = query.Count();
+            var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+            var users = query.OrderByDescending(u => u.CreatedAt).Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+            var memberSummaries = users.Select(u => new MemberSummaryItem
+            {
+                UserId = u.Id,
+                Name = $"{u.FirstName} {u.LastName}",
+                Email = u.Email,
+                ActiveLoansCount = u.LoanHistory.Count(l => l.Status == LoanStatus.Active),
+                TotalUnpaidFines = u.Fines.Where(f => f.Status == FineStatus.Unpaid).Sum(f => f.Amount),
+                IsActive = u.IsActive,
+                IsEmailVerified = u.IsEmailVerified
+            }).ToList();
+
+            return (memberSummaries, totalPages, totalCount);
+        }
+
+        public User GetUserById(Guid userId)
+        {
+            return _repository.GetUsers().FirstOrDefault(u => u.Id == userId);
         }
     }
 }
