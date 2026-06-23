@@ -4,6 +4,7 @@ using ASI.Basecode.Services.Manager;
 using ASI.Basecode.Services.ServiceModels;
 using ASI.Basecode.WebApp.Authentication;
 using ASI.Basecode.WebApp.Models;
+using ASI.Basecode.WebApp.Models.Account;
 using ASI.Basecode.WebApp.Mvc;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
@@ -118,11 +119,13 @@ namespace ASI.Basecode.WebApp.Controllers
 
         [HttpPost]
         [AllowAnonymous]
-        public async Task<IActionResult> Signup(UserViewModel model)
+        public async Task<IActionResult> Signup(SignupViewModel model)
         {
             try
             {
-                var token = _userService.AddUser(model);
+                var user = new User();
+                _mapper.Map(model, user);
+                var token = _userService.AddUser(user, model.Password);
                 
                 var verifyLink = Url.Action("VerifyEmail", "Account", new { email = model.Email, token = token }, Request.Scheme);
                 var emailBody = GetStyledEmailTemplate(
