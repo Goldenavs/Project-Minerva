@@ -26,9 +26,8 @@
                      onmouseout="this.style.color='white'">
                     @Model.Name
                 </div>
-                <!-- TODO: Bind to Model.Phone once added to backend -->
                 <div class="text-white-50" style="font-size: 0.75rem;">
-                    +1 (555) 012-3456
+                    @(string.IsNullOrEmpty(Model.PhoneNumber) ? "No phone" : Model.PhoneNumber)
                 </div>
             </div>
         </div>
@@ -42,8 +41,7 @@
         <!-- Member Since -->
         <div class="col-2 d-flex align-items-center gap-2 text-white-50" style="font-size: 0.875rem;">
             <i data-lucide="calendar" class="text-white-50 flex-shrink-0" style="width: 14px; height: 14px; opacity: 0.5;"></i>
-            <!-- TODO: Bind to Model.MemberSince once added to backend -->
-            <span>Jan 2024</span>
+            <span>@Model.CreatedTime.ToString("MMM yyyy")</span>
         </div>
 
         <!-- Active Loans -->

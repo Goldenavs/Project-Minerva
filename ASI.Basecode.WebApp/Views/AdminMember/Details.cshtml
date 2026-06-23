@@ -1,16 +1,5 @@
 @model ASI.Basecode.WebApp.Models.AdminMember.MemberDetailViewModel
 @{
-    /*
-     * ==============================================
-     * TO THE BACKEND DEVELOPER:
-     * 1) Address is currently hardcoded in the UI ("12 Elm Street, Springfield"). 
-     *    If you want it dynamic, add `Address` to `UserViewModel` (or a similar DTO) and replace it below.
-     * 2) Ensure `Model.MemberInfo`, `Model.ActiveLoans`, and `Model.Fines` are instantiated lists/objects.
-     * 3) The `ClearFines` action in your controller should expect the member ID via `asp-route-id`.
-     * 4) The `MarkReturned` action should expect the loan ID via `asp-route-id`.
-     * ==============================================
-     */
-
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Member Details";
 
@@ -82,7 +71,7 @@
                         </div>
                         <div>
                             <div class="text-white-50" style="font-size: 0.75rem;">Phone</div>
-                            <div class="text-white fw-medium" style="font-size: 0.875rem;">@displayMember.PhoneNumber</div>
+                            <div class="text-white fw-medium" style="font-size: 0.875rem;">@(string.IsNullOrEmpty(displayMember.PhoneNumber) ? "No phone" : displayMember.PhoneNumber)</div>
                         </div>
                     </div>
                     <!-- Address -->
@@ -92,8 +81,7 @@
                         </div>
                         <div>
                             <div class="text-white-50" style="font-size: 0.75rem;">Address</div>
-                            <!-- TODO: Add Address to backend model if needed -->
-                            <div class="text-white fw-medium" style="font-size: 0.875rem;">12 Elm Street, Springfield</div>
+                            <div class="text-white fw-medium" style="font-size: 0.875rem;">@(string.IsNullOrEmpty(displayMember.Address) ? "No address" : displayMember.Address)</div>
                         </div>
                     </div>
                     <!-- Member Since -->
