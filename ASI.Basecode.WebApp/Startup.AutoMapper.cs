@@ -4,6 +4,7 @@ using AutoMapper;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using System.Linq;
 
 namespace ASI.Basecode.WebApp
 {
@@ -29,6 +30,17 @@ namespace ASI.Basecode.WebApp
             public AutoMapperProfileConfiguration()
             {
                 CreateMap<UserViewModel, User>();
+                CreateMap<User, UserViewModel>();
+
+                CreateMap<Book, BookViewModel>()
+                    .ForMember(dest => dest.Genre, opt => opt.MapFrom(src => src.Genre != null ? src.Genre.Name : null))
+                    .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Copies != null ? src.Copies.Count(c => !c.IsDeleted) : 0))
+                    .ForMember(dest => dest.AvailableCopies, opt => opt.MapFrom(src => src.Copies != null ? src.Copies.Count(c => c.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Available && !c.IsDeleted) : 0))
+                    .ForMember(dest => dest.IsAvailable, opt => opt.MapFrom(src => src.Copies != null && src.Copies.Any(c => c.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Available && !c.IsDeleted)))
+                    .ForMember(dest => dest.Price, opt => opt.MapFrom(src => src.ReplacementPrice));
+
+                CreateMap<BookCopy, BookCopyViewModel>();
+                CreateMap<Genre, GenreViewModel>();
             }
         }
     }

@@ -13,6 +13,7 @@ using CsvHelper;
 using CsvHelper.Configuration;
 using static ASI.Basecode.Resources.Constants.Enums;
 using Microsoft.EntityFrameworkCore;
+using AutoMapper;
 
 namespace ASI.Basecode.Services.Services
 {
@@ -21,12 +22,14 @@ namespace ASI.Basecode.Services.Services
         private readonly IBookRepository _bookRepository;
         private readonly IGenreRepository _genreRepository;
         private readonly IConfiguration _configuration;
+        private readonly IMapper _mapper;
 
-        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration)
+        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper)
         {
             _bookRepository = bookRepository;
             _genreRepository = genreRepository;
             _configuration = configuration;
+            _mapper = mapper;
         }
 
         public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page)
@@ -65,24 +68,7 @@ namespace ASI.Basecode.Services.Services
             }
 
             var booksList = books.ToList();
-            var bookViewModels = booksList.Select(b => new BookViewModel
-            {
-                Id = b.Id,
-                Title = b.Title,
-                Author = b.Author,
-                ISBN = b.ISBN,
-                Edition = b.Edition,
-                PublicationYear = b.PublicationYear,
-                Genre = b.Genre?.Name,
-                GenreId = b.GenreId,
-                Price = b.ReplacementPrice,
-                IsAvailable = b.Copies.Any(c => c.Status == BookStatus.Available && !c.IsDeleted),
-                Quantity = b.Copies.Count(c => !c.IsDeleted),
-                AvailableCopies = b.Copies.Count(c => c.Status == BookStatus.Available && !c.IsDeleted),
-                Description = b.Description,
-                Publisher = b.Publisher,
-                CoverImageURL = b.CoverImageURL
-            }).ToList();
+            var bookViewModels = _mapper.Map<List<BookViewModel>>(booksList);
 
             var genres = _genreRepository.GetGenres().ToList();
 
@@ -98,11 +84,7 @@ namespace ASI.Basecode.Services.Services
                 TotalPages = totalPages,
                 TotalCount = bookViewModels.Count,
                 PageSize = pageSize,
-                Genres = genres.Select(g => new GenreViewModel
-                {
-                    Id = g.Id,
-                    Name = g.Name
-                }).ToList()
+                Genres = _mapper.Map<List<GenreViewModel>>(genres)
             };  
         }
 
@@ -117,7 +99,8 @@ namespace ASI.Basecode.Services.Services
 
             return new AdminBookDetailViewModel
             {
-                Book = book,
+                Book = _mapper.Map<BookViewModel>(book),
+                Copies = _mapper.Map<List<BookCopyViewModel>>(book.Copies),
                 TotalCopies = totalCopies,
                 AvailableCopies = availableCopies
             };
