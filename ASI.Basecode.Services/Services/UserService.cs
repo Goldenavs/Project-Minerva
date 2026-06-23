@@ -171,7 +171,7 @@ namespace ASI.Basecode.Services.Services
                 {
                     query = query.Where(u => u.IsActive);
                 }
-                else if (statusFilter.Equals("Inactive", StringComparison.OrdinalIgnoreCase))
+                else if (statusFilter.Equals("Inactive", StringComparison.OrdinalIgnoreCase) || statusFilter.Equals("Suspended", StringComparison.OrdinalIgnoreCase))
                 {
                     query = query.Where(u => !u.IsActive);
                 }

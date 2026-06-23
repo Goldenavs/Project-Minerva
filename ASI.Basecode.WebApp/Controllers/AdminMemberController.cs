@@ -30,15 +30,15 @@ namespace ASI.Basecode.WebApp.Controllers
             _configuration = configuration;
         }
         
-        public IActionResult Index(string search = null, string statusFilter = null, int page = 1)
+        public IActionResult Index(string searchQuery = null, string statusFilter = null, int page = 1)
         {
             int pageSize = _configuration.GetValue<int>("AppSettings:PageSize", 10);
-            var result = _userService.GetMembers(search, statusFilter, page, pageSize);
+            var result = _userService.GetMembers(searchQuery, statusFilter, page, pageSize);
             
             var memberListViewModel = new MemberListViewModel
             {
                 Members = result.Data.ToList(),
-                SearchQuery = search,
+                SearchQuery = searchQuery,
                 StatusFilter = statusFilter,
                 Pagination = new PaginationMeta
                 {
