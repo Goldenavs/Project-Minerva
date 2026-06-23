@@ -62,13 +62,11 @@ namespace ASI.Basecode.Services.Services
             return LoginResult.Failed;
         }
 
-        public string AddUser(UserViewModel model)
+        public string AddUser(User user, string password)
         {
-            var user = new User();
-            if (!_repository.UserExistsByEmail(model.Email))
+            if (!_repository.UserExistsByEmail(user.Email))
             {
-                _mapper.Map(model, user);
-                user.PasswordHash = PasswordManager.HashPassword(model.Password);
+                user.PasswordHash = PasswordManager.HashPassword(password);
                 user.IsActive = true;
                 user.IsEmailVerified = false;
                 
