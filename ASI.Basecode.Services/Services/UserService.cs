@@ -190,7 +190,8 @@ namespace ASI.Basecode.Services.Services
                 ActiveLoansCount = u.LoanHistory.Count(l => l.Status == LoanStatus.Active),
                 TotalUnpaidFines = u.Fines.Where(f => f.Status == FineStatus.Unpaid).Sum(f => f.Amount),
                 IsActive = u.IsActive,
-                IsEmailVerified = u.IsEmailVerified
+                IsEmailVerified = u.IsEmailVerified,
+                CreatedTime = u.CreatedAt
             }).ToList();
 
             return (memberSummaries, totalPages, totalCount);
