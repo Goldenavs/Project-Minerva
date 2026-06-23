@@ -30,8 +30,7 @@ namespace ASI.Basecode.WebApp
         {
             public AutoMapperProfileConfiguration()
             {
-                CreateMap<UserViewModel, User>();
-                CreateMap<User, UserViewModel>();
+                CreateMap<UserViewModel, User>().ReverseMap();
                 CreateMap<SignupViewModel, User>();
 
                 CreateMap<Book, BookViewModel>()
@@ -41,8 +40,11 @@ namespace ASI.Basecode.WebApp
                     .ForMember(dest => dest.IsAvailable, opt => opt.MapFrom(src => src.Copies != null && src.Copies.Any(c => c.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Available && !c.IsDeleted)))
                     .ForMember(dest => dest.Price, opt => opt.MapFrom(src => src.ReplacementPrice));
 
-                CreateMap<BookCopy, BookCopyViewModel>();
-                CreateMap<Genre, GenreViewModel>();
+                CreateMap<BookCopy, BookCopyViewModel>().ReverseMap();
+                CreateMap<Genre, GenreViewModel>().ReverseMap();
+                CreateMap<User, MemberSummaryItem>().ReverseMap();
+                CreateMap<Loan, LoanViewModel>().ReverseMap();
+                CreateMap<Fine, FineViewModel>().ReverseMap();
             }
         }
     }
