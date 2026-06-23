@@ -4,7 +4,12 @@
     ViewData["Title"] = "Member Management";
     
     // Default to "all" if status filter is empty
-    var currentFilter = string.IsNullOrEmpty(Model?.StatusFilter) ? "all" : Model?.StatusFilter?.ToLower() ?? "all";
+    var currentFilter = Context.Request.Query["StatusFilter"].ToString().ToLower();
+    if (string.IsNullOrEmpty(currentFilter))
+    {
+        currentFilter = Model?.StatusFilter?.ToLower() ?? "all";
+    }
+    
     var suspendedCount = Model?.Members?.Count(m => !m.IsActive) ?? 0;
     var totalCount = Model?.Members?.Count ?? 0;
 }
