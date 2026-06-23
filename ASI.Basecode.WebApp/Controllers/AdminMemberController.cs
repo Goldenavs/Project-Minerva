@@ -61,7 +61,7 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             var loans = _loanService.GetLoansByUserId(id);
-            var fines = _fineService.GetFinesByUserId(id);
+            var fines = _fineService.GetFinesByUserId(id, FineStatus.Unpaid);
 
             var activeLoans = loans.Where(l => l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue).ToList();
             var loanHistory = loans.Where(l => l.Status == LoanStatus.Returned || l.Status == LoanStatus.Lost).ToList();
