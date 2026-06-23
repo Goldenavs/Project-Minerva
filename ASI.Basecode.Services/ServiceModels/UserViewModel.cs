@@ -10,21 +10,13 @@ namespace ASI.Basecode.Services.ServiceModels
     public class UserViewModel
     {
         public Guid Id { get; set; }
-
-        [Required(ErrorMessage = "Email is required.")]
-        public string Email { get; set; }
-
-        [Required(ErrorMessage = "First Name is required.")]
         public string FirstName { get; set; }
-
-        [Required(ErrorMessage = "Last Name is required.")]
         public string LastName { get; set; }
-
-        [Required(ErrorMessage = "Password is required.")]
-        public string Password { get; set; }
-
-        [Required(ErrorMessage = "Confirmation Password is required.")]
-        [Compare("Password", ErrorMessage = "Password and Confirmation Password must match.")]
-        public string ConfirmPassword { get; set; }
+        public string Email { get; set; }
+        public string PhoneNumber { get; set; }
+        public ASI.Basecode.Resources.Constants.Enums.UserRole Role { get; set; }
+        public bool IsActive { get; set; }
+        public bool IsEmailVerified { get; set; }
+        public DateTime CreatedTime { get; set; }
     }
 }
