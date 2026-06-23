@@ -97,9 +97,30 @@ namespace ASI.Basecode.Services.Services
 
         public void UpdateLoan(LoanViewModel model)
         {
-            var loan = _loanRepository.GetLoanById(model.Id);
+            var loan = _loanRepository.GetLoans()
+                .Include(l => l.Fines)
+                .Include(l => l.PhysicalBook)
+                .ThenInclude(pb => pb.Book)
+                .FirstOrDefault(l => l.Id == model.Id);
+
             if (loan == null)
                 return;
+
+            if (loan.Status != LoanStatus.Lost && model.Status == LoanStatus.Lost)
+            {
+                foreach (var fine in loan.Fines)
+                {
+                    fine.FineType = FineType.LostBook;
+                    if (loan.PhysicalBook?.Book != null)
+                    {
+                        loan.PhysicalBook.IsDeleted = true;
+                        loan.PhysicalBook.UpdatedAt = DateTime.UtcNow;
+                        loan.PhysicalBook.DeletedAt = DateTime.UtcNow;
+                        fine.Amount = loan.PhysicalBook.Book.ReplacementPrice;
+                    }
+                    fine.UpdatedAt = DateTime.UtcNow;
+                }
+            }
 
             loan.UserId = model.UserId;
             loan.BookCopyId = model.BookCopyId;
