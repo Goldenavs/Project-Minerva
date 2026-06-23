@@ -79,5 +79,45 @@ namespace ASI.Basecode.WebApp.Controllers
 
             return View(memberDetailViewModel);
         }
+
+        [HttpPost]
+        public IActionResult MarkReturned(Guid id)
+        {
+            var loan = _loanService.GetLoanDetails(id);
+            if (loan != null)
+            {
+                loan.Status = LoanStatus.Returned;
+                loan.ReturnDate = DateTime.UtcNow;
+                _loanService.UpdateLoan(loan);
+                return RedirectToAction("Details", new { id = loan.UserId });
+            }
+            return NotFound();
+        }
+
+        [HttpPost]
+        public IActionResult MarkLost(Guid id)
+        {
+            var loan = _loanService.GetLoanDetails(id);
+            if (loan != null)
+            {
+                loan.Status = LoanStatus.Lost;
+                _loanService.UpdateLoan(loan);
+                return RedirectToAction("Details", new { id = loan.UserId });
+            }
+            return NotFound();
+        }
+
+        [HttpPost]
+        public IActionResult ClearFines(Guid id)
+        {
+            var unpaidFines = _fineService.GetFinesByUserId(id, FineStatus.Unpaid);
+            foreach (var fine in unpaidFines)
+            {
+                fine.Status = FineStatus.Paid;
+                fine.PaidAt = DateTime.UtcNow;
+                _fineService.UpdateFine(fine);
+            }
+            return RedirectToAction("Details", new { id });
+        }
     }
 }
