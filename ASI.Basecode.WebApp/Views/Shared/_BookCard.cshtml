@@ -1,2 +1,24 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.BookCardItem *@
-<div>Book Card Partial</div>
+@model ASI.Basecode.WebApp.Models.BookCardItem
+<a href="/Catalog/Details/@Model.BookId" class="text-decoration-none">
+    <div class="card card-minerva h-100" style="border-radius:12px; border:1px solid rgba(255,255,255,0.10); overflow:hidden;">
+        <div class="position-relative" style="aspect-ratio: 3/4; background-color: var(--minerva-bg); overflow:hidden;">
+            @if (!string.IsNullOrEmpty(Model.CoverImageURL))
+            {
+                <img src="@Model.CoverImageURL" alt="@Model.Title" class="w-100 h-100" style="object-fit:cover;" />
+            }
+            else
+            {
+                <div class="d-flex align-items-center justify-content-center h-100">
+                    <i data-lucide="book" style="width:48px;height:48px;color:var(--minerva-border);"></i>
+                </div>
+            }
+            <span class="badge position-absolute top-0 end-0 m-2 @(Model.IsAvailable ? "badge-minerva-success" : "badge-minerva-danger")">
+                @Model.AvailableCopies/@Model.TotalCopies Available
+            </span>
+        </div>
+        <div class="card-body p-3">
+            <h6 class="text-minerva-main mb-1 text-truncate">@Model.Title</h6>
+            <p class="text-minerva-muted small mb-0 text-truncate">@Model.Author</p>
+        </div>
+    </div>
+</a>

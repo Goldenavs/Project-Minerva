@@ -1,2 +1,33 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.PaginationMeta *@
-<div>Pagination Bar Partial</div>
+@model ASI.Basecode.WebApp.Models.Shared.PaginationMeta
+@using System
+@using System.Linq
+@{
+    string BuildUrl(int targetPage)
+    {
+        var query = Context.Request.Query
+            .Where(q => q.Key != "page")
+            .ToDictionary(q => q.Key, q => q.Value.ToString());
+        query["page"] = targetPage.ToString();
+        var queryString = string.Join("&", query.Select(kv => $"{kv.Key}={Uri.EscapeDataString(kv.Value)}"));
+        return $"/Catalog/Index?{queryString}";
+    }
+}
+@if (Model.TotalPages > 1)
+{
+    <nav class="d-flex justify-content-center mt-4">
+        <ul class="pagination">
+            <li class="page-item @(Model.CurrentPage <= 1 ? "disabled" : "")">
+                <a class="page-link" style="background-color:var(--minerva-surface);border-color:var(--minerva-border);color:var(--minerva-text-main);" href="@BuildUrl(Model.CurrentPage - 1)">Previous</a>
+            </li>
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link" style="@(i == Model.CurrentPage ? "background-color:var(--minerva-accent);border-color:var(--minerva-accent);color:#fff;" : "background-color:var(--minerva-surface);border-color:var(--minerva-border);color:var(--minerva-text-main);")" href="@BuildUrl(i)">@i</a>
+                </li>
+            }
+            <li class="page-item @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" style="background-color:var(--minerva-surface);border-color:var(--minerva-border);color:var(--minerva-text-main);" href="@BuildUrl(Model.CurrentPage + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}
