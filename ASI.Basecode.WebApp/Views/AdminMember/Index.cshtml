@@ -29,7 +29,7 @@
         <div class="flex-grow-1 d-flex align-items-center gap-3 rounded px-4 py-2" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">
             <i data-lucide="search" class="text-white-50" style="width: 16px; height: 16px;"></i>
             <input type="text" name="SearchQuery" value="@Model?.SearchQuery" placeholder="Search by name or email..." 
-                   class="form-control bg-transparent border-0 text-white shadow-none placeholder-white-50 px-0" 
+                   class="form-control-plaintext text-white p-0 shadow-none" 
                    style="font-size: 0.875rem;" />
             @if (!string.IsNullOrEmpty(Model?.SearchQuery))
             {
