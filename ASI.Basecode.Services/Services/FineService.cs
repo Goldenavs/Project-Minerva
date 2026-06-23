@@ -25,6 +25,7 @@ namespace ASI.Basecode.Services.Services
         public List<FineViewModel> GetFinesByUserId(Guid userId, FineStatus? status = null)
         {
             var fines = _fineRepository.GetFines()
+                .IgnoreQueryFilters()
                 .Include(f => f.Loan).ThenInclude(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
                 .Where(f => f.UserId == userId);
 
@@ -51,6 +52,7 @@ namespace ASI.Basecode.Services.Services
         public FineViewModel GetFineDetails(Guid fineId)
         {
             var fine = _fineRepository.GetFines()
+                .IgnoreQueryFilters()
                 .Include(f => f.Loan).ThenInclude(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
                 .FirstOrDefault(f => f.Id == fineId);
                 
@@ -84,7 +86,10 @@ namespace ASI.Basecode.Services.Services
 
         public void UpdateFine(FineViewModel model)
         {
-            var fine = _fineRepository.GetFineById(model.Id);
+            var fine = _fineRepository.GetFines()
+                .IgnoreQueryFilters()
+                .FirstOrDefault(f => f.Id == model.Id);
+
             if (fine == null)
                 return;
 

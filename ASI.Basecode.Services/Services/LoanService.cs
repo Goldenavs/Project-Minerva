@@ -25,6 +25,7 @@ namespace ASI.Basecode.Services.Services
         public List<LoanViewModel> GetLoansByUserId(Guid userId, LoanStatus? status = null)
         {
             var loans = _loanRepository.GetLoansByUserId(userId)
+                .IgnoreQueryFilters()
                 .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
                 .AsQueryable();
 
@@ -56,6 +57,7 @@ namespace ASI.Basecode.Services.Services
         public LoanViewModel GetLoanDetails(Guid loanId)
         {
             var loan = _loanRepository.GetLoans()
+                .IgnoreQueryFilters()
                 .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
                 .FirstOrDefault(l => l.Id == loanId);
 
@@ -98,6 +100,7 @@ namespace ASI.Basecode.Services.Services
         public void UpdateLoan(LoanViewModel model)
         {
             var loan = _loanRepository.GetLoans()
+                .IgnoreQueryFilters()
                 .Include(l => l.Fines)
                 .Include(l => l.PhysicalBook)
                 .ThenInclude(pb => pb.Book)
@@ -108,17 +111,46 @@ namespace ASI.Basecode.Services.Services
 
             if (loan.Status != LoanStatus.Lost && model.Status == LoanStatus.Lost)
             {
-                foreach (var fine in loan.Fines)
+                var bookPrice = loan.PhysicalBook?.Book?.ReplacementPrice ?? 0;
+
+                if (loan.PhysicalBook != null)
                 {
-                    fine.FineType = FineType.LostBook;
-                    if (loan.PhysicalBook?.Book != null)
+                    loan.PhysicalBook.IsDeleted = true;
+                    loan.PhysicalBook.UpdatedAt = DateTime.UtcNow;
+                    loan.PhysicalBook.DeletedAt = DateTime.UtcNow;
+                }
+
+                if (loan.Fines != null && loan.Fines.Any())
+                {
+                    foreach (var fine in loan.Fines)
                     {
-                        loan.PhysicalBook.IsDeleted = true;
-                        loan.PhysicalBook.UpdatedAt = DateTime.UtcNow;
-                        loan.PhysicalBook.DeletedAt = DateTime.UtcNow;
-                        fine.Amount = loan.PhysicalBook.Book.ReplacementPrice;
+                        fine.FineType = FineType.LostBook;
+                        fine.Amount = bookPrice;
+                        fine.UpdatedAt = DateTime.UtcNow;
                     }
-                    fine.UpdatedAt = DateTime.UtcNow;
+                }
+                else
+                {
+                    loan.Fines ??= new List<Fine>();
+                    loan.Fines.Add(new Fine 
+                    {
+                        Id = Guid.NewGuid(),
+                        UserId = loan.UserId,
+                        Amount = bookPrice,
+                        FineType = FineType.LostBook,
+                        Status = FineStatus.Unpaid,
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    });
+                }
+            }
+
+            if (loan.Status != LoanStatus.Returned && model.Status == LoanStatus.Returned)
+            {
+                if (loan.PhysicalBook != null)
+                {
+                    loan.PhysicalBook.Status = BookStatus.Available;
+                    loan.PhysicalBook.UpdatedAt = DateTime.UtcNow;
                 }
             }
 
