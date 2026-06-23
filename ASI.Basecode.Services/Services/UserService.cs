@@ -9,6 +9,7 @@ using System.IO;
 using System.Linq;
 using static ASI.Basecode.Resources.Constants.Enums;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 
 namespace ASI.Basecode.Services.Services
 {
@@ -156,7 +157,7 @@ namespace ASI.Basecode.Services.Services
 
         public (IEnumerable<MemberSummaryItem> Data, int TotalPages, int TotalCount) GetMembers(string search, string statusFilter, int page, int pageSize = 10)
         {
-            var query = _repository.GetUsers().Where(u => u.Role == UserRole.Member).Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.Include(u => u.LoanHistory).Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.Include(u => u.Fines).AsQueryable();
+            var query = _repository.GetUsers().Where(u => u.Role == UserRole.Member).Include(u => u.LoanHistory).Include(u => u.Fines).AsQueryable();
 
             if (!string.IsNullOrEmpty(search))
             {
