@@ -1,1 +1,60 @@
-<div>Status Badge Partial</div>
+@model dynamic
+@{
+    // Handle null gracefully
+    if (Model == null)
+    {
+        return;
+    }
+
+    // Check if the model is a boolean (like IsActive)
+    if (Model is bool isActive)
+    {
+        if (isActive)
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #4ade80;">
+                Active
+            </span>
+        }
+        else
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #f87171;">
+                Suspended
+            </span>
+        }
+    }
+    // Fallback if we pass an enum or string later (like LoanStatus or FineStatus)
+    else
+    {
+        var val = Model.ToString().ToLower();
+        if (val == "returned" || val == "paid" || val == "available")
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #4ade80;">
+                @Model.ToString()
+            </span>
+        }
+        else if (val == "borrowed" || val == "unpaid" || val == "lost")
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #f87171;">
+                @Model.ToString()
+            </span>
+        }
+        else if (val == "overdue")
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: rgba(232,97,26,0.1); border: 1px solid rgba(232,97,26,0.3); color: var(--minerva-accent);">
+                @Model.ToString()
+            </span>
+        }
+        else
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7);">
+                @Model.ToString()
+            </span>
+        }
+    }
+}
