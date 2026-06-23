@@ -1,5 +1,14 @@
 @model ASI.Basecode.WebApp.Models.AdminMember.MemberListViewModel
 @{
+    /* 
+     * ==============================================
+     * TO THE BACKEND DEVELOPER:
+     * The UI based on figma includes "phone number" (below the name sa user) and "member since" row
+     * to the right of Email row. Gemini says Phone and MemberSince are currently missing from the C# model
+     * though I did not touch any of the C# models. Checking on the ERD these fields exist man so ikaw lang bahala
+     * ==============================================
+     */
+
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Member Management";
     
@@ -10,31 +19,8 @@
         currentFilter = Model?.StatusFilter?.ToLower() ?? "all";
     }
     
-    // --- START DUMMY DATA (DELETE THIS LATER) ---
-    // Handle dummy data for UI testing since backend is not yet returning the model
-    var dummyMembers = new List<ASI.Basecode.Services.ServiceModels.MemberSummaryItem>
-    {
-        new ASI.Basecode.Services.ServiceModels.MemberSummaryItem { UserId = Guid.NewGuid(), Name = "Robert Chen", Email = "robert.chen@email.com", IsEmailVerified = true, ActiveLoansCount = 2, TotalUnpaidFines = 0m, IsActive = true },
-        new ASI.Basecode.Services.ServiceModels.MemberSummaryItem { UserId = Guid.NewGuid(), Name = "Sarah Jenkins", Email = "sarah.j@email.com", IsEmailVerified = false, ActiveLoansCount = 1, TotalUnpaidFines = 12.50m, IsActive = true },
-        new ASI.Basecode.Services.ServiceModels.MemberSummaryItem { UserId = Guid.NewGuid(), Name = "Michael Ross", Email = "m.ross@email.com", IsEmailVerified = true, ActiveLoansCount = 0, TotalUnpaidFines = 45.00m, IsActive = false }
-    };
-
-    var displayMembers = Model?.Members ?? dummyMembers;
-    
-    // Filter dummy data if needed based on the current filter so UI testing works!
-    if (currentFilter == "active") displayMembers = displayMembers.Where(m => m.IsActive).ToList();
-    if (currentFilter == "suspended") displayMembers = displayMembers.Where(m => !m.IsActive).ToList();
-
-    var suspendedCount = Model?.Members?.Count(m => !m.IsActive) ?? dummyMembers.Count(m => !m.IsActive);
-    var totalCount = Model?.Members?.Count ?? dummyMembers.Count;
-    
-    var dummyPagination = new ASI.Basecode.WebApp.Models.Shared.PaginationMeta
-    {
-        CurrentPage = 1,
-        TotalPages = 1
-    };
-    var displayPagination = Model?.Pagination ?? dummyPagination;
-    // --- END DUMMY DATA ---
+    var suspendedCount = Model?.Members?.Count(m => !m.IsActive) ?? 0;
+    var totalCount = Model?.Members?.Count ?? 0;
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
@@ -107,10 +93,10 @@
 
     <!-- Member rows -->
     <div class="d-flex flex-column gap-1 mb-4">
-        @if (displayMembers != null && displayMembers.Any())
+        @if (Model?.Members != null && Model.Members.Any())
         {
             var delay = 0.1;
-            foreach (var member in displayMembers)
+            foreach (var member in Model.Members)
             {
                 <div class="animate-list-item" style="animation-delay: @(delay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))s;">
                     <partial name="_MemberRow" model="member" />
@@ -124,10 +110,8 @@
         }
     </div>
 
-    @if (displayPagination != null)
+    @if (Model?.Pagination != null)
     {
-        <!-- DEBUG: Pagination block is rendering -->
-        <div class="text-white">Debug: Pagination is trying to render</div>
-        <partial name="_PaginationBar" model="displayPagination" />
+        <partial name="_PaginationBar" model="Model.Pagination" />
     }
 </div>
