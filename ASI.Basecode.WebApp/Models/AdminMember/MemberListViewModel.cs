@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using ASI.Basecode.Services.ServiceModels;
+using ASI.Basecode.WebApp.Models.Shared;     
 
 namespace ASI.Basecode.WebApp.Models.AdminMember
 {
