@@ -1,1 +1,60 @@
-<div>Status Badge Partial</div>
+@model dynamic
+@{
+    // Handle null gracefully
+    if (Model == null)
+    {
+        return;
+    }
+
+    // Check if the model is a boolean (like IsActive)
+    if (Model is bool isActive)
+    {
+        if (isActive)
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-success" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                Active
+            </span>
+        }
+        else
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-danger" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                Suspended
+            </span>
+        }
+    }
+    // Fallback if we pass an enum or string later (like LoanStatus or FineStatus)
+    else
+    {
+        var val = Model.ToString().ToLower();
+        if (val == "returned" || val == "paid" || val == "available")
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-success" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                @Model.ToString()
+            </span>
+        }
+        else if (val == "borrowed" || val == "unpaid" || val == "lost")
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-danger" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                @Model.ToString()
+            </span>
+        }
+        else if (val == "overdue")
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-warning" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                @Model.ToString()
+            </span>
+        }
+        else
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: var(--minerva-surface); border: 1px solid var(--minerva-border); color: var(--minerva-text-muted);">
+                @Model.ToString()
+            </span>
+        }
+    }
+}

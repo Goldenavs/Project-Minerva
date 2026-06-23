@@ -38,11 +38,15 @@ namespace ASI.Basecode.WebApp
             this._services.AddScoped<IEmailService, EmailService>();
             this._services.AddScoped<IBookService, BookService>();
             this._services.AddScoped<IGenreService, GenreService>();
+            this._services.AddScoped<IFineService, FineService>();
+            this._services.AddScoped<ILoanService, LoanService>();
 
             // Repositories
             this._services.AddScoped<IUserRepository, UserRepository>();
             this._services.AddScoped<IBookRepository, BookRepository>();
             this._services.AddScoped<IGenreRepository, GenreRepository>();
+            this._services.AddScoped<IFineRepository, FineRepository>();
+            this._services.AddScoped<ILoanRepository, LoanRepository>();
 
             // Manager Class
             this._services.AddScoped<SignInManager>();

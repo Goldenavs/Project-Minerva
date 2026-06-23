@@ -1,7 +1,276 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.MemberDetailViewModel *@
+@model ASI.Basecode.WebApp.Models.AdminMember.MemberDetailViewModel
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Member Details";
+
+    var displayMember = Model?.MemberInfo;
+    var displayLoans = Model?.ActiveLoans ?? new List<ASI.Basecode.Services.ServiceModels.LoanViewModel>();
+    var displayFines = Model?.Fines ?? new List<ASI.Basecode.Services.ServiceModels.FineViewModel>();
+    
+    var unpaidFines = displayFines.Where(f => f.Status.ToString() == "Unpaid").ToList();
+    var totalUnpaid = Model?.TotalUnpaidFines > 0 ? Model.TotalUnpaidFines : unpaidFines.Sum(f => f.Amount);
+    var finesCleared = totalUnpaid == 0;
+
+    var initials = displayMember != null ? $"{displayMember.FirstName?[0]}{displayMember.LastName?[0]}" : "??";
 }
 
-<h1>Member Details</h1>
+<style>
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+</style>
+
+<div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
+    <!-- Back to Members -->
+    <a asp-controller="AdminMember" asp-action="Index" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none mb-4 group animate-list-item" style="transition: color 0.2s; animation-delay: 0.05s;" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
+        <i data-lucide="arrow-left" style="width: 16px; height: 16px; transition: transform 0.2s;" onmouseover="this.style.transform='translateX(-4px)'" onmouseout="this.style.transform='none'"></i>
+        <span class="small fw-medium">Back to Members</span>
+    </a>
+
+    <!-- Page header -->
+    <div class="d-flex align-items-center gap-4 mb-5 animate-list-item" style="animation-delay: 0.1s;">
+        <div class="rounded-4 d-flex align-items-center justify-content-center text-accent fw-black flex-shrink-0" 
+             style="width: 64px; height: 64px; background-color: rgba(232, 97, 26, 0.2); border: 1px solid rgba(232, 97, 26, 0.3); color: var(--minerva-accent); font-size: 1.25rem;">
+            @initials
+        </div>
+        <div>
+            <div class="d-flex align-items-center gap-3 mb-1">
+                <h1 class="fw-black text-white m-0 tracking-tight" style="font-size: 1.875rem;">@displayMember.FirstName @displayMember.LastName</h1>
+                <partial name="_StatusBadge" model="displayMember.IsActive" />
+            </div>
+            <p class="text-white-50 small m-0">Member since @displayMember.CreatedTime.ToString("MMM yyyy")</p>
+        </div>
+    </div>
+    
+    <div class="row g-4 align-items-stretch">
+        <!-- LEFT — Personal details + Loans -->
+        <div class="col-lg-7 d-flex flex-column gap-4">
+            
+            <!-- Personal Details -->
+            <section class="rounded-4 p-4 border animate-list-item" style="background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.05) !important; animation-delay: 0.15s;">
+                <h2 class="text-white fw-bold mb-4 d-flex align-items-center gap-2 fs-5">
+                    <i data-lucide="user" style="color: var(--minerva-accent); width: 18px; height: 18px;"></i>
+                    Personal Details
+                </h2>
+                <div class="row g-3">
+                    <!-- Email -->
+                    <div class="col-6 d-flex align-items-start gap-3">
+                        <div class="rounded d-flex align-items-center justify-content-center flex-shrink-0 mt-1" style="width: 32px; height: 32px; background-color: rgba(255,255,255,0.05);">
+                            <i data-lucide="mail" class="text-white-50" style="width: 16px; height: 16px;"></i>
+                        </div>
+                        <div>
+                            <div class="text-white-50" style="font-size: 0.75rem;">Email</div>
+                            <div class="text-white fw-medium" style="font-size: 0.875rem;">@displayMember.Email</div>
+                        </div>
+                    </div>
+                    <!-- Phone -->
+                    <div class="col-6 d-flex align-items-start gap-3">
+                        <div class="rounded d-flex align-items-center justify-content-center flex-shrink-0 mt-1" style="width: 32px; height: 32px; background-color: rgba(255,255,255,0.05);">
+                            <i data-lucide="phone" class="text-white-50" style="width: 16px; height: 16px;"></i>
+                        </div>
+                        <div>
+                            <div class="text-white-50" style="font-size: 0.75rem;">Phone</div>
+                            <div class="text-white fw-medium" style="font-size: 0.875rem;">@(string.IsNullOrEmpty(displayMember.PhoneNumber) ? "No phone" : displayMember.PhoneNumber)</div>
+                        </div>
+                    </div>
+                    <!-- Address -->
+                    <div class="col-6 d-flex align-items-start gap-3">
+                        <div class="rounded d-flex align-items-center justify-content-center flex-shrink-0 mt-1" style="width: 32px; height: 32px; background-color: rgba(255,255,255,0.05);">
+                            <i data-lucide="map-pin" class="text-white-50" style="width: 16px; height: 16px;"></i>
+                        </div>
+                        <div>
+                            <div class="text-white-50" style="font-size: 0.75rem;">Address</div>
+                            <div class="text-white fw-medium" style="font-size: 0.875rem;">@(string.IsNullOrEmpty(displayMember.Address) ? "No address" : displayMember.Address)</div>
+                        </div>
+                    </div>
+                    <!-- Member Since -->
+                    <div class="col-6 d-flex align-items-start gap-3">
+                        <div class="rounded d-flex align-items-center justify-content-center flex-shrink-0 mt-1" style="width: 32px; height: 32px; background-color: rgba(255,255,255,0.05);">
+                            <i data-lucide="calendar" class="text-white-50" style="width: 16px; height: 16px;"></i>
+                        </div>
+                        <div>
+                            <div class="text-white-50" style="font-size: 0.75rem;">Member Since</div>
+                            <div class="text-white fw-medium" style="font-size: 0.875rem;">@displayMember.CreatedTime.ToString("MMM dd, yyyy")</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loans -->
+            <section class="rounded-4 p-4 border d-flex flex-column flex-grow-1 animate-list-item" style="background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.05) !important; animation-delay: 0.2s;">
+                <h2 class="text-white fw-bold mb-4 d-flex align-items-center gap-2 fs-5">
+                    <i data-lucide="book-open" style="color: var(--minerva-accent); width: 18px; height: 18px;"></i>
+                    Loans
+                    <span class="text-white-50 fw-normal ms-1" style="font-size: 0.875rem;">(@displayLoans.Count total)</span>
+                </h2>
+
+                <div class="flex-grow-1 position-relative" style="min-height: 250px;">
+                    <div class="position-absolute top-0 bottom-0 start-0 end-0 overflow-y-auto pe-2 custom-scrollbar">
+                        @if (displayLoans.Count == 0)
+                        {
+                            <p class="text-white-50 small m-0">No loan records.</p>
+                        }
+                        else
+                        {
+                            <div class="d-flex flex-column gap-2">
+                                @{ var loanDelay = 0.25; var loanIndex = 0; }
+                                @foreach (var loan in displayLoans)
+                                {
+                                    var statusColor = loan.Status.ToString() == "Active" ? "text-success bg-success bg-opacity-10 border-success" :
+                                                      loan.Status.ToString() == "Overdue" ? "text-danger bg-danger bg-opacity-10 border-danger" :
+                                                      "text-white-50 bg-white bg-opacity-10 border-secondary";
+
+                                    <div class="position-relative d-flex align-items-center gap-3 px-3 py-3 rounded-3 border animate-list-item" style="z-index: @(100 - loanIndex); background-color: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.05) !important; animation-delay: @(loanDelay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))s;">
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="text-white fw-bold small text-truncate">@loan.BookTitle</div>
+                                            <div class="text-white-50 mt-1 font-monospace" style="font-size: 0.7rem;">
+                                                @loan.AccessionNumber &middot; Borrowed @loan.BorrowDate.ToString("MMM dd") &middot; Due @loan.DueDate.ToString("MMM dd")
+                                                @if (loan.ReturnDate.HasValue)
+                                                {
+                                                    <text> &middot; Returned @loan.ReturnDate.Value.ToString("MMM dd")</text>
+                                                }
+                                            </div>
+                                        </div>
+                                        <span class="badge rounded-pill border @statusColor">
+                                            @loan.Status
+                                        </span>
+                                        @if (loan.Status.ToString() == "Active" || loan.Status.ToString() == "Overdue")
+                                        {
+                                            <div class="dropdown m-0 flex-shrink-0">
+                                                <button class="btn btn-sm rounded-3 d-flex align-items-center gap-1 fw-bold border-0" 
+                                                        type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                                                        style="color: var(--minerva-accent); background-color: rgba(232, 97, 26, 0.15); transition: background-color 0.2s;"
+                                                        onmouseover="this.style.backgroundColor='rgba(232, 97, 26, 0.25)'" onmouseout="this.style.backgroundColor='rgba(232, 97, 26, 0.15)'">
+                                                    Options
+                                                    <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+                                                </button>
+                                                <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.1);">
+                                                    <li>
+                                                        <form asp-action="MarkReturned" asp-route-id="@loan.Id" method="post" class="m-0 p-1">
+                                                            <button type="submit" class="dropdown-item d-flex align-items-center gap-2 text-white rounded" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.05)'" onmouseout="this.style.backgroundColor='transparent'">
+                                                                <i data-lucide="rotate-ccw" style="width: 14px; height: 14px; color: var(--minerva-success);"></i> Mark as Returned
+                                                            </button>
+                                                        </form>
+                                                    </li>
+                                                    <li>
+                                                        <form asp-action="MarkLost" asp-route-id="@loan.Id" method="post" class="m-0 p-1">
+                                                            <button type="submit" class="dropdown-item d-flex align-items-center gap-2 text-white rounded" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.05)'" onmouseout="this.style.backgroundColor='transparent'">
+                                                                <i data-lucide="alert-triangle" style="width: 14px; height: 14px; color: var(--minerva-danger);"></i> Mark as Lost
+                                                            </button>
+                                                        </form>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        }
+                                    </div>
+                                    loanDelay += 0.05;
+                                    loanIndex++;
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- RIGHT — Fines -->
+        <div class="col-lg-5">
+            <section class="rounded-4 p-4 border d-flex flex-column h-100 animate-list-item" style="background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.05) !important; animation-delay: 0.25s;">
+                <h2 class="text-white fw-bold mb-2 d-flex align-items-center gap-2 fs-5">
+                    <i data-lucide="dollar-sign" style="color: var(--minerva-accent); width: 18px; height: 18px;"></i>
+                    Outstanding Fines
+                </h2>
+
+                <!-- Total -->
+                <div class="fw-black tracking-tight mt-3 mb-1" 
+                     style="font-size: 3rem; line-height: 1; color: @(finesCleared ? "#4ade80" : "#f87171"); text-shadow: @(finesCleared ? "0 0 30px rgba(74,222,128,0.4)" : "0 0 30px rgba(248,113,113,0.4)");">
+                    $@totalUnpaid.ToString("0.00")
+                </div>
+                <p class="text-white-50 small mb-4">
+                    @unpaidFines.Count unpaid charge@(unpaidFines.Count != 1 ? "s" : "")
+                </p>
+
+                <!-- Fine breakdown -->
+                <div class="flex-grow-1 position-relative" style="min-height: 150px;">
+                    <div class="position-absolute top-0 bottom-0 start-0 end-0 overflow-y-auto pe-2 custom-scrollbar">
+                        @if (displayFines.Count > 0)
+                        {
+                            <div class="rounded-3 p-3 mb-4" style="background-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);">
+                                <div class="text-white-50 fw-bold tracking-widest text-uppercase mb-3" style="font-size: 0.7rem; letter-spacing: 0.1em;">Breakdown</div>
+                                
+                                <div class="d-flex flex-column gap-3">
+                                    @{ var fineDelay = 0.3; }
+                                    @foreach (var fine in displayFines)
+                                    {
+                                        var isUnpaid = fine.Status.ToString() == "Unpaid";
+                                        var fineTypeColor = fine.FineType.ToString() == "Overdue" ? "text-warning" : "text-danger";
+                                        var fineTypeLabel = fine.FineType.ToString() == "Overdue" ? "Late Return" : "Lost Book";
+                                        
+                                        <div class="d-flex align-items-start justify-content-between gap-3 animate-list-item" style="animation-delay: @(fineDelay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))s;">
+                                            <div class="flex-grow-1 min-w-0">
+                                                <div class="text-white-50 small text-truncate">@fine.BookTitle</div>
+                                                <div class="d-flex align-items-center gap-2 mt-1">
+                                                    <span class="fw-bold @fineTypeColor" style="font-size: 0.7rem;">@fineTypeLabel</span>
+                                                    <span class="text-white-50" style="font-size: 0.7rem;">@fine.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                                </div>
+                                            </div>
+                                            <div class="text-end flex-shrink-0">
+                                                <div class="fw-bold @(isUnpaid ? "text-white" : "text-white-50 text-decoration-line-through")" style="font-size: 0.875rem;">
+                                                    $@fine.Amount.ToString("0.00")
+                                                </div>
+                                                @{
+                                                    var fineStatusStyle = fine.Status.ToString() == "Unpaid" ? "text-danger bg-danger bg-opacity-10 border-danger" :
+                                                                          fine.Status.ToString() == "Paid" ? "text-success bg-success bg-opacity-10 border-success" :
+                                                                          "text-white-50 bg-white bg-opacity-10 border-secondary";
+                                                }
+                                                <span class="badge rounded-pill border @fineStatusStyle mt-1">
+                                                    @fine.Status
+                                                </span>
+                                            </div>
+                                        </div>
+                                        fineDelay += 0.05;
+                                    }
+                                </div>
+
+                                <div class="border-top mt-3 pt-3 d-flex align-items-center justify-content-between animate-list-item" style="border-color: rgba(255,255,255,0.1) !important; animation-delay: @(fineDelay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))s;">
+                                    <span class="text-white fw-bold small">Total Unpaid</span>
+                                    <span class="fw-black small @(totalUnpaid > 0 ? "text-danger" : "text-success")">
+                                        $@totalUnpaid.ToString("0.00")
+                                    </span>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-white-50 small mb-4">No fines on record.</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                @if (finesCleared)
+                {
+                    <div class="w-100 py-3 rounded-3 d-flex align-items-center justify-content-center gap-2 bg-success bg-opacity-10 border border-success">
+                        <i data-lucide="check-circle" class="text-success" style="width: 18px; height: 18px;"></i>
+                        <span class="text-success fw-black">Account in Good Standing</span>
+                    </div>
+                }
+                else
+                {
+                    <form asp-action="ClearFines" asp-route-id="@displayMember.Id" method="post" class="w-100 m-0">
+                        <button type="submit" class="w-100 py-3 rounded-3 d-flex align-items-center justify-content-center gap-2 transition-all fw-black border-0 text-white"
+                                style="background: linear-gradient(135deg, var(--minerva-accent) 0%, #ff7a2e 100%); box-shadow: 0 8px 32px rgba(232,97,26,0.4);"
+                                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='none'">
+                            <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
+                            <span>Clear Fines & Restore Account</span>
+                        </button>
+                    </form>
+                    <p class="text-white-50 text-center mt-3 mb-0" style="font-size: 0.75rem;">
+                        Waives all outstanding fines and reactivates borrowing privileges.
+                    </p>
+                }
+            </section>
+        </div>
+    </div>
+</div>

@@ -8,6 +8,8 @@ using System;
 using System.IO;
 using System.Linq;
 using static ASI.Basecode.Resources.Constants.Enums;
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 
 namespace ASI.Basecode.Services.Services
 {
@@ -62,13 +64,11 @@ namespace ASI.Basecode.Services.Services
             return LoginResult.Failed;
         }
 
-        public string AddUser(UserViewModel model)
+        public string AddUser(User user, string password)
         {
-            var user = new User();
-            if (!_repository.UserExistsByEmail(model.Email))
+            if (!_repository.UserExistsByEmail(user.Email))
             {
-                _mapper.Map(model, user);
-                user.PasswordHash = PasswordManager.HashPassword(model.Password);
+                user.PasswordHash = PasswordManager.HashPassword(password);
                 user.IsActive = true;
                 user.IsEmailVerified = false;
                 
@@ -153,6 +153,54 @@ namespace ASI.Basecode.Services.Services
                 }
             }
             return false;
+        }
+
+        public (IEnumerable<MemberSummaryItem> Data, int TotalPages, int TotalCount) GetMembers(string search, string statusFilter, int page, int pageSize = 10)
+        {
+            var query = _repository.GetUsers().Where(u => u.Role == UserRole.Member).Include(u => u.LoanHistory).Include(u => u.Fines).AsQueryable();
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                search = search.ToLower();
+                query = query.Where(u => (u.FirstName + " " + u.LastName).ToLower().Contains(search) || u.Email.ToLower().Contains(search));
+            }
+
+            if (!string.IsNullOrEmpty(statusFilter))
+            {
+                if (statusFilter.Equals("Active", StringComparison.OrdinalIgnoreCase))
+                {
+                    query = query.Where(u => u.IsActive);
+                }
+                else if (statusFilter.Equals("Inactive", StringComparison.OrdinalIgnoreCase) || statusFilter.Equals("Suspended", StringComparison.OrdinalIgnoreCase))
+                {
+                    query = query.Where(u => !u.IsActive);
+                }
+            }
+
+            var totalCount = query.Count();
+            var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+            var users = query.OrderByDescending(u => u.CreatedAt).Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+            var memberSummaries = users.Select(u => new MemberSummaryItem
+            {
+                UserId = u.Id,
+                Name = $"{u.FirstName} {u.LastName}",
+                Email = u.Email,
+                PhoneNumber = u.PhoneNumber,
+                ActiveLoansCount = u.LoanHistory.Count(l => l.Status == LoanStatus.Active),
+                TotalUnpaidFines = u.Fines.Where(f => f.Status == FineStatus.Unpaid).Sum(f => f.Amount),
+                IsActive = u.IsActive,
+                IsEmailVerified = u.IsEmailVerified,
+                CreatedTime = u.CreatedAt
+            }).ToList();
+
+            return (memberSummaries, totalPages, totalCount);
+        }
+
+        public User GetUserById(Guid userId)
+        {
+            return _repository.GetUsers().FirstOrDefault(u => u.Id == userId);
         }
     }
 }

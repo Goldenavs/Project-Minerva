@@ -1,2 +1,42 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.BookCopyViewModel *@
-<div>Book Copy Row Partial</div>
+@using ASI.Basecode.Resources.Constants
+@model ASI.Basecode.Services.ServiceModels.BookCopyViewModel
+
+<div class="row align-items-center px-4 py-3 m-0 border-bottom" style="border-color: rgba(255,255,255,0.05) !important; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.02)'" onmouseout="this.style.backgroundColor='transparent'">
+    <div class="col-3">
+        <span class="text-white font-monospace small">@Model.AccessionNumber</span>
+    </div>
+    <div class="col-3">
+        @{
+            var statusText = "Available";
+            var statusBg = "rgba(74,222,128,0.1)";
+            var statusBorder = "rgba(74,222,128,0.3)";
+            var statusColor = "#4ade80";
+
+            if (Model.Status != Enums.BookStatus.Available)
+            {
+                statusText = "Unavailable";
+                statusBg = "rgba(232,97,26,0.1)";
+                statusBorder = "rgba(232,97,26,0.3)";
+                statusColor = "var(--minerva-accent)";
+            }
+        }
+        <span class="badge rounded-pill d-inline-flex align-items-center gap-2 py-1 px-2" style="background-color: @statusBg; border: 1px solid @statusBorder; color: @statusColor;">
+            <div class="rounded-circle" style="width: 6px; height: 6px; background-color: @statusColor;"></div>
+            @statusText
+        </span>
+    </div>
+    <div class="col-4">
+        <span class="text-white-50 small">@(string.IsNullOrEmpty(Model.ConditionRemarks) ? "—" : Model.ConditionRemarks)</span>
+    </div>
+    <div class="col-2 d-flex justify-content-end">
+        <form asp-action="ChangeCopyStatus" method="post" class="m-0 p-0">
+            <input type="hidden" name="copyId" value="@Model.Id" />
+            <input type="hidden" name="bookId" value="@Model.BookId" />
+            <select name="status" onchange="this.form.submit()" style="-webkit-appearance: none; appearance: none; padding: 0.375rem 0.75rem; font-size: 0.75rem; font-weight: 700; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1); background-color: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); cursor: pointer; transition: all 0.2s;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.outline='none'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+                <option value="Available" style="background-color: var(--minerva-surface); color: white;" selected="@(Model.Status == Enums.BookStatus.Available)">Available</option>
+                <option value="Unavailable" style="background-color: var(--minerva-surface); color: white;" selected="@(Model.Status == Enums.BookStatus.Unavailable)">Unavailable</option>
+                <option value="Discontinued" style="background-color: var(--minerva-surface); color: white;" selected="@(Model.Status == Enums.BookStatus.Discontinued)">Discontinued</option>
+            </select>
+        </form>
+    </div>
+</div>

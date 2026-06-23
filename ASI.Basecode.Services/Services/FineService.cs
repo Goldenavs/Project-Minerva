@@ -1,0 +1,107 @@
+using ASI.Basecode.Services.Interfaces;
+using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Models;
+using ASI.Basecode.Services.ServiceModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using static ASI.Basecode.Resources.Constants.Enums;
+using Microsoft.EntityFrameworkCore;
+using AutoMapper;
+
+namespace ASI.Basecode.Services.Services
+{
+    public class FineService : IFineService
+    {
+        private readonly IFineRepository _fineRepository;
+        private readonly IMapper _mapper;
+
+        public FineService(IFineRepository fineRepository, IMapper mapper)
+        {
+            _fineRepository = fineRepository;
+            _mapper = mapper;
+        }
+
+        public List<FineViewModel> GetFinesByUserId(Guid userId, FineStatus? status = null)
+        {
+            var fines = _fineRepository.GetFines()
+                .IgnoreQueryFilters()
+                .Include(f => f.Loan).ThenInclude(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .Where(f => f.UserId == userId);
+
+            if (status.HasValue)
+            {
+                fines = fines.Where(f => f.Status == status);
+            }
+
+            var finesList = fines.ToList();
+            var fineViewModels = _mapper.Map<List<FineViewModel>>(finesList);
+
+            foreach (var vm in fineViewModels)
+            {
+                var fine = finesList.First(f => f.Id == vm.Id);
+                if (fine.Loan?.PhysicalBook?.Book != null)
+                {
+                    vm.BookTitle = fine.Loan.PhysicalBook.Book.Title;
+                }
+            }
+
+            return fineViewModels;
+        }
+
+        public FineViewModel GetFineDetails(Guid fineId)
+        {
+            var fine = _fineRepository.GetFines()
+                .IgnoreQueryFilters()
+                .Include(f => f.Loan).ThenInclude(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .FirstOrDefault(f => f.Id == fineId);
+                
+            if (fine == null)
+                return null;
+
+            var vm = _mapper.Map<FineViewModel>(fine);
+            if (fine.Loan?.PhysicalBook?.Book != null)
+            {
+                vm.BookTitle = fine.Loan.PhysicalBook.Book.Title;
+            }
+            return vm;
+        }
+
+        public void CreateFine(FineViewModel model)
+        {
+            var fine = new Fine
+            {
+                Id = Guid.NewGuid(),
+                UserId = model.UserId,
+                LoanId = model.LoanId,
+                Amount = model.Amount,
+                FineType = model.FineType,
+                Status = model.Status,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            _fineRepository.AddFine(fine);
+        }
+
+        public void UpdateFine(FineViewModel model)
+        {
+            var fine = _fineRepository.GetFines()
+                .IgnoreQueryFilters()
+                .FirstOrDefault(f => f.Id == model.Id);
+
+            if (fine == null)
+                return;
+
+            fine.UserId = model.UserId;
+            fine.LoanId = model.LoanId;
+            fine.Amount = model.Amount;
+            fine.FineType = model.FineType;
+            fine.Status = model.Status;
+            fine.PaidAt = model.PaidAt;
+            fine.UpdatedAt = DateTime.UtcNow;
+
+            _fineRepository.UpdateFine(fine);
+        }
+    }
+}
