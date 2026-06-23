@@ -11,5 +11,6 @@ namespace ASI.Basecode.Services.ServiceModels
         public decimal TotalUnpaidFines { get; set; }
         public bool IsActive { get; set; }
         public bool IsEmailVerified { get; set; }
+        public DateTime CreatedTime { get; set; }
     }
 }
