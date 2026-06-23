@@ -14,11 +14,13 @@ namespace ASI.Basecode.Services.Services
     public class LoanService : ILoanService
     {
         private readonly ILoanRepository _loanRepository;
+        private readonly IFineRepository _fineRepository;
         private readonly IMapper _mapper;
 
-        public LoanService(ILoanRepository loanRepository, IMapper mapper)
+        public LoanService(ILoanRepository loanRepository, IFineRepository fineRepository, IMapper mapper)
         {
             _loanRepository = loanRepository;
+            _fineRepository = fineRepository;
             _mapper = mapper;
         }
 
@@ -131,11 +133,11 @@ namespace ASI.Basecode.Services.Services
                 }
                 else
                 {
-                    loan.Fines ??= new List<Fine>();
-                    loan.Fines.Add(new Fine 
+                    _fineRepository.AddFine(new Fine 
                     {
                         Id = Guid.NewGuid(),
                         UserId = loan.UserId,
+                        LoanId = loan.Id,
                         Amount = bookPrice,
                         FineType = FineType.LostBook,
                         Status = FineStatus.Unpaid,
