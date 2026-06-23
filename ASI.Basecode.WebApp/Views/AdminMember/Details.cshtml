@@ -2,6 +2,45 @@
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Member Details";
+
+    // --- START DUMMY DATA FOR UI TESTING ---
+    var dummyMember = new ASI.Basecode.Services.ServiceModels.UserViewModel
+    {
+        Id = Guid.NewGuid(),
+        FirstName = "Robert",
+        LastName = "Chen",
+        Email = "robert.chen@email.com",
+        PhoneNumber = "+1 (555) 012-3456",
+        IsActive = true,
+        CreatedTime = new DateTime(2024, 1, 15)
+    };
+    
+    var displayMember = Model?.MemberInfo ?? dummyMember;
+    var initials = $"{displayMember.FirstName?[0]}{displayMember.LastName?[0]}";
+    // --- END DUMMY DATA ---
 }
 
-<h1>Member Details</h1>
+<div class="max-w-7xl mx-auto" style="animation-delay: 0s;">
+    <!-- Back to Members -->
+    <a asp-controller="AdminMember" asp-action="Index" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none mb-4 group" style="transition: color 0.2s;" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
+        <i data-lucide="arrow-left" style="width: 16px; height: 16px; transition: transform 0.2s;" onmouseover="this.style.transform='translateX(-4px)'" onmouseout="this.style.transform='none'"></i>
+        <span class="small fw-medium">Back to Members</span>
+    </a>
+
+    <!-- Page header -->
+    <div class="d-flex align-items-center gap-4 mb-5">
+        <div class="rounded-4 d-flex align-items-center justify-content-center text-accent fw-black flex-shrink-0" 
+             style="width: 64px; height: 64px; background-color: rgba(232, 97, 26, 0.2); border: 1px solid rgba(232, 97, 26, 0.3); color: var(--minerva-accent); font-size: 1.25rem;">
+            @initials
+        </div>
+        <div>
+            <div class="d-flex align-items-center gap-3 mb-1">
+                <h1 class="fw-black text-white m-0 tracking-tight" style="font-size: 1.875rem;">@displayMember.FirstName @displayMember.LastName</h1>
+                <partial name="_StatusBadge" model="displayMember.IsActive" />
+            </div>
+            <p class="text-white-50 small m-0">Member since @displayMember.CreatedTime.ToString("MMM yyyy")</p>
+        </div>
+    </div>
+    
+    <!-- Next chunk will go here -->
+</div>
