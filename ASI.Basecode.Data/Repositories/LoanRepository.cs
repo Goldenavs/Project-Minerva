@@ -18,17 +18,17 @@ namespace ASI.Basecode.Data.Repositories
 
         public IQueryable<Loan> GetLoans() 
         {
-            return this.GetDbSet<Loan>().Where(x => !x.IsDeleted);
+            return this.GetDbSet<Loan>();
         }
 
-        public IQueryable<Loan> GetLoansByLoanId(int loanId) 
+        public IQueryable<Loan> GetLoansByUserId(Guid userId) 
         {
-            return this.GetDbSet<Loan>().Where(x => x.Id == loanId && !x.IsDeleted);
+            return this.GetDbSet<Loan>().Where(x => x.UserId == userId);
         }
 
-        public Loan GetLoanById(int id) 
+        public Loan GetLoanById(Guid id) 
         {
-            return this.GetDbSet<Loan>().FirstOrDefault(x => x.Id == id && !x.IsDeleted);
+            return this.GetDbSet<Loan>().FirstOrDefault(x => x.Id == id);
         }
         
         public void AddLoan(Loan loan) 
@@ -52,13 +52,6 @@ namespace ASI.Basecode.Data.Repositories
         public void UpdateLoans(IEnumerable<Loan> loans) 
         {
             this.GetDbSet<Loan>().UpdateRange(loans);
-            this.UnitOfWork.SaveChanges();
-        }
-
-        public void DeleteLoan(Loan loan) 
-        {
-            loan.IsDeleted = true;
-            this.GetDbSet<Loan>().Update(loan);
             this.UnitOfWork.SaveChanges();
         }
     }

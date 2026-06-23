@@ -10,8 +10,8 @@ namespace ASI.Basecode.Data.Interfaces
     public interface IFineRepository
     {
         IQueryable<Fine> GetFines();
-        IQueryable<Fine> GetFinesByLoanId(int loanId);
-        Fine GetFineById(int id);
+        IQueryable<Fine> GetFinesByLoanId(Guid loanId);
+        Fine GetFineById(Guid id);
         void AddFine(Fine fine);
         void AddFines(IEnumerable<Fine> fines);
         void UpdateFine(Fine fine);

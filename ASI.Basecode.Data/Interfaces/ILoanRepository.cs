@@ -10,8 +10,8 @@ namespace ASI.Basecode.Data.Interfaces
     public interface ILoanRepository
     {
         IQueryable<Loan> GetLoans();
-        IQueryable<Loan> GetLoansByLoanId(int loanId);
-        Loan GetLoanById(int id);
+        IQueryable<Loan> GetLoansByUserId(Guid userId);
+        Loan GetLoanById(Guid id);
         void AddLoan(Loan loan);
         void AddLoans(IEnumerable<Loan> loans);
         void UpdateLoan(Loan loan);

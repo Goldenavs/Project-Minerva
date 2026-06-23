@@ -18,17 +18,17 @@ namespace ASI.Basecode.Data.Repositories
 
         public IQueryable<Fine> GetFines() 
         {
-            return this.GetDbSet<Fine>().Where(x => !x.IsDeleted);
+            return this.GetDbSet<Fine>();
         }
 
-        public IQueryable<Fine> GetFinesByLoanId(int loanId) 
+        public IQueryable<Fine> GetFinesByLoanId(Guid loanId) 
         {
-            return this.GetDbSet<Fine>().Where(x => x.LoanId == loanId && !x.IsDeleted);
+            return this.GetDbSet<Fine>().Where(x => x.LoanId == loanId);
         }
 
-        public Fine GetFineById(int id) 
+        public Fine GetFineById(Guid id) 
         {
-            return this.GetDbSet<Fine>().FirstOrDefault(x => x.Id == id && !x.IsDeleted);
+            return this.GetDbSet<Fine>().FirstOrDefault(x => x.Id == id);
         }
         
         public void AddFine(Fine fine) 
