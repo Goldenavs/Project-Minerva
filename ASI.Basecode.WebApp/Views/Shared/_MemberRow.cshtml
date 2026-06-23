@@ -15,7 +15,7 @@
     
     <div class="row align-items-center m-0">
         <!-- Avatar + Name -->
-        <div class="col-4 d-flex align-items-center gap-3">
+        <div class="col-3 d-flex align-items-center gap-3">
             <div class="rounded-circle d-flex align-items-center justify-content-center fw-black flex-shrink-0" 
                  style="width: 36px; height: 36px; background-color: var(--minerva-bg); border: 1px solid var(--minerva-accent); color: var(--minerva-accent); font-size: 0.75rem;">
                 @initials
@@ -26,16 +26,24 @@
                      onmouseout="this.style.color='white'">
                     @Model.Name
                 </div>
+                <!-- TODO: Bind to Model.Phone once added to backend -->
                 <div class="text-white-50" style="font-size: 0.75rem;">
-                    @(Model.IsEmailVerified ? "Verified User" : "Unverified")
+                    +1 (555) 012-3456
                 </div>
             </div>
         </div>
 
         <!-- Email -->
-        <div class="col-4 d-flex align-items-center gap-2 text-white-50 text-truncate" style="font-size: 0.875rem;">
+        <div class="col-3 d-flex align-items-center gap-2 text-white-50 text-truncate" style="font-size: 0.875rem;">
             <i data-lucide="mail" class="text-white-50 flex-shrink-0" style="width: 14px; height: 14px; opacity: 0.5;"></i>
             <span class="text-truncate">@Model.Email</span>
+        </div>
+
+        <!-- Member Since -->
+        <div class="col-2 d-flex align-items-center gap-2 text-white-50" style="font-size: 0.875rem;">
+            <i data-lucide="calendar" class="text-white-50 flex-shrink-0" style="width: 14px; height: 14px; opacity: 0.5;"></i>
+            <!-- TODO: Bind to Model.MemberSince once added to backend -->
+            <span>Jan 2024</span>
         </div>
 
         <!-- Active Loans -->
