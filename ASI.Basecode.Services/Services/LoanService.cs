@@ -25,7 +25,8 @@ namespace ASI.Basecode.Services.Services
         public List<LoanViewModel> GetLoansByUserId(Guid userId, LoanStatus? status = null)
         {
             var loans = _loanRepository.GetLoansByUserId(userId)
-                .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book);
+                .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .AsQueryable();
 
             if (status.HasValue)
             {
