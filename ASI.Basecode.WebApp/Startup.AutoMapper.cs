@@ -30,7 +30,10 @@ namespace ASI.Basecode.WebApp
         {
             public AutoMapperProfileConfiguration()
             {
-                CreateMap<UserViewModel, User>().ReverseMap();
+                CreateMap<UserViewModel, User>()
+                    .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => src.CreatedTime))
+                    .ReverseMap()
+                    .ForMember(dest => dest.CreatedTime, opt => opt.MapFrom(src => src.CreatedAt));
                 CreateMap<SignupViewModel, User>();
 
                 CreateMap<Book, BookViewModel>()
