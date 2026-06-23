@@ -1,0 +1,116 @@
+using ASI.Basecode.Services.Interfaces;
+using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Models;
+using ASI.Basecode.Services.ServiceModels;
+using System.Linq;
+using System;
+using System.Collections.Generic;
+using static ASI.Basecode.Resources.Constants.Enums;
+using Microsoft.EntityFrameworkCore;
+using AutoMapper;
+
+namespace ASI.Basecode.Services.Services
+{
+    public class LoanService : ILoanService
+    {
+        private readonly ILoanRepository _loanRepository;
+        private readonly IMapper _mapper;
+
+        public LoanService(ILoanRepository loanRepository, IMapper mapper)
+        {
+            _loanRepository = loanRepository;
+            _mapper = mapper;
+        }
+
+        public List<LoanViewModel> GetLoansByUserId(Guid userId, LoanStatus? status = null)
+        {
+            var loans = _loanRepository.GetLoansByUserId(userId)
+                .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book);
+
+            if (status.HasValue)
+            {
+                loans = loans.Where(l => l.Status == status.Value);
+            }
+
+            var loanList = loans.ToList();
+            var loanViewModels = _mapper.Map<List<LoanViewModel>>(loanList);
+
+            foreach (var vm in loanViewModels)
+            {
+                var loan = loanList.First(l => l.Id == vm.Id);
+                if (loan.PhysicalBook != null)
+                {
+                    vm.AccessionNumber = loan.PhysicalBook.AccessionNumber;
+                    if (loan.PhysicalBook.Book != null)
+                    {
+                        vm.BookTitle = loan.PhysicalBook.Book.Title;
+                        vm.BookAuthor = loan.PhysicalBook.Book.Author;
+                    }
+                }
+            }
+
+            return loanViewModels;
+        }
+
+        public LoanViewModel GetLoanDetails(Guid loanId)
+        {
+            var loan = _loanRepository.GetLoans()
+                .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .FirstOrDefault(l => l.Id == loanId);
+
+            if (loan == null)
+                return null;
+
+            var vm = _mapper.Map<LoanViewModel>(loan);
+            if (loan.PhysicalBook != null)
+            {
+                vm.AccessionNumber = loan.PhysicalBook.AccessionNumber;
+                if (loan.PhysicalBook.Book != null)
+                {
+                    vm.BookTitle = loan.PhysicalBook.Book.Title;
+                    vm.BookAuthor = loan.PhysicalBook.Book.Author;
+                }
+            }
+            return vm;
+        }
+
+        public void CreateLoan(LoanViewModel model)
+        {
+            var loan = new Loan
+            {
+                Id = Guid.NewGuid(),
+                UserId = model.UserId,
+                BookCopyId = model.BookCopyId,
+                BorrowDate = model.BorrowDate,
+                DueDate = model.DueDate,
+                ReturnDate = model.ReturnDate,
+                RenewalCount = model.RenewalCount,
+                Status = model.Status,
+                ReminderStatus = model.ReminderStatus,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            _loanRepository.AddLoan(loan);
+        }
+
+        public void UpdateLoan(LoanViewModel model)
+        {
+            var loan = _loanRepository.GetLoanById(model.Id);
+            if (loan == null)
+                return;
+
+            loan.UserId = model.UserId;
+            loan.BookCopyId = model.BookCopyId;
+            loan.BorrowDate = model.BorrowDate;
+            loan.DueDate = model.DueDate;
+            loan.ReturnDate = model.ReturnDate;
+            loan.RenewalCount = model.RenewalCount;
+            loan.Status = model.Status;
+            loan.ReminderStatus = model.ReminderStatus;
+            loan.UpdatedAt = DateTime.UtcNow;
+
+            _loanRepository.UpdateLoan(loan);
+        }
+    }
+}
