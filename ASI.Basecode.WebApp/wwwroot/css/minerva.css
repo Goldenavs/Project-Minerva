@@ -32,6 +32,10 @@
     --minerva-warning: #fb923c;
 }
 
+/* ---------- Base Global Styles ---------- */
+body {
+    font-family: 'Outfit', sans-serif;
+}
 
 /* ---------- 2. Background Utilities ---------- */
 .bg-minerva-bg      { background-color: var(--minerva-bg) !important; }

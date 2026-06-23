@@ -2,6 +2,10 @@
    Admin Layout Styles
    ========================================================================== */
 
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
 .admin-layout-wrapper {
     min-height: calc(100vh - 60px);
 }
