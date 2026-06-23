@@ -1,57 +1,28 @@
 @model ASI.Basecode.WebApp.Models.AdminMember.MemberDetailViewModel
 @{
+    /*
+     * ==============================================
+     * TO THE BACKEND DEVELOPER:
+     * 1) Address is currently hardcoded in the UI ("12 Elm Street, Springfield"). 
+     *    If you want it dynamic, add `Address` to `UserViewModel` (or a similar DTO) and replace it below.
+     * 2) Ensure `Model.MemberInfo`, `Model.ActiveLoans`, and `Model.Fines` are instantiated lists/objects.
+     * 3) The `ClearFines` action in your controller should expect the member ID via `asp-route-id`.
+     * 4) The `MarkReturned` action should expect the loan ID via `asp-route-id`.
+     * ==============================================
+     */
+
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Member Details";
 
-    // --- START DUMMY DATA FOR UI TESTING ---
-    var dummyMember = new ASI.Basecode.Services.ServiceModels.UserViewModel
-    {
-        Id = Guid.NewGuid(),
-        FirstName = "Robert",
-        LastName = "Chen",
-        Email = "robert.chen@email.com",
-        PhoneNumber = "+1 (555) 012-3456",
-        IsActive = true,
-        CreatedTime = new DateTime(2024, 1, 15)
-    };
+    var displayMember = Model?.MemberInfo;
+    var displayLoans = Model?.ActiveLoans ?? new List<ASI.Basecode.Services.ServiceModels.LoanViewModel>();
+    var displayFines = Model?.Fines ?? new List<ASI.Basecode.Services.ServiceModels.FineViewModel>();
     
-    var dummyLoans = new List<ASI.Basecode.Services.ServiceModels.LoanViewModel>
-    {
-        new ASI.Basecode.Services.ServiceModels.LoanViewModel { 
-            Id = Guid.NewGuid(), BookTitle = "The Great Novel", BookAuthor = "Jane Smith", 
-            AccessionNumber = "ACC-00103", BorrowDate = new DateTime(2026, 4, 17), DueDate = new DateTime(2026, 5, 1), 
-            Status = ASI.Basecode.Resources.Constants.Enums.LoanStatus.Overdue 
-        },
-        new ASI.Basecode.Services.ServiceModels.LoanViewModel { 
-            Id = Guid.NewGuid(), BookTitle = "Science Explained", BookAuthor = "John Doe", 
-            AccessionNumber = "ACC-00202", BorrowDate = new DateTime(2026, 4, 24), DueDate = new DateTime(2026, 5, 8), 
-            Status = ASI.Basecode.Resources.Constants.Enums.LoanStatus.Active 
-        }
-    };
-
-    var dummyFines = new List<ASI.Basecode.Services.ServiceModels.FineViewModel>
-    {
-        new ASI.Basecode.Services.ServiceModels.FineViewModel { 
-            Id = Guid.NewGuid(), BookTitle = "The Great Novel", Amount = 12.50m, 
-            FineType = ASI.Basecode.Resources.Constants.Enums.FineType.Overdue, 
-            Status = ASI.Basecode.Resources.Constants.Enums.FineStatus.Unpaid, CreatedAt = new DateTime(2026, 5, 10) 
-        },
-        new ASI.Basecode.Services.ServiceModels.FineViewModel { 
-            Id = Guid.NewGuid(), BookTitle = "Mystery Tales", Amount = 24.99m, 
-            FineType = ASI.Basecode.Resources.Constants.Enums.FineType.LostBook, 
-            Status = ASI.Basecode.Resources.Constants.Enums.FineStatus.Unpaid, CreatedAt = new DateTime(2026, 4, 30) 
-        }
-    };
-    
-    var displayMember = Model?.MemberInfo ?? dummyMember;
-    var displayLoans = Model?.ActiveLoans ?? dummyLoans;
-    var displayFines = Model?.Fines ?? dummyFines;
     var unpaidFines = displayFines.Where(f => f.Status.ToString() == "Unpaid").ToList();
     var totalUnpaid = Model?.TotalUnpaidFines > 0 ? Model.TotalUnpaidFines : unpaidFines.Sum(f => f.Amount);
     var finesCleared = totalUnpaid == 0;
 
-    var initials = $"{displayMember.FirstName?[0]}{displayMember.LastName?[0]}";
-    // --- END DUMMY DATA ---
+    var initials = displayMember != null ? $"{displayMember.FirstName?[0]}{displayMember.LastName?[0]}" : "??";
 }
 
 <style>
@@ -179,7 +150,7 @@
                                         @if (loan.Status.ToString() == "Active" || loan.Status.ToString() == "Overdue")
                                         {
                                             <form asp-action="MarkReturned" asp-route-id="@loan.Id" method="post" class="m-0 flex-shrink-0">
-                                                <button type="submit" class="btn btn-sm d-flex align-items-center gap-1 fw-bold border-0" 
+                                                <button type="submit" class="btn btn-sm rounded-3 d-flex align-items-center gap-1 fw-bold border-0" 
                                                         style="color: var(--minerva-accent); background-color: rgba(232, 97, 26, 0.15); transition: background-color 0.2s;"
                                                         onmouseover="this.style.backgroundColor='rgba(232, 97, 26, 0.25)'" onmouseout="this.style.backgroundColor='rgba(232, 97, 26, 0.15)'">
                                                     <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i>
