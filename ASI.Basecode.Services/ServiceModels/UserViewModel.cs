@@ -14,6 +14,7 @@ namespace ASI.Basecode.Services.ServiceModels
         public string LastName { get; set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
+        public string Address { get; set; }
         public ASI.Basecode.Resources.Constants.Enums.UserRole Role { get; set; }
         public bool IsActive { get; set; }
         public bool IsEmailVerified { get; set; }

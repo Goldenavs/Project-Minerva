@@ -187,6 +187,7 @@ namespace ASI.Basecode.Services.Services
                 UserId = u.Id,
                 Name = $"{u.FirstName} {u.LastName}",
                 Email = u.Email,
+                PhoneNumber = u.PhoneNumber,
                 ActiveLoansCount = u.LoanHistory.Count(l => l.Status == LoanStatus.Active),
                 TotalUnpaidFines = u.Fines.Where(f => f.Status == FineStatus.Unpaid).Sum(f => f.Amount),
                 IsActive = u.IsActive,
