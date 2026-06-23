@@ -1,5 +1,6 @@
 using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.ServiceModels;
+using ASI.Basecode.WebApp.Models.Account;
 using AutoMapper;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -31,6 +32,7 @@ namespace ASI.Basecode.WebApp
             {
                 CreateMap<UserViewModel, User>();
                 CreateMap<User, UserViewModel>();
+                CreateMap<SignupViewModel, User>();
 
                 CreateMap<Book, BookViewModel>()
                     .ForMember(dest => dest.Genre, opt => opt.MapFrom(src => src.Genre != null ? src.Genre.Name : null))
