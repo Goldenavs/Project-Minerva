@@ -14,7 +14,7 @@
     var totalCount = Model?.Members?.Count ?? 0;
 }
 
-<div class="max-w-7xl mx-auto px-lg-5 py-5 animate-list-item" style="font-family: Calibri, sans-serif; animation-delay: 0s;">
+<div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
     <!-- Header -->
     <div class="mb-5">
         <h1 class="fw-black text-white mb-1" style="font-size: 1.875rem; letter-spacing: -0.025em;">Member Management</h1>
@@ -26,7 +26,7 @@
     <!-- Search + Filter Form -->
     <form method="get" asp-action="Index" class="d-flex align-items-center gap-3 mb-4">
         <!-- Search Bar -->
-        <div class="flex-grow-1 d-flex align-items-center gap-3 rounded px-4 py-2" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">
+        <div class="flex-grow-1 d-flex align-items-center gap-2 px-3 py-2 rounded" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">
             <i data-lucide="search" class="text-white-50" style="width: 16px; height: 16px;"></i>
             <input type="text" name="SearchQuery" value="@Model?.SearchQuery" placeholder="Search by name or email..." 
                    class="form-control-plaintext text-white p-0 shadow-none" 
@@ -71,12 +71,14 @@
     </form>
 
     <!-- Column headers -->
-    <div class="row mx-0 px-4 py-2 text-white-50 fw-bold text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.1em;">
-        <div class="col-4">Member</div>
-        <div class="col-5">Email</div>
-        <div class="col-1 text-center">Loans</div>
-        <div class="col-1 text-center">Fines</div>
-        <div class="col-1 text-center">Status</div>
+    <div class="sticky-top z-3 py-3 px-3 mb-2 border-bottom" style="background-color: rgba(28, 28, 46, 0.9); backdrop-filter: blur(16px); border-color: rgba(255,255,255,0.05) !important;">
+        <div class="row align-items-center text-white-50 small fw-bold m-0" style="letter-spacing: 0.05em;">
+            <div class="col-4">MEMBER</div>
+            <div class="col-4">EMAIL</div>
+            <div class="col-1 text-center">LOANS</div>
+            <div class="col-1 text-center">FINES</div>
+            <div class="col-2 text-center">STATUS</div>
+        </div>
     </div>
 
     <!-- Member rows -->
