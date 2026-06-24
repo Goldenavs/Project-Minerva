@@ -16,5 +16,11 @@ namespace ASI.Basecode.Services.Interfaces
         void UpdateBookCopyStatus(Guid copyId, BookStatus status);
         void BulkImportBooks(System.IO.Stream csvStream);
         byte[] ExportBooksCsv(string search, int? genreId, BookAvailabilityStatus? status);
+
+        // --- ADDED FOR THE REVIEWS BACKEND COMPONENT ---
+        void AddBookReview(ReviewViewModel model);
+
+        // --- ADDED FOR THE BORROWING SYSTEM TRANSCRIPTIONS ---
+        bool BorrowBook(int bookId, Guid userId);
     }
-}   
+}

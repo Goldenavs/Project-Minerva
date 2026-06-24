@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.ServiceModels;
 using ASI.Basecode.WebApp.Models.Account;
@@ -5,7 +7,6 @@ using AutoMapper;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using System.Linq;
 
 namespace ASI.Basecode.WebApp
 {
@@ -36,6 +37,7 @@ namespace ASI.Basecode.WebApp
                     .ForMember(dest => dest.CreatedTime, opt => opt.MapFrom(src => src.CreatedAt));
                 CreateMap<SignupViewModel, User>();
 
+                // Book entity to View Model mapping
                 CreateMap<Book, BookViewModel>()
                     .ForMember(dest => dest.Genre, opt => opt.MapFrom(src => src.Genre != null ? src.Genre.Name : null))
                     .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Copies != null ? src.Copies.Count(c => !c.IsDeleted) : 0))

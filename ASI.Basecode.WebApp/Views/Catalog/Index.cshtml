@@ -1,7 +1,126 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.MemberCatalogViewModel *@
+@model ASI.Basecode.WebApp.Models.MemberCatalogViewModel
+@using System.Security.Claims
+
 @{
     Layout = "~/Views/Shared/_MemberLayout.cshtml";
     ViewData["Title"] = "Catalog";
+    ViewData["HideSidebar"] = true;
+
+    var userFirstName = User.FindFirst(ClaimTypes.GivenName)?.Value
+                        ?? User.Identity?.Name
+                        ?? "Reader";
+
+    int currentHour = DateTime.Now.Hour;
+    string timeBasedGreeting = (currentHour < 12) ? "Good Morning" : (currentHour < 17) ? "Good Afternoon" : "Good Evening";
 }
 
-<h1>Catalog</h1>
+<div class="container-fluid min-vh-100 text-white p-5" style="background-color: #1a1e29; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <div class="max-width-container mx-auto" style="max-width: 1400px;">
+
+        <!-- Header -->
+        <div class="mb-4">
+            <h1 class="font-weight-bold mb-1" style="font-size: 2.5rem; letter-spacing: -0.03rem;">
+                @timeBasedGreeting, <span style="color: #e65c00;">@userFirstName</span>
+            </h1>
+            <p class="text-muted" style="font-size: 1.05rem; color: #727b8e !important;">Discover your next great read</p>
+        </div>
+
+        <!-- Search and Filter Form -->
+        <div class="mb-5">
+            <form asp-controller="Catalog" asp-action="Index" method="get" class="d-flex gap-2 align-items-center">
+                <div class="input-group rounded-pill overflow-hidden border-0 p-1 shadow-sm" style="max-width: 500px; background-color: #2b303c;">
+                    <span class="input-group-text bg-transparent border-0 text-muted ps-3">🔍</span>
+                    <input type="text" name="search" value="@ViewBag.CurrentSearch"
+                           class="form-control bg-transparent border-0 text-white placeholder-muted shadow-none py-2"
+                           placeholder="Search by title, author, ISBN..." />
+                </div>
+
+                <div class="rounded-pill overflow-hidden border-0 p-1 shadow-sm" style="background-color: #2b303c;">
+                    <select name="genreId" class="form-select border-0 shadow-none py-2 px-3"
+                            style="background-color: #2b303c !important; color: #ffffff !important; width: 200px; cursor: pointer;">
+                        <option value="" style="background-color: #2b303c; color: #ffffff;">All Genres</option>
+                        @foreach (var genre in Model.Genres)
+                        {
+                            <option value="@genre.Id"
+                                    selected="@((ViewBag.SelectedGenreId == genre.Id) ? "selected" : null)"
+                                    style="background-color: #2b303c; color: #ffffff;">
+                                @genre.Name
+                            </option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-outline-light rounded-pill px-4">Filter</button>
+            </form>
+        </div>
+
+        <!-- Book Grid -->
+        @if (Model.Books != null && Model.Books.Any())
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                @foreach (var book in Model.Books)
+                {
+                    <div class="col">
+                        <a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.Id" class="text-decoration-none card-hover-wrapper d-block">
+                            <div class="card h-100 bg-transparent border-0 position-relative">
+                                <div class="position-relative overflow-hidden rounded-4 mb-3 shadow" style="aspect-ratio: 1/1; background-color: #252a37;">
+                                    @if (!string.IsNullOrEmpty(book.CoverImageURL))
+                                    {
+                                        <img src="@book.CoverImageURL" class="w-100 h-100 object-fit-cover transition-scale" alt="@book.Title Cover" />
+                                    }
+                                    else
+                                    {
+                                        <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-muted p-3 bg-dark">
+                                            <span style="font-size: 2rem;">📚</span>
+                                            <small class="text-center mt-2 font-italic">No Image</small>
+                                        </div>
+                                    }
+                                </div>
+
+                                <div class="px-1">
+                                    <div class="d-flex justify-content-between align-items-start mb-1">
+                                        <h5 class="card-title text-truncate mb-0 font-weight-bold" style="font-size: 1.05rem; color: #ffffff !important; max-width: 70%;">@book.Title</h5>
+                                        <span class="badge rounded-pill" style="background-color: @(book.AvailableCopies > 0 ? "#198754" : "#dc3545"); font-size: 0.70rem; padding: 0.4em 0.6em;">
+                                            @(book.AvailableCopies > 0 ? $"{book.AvailableCopies} Available" : "Unavailable")
+                                        </span>
+                                    </div>
+                                    <p class="card-text small text-truncate mb-0" style="color: #727b8e !important;">@book.Author</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5 rounded-4 border border-secondary border-dashed mt-4" style="background-color: #131722;">
+                <div class="display-3 text-muted mb-3">📭</div>
+                <h4 class="text-secondary font-weight-bold">The Library Shelves are Currently Empty</h4>
+                <p class="text-muted mx-auto max-w-md">Once the administration staff populates your catalog with books, your updated reading grids will appear right here!</p>
+            </div>
+        }
+    </div>
+</div>
+}
+<style>
+    .card-hover-wrapper:hover .transition-scale {
+        transform: scale(1.03);
+    }
+
+    .transition-scale {
+        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .border-dashed {
+        border-style: dashed !important;
+    }
+
+    .placeholder-muted::placeholder {
+        color: #727b8e !important;
+    }
+
+    .form-select:hover {
+        background-color: #3b4252 !important;
+        color: #ffffff !important;
+    }
+</style>
