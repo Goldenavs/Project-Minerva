@@ -36,13 +36,20 @@
 
         switch (val)
         {
-            case "Created": bg = "rgba(34, 197, 94, 0.15)"; text = "#4ade80"; border = "rgba(34, 197, 94, 0.3)"; break;
-            case "Updated": bg = "rgba(59, 130, 246, 0.15)"; text = "#60a5fa"; border = "rgba(59, 130, 246, 0.3)"; break;
-            case "Deleted": bg = "rgba(239, 68, 68, 0.15)"; text = "#f87171"; border = "rgba(239, 68, 68, 0.3)"; break;
-            case "Status Changed": bg = "rgba(249, 115, 22, 0.15)"; text = "#fb923c"; border = "rgba(249, 115, 22, 0.3)"; break;
-            case "Fines Waived": bg = "rgba(168, 85, 247, 0.15)"; text = "#c084fc"; border = "rgba(168, 85, 247, 0.3)"; break;
-            case "Imported": bg = "rgba(6, 182, 212, 0.15)"; text = "#22d3ee"; border = "rgba(6, 182, 212, 0.3)"; break;
-            case "Returned": bg = "rgba(20, 184, 166, 0.15)"; text = "#2dd4bf"; border = "rgba(20, 184, 166, 0.3)"; break;
+            case "BookCreated":
+            case "GenreCreated": 
+            case "CopiesAdded": bg = "rgba(34, 197, 94, 0.15)"; text = "#4ade80"; border = "rgba(34, 197, 94, 0.3)"; break;
+            case "BookUpdated":
+            case "GenreUpdated":
+            case "SystemSettingsUpdated": bg = "rgba(59, 130, 246, 0.15)"; text = "#60a5fa"; border = "rgba(59, 130, 246, 0.3)"; break;
+            case "BookDeleted":
+            case "GenreDeleted": bg = "rgba(239, 68, 68, 0.15)"; text = "#f87171"; border = "rgba(239, 68, 68, 0.3)"; break;
+            case "BookStatusChanged": bg = "rgba(249, 115, 22, 0.15)"; text = "#fb923c"; border = "rgba(249, 115, 22, 0.3)"; break;
+            case "MemberFinesCleared": bg = "rgba(168, 85, 247, 0.15)"; text = "#c084fc"; border = "rgba(168, 85, 247, 0.3)"; break;
+            case "BulkBooksImported":
+            case "CatalogExported": bg = "rgba(6, 182, 212, 0.15)"; text = "#22d3ee"; border = "rgba(6, 182, 212, 0.3)"; break;
+            case "LoanMarkedReturned": bg = "rgba(20, 184, 166, 0.15)"; text = "#2dd4bf"; border = "rgba(20, 184, 166, 0.3)"; break;
+            case "LoanMarkedLost": bg = "rgba(239, 68, 68, 0.15)"; text = "#f87171"; border = "rgba(239, 68, 68, 0.3)"; break;
             default: isCustomBadge = false; break;
         }
 
