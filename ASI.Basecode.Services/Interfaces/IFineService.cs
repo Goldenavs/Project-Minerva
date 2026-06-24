@@ -8,6 +8,7 @@ namespace ASI.Basecode.Services.Interfaces
     public interface IFineService
     {
         List<FineViewModel> GetFinesByUserId(Guid userId, FineStatus? status = null);
+        List<FineViewModel> GetFinesByLoanId(Guid loanId);
         FineViewModel GetFineDetails(Guid fineId);
         void CreateFine(FineViewModel model);
         void UpdateFine(FineViewModel model);

@@ -49,6 +49,27 @@ namespace ASI.Basecode.Services.Services
             return fineViewModels;
         }
 
+        public List<FineViewModel> GetFinesByLoanId(Guid loanId)
+        {
+            var fines = _fineRepository.GetFinesByLoanId(loanId)
+                .IgnoreQueryFilters()
+                .Include(f => f.Loan).ThenInclude(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .ToList();
+
+            var fineViewModels = _mapper.Map<List<FineViewModel>>(fines);
+
+            foreach (var vm in fineViewModels)
+            {
+                var fine = fines.First(f => f.Id == vm.Id);
+                if (fine.Loan?.PhysicalBook?.Book != null)
+                {
+                    vm.BookTitle = fine.Loan.PhysicalBook.Book.Title;
+                }
+            }
+
+            return fineViewModels;
+        }
+
         public FineViewModel GetFineDetails(Guid fineId)
         {
             var fine = _fineRepository.GetFines()
