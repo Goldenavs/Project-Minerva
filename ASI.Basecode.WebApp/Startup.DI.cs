@@ -40,6 +40,7 @@ namespace ASI.Basecode.WebApp
             this._services.AddScoped<IGenreService, GenreService>();
             this._services.AddScoped<IFineService, FineService>();
             this._services.AddScoped<ILoanService, LoanService>();
+            this._services.AddScoped<IAdminLogService, AdminLogService>();
 
             // Repositories
             this._services.AddScoped<IUserRepository, UserRepository>();
@@ -47,6 +48,7 @@ namespace ASI.Basecode.WebApp
             this._services.AddScoped<IGenreRepository, GenreRepository>();
             this._services.AddScoped<IFineRepository, FineRepository>();
             this._services.AddScoped<ILoanRepository, LoanRepository>();
+            this._services.AddScoped<IAdminLogRepository, AdminLogRepository>();
 
             // Manager Class
             this._services.AddScoped<SignInManager>();
