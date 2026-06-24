@@ -13,12 +13,14 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly IBookService _bookService;
         private readonly IGenreService _genreService;
         private readonly Microsoft.AspNetCore.Hosting.IWebHostEnvironment _env;
+        private readonly IAdminLogService _adminLogService;
 
-        public AdminBookController(IBookService bookService, IGenreService genreService, Microsoft.AspNetCore.Hosting.IWebHostEnvironment env)
+        public AdminBookController(IBookService bookService, IGenreService genreService, Microsoft.AspNetCore.Hosting.IWebHostEnvironment env, IAdminLogService adminLogService)
         {
             _bookService = bookService;
             _genreService = genreService;
             _env = env;
+            _adminLogService = adminLogService;
         }
 
         public IActionResult Index(string searchQuery, int? genreFilterId, Enums.BookAvailabilityStatus? statusFilter, int page = 1)
@@ -165,10 +167,18 @@ namespace ASI.Basecode.WebApp.Controllers
                 if (model.Id.HasValue && model.Id.Value > 0)
                 {
                     _bookService.UpdateBook(serviceModel);
+                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                    {
+                        _adminLogService.LogAction(adminId, Enums.AdminAction.BookUpdated, model.Title, model.Id.Value.ToString());
+                    }
                 }
                 else
                 {
                     _bookService.CreateBook(serviceModel);
+                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                    {
+                        _adminLogService.LogAction(adminId, Enums.AdminAction.BookCreated, model.Title, "N/A");
+                    }
                 }
                 return RedirectToAction("Index");
             }
@@ -187,7 +197,12 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpPost]
         public IActionResult Delete(int id)
         {
+            var bookTitle = _bookService.GetBookDetails(id)?.Book?.Title ?? "Unknown Book";
             _bookService.DeleteBook(id);
+            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+            {
+                _adminLogService.LogAction(adminId, Enums.AdminAction.BookDeleted, bookTitle, id.ToString());
+            }
             return RedirectToAction("Index");
         }
 
@@ -196,7 +211,12 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             if (addCopiesCount > 0)
             {
+                var bookTitle = _bookService.GetBookDetails(bookId)?.Book?.Title ?? "Unknown Book";
                 _bookService.AddBookCopies(bookId, addCopiesCount);
+                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                {
+                    _adminLogService.LogAction(adminId, Enums.AdminAction.CopiesAdded, $"{bookTitle} ({addCopiesCount} copies)", bookId.ToString());
+                }
             }
             return RedirectToAction("Details", new { id = bookId });
         }
@@ -204,7 +224,12 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpPost]
         public IActionResult ChangeCopyStatus(Guid copyId, int bookId, Enums.BookStatus status)
         {
+            var bookTitle = _bookService.GetBookDetails(bookId)?.Book?.Title ?? "Unknown Book";
             _bookService.UpdateBookCopyStatus(copyId, status);
+            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+            {
+                _adminLogService.LogAction(adminId, Enums.AdminAction.BookStatusChanged, bookTitle, copyId.ToString());
+            }
             return RedirectToAction("Details", new { id = bookId });
         }
 
@@ -218,6 +243,10 @@ namespace ASI.Basecode.WebApp.Controllers
                     using (var stream = file.OpenReadStream())
                     {
                         _bookService.BulkImportBooks(stream);
+                    }
+                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                    {
+                        _adminLogService.LogAction(adminId, Enums.AdminAction.BulkBooksImported, file.FileName, "N/A");
                     }
                     TempData["SuccessMessage"] = "Books imported successfully.";
                 }
@@ -235,6 +264,10 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 var fileBytes = _bookService.ExportBooksCsv(searchQuery, genreFilterId, statusFilter);
                 var fileName = $"BookInventory_{DateTime.UtcNow:yyyyMMddHHmmss}.csv";
+                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                {
+                    _adminLogService.LogAction(adminId, Enums.AdminAction.CatalogExported, fileName, "N/A");
+                }
                 return File(fileBytes, "text/csv", fileName);
             }
             catch (Exception ex)
