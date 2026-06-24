@@ -32,6 +32,18 @@ namespace ASI.Basecode.Services.Helpers
             return BuildTemplate(title, message, detailTableHtml + callToActionHtml, footerNote: null);
         }
 
+        public static string GetStyledEmailTemplateWithRawContent(string title, string message, string rawHtmlContent, string callToAction = null)
+        {
+            var callToActionHtml = string.IsNullOrEmpty(callToAction) 
+                ? "" 
+                : $@"
+                <div style=""margin: 24px 0 0 0; padding: 16px 20px; background-color: rgba(249,168,38,0.1); border-left: 3px solid #f9a826; border-radius: 0 8px 8px 0;"">
+                    <p style=""margin: 0; color: #f9a826; font-size: 14px; line-height: 1.5; font-weight: 500;"">{callToAction}</p>
+                </div>";
+
+            return BuildTemplate(title, message, rawHtmlContent + callToActionHtml, footerNote: null);
+        }
+
         private static string BuildTemplate(string title, string message, string additionalContent, string footerNote)
         {
             var footerHtml = string.IsNullOrEmpty(footerNote)
