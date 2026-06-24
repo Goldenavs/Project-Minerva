@@ -14,6 +14,8 @@
         new ASI.Basecode.Services.ServiceModels.AuditLogItem { Id = 5, Timestamp = new DateTime(2026, 6, 10, 10, 3, 42), Action = "Fines Waived", Description = "Waived all outstanding Fines for member Robert Chen — account restored", AdminName = "Admin Santos" }
     };
     var displayLogs = Model?.Logs != null && Model.Logs.Any() ? Model.Logs : dummyLogs;
+    var dummyPagination = new ASI.Basecode.WebApp.Models.Shared.PaginationMeta { CurrentPage = 1, TotalPages = 1 };
+    var displayPagination = Model?.Pagination ?? dummyPagination;
     // --- END DUMMY DATA ---
 }
 
@@ -97,7 +99,7 @@
     </div>
 
     <!-- Pagination -->
-    <partial name="_PaginationBar" model="Model?.Pagination" />
+    <partial name="_PaginationBar" model="displayPagination" />
 </div>
 
 <!-- Additional Scripts for UI interactions -->
