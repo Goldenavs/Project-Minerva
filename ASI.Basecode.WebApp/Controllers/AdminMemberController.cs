@@ -11,6 +11,9 @@ using ASI.Basecode.WebApp.Models.Shared;
 using AutoMapper;
 using Microsoft.Extensions.Configuration;
 using static ASI.Basecode.Resources.Constants.Enums;
+using ASI.Basecode.Data;
+using ASI.Basecode.Data.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
@@ -23,8 +26,9 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly IEmailService _emailService;
         private readonly IMapper _mapper;
         private readonly IConfiguration _configuration;
+        private readonly AsiBasecodeDBContext _dbContext;
 
-        public AdminMemberController(IUserService userService, IBookService bookService, ILoanService loanService, IFineService fineService, IEmailService emailService, IMapper mapper, IConfiguration configuration)
+        public AdminMemberController(IUserService userService, IBookService bookService, ILoanService loanService, IFineService fineService, IEmailService emailService, IMapper mapper, IConfiguration configuration, AsiBasecodeDBContext dbContext)
         {
             _userService = userService;
             _bookService = bookService;
@@ -33,6 +37,7 @@ namespace ASI.Basecode.WebApp.Controllers
             _emailService = emailService;
             _mapper = mapper;
             _configuration = configuration;
+            _dbContext = dbContext;
         }
         
         public IActionResult Index(string searchQuery = null, string statusFilter = null, int page = 1)
@@ -105,7 +110,56 @@ namespace ASI.Basecode.WebApp.Controllers
 
                     if (wasOverdue)
                     {
-                        // Check for fines associated with this loan
+                        // Ensure the fine is up to date before sending email
+                        var systemSettings = _dbContext.SystemSettings.FirstOrDefault();
+                        if (systemSettings != null)
+                        {
+                            var dbLoan = _dbContext.Loans
+                                .Include(l => l.PhysicalBook)
+                                .ThenInclude(pb => pb.Book)
+                                .Include(l => l.Fines)
+                                .FirstOrDefault(l => l.Id == loan.Id);
+
+                            if (dbLoan != null)
+                            {
+                                int daysOverdue = (int)Math.Floor((DateTime.UtcNow - dbLoan.DueDate).TotalDays);
+                                if (daysOverdue < 0) daysOverdue = 0;
+                                
+                                decimal calculatedFine = systemSettings.BaseFineAmount + (daysOverdue * systemSettings.DailyOverdueRate);
+                                decimal replacementPrice = dbLoan.PhysicalBook?.Book?.ReplacementPrice ?? 0;
+                                
+                                if (calculatedFine >= replacementPrice && replacementPrice > 0)
+                                {
+                                    calculatedFine = replacementPrice;
+                                }
+
+                                var existingFine = dbLoan.Fines.FirstOrDefault(f => f.Status == FineStatus.Unpaid && f.FineType == FineType.Overdue);
+                                if (existingFine == null)
+                                {
+                                    existingFine = new Fine
+                                    {
+                                        Id = Guid.NewGuid(),
+                                        UserId = dbLoan.UserId,
+                                        LoanId = dbLoan.Id,
+                                        Amount = calculatedFine,
+                                        FineType = FineType.Overdue,
+                                        Status = FineStatus.Unpaid,
+                                        CreatedAt = DateTime.UtcNow,
+                                        UpdatedAt = DateTime.UtcNow
+                                    };
+                                    _dbContext.Fines.Add(existingFine);
+                                }
+                                else
+                                {
+                                    existingFine.Amount = calculatedFine;
+                                    existingFine.UpdatedAt = DateTime.UtcNow;
+                                    _dbContext.Fines.Update(existingFine);
+                                }
+                                _dbContext.SaveChanges();
+                            }
+                        }
+
+                        // Get updated fine
                         var loanFines = _fineService.GetFinesByLoanId(loan.Id);
                         var unpaidFine = loanFines.FirstOrDefault(f => f.Status == FineStatus.Unpaid);
                         var fineAmount = unpaidFine != null 
