@@ -1,7 +1,72 @@
+@using ASI.Basecode.Resources.Constants.Enums
 @model ASI.Basecode.WebApp.Models.Admin.AuditTrailViewModel
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Audit Trail";
+
+    // --- START DUMMY DATA FOR UI TESTING ---
+    var dummyLogs = new List<ASI.Basecode.Services.ServiceModels.AdminLog.AuditLogItem>
+    {
+        new ASI.Basecode.Services.ServiceModels.AdminLog.AuditLogItem { Id = 1, Timestamp = new DateTime(2026, 6, 13, 9, 12, 4), Action = "Created", Description = "Added Book \"The Midnight Garden\" by Clara Osei", AdminName = "Admin Rivera" },
+        new ASI.Basecode.Services.ServiceModels.AdminLog.AuditLogItem { Id = 2, Timestamp = new DateTime(2026, 6, 12, 16, 44, 31), Action = "Created", Description = "Added BookCopy ACC-00312 to \"Science Explained\"", AdminName = "Admin Rivera" },
+        new ASI.Basecode.Services.ServiceModels.AdminLog.AuditLogItem { Id = 3, Timestamp = new DateTime(2026, 6, 12, 14, 9, 55), Action = "Returned", Description = "Marked Loan LN-1042 as Returned — \"History Chronicles\" (ACC-00302)", AdminName = "Admin Santos" },
+        new ASI.Basecode.Services.ServiceModels.AdminLog.AuditLogItem { Id = 4, Timestamp = new DateTime(2026, 6, 11, 11, 28, 17), Action = "Deleted", Description = "Deleted Book \"Lost Archives\" — all copies lost or unrecoverable", AdminName = "Admin Rivera" },
+        new ASI.Basecode.Services.ServiceModels.AdminLog.AuditLogItem { Id = 5, Timestamp = new DateTime(2026, 6, 10, 10, 3, 42), Action = "Fines Waived", Description = "Waived all outstanding Fines for member Robert Chen — account restored", AdminName = "Admin Santos" }
+    };
+    var displayLogs = Model?.Logs != null && Model.Logs.Any() ? Model.Logs : dummyLogs;
+    // --- END DUMMY DATA ---
 }
 
-<h1>Audit Trail</h1>
+<div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-5">
+        <div>
+            <h1 class="text-white fw-black mb-2 tracking-tight" style="font-size: 2.25rem;">Audit Trail</h1>
+            <p class="text-white-50 small m-0">Read-only log of all administrative actions</p>
+        </div>
+        <button class="btn d-flex align-items-center gap-2 fw-bold text-white border-0" 
+                style="background-color: var(--minerva-accent); padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.2s;"
+                onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
+            <i data-lucide="download" style="width: 20px; height: 20px;"></i>
+            Export Logs
+        </button>
+    </div>
+
+    <!-- Filters -->
+    <form method="get" asp-action="AuditTrail" class="row g-3 mb-5">
+        <div class="col-md-5">
+            <div class="d-flex align-items-center h-100" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; overflow: hidden;">
+                <i data-lucide="search" class="text-white-50 ms-3 flex-shrink-0" style="width: 16px; height: 16px;"></i>
+                <input type="text" asp-for="SearchQuery" placeholder="Search by action or description..." 
+                       class="form-control-plaintext text-white px-3 py-3 shadow-none border-0 small w-100 bg-transparent" />
+            </div>
+        </div>
+        
+        <div class="col-md-2">
+            <select asp-for="ActionFilter" asp-items="Html.GetEnumSelectList<AdminAction>()" 
+                    class="form-select text-white w-100 h-100 shadow-none" 
+                    style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; font-size: 0.875rem; cursor: pointer;">
+                <option value="">All Actions</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <div class="d-flex align-items-center justify-content-between h-100 px-3" 
+                 style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem;">
+                <input type="date" asp-for="StartDate" class="form-control-plaintext text-white p-0 shadow-none text-center" style="font-size: 0.875rem; width: 120px;" />
+                <span class="text-white-50 px-2">to</span>
+                <input type="date" asp-for="EndDate" class="form-control-plaintext text-white p-0 shadow-none text-center" style="font-size: 0.875rem; width: 120px;" />
+            </div>
+        </div>
+
+        <div class="col-md-1">
+            <button type="submit" class="btn text-white w-100 h-100 d-flex align-items-center justify-content-center" 
+                    style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; transition: background-color 0.2s;"
+                    onmouseover="this.style.backgroundColor='rgba(255,255,255,0.05)'" onmouseout="this.style.backgroundColor='var(--minerva-surface)'">
+                <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+            </button>
+        </div>
+    </form>
+    
+    <!-- Next chunk will have Column Headers and Loop -->
+</div>
