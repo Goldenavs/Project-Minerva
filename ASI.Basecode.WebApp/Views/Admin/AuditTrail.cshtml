@@ -4,19 +4,14 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Audit Trail";
 
-    // --- START DUMMY DATA FOR UI TESTING ---
-    var dummyLogs = new List<ASI.Basecode.Services.ServiceModels.AuditLogItem>
-    {
-        new ASI.Basecode.Services.ServiceModels.AuditLogItem { Id = 1, Timestamp = new DateTime(2026, 6, 13, 9, 12, 4), Action = "Created", Description = "Added Book \"The Midnight Garden\" by Clara Osei", AdminName = "Admin Rivera" },
-        new ASI.Basecode.Services.ServiceModels.AuditLogItem { Id = 2, Timestamp = new DateTime(2026, 6, 12, 16, 44, 31), Action = "Created", Description = "Added BookCopy ACC-00312 to \"Science Explained\"", AdminName = "Admin Rivera" },
-        new ASI.Basecode.Services.ServiceModels.AuditLogItem { Id = 3, Timestamp = new DateTime(2026, 6, 12, 14, 9, 55), Action = "Returned", Description = "Marked Loan LN-1042 as Returned — \"History Chronicles\" (ACC-00302)", AdminName = "Admin Santos" },
-        new ASI.Basecode.Services.ServiceModels.AuditLogItem { Id = 4, Timestamp = new DateTime(2026, 6, 11, 11, 28, 17), Action = "Deleted", Description = "Deleted Book \"Lost Archives\" — all copies lost or unrecoverable", AdminName = "Admin Rivera" },
-        new ASI.Basecode.Services.ServiceModels.AuditLogItem { Id = 5, Timestamp = new DateTime(2026, 6, 10, 10, 3, 42), Action = "Fines Waived", Description = "Waived all outstanding Fines for member Robert Chen — account restored", AdminName = "Admin Santos" }
-    };
-    var displayLogs = Model?.Logs != null && Model.Logs.Any() ? Model.Logs : dummyLogs;
-    var dummyPagination = new ASI.Basecode.WebApp.Models.Shared.PaginationMeta { CurrentPage = 1, TotalPages = 1 };
-    var displayPagination = Model?.Pagination ?? dummyPagination;
-    // --- END DUMMY DATA ---
+    // BACKEND DEV NOTE:
+    // - The UI binds to SearchQuery, ActionFilter, StartDate, and EndDate in the filter form.
+    // - The ActionFilter dropdown automatically populates from Html.GetEnumSelectList<Enums.AdminAction>().
+    // - Logs are iterated from Model.Logs. Please ensure the Action string exactly matches the enum names 
+    //   so that the _StatusBadge.cshtml partial can style them correctly.
+    // - Pagination relies on Model.Pagination being populated.
+    
+    var displayLogs = Model?.Logs ?? new List<ASI.Basecode.Services.ServiceModels.AuditLogItem>();
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
@@ -91,7 +86,7 @@
     </div>
 
     <!-- Pagination -->
-    <partial name="_PaginationBar" model="displayPagination" />
+    <partial name="_PaginationBar" model="Model?.Pagination" />
 </div>
 
 <!-- Additional Scripts for UI interactions -->
