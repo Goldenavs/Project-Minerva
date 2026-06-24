@@ -103,10 +103,18 @@
             color: white;
         }
         /* Style date inputs to fit dark theme */
+        input[type="date"] {
+            color-scheme: dark;
+            cursor: pointer;
+        }
         input[type="date"]::-webkit-calendar-picker-indicator {
             filter: invert(1);
             opacity: 0.5;
             cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
         }
     `;
     document.head.appendChild(style);
