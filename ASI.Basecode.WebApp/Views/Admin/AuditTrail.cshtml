@@ -35,40 +35,31 @@
     </div>
 
     <!-- Filters -->
-    <form method="get" asp-action="AuditTrail" class="row g-3 mb-5">
-        <div class="col-md-5">
-            <div class="d-flex align-items-center h-100" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; overflow: hidden;">
-                <i data-lucide="search" class="text-white-50 ms-3 flex-shrink-0" style="width: 16px; height: 16px;"></i>
-                <input type="text" asp-for="SearchQuery" placeholder="Search by action or description..." 
-                       class="form-control-plaintext text-white px-3 py-3 shadow-none border-0 small w-100 bg-transparent" />
-            </div>
+    <form method="get" asp-action="AuditTrail" class="d-flex align-items-center gap-2 mb-4">
+        <!-- Search Bar -->
+        <div class="d-flex flex-grow-1 align-items-center gap-2 px-3 py-2 rounded" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">
+            <i data-lucide="search" class="text-white-50 flex-shrink-0" style="width: 16px; height: 16px;"></i>
+            <input type="text" asp-for="SearchQuery" placeholder="Search by action or description..." class="form-control-plaintext text-white p-0 shadow-none w-100" style="font-size: 0.875rem;" />
         </div>
         
-        <div class="col-md-2">
-            <select asp-for="ActionFilter" asp-items="Html.GetEnumSelectList<Enums.AdminAction>()" 
-                    class="form-select text-white w-100 h-100 shadow-none" 
-                    style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; font-size: 0.875rem; cursor: pointer;">
-                <option value="">All Actions</option>
-            </select>
+        <!-- Action Filter -->
+        <select asp-for="ActionFilter" asp-items="Html.GetEnumSelectList<Enums.AdminAction>()" class="form-select text-white border-0 py-2 rounded" style="background-color: var(--minerva-surface); width: auto; font-size: 0.875rem; cursor: pointer;">
+            <option value="">All Actions</option>
+        </select>
+
+        <!-- Date Range Filter -->
+        <div class="d-flex align-items-center gap-2 px-3 py-2 rounded" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">
+            <i data-lucide="calendar" class="text-white-50" style="width: 16px; height: 16px;"></i>
+            <input type="date" asp-for="StartDate" class="form-control-plaintext text-white p-0 shadow-none" style="font-size: 0.875rem; width: 110px;" />
+            <span class="text-white-50 small">-</span>
+            <input type="date" asp-for="EndDate" class="form-control-plaintext text-white p-0 shadow-none" style="font-size: 0.875rem; width: 110px;" />
         </div>
 
-        <div class="col-md-4">
-            <div class="d-flex align-items-center justify-content-between h-100 px-3" 
-                 style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem;">
-                <input type="date" asp-for="StartDate" class="form-control-plaintext text-white p-0 shadow-none text-center" style="font-size: 0.875rem; width: 120px;" />
-                <span class="text-white-50 px-2">to</span>
-                <input type="date" asp-for="EndDate" class="form-control-plaintext text-white p-0 shadow-none text-center" style="font-size: 0.875rem; width: 120px;" />
-            </div>
-        </div>
-
-        <div class="col-md-2">
-            <button type="submit" class="btn text-white w-100 h-100 d-flex align-items-center justify-content-center gap-2" 
-                    style="background-color: var(--minerva-accent); border: 1px solid rgba(255,255,255,0.05); border-radius: 0.75rem; font-size: 0.875rem; font-weight: 500; transition: background-color 0.2s;"
-                    onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
-                <i data-lucide="search" style="width: 16px; height: 16px;"></i>
-                Search
-            </button>
-        </div>
+        <!-- Submit Button -->
+        <button type="submit" class="btn text-white d-flex align-items-center gap-2 py-2 px-3 rounded" style="background-color: var(--minerva-accent); border: 1px solid rgba(255,255,255,0.05); font-size: 0.875rem; font-weight: 500; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
+            <i data-lucide="search" style="width: 16px; height: 16px;"></i>
+            Search
+        </button>
     </form>
     
     <!-- Column Header -->
