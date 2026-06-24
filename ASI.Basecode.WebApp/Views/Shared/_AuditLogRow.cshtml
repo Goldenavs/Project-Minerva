@@ -18,6 +18,18 @@
             <div class="text-white-50 font-monospace mt-1" style="font-size: 0.75rem;">@Model.Timestamp.ToString("hh:mm:ss tt")</div>
         </div>
 
+        <!-- Action -->
+        <div class="col-2">
+            <partial name="_StatusBadge" model="@Model.Action" />
+        </div>
+
+        <!-- Description -->
+        <div class="col-5">
+            <div class="text-white-50 small text-truncate" title="@Model.Description">
+                @Model.Description
+            </div>
+        </div>
+
         <!-- Admin Name -->
         <div class="col-3">
             <div class="d-flex align-items-center gap-2">
@@ -25,19 +37,7 @@
                      style="width: 32px; height: 32px; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--minerva-accent); font-size: 0.75rem;">
                     @initials
                 </div>
-                <div class="text-white fw-medium small text-truncate">@Model.AdminName</div>
-            </div>
-        </div>
-
-        <!-- Action -->
-        <div class="col-3">
-            <partial name="_StatusBadge" model="@Model.Action" />
-        </div>
-
-        <!-- Description -->
-        <div class="col-4">
-            <div class="text-white-50 small text-truncate" title="@Model.Description">
-                @Model.Description
+                <div class="text-white fw-medium small text-truncate" title="@Model.AdminName">@Model.AdminName</div>
             </div>
         </div>
     </div>
