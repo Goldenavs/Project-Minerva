@@ -52,6 +52,9 @@ namespace ASI.Basecode.WebApp
             this._services.AddScoped<SignInManager>();
 
             this._services.AddHttpClient();
+
+            // Background Services
+            this._services.AddHostedService<BackgroundServices.OverdueLoanBackgroundService>();
         }
     }
 }
