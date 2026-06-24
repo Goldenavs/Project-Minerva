@@ -27,8 +27,9 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly IMapper _mapper;
         private readonly IConfiguration _configuration;
         private readonly AsiBasecodeDBContext _dbContext;
+        private readonly IAdminLogService _adminLogService;
 
-        public AdminMemberController(IUserService userService, IBookService bookService, ILoanService loanService, IFineService fineService, IEmailService emailService, IMapper mapper, IConfiguration configuration, AsiBasecodeDBContext dbContext)
+        public AdminMemberController(IUserService userService, IBookService bookService, ILoanService loanService, IFineService fineService, IEmailService emailService, IMapper mapper, IConfiguration configuration, AsiBasecodeDBContext dbContext, IAdminLogService adminLogService)
         {
             _userService = userService;
             _bookService = bookService;
@@ -38,6 +39,7 @@ namespace ASI.Basecode.WebApp.Controllers
             _mapper = mapper;
             _configuration = configuration;
             _dbContext = dbContext;
+            _adminLogService = adminLogService;
         }
         
         public IActionResult Index(string searchQuery = null, string statusFilter = null, int page = 1)
@@ -201,6 +203,16 @@ namespace ASI.Basecode.WebApp.Controllers
                     }
                 }
 
+                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                {
+                    _adminLogService.LogAction(
+                        adminId, 
+                        AdminAction.LoanMarkedReturned, 
+                        user?.FirstName + " " + user?.LastName ?? "Unknown User", 
+                        loan.Id.ToString()
+                    );
+                }
+
                 return RedirectToAction("Details", new { id = loan.UserId });
             }
             return NotFound();
@@ -246,6 +258,16 @@ namespace ASI.Basecode.WebApp.Controllers
                     await _emailService.SendEmailAsync(user.Email, "Book Marked as Lost — Project Minerva", emailBody);
                 }
 
+                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                {
+                    _adminLogService.LogAction(
+                        adminId, 
+                        AdminAction.LoanMarkedLost, 
+                        user?.FirstName + " " + user?.LastName ?? "Unknown User", 
+                        loan.Id.ToString()
+                    );
+                }
+
                 return RedirectToAction("Details", new { id = loan.UserId });
             }
             return NotFound();
@@ -285,6 +307,16 @@ namespace ASI.Basecode.WebApp.Controllers
                 );
 
                 await _emailService.SendEmailAsync(user.Email, "Fines Cleared & Account Reactivated — Project Minerva", emailBody);
+            }
+
+            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+            {
+                _adminLogService.LogAction(
+                    adminId, 
+                    AdminAction.MemberFinesCleared, 
+                    user?.FirstName + " " + user?.LastName ?? "Unknown User", 
+                    id.ToString()
+                );
             }
 
             return RedirectToAction("Details", new { id });
