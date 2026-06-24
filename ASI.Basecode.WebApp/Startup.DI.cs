@@ -55,6 +55,7 @@ namespace ASI.Basecode.WebApp
 
             // Background Services
             this._services.AddHostedService<BackgroundServices.OverdueLoanBackgroundService>();
+            this._services.AddHostedService<BackgroundServices.DueSoonLoanBackgroundService>();
         }
     }
 }
