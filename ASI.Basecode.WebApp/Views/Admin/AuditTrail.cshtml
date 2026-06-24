@@ -23,7 +23,8 @@
         </div>
         <button class="btn d-flex align-items-center gap-2 fw-bold text-white border-0" 
                 style="background-color: var(--minerva-accent); padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.2s;"
-                onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
+                onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'"
+                data-bs-toggle="modal" data-bs-target="#exportLogsModal">
             <i data-lucide="download" style="width: 20px; height: 20px;"></i>
             Export Logs
         </button>
@@ -89,8 +90,65 @@
     <partial name="_PaginationBar" model="Model?.Pagination" />
 </div>
 
+<!-- Export Logs Modal -->
+<div class="modal fade" id="exportLogsModal" tabindex="-1" aria-labelledby="exportLogsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title text-white fw-bold" id="exportLogsModalLabel">Export Audit Logs</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="exportLogsForm" method="get" asp-action="ExportLogsCsv">
+                <div class="modal-body py-4">
+                    <p class="text-white-50 small mb-4">Select a date range to export logs. Leave blank to export all logs.</p>
+                    
+                    <div id="exportErrorMsg" class="alert alert-danger d-none small py-2 mb-3" style="background-color: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);">
+                        No records exist in the selected date range.
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="exportStartDate" class="form-label text-white small fw-medium">Start Date</label>
+                        <input type="date" id="exportStartDate" name="exportStartDate" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem;" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="exportEndDate" class="form-label text-white small fw-medium">End Date</label>
+                        <input type="date" id="exportEndDate" name="exportEndDate" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem;" />
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn text-white-50 bg-transparent border-0" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn text-white fw-bold" style="background-color: var(--minerva-accent); border-radius: 0.5rem;">Download CSV</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <!-- Additional Scripts for UI interactions -->
 <script>
+    document.getElementById('exportLogsForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const startDate = document.getElementById('exportStartDate').value;
+        const endDate = document.getElementById('exportEndDate').value;
+        const errorMsg = document.getElementById('exportErrorMsg');
+        
+        errorMsg.classList.add('d-none');
+        
+        try {
+            const response = await fetch(`@Url.Action("CheckLogsExist", "Admin")?startDate=${startDate}&endDate=${endDate}`);
+            const data = await response.json();
+            
+            if (data.hasLogs) {
+                this.submit();
+            } else {
+                errorMsg.classList.remove('d-none');
+            }
+        } catch (err) {
+            console.error('Error checking logs:', err);
+        }
+    });
+
     const style = document.createElement('style');
     style.textContent = `
         select option {
