@@ -7,61 +7,69 @@
 <!-- ==================== HERO SECTION ==================== -->
 <section id="hero" class="hero-fullscreen position-relative d-flex align-items-center">
     <div class="hero-bg-overlay"></div>
-    <div class="container position-relative z-1">
-        <div class="hero-section text-center">
-            <h1 class="hero-title">
-                <span class="text-gradient"><em>Discover Infinite</em></span><br />
-                <span class="text-gradient"><em>Knowledge</em></span>
-            </h1>
-            <p class="hero-subtitle">
-                A modern library management system built for students, faculty, and staff.
-            </p>
-            <div class="hero-buttons">
-                <a href="/Account/Login" class="btn-browse-catalog" id="btn-browse-catalog">
-                    Browse Catalog
-                    <lucide-icon name="arrow-right" size="18"></lucide-icon>
-                </a>
-                <a href="/Account/Signup" class="btn-create-account" id="btn-create-account">
-                    Create Account
-                </a>
+    <div class="container position-relative z-1 pt-5 mt-5">
+        <!-- Row 1: Logo and Text -->
+        <div class="row w-100 align-items-center justify-content-center mb-5" style="gap: 2rem 0;">
+            <div class="col-lg-5 text-lg-end text-center d-flex justify-content-lg-end justify-content-center">
+                <img src="~/img/Minerva Simple Logo Transparent.png" alt="Minerva Logo" style="width: 100%; max-width: 350px; height: auto; object-fit: contain; opacity: 0.9;" />
             </div>
+            <div class="col-lg-7 text-lg-start text-center">
+                <h1 class="hero-title mb-3" style="font-size: 4.5rem;">
+                    <span class="text-gradient"><em>Discover Infinite</em></span><br />
+                    <span class="text-gradient"><em>Knowledge</em></span>
+                </h1>
+                <p class="hero-subtitle mb-0 ms-lg-0 mx-auto" style="font-size: 1.2rem; max-width: 600px;">
+                    A modern library management system built for students, faculty, and staff.
+                </p>
+            </div>
+        </div>
+
+        <!-- Row 2: Stats Row -->
+        <div class="stats-row mb-5">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <lucide-icon name="book-open" size="22"></lucide-icon>
+                </div>
+                <div class="stat-number">1,248</div>
+                <div class="stat-label">Catalog Titles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <lucide-icon name="hash" size="22"></lucide-icon>
+                </div>
+                <div class="stat-number">4,712</div>
+                <div class="stat-label">Physical Copies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <lucide-icon name="users" size="22"></lucide-icon>
+                </div>
+                <div class="stat-number">2,847</div>
+                <div class="stat-label">Active Members</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <lucide-icon name="trending-up" size="22"></lucide-icon>
+                </div>
+                <div class="stat-number">8</div>
+                <div class="stat-label">Genres</div>
+            </div>
+        </div>
+
+        <!-- Row 3: Buttons -->
+        <div class="hero-buttons justify-content-center pb-4">
+            <a href="/Account/Login" class="btn-browse-catalog" id="btn-browse-catalog">
+                Browse Catalog
+                <lucide-icon name="arrow-right" size="18"></lucide-icon>
+            </a>
+            <a href="/Account/Signup" class="btn-create-account" id="btn-create-account">
+                Create Account
+            </a>
         </div>
     </div>
 </section>
 
 <div class="container">
-
-    <!-- ==================== STATS ROW ==================== -->
-    <section class="stats-row">
-        <div class="stat-card">
-            <div class="stat-icon">
-                <lucide-icon name="book-open" size="22"></lucide-icon>
-            </div>
-            <div class="stat-number">1,248</div>
-            <div class="stat-label">Catalog Titles</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon">
-                <lucide-icon name="hash" size="22"></lucide-icon>
-            </div>
-            <div class="stat-number">4,712</div>
-            <div class="stat-label">Physical Copies</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon">
-                <lucide-icon name="users" size="22"></lucide-icon>
-            </div>
-            <div class="stat-number">2,847</div>
-            <div class="stat-label">Active Members</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon">
-                <lucide-icon name="trending-up" size="22"></lucide-icon>
-            </div>
-            <div class="stat-number">8</div>
-            <div class="stat-label">Genres</div>
-        </div>
-    </section>
 
     <!-- ==================== FEATURE CARDS - TOP ROW ==================== -->
     <section class="feature-grid-top" id="features" style="scroll-margin-top: 100px;">

@@ -19,9 +19,9 @@
 .hero-bg-overlay {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    /* Extremely low opacity so it is barely seen, blending with the #1a1b26 background */
-    background: linear-gradient(rgba(26, 27, 38, 0.85), rgba(26, 27, 38, 0.95)), url('../img/Landing Hero Background.jpg') center/cover no-repeat;
-    opacity: 0.3;
+    /* Clean background image with encoded spaces, relying on container opacity to blend with the dark background */
+    background: url('../img/Landing%20Hero%20Background.jpg') center/cover no-repeat;
+    opacity: 0.15;
     z-index: 0;
 }
 
