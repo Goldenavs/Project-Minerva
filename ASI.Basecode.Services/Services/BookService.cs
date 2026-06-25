@@ -44,7 +44,7 @@ namespace ASI.Basecode.Services.Services
 
             if (!string.IsNullOrEmpty(search))
             {
-                search = search.ToLower().Trim(); // Trim whitespace too
+                search = HttpUtility.UrlDecode(search).ToLower().Trim();
                 booksQuery = booksQuery.Where(b =>
                     (b.Title != null && b.Title.ToLower().Contains(search)) ||
                     (b.Author != null && b.Author.ToLower().Contains(search)) ||
@@ -52,7 +52,23 @@ namespace ASI.Basecode.Services.Services
                 );
             }
             if (genreId.HasValue) { booksQuery = booksQuery.Where(b => b.GenreId == genreId); }
-            if (status.HasValue) { /* ... status filtering ... */ }
+            if (status.HasValue)
+            {
+                if (status.Value == BookAvailabilityStatus.Available)
+                {
+                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => c.Status == BookStatus.Available && !c.IsDeleted));
+                }
+                else if (status.Value == BookAvailabilityStatus.AllBorrowed)
+                {
+                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
+                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status != BookStatus.Available));
+                }
+                else if (status.Value == BookAvailabilityStatus.Discontinued)
+                {
+                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
+                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued));
+                }
+            }
 
             // 2. Count total BEFORE pagination (to get accurate page numbers)
             var totalCount = booksQuery.Count();
