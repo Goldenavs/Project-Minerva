@@ -1,4 +1,5 @@
 @model ASI.Basecode.WebApp.Models.AdminMember.MemberDetailViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Member Details";
@@ -154,11 +155,11 @@
                                                         </form>
                                                     </li>
                                                     <li>
-                                                        <form asp-action="MarkLost" asp-route-id="@loan.Id" method="post" class="m-0 p-1">
-                                                            <button type="submit" class="dropdown-item d-flex align-items-center gap-2 text-white rounded" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.05)'" onmouseout="this.style.backgroundColor='transparent'">
+                                                        <div class="m-0 p-1">
+                                                            <button type="button" class="dropdown-item d-flex align-items-center gap-2 text-white rounded" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.05)'" onmouseout="this.style.backgroundColor='transparent'" data-bs-toggle="modal" data-bs-target="#markLostModal" data-id="@loan.Id">
                                                                 <i data-lucide="alert-triangle" style="width: 14px; height: 14px; color: var(--minerva-danger);"></i> Mark as Lost
                                                             </button>
-                                                        </form>
+                                                        </div>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -178,14 +179,14 @@
         <div class="col-lg-5">
             <section class="rounded-4 p-4 border d-flex flex-column h-100 animate-list-item" style="background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.05) !important; animation-delay: 0.25s;">
                 <h2 class="text-white fw-bold mb-2 d-flex align-items-center gap-2 fs-5">
-                    <i data-lucide="dollar-sign" style="color: var(--minerva-accent); width: 18px; height: 18px;"></i>
+                    <span style="color: var(--minerva-accent); font-size: 18px; line-height: 18px; font-weight: bold;">@Configuration["AppSettings:CurrencySymbol"]</span>
                     Outstanding Fines
                 </h2>
 
                 <!-- Total -->
                 <div class="fw-black tracking-tight mt-3 mb-1" 
                      style="font-size: 3rem; line-height: 1; color: @(finesCleared ? "#4ade80" : "#f87171"); text-shadow: @(finesCleared ? "0 0 30px rgba(74,222,128,0.4)" : "0 0 30px rgba(248,113,113,0.4)");">
-                    $@totalUnpaid.ToString("0.00")
+                    @Configuration["AppSettings:CurrencySymbol"]@totalUnpaid.ToString("0.00")
                 </div>
                 <p class="text-white-50 small mb-4">
                     @unpaidFines.Count unpaid charge@(unpaidFines.Count != 1 ? "s" : "")
@@ -217,7 +218,7 @@
                                             </div>
                                             <div class="text-end flex-shrink-0">
                                                 <div class="fw-bold @(isUnpaid ? "text-white" : "text-white-50 text-decoration-line-through")" style="font-size: 0.875rem;">
-                                                    $@fine.Amount.ToString("0.00")
+                                                    @Configuration["AppSettings:CurrencySymbol"]@fine.Amount.ToString("0.00")
                                                 </div>
                                                 @{
                                                     var fineStatusStyle = fine.Status.ToString() == "Unpaid" ? "text-danger bg-danger bg-opacity-10 border-danger" :
@@ -236,7 +237,7 @@
                                 <div class="border-top mt-3 pt-3 d-flex align-items-center justify-content-between animate-list-item" style="border-color: rgba(255,255,255,0.1) !important; animation-delay: @(fineDelay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))s;">
                                     <span class="text-white fw-bold small">Total Unpaid</span>
                                     <span class="fw-black small @(totalUnpaid > 0 ? "text-danger" : "text-success")">
-                                        $@totalUnpaid.ToString("0.00")
+                                        @Configuration["AppSettings:CurrencySymbol"]@totalUnpaid.ToString("0.00")
                                     </span>
                                 </div>
                             </div>
@@ -274,3 +275,22 @@
         </div>
     </div>
 </div>
+
+<!-- Mark Lost Confirm Modal -->
+<partial name="_ConfirmModal" model='new { Id = "markLostModal", Title = "Mark Book as Lost", Body = "Are you sure you want to mark this book as <span class=\"text-danger fw-bold\">lost</span>? The member will be charged a replacement fee.", ConfirmText = "Mark as Lost", ActionUrl = Url.Action("MarkLost", "AdminMember") }' />
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const markLostModal = document.getElementById('markLostModal');
+        if (markLostModal) {
+            markLostModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const loanId = button.getAttribute('data-id');
+                const idInput = markLostModal.querySelector('#markLostModal_itemId');
+                if (idInput) idInput.value = loanId;
+            });
+        }
+    });
+</script>
+}
