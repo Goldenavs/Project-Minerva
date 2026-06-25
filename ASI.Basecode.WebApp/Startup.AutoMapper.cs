@@ -50,6 +50,7 @@ namespace ASI.Basecode.WebApp
                 CreateMap<User, MemberSummaryItem>().ReverseMap();
                 CreateMap<Loan, LoanViewModel>().ReverseMap();
                 CreateMap<Fine, FineViewModel>().ReverseMap();
+                CreateMap<Review, ReviewViewModel>().ReverseMap();
             }
         }
     }
