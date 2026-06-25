@@ -85,35 +85,54 @@
     <section class="bento-grid" id="features" style="scroll-margin-top: 100px;">
         
         <!-- 50,000+ Premium Titles (Large Item) -->
-        <div class="feature-card bento-item bento-large">
-            <div class="feature-icon-wrapper icon-orange">
-                <lucide-icon name="book-open" size="22"></lucide-icon>
-            </div>
-            <h2 class="feature-card-big-number">50,000+</h2>
-            <h3 class="feature-card-big-title">Premium Titles</h3>
-            <p class="feature-text">
-                From timeless classics to cutting-edge contemporary works across every genre.
-            </p>
-            <div class="book-list-preview">
-                <div class="book-list-item">
-                    <div>
-                        <div class="book-title">The Midnight Garden</div>
-                        <div class="book-author">Clara Ossi</div>
+        <div class="feature-card bento-item bento-large bento-large-split">
+            <div class="bento-large-left">
+                <div class="feature-icon-wrapper icon-orange">
+                    <lucide-icon name="book-open" size="22"></lucide-icon>
+                </div>
+                <h2 class="feature-card-big-number">50,000+</h2>
+                <h3 class="feature-card-big-title">Premium Titles</h3>
+                <p class="feature-text">
+                    From timeless classics to cutting-edge contemporary works across every genre.
+                </p>
+                <div class="book-list-preview">
+                    <div class="book-list-item">
+                        <div>
+                            <div class="book-title">Placeholder Book 1</div>
+                            <div class="book-author">Author Name</div>
+                        </div>
+                        <div class="book-rating">
+                            <lucide-icon name="star" size="14"></lucide-icon>
+                            <span>4.8</span>
+                        </div>
                     </div>
-                    <div class="book-rating">
-                        <lucide-icon name="star" size="14"></lucide-icon>
-                        <span>4.8</span>
+                    <div class="book-list-item">
+                        <div>
+                            <div class="book-title">Placeholder Book 2</div>
+                            <div class="book-author">Author Name</div>
+                        </div>
+                        <div class="book-rating">
+                            <lucide-icon name="star" size="14"></lucide-icon>
+                            <span>4.5</span>
+                        </div>
+                    </div>
+                    <div class="book-list-item">
+                        <div>
+                            <div class="book-title">Placeholder Book 3</div>
+                            <div class="book-author">Author Name</div>
+                        </div>
+                        <div class="book-rating">
+                            <lucide-icon name="star" size="14"></lucide-icon>
+                            <span>4.9</span>
+                        </div>
                     </div>
                 </div>
-                <div class="book-list-item">
-                    <div>
-                        <div class="book-title">Leaf & Light</div>
-                        <div class="book-author">Tom Ridge</div>
-                    </div>
-                    <div class="book-rating">
-                        <lucide-icon name="star" size="14"></lucide-icon>
-                        <span>4.5</span>
-                    </div>
+            </div>
+            <div class="bento-large-right">
+                <div class="book-cover-carousel">
+                    <img src="/img/placeholder.png" class="carousel-book cover-1" alt="Book Cover 1" />
+                    <img src="/img/placeholder.png" class="carousel-book cover-2" alt="Book Cover 2" />
+                    <img src="/img/placeholder.png" class="carousel-book cover-3" alt="Book Cover 3" />
                 </div>
             </div>
         </div>
@@ -129,37 +148,14 @@
             <p class="feature-text">
                 Reserve, borrow, and manage your loans anytime — no closing time, no queue.
             </p>
-            <div class="availability-bar" id="system-availability-bar">
-                <div class="availability-label">
-                    <span>System Availability</span>
-                    <span>99.9%</span>
+            <div class="animated-clock-container">
+                <div class="animated-clock">
+                    <div class="clock-face">
+                        <div class="clock-hour"></div>
+                        <div class="clock-minute"></div>
+                        <div class="clock-center"></div>
+                    </div>
                 </div>
-                <div class="availability-track">
-                    <div class="availability-segment"></div>
-                    <div class="availability-segment"></div>
-                    <div class="availability-segment"></div>
-                    <div class="availability-segment"></div>
-                    <div class="availability-segment"></div>
-                    <div class="availability-segment"></div>
-                    <div class="availability-segment"></div>
-                    <div class="availability-segment"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Browse by Genre (Wide Item) -->
-        <div class="feature-card bento-item bento-wide feature-card-small">
-            <div class="feature-icon-wrapper icon-pink">
-                <lucide-icon name="hash" size="22"></lucide-icon>
-            </div>
-            <h4 class="feature-small-title">Browse by Genre</h4>
-            <div class="genre-tags">
-                <span class="genre-tag">Fiction</span>
-                <span class="genre-tag">Non-Fiction</span>
-                <span class="genre-tag">Science</span>
-                <span class="genre-tag">History</span>
-                <span class="genre-tag">Biography</span>
-                <span class="genre-tag">Technology</span>
             </div>
         </div>
 
@@ -169,29 +165,91 @@
                 <lucide-icon name="users" size="22"></lucide-icon>
             </div>
             <h4 class="feature-small-title">Reader Community</h4>
-            <p class="feature-text-sm">Join 2,847 active members</p>
+            <p class="feature-text-sm d-flex align-items-center">
+                <span class="live-pulse"></span> Join 2,847 active members
+            </p>
             <div class="community-avatars">
                 <span class="avatar avatar-red">BD</span>
                 <span class="avatar avatar-green">SM</span>
                 <span class="avatar avatar-blue">RC</span>
                 <span class="avatar avatar-purple">PN</span>
                 <span class="avatar avatar-orange">MC</span>
-                <span class="avatar-more">+2,842 more</span>
+                <span class="avatar-more">+2,842</span>
             </div>
         </div>
 
         <!-- Secure & Private -->
-        <div class="feature-card feature-card-small">
+        <div class="feature-card bento-item feature-card-small">
             <div class="feature-icon-wrapper icon-green-bright">
                 <lucide-icon name="shield-check" size="22"></lucide-icon>
             </div>
             <h4 class="feature-small-title">Secure & Private</h4>
             <p class="feature-text-sm">Your data, protected</p>
-            <ul class="security-list">
-                <li><span class="dot dot-green"></span> Encrypted accounts</li>
-                <li><span class="dot dot-green"></span> Role-based access</li>
-                <li><span class="dot dot-green"></span> Audit trail</li>
-            </ul>
+            <div class="security-list-wrapper">
+                <div class="scanning-laser"></div>
+                <ul class="security-list">
+                    <li><span class="dot dot-green"></span> Encrypted accounts</li>
+                    <li><span class="dot dot-green"></span> Role-based access</li>
+                    <li><span class="dot dot-green"></span> Audit trail</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Browse by Genre (Wide Item) -->
+        <div class="feature-card bento-item bento-wide feature-card-small" style="padding: 1.5rem 0;">
+            <div style="padding: 0 1.5rem;">
+                <div class="feature-icon-wrapper icon-pink" style="margin-bottom: 0.5rem;">
+                    <lucide-icon name="hash" size="22"></lucide-icon>
+                </div>
+                <h4 class="feature-small-title">Browse by Genre</h4>
+            </div>
+            
+            <div class="genre-marquee-container">
+                <div class="genre-marquee-track track-left">
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Fiction</span>
+                        <span class="genre-tag">Science Fiction</span>
+                        <span class="genre-tag">Fantasy</span>
+                        <span class="genre-tag">Mystery</span>
+                        <span class="genre-tag">Thriller</span>
+                        <span class="genre-tag">Romance</span>
+                        <span class="genre-tag">Horror</span>
+                        <span class="genre-tag">Historical</span>
+                    </div>
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Fiction</span>
+                        <span class="genre-tag">Science Fiction</span>
+                        <span class="genre-tag">Fantasy</span>
+                        <span class="genre-tag">Mystery</span>
+                        <span class="genre-tag">Thriller</span>
+                        <span class="genre-tag">Romance</span>
+                        <span class="genre-tag">Horror</span>
+                        <span class="genre-tag">Historical</span>
+                    </div>
+                </div>
+                <div class="genre-marquee-track track-right">
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Non-Fiction</span>
+                        <span class="genre-tag">Biography</span>
+                        <span class="genre-tag">Self-Help</span>
+                        <span class="genre-tag">Philosophy</span>
+                        <span class="genre-tag">History</span>
+                        <span class="genre-tag">Technology</span>
+                        <span class="genre-tag">Science</span>
+                        <span class="genre-tag">Art</span>
+                    </div>
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Non-Fiction</span>
+                        <span class="genre-tag">Biography</span>
+                        <span class="genre-tag">Self-Help</span>
+                        <span class="genre-tag">Philosophy</span>
+                        <span class="genre-tag">History</span>
+                        <span class="genre-tag">Technology</span>
+                        <span class="genre-tag">Science</span>
+                        <span class="genre-tag">Art</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -305,20 +363,6 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('reveal-visible');
-                        
-                        // If it's the Access card, trigger the availability bar animation
-                        if (entry.target.classList.contains('feature-card-access')) {
-                            const segments = entry.target.querySelectorAll('.availability-segment');
-                            segments.forEach((segment, idx) => {
-                                // Leave the last one empty based on original design
-                                if (idx < segments.length - 1) {
-                                    setTimeout(() => {
-                                        segment.classList.add('filled');
-                                    }, idx * 100); // Stagger cascade every 100ms
-                                }
-                            });
-                        }
-                        
                         observer.unobserve(entry.target); // Only animate once
                     }
                 });
