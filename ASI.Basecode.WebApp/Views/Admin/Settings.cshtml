@@ -1,7 +1,45 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.AdminSettingsViewModel *@
+@model ASI.Basecode.WebApp.Models.Admin.AdminSettingsViewModel
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Settings";
+
+    // --- START DUMMY DATA FOR UI TESTING ---
+    var dummySystemSettings = new ASI.Basecode.Services.ServiceModels.SystemSettingsViewModel
+    {
+        BaseFineAmount = 2.00m,
+        DailyOverdueRate = 0.50m,
+        MaxLoanLimit = 5,
+        StandardLoanDays = 14,
+        MaxRenewals = 2
+    };
+
+    var dummyGenres = new List<ASI.Basecode.Services.ServiceModels.GenreViewModel>
+    {
+        new ASI.Basecode.Services.ServiceModels.GenreViewModel { Id = 1, Name = "Fiction", Description = "Novels, short stories, and imaginative narratives" },
+        new ASI.Basecode.Services.ServiceModels.GenreViewModel { Id = 2, Name = "Non-Fiction", Description = "Factual works based on real events and information" },
+        new ASI.Basecode.Services.ServiceModels.GenreViewModel { Id = 3, Name = "Science", Description = "Natural sciences, physics, biology, and chemistry" }
+    };
+
+    var displaySettings = Model?.SystemSettings ?? dummySystemSettings;
+    var displayGenres = Model?.Genres != null && Model.Genres.Any() ? Model.Genres : dummyGenres;
+    // --- END DUMMY DATA ---
 }
 
-<h1>Settings</h1>
+<div class="max-w-5xl mx-auto animate-list-item" style="animation-delay: 0s;">
+    <!-- Page Header -->
+    <div class="mb-5">
+        <h1 class="text-white fw-black mb-1 tracking-tight" style="font-size: 1.875rem;">Settings</h1>
+        <p class="text-white-50 small m-0">Manage library configuration and policies</p>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="max-w-3xl d-flex flex-column gap-4">
+        
+        <!-- GENRES SECTION WILL GO HERE -->
+        
+        <!-- FINE POLICY SECTION WILL GO HERE -->
+
+        <!-- LOAN POLICY SECTION WILL GO HERE -->
+
+    </div>
+</div>
