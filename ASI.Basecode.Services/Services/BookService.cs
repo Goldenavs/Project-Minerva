@@ -23,16 +23,22 @@ namespace ASI.Basecode.Services.Services
         private readonly IGenreRepository _genreRepository;
         private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
+        private readonly ILoanService _loanService;
+        private readonly ISystemSettingsService _systemSettingsService;
+        private readonly IFineService _fineService;
 
-        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper)
+        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService)
         {
             _bookRepository = bookRepository;
             _genreRepository = genreRepository;
             _configuration = configuration;
             _mapper = mapper;
+            _loanService = loanService;
+            _systemSettingsService = systemSettingsService;
+            _fineService = fineService;
         }
 
-        public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page)
+        public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null)
         {
             var booksQuery = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
 
@@ -50,12 +56,12 @@ namespace ASI.Basecode.Services.Services
 
             // 2. Count total BEFORE pagination (to get accurate page numbers)
             var totalCount = booksQuery.Count();
-            var pageSize = int.Parse(_configuration["AppSettings:PageSize"] ?? "10");
-            var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+            var resolvedPageSize = pageSize ?? int.Parse(_configuration["AppSettings:PageSize"] ?? "10");
+            var totalPages = (int)Math.Ceiling(totalCount / (double)resolvedPageSize);
             var pageNumber = page < 1 ? 1 : (page > totalPages && totalPages > 0 ? totalPages : page);
 
             // 3. Paginate the Queryable, THEN execute to list
-            var pagedBooksList = booksQuery.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
+            var pagedBooksList = booksQuery.Skip((pageNumber - 1) * resolvedPageSize).Take(resolvedPageSize).ToList();
 
             // 4. Map to ViewModels
             var bookViewModels = _mapper.Map<List<BookViewModel>>(pagedBooksList);
@@ -67,6 +73,7 @@ namespace ASI.Basecode.Services.Services
                 if (bookEntity?.Copies != null)
                 {
                     vm.AvailableCopies = bookEntity.Copies.Count(c => c.Status == BookStatus.Available && !c.IsDeleted);
+                    vm.Quantity = bookEntity.Copies.Count(c => !c.IsDeleted);
                 }
             }
 
@@ -76,7 +83,7 @@ namespace ASI.Basecode.Services.Services
                 CurrentPage = pageNumber,
                 TotalPages = totalPages,
                 TotalCount = totalCount,
-                PageSize = pageSize,
+                PageSize = resolvedPageSize,
                 Genres = _mapper.Map<List<GenreViewModel>>(_genreRepository.GetGenres().ToList())
             };
         }
@@ -126,34 +133,64 @@ namespace ASI.Basecode.Services.Services
 
         // --- NEW IMPLEMENTATION: BORROW BOOK TRANSACTION ---
         // --- NEW IMPLEMENTATION: BORROW BOOK TRANSACTION ---
-        public bool BorrowBook(int bookId, Guid userId)
+        public (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId)
         {
-            // 1. Fetch the book and include copies to check inventory status
+            var systemSettings = _systemSettingsService.GetSystemSettings();
+            
+            // Check for unpaid fines
+            var unpaidFines = _fineService.GetFinesByUserId(userId, FineStatus.Unpaid);
+            if (unpaidFines.Any())
+            {
+                return (false, "You cannot borrow books while you have unpaid fines.");
+            }
+
+            // Check for overdue loans
+            var overdueLoans = _loanService.GetLoansByUserId(userId, LoanStatus.Overdue);
+            if (overdueLoans.Any())
+            {
+                return (false, "You cannot borrow books while you have overdue loans.");
+            }
+
+            // Check for active loan limit
+            var activeLoans = _loanService.GetLoansByUserId(userId, LoanStatus.Active);
+            if (activeLoans.Count >= systemSettings.MaxLoanLimit)
+            {
+                return (false, "You have reached your maximum active loan limit.");
+            }
+
             var book = _bookRepository.GetBooks()
                 .Include(b => b.Copies)
                 .FirstOrDefault(b => b.Id == bookId);
 
             if (book == null)
-                return false;
+                return (false, "Book not found.");
 
-            // 2. Select the first available copy that is not soft-deleted
             var availableCopy = book.Copies?
                 .FirstOrDefault(c => c.Status == BookStatus.Available && !c.IsDeleted);
 
             if (availableCopy == null)
-                return false; // Out of stock!
+                return (false, "Sorry, this book is currently out of stock.");
 
-            // 3. Update the Book Copy status to Unavailable (since it is now checked out)
             availableCopy.Status = BookStatus.Unavailable;
             availableCopy.UpdatedAt = DateTime.UtcNow;
 
-            // 4. Save state change using your existing repository structure
             _bookRepository.UpdateBookCopy(availableCopy);
 
-            // Note: If you have a separate entity like a Loan log, you can also 
-            // instantiate and add it here, setting its status to LoanStatus.Active!
+            // Create the Loan record
+            var loanModel = new LoanViewModel
+            {
+                UserId = userId,
+                BookCopyId = availableCopy.Id,
+                BorrowDate = DateTime.UtcNow,
+                DueDate = DateTime.UtcNow.AddDays(systemSettings.StandardLoanDays),
+                Status = LoanStatus.Active,
+                ReminderStatus = ReminderStatus.None,
+                RenewalCount = 0
+            };
+            
+            _loanService.CreateLoan(loanModel);
 
-            return true;
+            return (true, null);
         }
 
         public void CreateBook(EditBookViewModel model)
