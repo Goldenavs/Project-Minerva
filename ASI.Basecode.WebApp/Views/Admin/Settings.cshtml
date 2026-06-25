@@ -3,28 +3,17 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Settings";
 
-    // --- START DUMMY DATA FOR UI TESTING ---
-    var dummySystemSettings = new ASI.Basecode.Services.ServiceModels.SystemSettingsViewModel
-    {
-        BaseFineAmount = 2.00m,
-        DailyOverdueRate = 0.50m,
-        MaxLoanLimit = 5,
-        StandardLoanDays = 14,
-        MaxRenewals = 2
-    };
+    /* 
+     * BACKEND DEV NOTE:
+     * UI extraction and styling is complete. The view is wired to expect the `AdminSettingsViewModel` 
+     * exactly as defined in your guide. Please ensure the GET action passes a populated model 
+     * (SystemSettings + Genres list) to avoid null references.
+     * Modals for Add/Edit Genre and Delete Genre map to POST actions `SaveGenre` and `DeleteGenre`.
+     * The Policy form maps to POST `UpdateSettings`.
+     */
 
-    var dummyGenres = new List<ASI.Basecode.Services.ServiceModels.GenreViewModel>
-    {
-        new ASI.Basecode.Services.ServiceModels.GenreViewModel { Id = 1, Name = "Fiction", Description = "Novels, short stories, and imaginative narratives" },
-        new ASI.Basecode.Services.ServiceModels.GenreViewModel { Id = 2, Name = "Non-Fiction", Description = "Factual works based on real events and information" },
-        new ASI.Basecode.Services.ServiceModels.GenreViewModel { Id = 3, Name = "Science", Description = "Natural sciences, physics, biology, and chemistry" }
-    };
-
-
-
-    var displaySettings = Model?.SystemSettings ?? dummySystemSettings;
-    var displayGenres = Model?.Genres != null && Model.Genres.Any() ? Model.Genres : dummyGenres;
-    // --- END DUMMY DATA ---
+    var displaySettings = Model?.SystemSettings ?? new ASI.Basecode.Services.ServiceModels.SystemSettingsViewModel();
+    var displayGenres = Model?.Genres ?? new List<ASI.Basecode.Services.ServiceModels.GenreViewModel>();
 }
 
 <div class="max-w-5xl mx-auto animate-list-item" style="animation-delay: 0s;">
