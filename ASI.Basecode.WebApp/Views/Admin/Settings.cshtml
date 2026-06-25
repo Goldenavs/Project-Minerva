@@ -32,14 +32,43 @@
         <p class="text-white-50 small m-0">Manage library configuration and policies</p>
     </div>
 
+
     <!-- Main Content Container -->
     <div class="max-w-3xl d-flex flex-column gap-4">
         
-        <!-- GENRES SECTION WILL GO HERE -->
-        
-        <!-- FINE POLICY SECTION WILL GO HERE -->
+        <form method="post" asp-action="UpdateSettings">
+            <!-- FINE POLICY SECTION -->
+            <section class="p-4 mb-4 rounded-4" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
+                <h2 class="text-white fw-bold mb-1" style="font-size: 1.125rem;">Fine Policy</h2>
+                <p class="text-white-50 small mb-4">Configure overdue fine rates applied to late returns</p>
 
-        <!-- LOAN POLICY SECTION WILL GO HERE -->
+                <div class="d-flex flex-column">
+                    <partial name="_SettingField" model='new { Label = "Base Fine", Description = "Flat fee charged when a loan becomes overdue", Prefix = "$", Suffix = "", Step = "0.01", PropertyName = "SystemSettings.BaseFineAmount", Value = displaySettings.BaseFineAmount }' />
+                    <partial name="_SettingField" model='new { Label = "Daily Overdue Rate", Description = "Additional fee charged per day after the due date", Prefix = "$", Suffix = "", Step = "0.01", PropertyName = "SystemSettings.DailyOverdueRate", Value = displaySettings.DailyOverdueRate }' />
+                </div>
+            </section>
+
+            <!-- LOAN POLICY SECTION -->
+            <section class="p-4 mb-4 rounded-4" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
+                <h2 class="text-white fw-bold mb-1" style="font-size: 1.125rem;">Loan Policy</h2>
+                <p class="text-white-50 small mb-4">Set borrowing limits for library members</p>
+
+                <div class="d-flex flex-column">
+                    <partial name="_SettingField" model='new { Label = "Max Loan Limit", Description = "Maximum number of books a member can borrow at one time", Prefix = "", Suffix = "books", Step = "1", PropertyName = "SystemSettings.MaxLoanLimit", Value = displaySettings.MaxLoanLimit }' />
+                    <partial name="_SettingField" model='new { Label = "Standard Loan Days", Description = "Number of days a book can be borrowed before it is due", Prefix = "", Suffix = "days", Step = "1", PropertyName = "SystemSettings.StandardLoanDays", Value = displaySettings.StandardLoanDays }' />
+                    <partial name="_SettingField" model='new { Label = "Max Renewals", Description = "Maximum number of times a loan can be renewed", Prefix = "", Suffix = "times", Step = "1", PropertyName = "SystemSettings.MaxRenewals", Value = displaySettings.MaxRenewals }' />
+                </div>
+            </section>
+
+            <!-- Save Button -->
+            <div class="d-flex justify-content-end pt-2 pb-5">
+                <button type="submit" class="btn text-white fw-bold px-5 py-2 rounded-3 d-flex align-items-center gap-2" 
+                        style="background-color: var(--minerva-accent); border: 1px solid rgba(255,255,255,0.05); font-size: 0.875rem; transition: background-color 0.2s;"
+                        onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
+                    Save Changes
+                </button>
+            </div>
+        </form>
 
     </div>
 </div>
