@@ -316,8 +316,48 @@
     background: rgba(255, 255, 255, 0.1);
 }
 
+/* --- Return to Home Button --- */
+.btn-return-home {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--minerva-text-muted, #94a3b8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.btn-return-home:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(-4px);
+}
 
 @media (max-width: 480px) {
+    .btn-return-home span {
+        display: none;
+    }
+    .btn-return-home {
+        top: 1rem;
+        left: 1rem;
+        padding: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        justify-content: center;
+    }
+
     .auth-card {
         padding: 2rem 1.5rem;
         border-radius: 16px;
