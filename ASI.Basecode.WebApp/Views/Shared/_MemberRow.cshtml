@@ -1,4 +1,5 @@
 @model ASI.Basecode.Services.ServiceModels.MemberSummaryItem
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
     // Extract initials from Name
     var nameParts = Model.Name?.Split(' ', StringSplitOptions.RemoveEmptyEntries) ?? new[] { "U" };
@@ -55,7 +56,7 @@
         <!-- Unpaid Fines -->
         <div class="col-1 d-flex justify-content-center">
             <span class="d-flex align-items-center gap-1 fw-bold @(Model.TotalUnpaidFines > 0 ? "text-danger" : "text-white-50")" style="font-size: 0.875rem;">
-                <i data-lucide="dollar-sign" style="width: 14px; height: 14px; @(Model.TotalUnpaidFines == 0 ? "opacity: 0.5;" : "")"></i>
+                <span style="font-size: 14px; line-height: 14px; @(Model.TotalUnpaidFines == 0 ? "opacity: 0.5;" : "")">@Configuration["AppSettings:CurrencySymbol"]</span>
                 @(Model.TotalUnpaidFines > 0 ? Model.TotalUnpaidFines.ToString("0.00") : "—")
             </span>
         </div>
