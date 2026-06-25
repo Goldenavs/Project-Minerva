@@ -1,8 +1,450 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.MemberLoansViewModel *@
+@model ASI.Basecode.WebApp.Models.MemberLoansViewModel
+@using ASI.Basecode.Resources.Constants
+
 @{
     Layout = "~/Views/Shared/_MemberLayout.cshtml";
     ViewData["Title"] = "My Loans";
     ViewData["HideSidebar"] = true;
 }
 
-<h1>My Loans</h1>
+<style>
+    .loans-page {
+        padding: 32px 0;
+    }
+
+        .loans-page h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .loans-page .page-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+    /* Tabs */
+    .loan-tabs {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .loan-tab {
+        padding: 10px 24px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .loan-tab.active {
+            background: var(--minerva-accent, #E8611A);
+            color: #ffffff;
+        }
+
+        .loan-tab.inactive {
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+            .loan-tab.inactive:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+    /* Tab Content */
+    .tab-content {
+        display: none;
+    }
+
+        .tab-content.active {
+            display: block;
+        }
+
+    /* Loan Cards */
+    .loan-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 24px 28px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .loan-card-info {
+        flex: 1;
+    }
+
+    .loan-card-title-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 4px;
+    }
+
+    .loan-card-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+
+    .loan-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+        .loan-status-badge.active {
+            background: rgba(74, 222, 128, 0.1);
+            color: #4ade80;
+        }
+
+        .loan-status-badge.overdue {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .loan-status-badge.returned {
+            background: rgba(148, 163, 184, 0.1);
+            color: #94a3b8;
+        }
+
+    .loan-card-author {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 14px;
+    }
+
+    .loan-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .loan-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+    }
+
+        .loan-meta-item i {
+            font-size: 13px;
+            width: 16px;
+            text-align: center;
+        }
+
+    .days-left {
+        font-weight: 600;
+    }
+
+        .days-left.ok {
+            color: #4ade80;
+        }
+
+        .days-left.warning {
+            color: #f59e0b;
+        }
+
+        .days-left.danger {
+            color: #ef4444;
+        }
+
+    /* Action Buttons */
+    .loan-card-actions {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+        margin-left: 20px;
+    }
+
+    .btn-renew {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        padding: 10px 24px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .btn-renew:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+    .btn-return {
+        background: var(--minerva-accent, #E8611A);
+        border: none;
+        color: #ffffff;
+        padding: 10px 24px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+        .btn-return:hover {
+            background: #d4560f;
+        }
+
+    /* History Card */
+    .history-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    /* Toast Messages */
+    .toast-message {
+        padding: 14px 20px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .toast-message.success {
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            color: #4ade80;
+        }
+
+        .toast-message.error {
+            background: rgba(232, 97, 26, 0.1);
+            border: 1px solid rgba(232, 97, 26, 0.3);
+            color: var(--minerva-accent, #E8611A);
+        }
+
+    .empty-state {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.4);
+        padding: 60px 20px;
+        font-size: 15px;
+    }
+
+        .empty-state i {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: block;
+            opacity: 0.3;
+        }
+
+    @@media (max-width: 768px) {
+        .loan-card {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .loan-card-actions {
+            margin-left: 0;
+            width: 100%;
+        }
+
+            .loan-card-actions form,
+            .loan-card-actions button {
+                flex: 1;
+            }
+
+        .loan-card-meta {
+            gap: 12px;
+        }
+    }
+</style>
+
+<div class="loans-page">
+    <div class="container">
+        <h1>My Loans</h1>
+        <p class="page-subtitle">Track your current loans and borrowing history</p>
+
+        <!-- Toast Messages -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="toast-message success">
+                <i class="fa fa-check-circle"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="toast-message error">
+                <i class="fa fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        @if (Model == null)
+        {
+            <div class="empty-state">
+                <i class="fa fa-book"></i>
+                <p>Loan data is not yet available. Please check back later.</p>
+            </div>
+        }
+        else
+        {
+            <!-- Tabs -->
+            <div class="loan-tabs">
+                <button class="loan-tab active" id="tabCurrent" onclick="switchTab('current')">
+                    Current Loans (@Model.CurrentLoans.Count)
+                </button>
+                <button class="loan-tab inactive" id="tabHistory" onclick="switchTab('history')">
+                    History (@Model.LoanHistory.Count)
+                </button>
+            </div>
+
+            <!-- Current Loans Tab -->
+            <div class="tab-content active" id="contentCurrent">
+                @if (!Model.CurrentLoans.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fa fa-book-open"></i>
+                        <p>No active loans. Visit the catalog to borrow a book!</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var loan in Model.CurrentLoans)
+                    {
+                        var daysLeft = (loan.DueDate - DateTime.Today).Days;
+                        var daysClass = daysLeft > 7 ? "ok" : (daysLeft > 0 ? "warning" : "danger");
+                        var isOverdue = loan.Status == Enums.LoanStatus.Overdue;
+
+                        <div class="loan-card">
+                            <div class="loan-card-info">
+                                <div class="loan-card-title-row">
+                                    <span class="loan-card-title">@loan.BookTitle</span>
+                                    @if (isOverdue)
+                                    {
+                                        <span class="loan-status-badge overdue"><i class="fa fa-exclamation-circle"></i> Overdue</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="loan-status-badge active"><i class="fa fa-circle" style="font-size:6px;"></i> Active</span>
+                                    }
+                                </div>
+                                <div class="loan-card-author">@loan.BookAuthor</div>
+                                <div class="loan-card-meta">
+                                    <span class="loan-meta-item">
+                                        <i class="fa fa-calendar"></i> Due: @loan.DueDate.ToString("yyyy-MM-dd")
+                                    </span>
+                                    <span class="loan-meta-item">
+                                        <i class="fa fa-clock"></i>
+                                        <span class="days-left @daysClass">
+                                            @if (daysLeft < 0)
+                                            {
+                                                @:@Math.Abs(daysLeft) days overdue
+                                            }
+                                            else
+                                            {
+                                                @:@daysLeft days left
+                                            }
+                                        </span>
+                                    </span>
+                                    <span class="loan-meta-item">
+                                        <i class="fa fa-redo"></i> Renewed @(loan.RenewalCount)x
+                                    </span>
+                                    <span class="loan-meta-item">
+                                        <i class="fa fa-barcode"></i> @loan.AccessionNumber
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="loan-card-actions">
+                                <form asp-action="Renew" asp-controller="Loan" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="loanId" value="@loan.Id" />
+                                    <button type="submit" class="btn-renew">Renew</button>
+                                </form>
+                                <form asp-action="Return" asp-controller="Loan" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="loanId" value="@loan.Id" />
+                                    <button type="submit" class="btn-return">Return</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="contentHistory">
+                @if (!Model.LoanHistory.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fa fa-history"></i>
+                        <p>No borrowing history yet.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var loan in Model.LoanHistory)
+                    {
+                        <div class="loan-card">
+                            <div class="loan-card-info">
+                                <div class="loan-card-title-row">
+                                    <span class="loan-card-title">@loan.BookTitle</span>
+                                    <span class="loan-status-badge returned">Returned</span>
+                                </div>
+                                <div class="loan-card-author">@loan.BookAuthor</div>
+                                <div class="loan-card-meta">
+                                    <span class="loan-meta-item">
+                                        <i class="fa fa-calendar-check"></i> Borrowed: @loan.BorrowDate.ToString("yyyy-MM-dd")
+                                    </span>
+                                    <span class="loan-meta-item">
+                                        <i class="fa fa-calendar-times"></i> Returned: @(loan.ReturnDate?.ToString("yyyy-MM-dd") ?? "—")
+                                    </span>
+                                    <span class="loan-meta-item">
+                                        <i class="fa fa-redo"></i> Renewed @(loan.RenewalCount)x
+                                    </span>
+                                    <span class="loan-meta-item">
+                                        <i class="fa fa-barcode"></i> @loan.AccessionNumber
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function switchTab(tab) {
+            var tabCurrent = document.getElementById('tabCurrent');
+            var tabHistory = document.getElementById('tabHistory');
+            var contentCurrent = document.getElementById('contentCurrent');
+            var contentHistory = document.getElementById('contentHistory');
+
+            if (tab === 'current') {
+                tabCurrent.className = 'loan-tab active';
+                tabHistory.className = 'loan-tab inactive';
+                contentCurrent.className = 'tab-content active';
+                contentHistory.className = 'tab-content';
+            } else {
+                tabCurrent.className = 'loan-tab inactive';
+                tabHistory.className = 'loan-tab active';
+                contentCurrent.className = 'tab-content';
+                contentHistory.className = 'tab-content active';
+            }
+        }
+    </script>
+}
