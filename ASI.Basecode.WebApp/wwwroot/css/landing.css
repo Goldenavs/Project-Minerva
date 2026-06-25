@@ -356,6 +356,15 @@
     gap: 2rem;
 }
 
+.bento-large-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    min-height: 350px;
+    margin-top: 2rem;
+}
+
 @media (min-width: 992px) {
     .bento-large-split {
         flex-direction: row;
@@ -368,11 +377,7 @@
     }
     .bento-large-right {
         flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        perspective: 1000px;
-        min-height: 350px;
+        margin-top: 0;
     }
 }
 
@@ -421,15 +426,21 @@
 
 .carousel-book.cover-1 {
     animation-delay: 0s;
-    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    background: url('../images/book-covers/placeholder.png');
+    background-size: cover;
+    background-position: center;
 }
 .carousel-book.cover-2 {
     animation-delay: 3s;
-    background: linear-gradient(135deg, #064e3b, #10b981);
+    background: url('../images/book-covers/placeholder.png');
+    background-size: cover;
+    background-position: center;
 }
 .carousel-book.cover-3 {
     animation-delay: 6s;
-    background: linear-gradient(135deg, #7c2d12, #f9a826);
+    background: url('../images/book-covers/placeholder.png');
+    background-size: cover;
+    background-position: center;
 }
 
 @keyframes carousel-swipe {
