@@ -20,6 +20,8 @@
         new ASI.Basecode.Services.ServiceModels.GenreViewModel { Id = 3, Name = "Science", Description = "Natural sciences, physics, biology, and chemistry" }
     };
 
+
+
     var displaySettings = Model?.SystemSettings ?? dummySystemSettings;
     var displayGenres = Model?.Genres != null && Model.Genres.Any() ? Model.Genres : dummyGenres;
     // --- END DUMMY DATA ---
@@ -27,10 +29,7 @@
 
 <div class="max-w-5xl mx-auto animate-list-item" style="animation-delay: 0s;">
     <!-- Page Header -->
-    <div class="mb-5">
-        <h1 class="text-white fw-black mb-1 tracking-tight" style="font-size: 1.875rem;">Settings</h1>
-        <p class="text-white-50 small m-0">Manage library configuration and policies</p>
-    </div>
+    <partial name="_PageHeader" model='new { Title = "Settings", Subtitle = "Manage library configuration and policies" }' />
 
 
     <!-- Main Content Container -->
