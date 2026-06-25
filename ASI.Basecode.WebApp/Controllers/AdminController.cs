@@ -130,9 +130,19 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpPost]
         public IActionResult DeleteGenre(int id)
         {
-            _genreService.DeleteGenre(id);
-            TempData["SuccessMessage"] = "Genre deleted successfully.";
-            return RedirectToAction("Settings");
+            try
+            {
+                _genreService.DeleteGenre(id);
+                return Json(new { success = true, message = "Genre deleted successfully." });
+            }
+            catch (Exception ex)
+            {
+                if (ex.InnerException != null && ex.InnerException.Message.IndexOf("constraint", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return Json(new { success = false, message = "Cannot delete genre because it is currently assigned to one or more books." });
+                }
+                return Json(new { success = false, message = "Failed to delete genre." });
+            }
         }
 
         public IActionResult Profile()
