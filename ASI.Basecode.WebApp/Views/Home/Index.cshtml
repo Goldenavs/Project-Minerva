@@ -81,10 +81,11 @@
 
 <div class="container">
 
-    <!-- ==================== FEATURE CARDS - TOP ROW ==================== -->
-    <section class="feature-grid-top" id="features" style="scroll-margin-top: 100px;">
-        <!-- 50,000+ Premium Titles Card -->
-        <div class="feature-card feature-card-large">
+    <!-- ==================== BENTO BOX FEATURES ==================== -->
+    <section class="bento-grid" id="features" style="scroll-margin-top: 100px;">
+        
+        <!-- 50,000+ Premium Titles (Large Item) -->
+        <div class="feature-card bento-item bento-large">
             <div class="feature-icon-wrapper icon-orange">
                 <lucide-icon name="book-open" size="22"></lucide-icon>
             </div>
@@ -117,8 +118,8 @@
             </div>
         </div>
 
-        <!-- 24/7 Access Card -->
-        <div class="feature-card feature-card-access">
+        <!-- 24/7 Access Card (Tall Item) -->
+        <div class="feature-card bento-item bento-tall feature-card-access">
             <span class="badge-always-open">ALWAYS OPEN</span>
             <div class="feature-icon-wrapper icon-brown">
                 <lucide-icon name="clock" size="22"></lucide-icon>
@@ -128,29 +129,26 @@
             <p class="feature-text">
                 Reserve, borrow, and manage your loans anytime — no closing time, no queue.
             </p>
-            <div class="availability-bar">
+            <div class="availability-bar" id="system-availability-bar">
                 <div class="availability-label">
                     <span>System Availability</span>
                     <span>99.9%</span>
                 </div>
                 <div class="availability-track">
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
+                    <div class="availability-segment"></div>
+                    <div class="availability-segment"></div>
+                    <div class="availability-segment"></div>
+                    <div class="availability-segment"></div>
+                    <div class="availability-segment"></div>
+                    <div class="availability-segment"></div>
+                    <div class="availability-segment"></div>
                     <div class="availability-segment"></div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- ==================== FEATURE CARDS - BOTTOM ROW ==================== -->
-    <section class="feature-grid-bottom">
-        <!-- Browse by Genre -->
-        <div class="feature-card feature-card-small">
+        <!-- Browse by Genre (Wide Item) -->
+        <div class="feature-card bento-item bento-wide feature-card-small">
             <div class="feature-icon-wrapper icon-pink">
                 <lucide-icon name="hash" size="22"></lucide-icon>
             </div>
@@ -166,7 +164,7 @@
         </div>
 
         <!-- Reader Community -->
-        <div class="feature-card feature-card-small">
+        <div class="feature-card bento-item feature-card-small">
             <div class="feature-icon-wrapper icon-teal">
                 <lucide-icon name="users" size="22"></lucide-icon>
             </div>
@@ -295,6 +293,44 @@
                     startAccordionAutoPlay();
                 }
             });
+
+            // --- Scroll Reveal Animations & Micro-Interactions ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        
+                        // If it's the Access card, trigger the availability bar animation
+                        if (entry.target.classList.contains('feature-card-access')) {
+                            const segments = entry.target.querySelectorAll('.availability-segment');
+                            segments.forEach((segment, idx) => {
+                                // Leave the last one empty based on original design
+                                if (idx < segments.length - 1) {
+                                    setTimeout(() => {
+                                        segment.classList.add('filled');
+                                    }, idx * 100); // Stagger cascade every 100ms
+                                }
+                            });
+                        }
+                        
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            const bentoItems = document.querySelectorAll('.bento-item');
+            bentoItems.forEach((item, idx) => {
+                // Add staggered transition delays via inline style so they load sequentially
+                item.style.transitionDelay = `${idx * 0.15}s`;
+                revealObserver.observe(item);
+            });
+
         });
     </script>
 }
