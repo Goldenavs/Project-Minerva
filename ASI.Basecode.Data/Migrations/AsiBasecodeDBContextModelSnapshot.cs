@@ -393,6 +393,12 @@ namespace ASI.Basecode.Data.Migrations
                     b.Property<int>("MaxLoanLimit")
                         .HasColumnType("int");
 
+                    b.Property<int>("MaxRenewals")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StandardLoanDays")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -407,6 +413,8 @@ namespace ASI.Basecode.Data.Migrations
                             BaseFineAmount = 50.00m,
                             DailyOverdueRate = 10.00m,
                             MaxLoanLimit = 3,
+                            MaxRenewals = 0,
+                            StandardLoanDays = 0,
                             UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });

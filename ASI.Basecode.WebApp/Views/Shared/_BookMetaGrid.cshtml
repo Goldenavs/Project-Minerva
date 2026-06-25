@@ -1,4 +1,5 @@
 @model ASI.Basecode.Services.ServiceModels.BookViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 
 <div class="row g-3">
     <!-- ISBN -->
@@ -57,7 +58,7 @@
             </div>
             <div>
                 <div class="text-white-50" style="font-size: 0.75rem;">Replacement Price</div>
-                <div class="text-white small fw-bold">$@(Model?.Price.ToString("0.00") ?? "29.99")</div>
+                <div class="text-white small fw-bold">@Configuration["AppSettings:CurrencySymbol"]@(Model?.Price.ToString("0.00") ?? "29.99")</div>
             </div>
         </div>
     </div>
