@@ -27,34 +27,42 @@
         </div>
 
         <!-- Row 2: Stats Row -->
-        <div class="stats-row mb-4">
-            <div class="stat-card">
+        <div class="stats-row mb-4" id="hero-stats-accordion">
+            <div class="stat-card active">
                 <div class="stat-icon">
                     <lucide-icon name="book-open" size="22"></lucide-icon>
                 </div>
-                <div class="stat-number">1,248</div>
-                <div class="stat-label">Catalog Titles</div>
+                <div class="stat-content">
+                    <div class="stat-number">1,248</div>
+                    <div class="stat-label">Catalog Titles</div>
+                </div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon">
                     <lucide-icon name="hash" size="22"></lucide-icon>
                 </div>
-                <div class="stat-number">4,712</div>
-                <div class="stat-label">Physical Copies</div>
+                <div class="stat-content">
+                    <div class="stat-number">4,712</div>
+                    <div class="stat-label">Physical Copies</div>
+                </div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon">
                     <lucide-icon name="users" size="22"></lucide-icon>
                 </div>
-                <div class="stat-number">2,847</div>
-                <div class="stat-label">Active Members</div>
+                <div class="stat-content">
+                    <div class="stat-number">2,847</div>
+                    <div class="stat-label">Active Members</div>
+                </div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon">
                     <lucide-icon name="trending-up" size="22"></lucide-icon>
                 </div>
-                <div class="stat-number">8</div>
-                <div class="stat-label">Genres</div>
+                <div class="stat-content">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Genres</div>
+                </div>
             </div>
         </div>
 
@@ -222,6 +230,71 @@
                     dynamicTextElement.style.opacity = 1;
                 }, 500); // Wait for the 0.5s CSS transition to finish fading out
             }, 3000); // Change word every 3 seconds
+
+            // --- Stats Accordion Auto-Play ---
+            const statsCards = document.querySelectorAll('#hero-stats-accordion .stat-card');
+            if (statsCards.length === 0) return;
+
+            let currentAccordionIndex = 0;
+            let accordionInterval;
+
+            const activateCard = (index) => {
+                statsCards.forEach(c => c.classList.remove('active'));
+                statsCards[index].classList.add('active');
+            };
+
+            const startAccordionAutoPlay = () => {
+                if (window.innerWidth < 992) return;
+                
+                // Clear any existing interval to prevent overlap
+                clearInterval(accordionInterval);
+                accordionInterval = setInterval(() => {
+                    currentAccordionIndex = (currentAccordionIndex + 1) % statsCards.length;
+                    activateCard(currentAccordionIndex);
+                }, 3500); // Change every 3.5 seconds
+            };
+
+            const stopAccordionAutoPlay = () => {
+                clearInterval(accordionInterval);
+            };
+
+            // Initialize auto-play
+            startAccordionAutoPlay();
+
+            // Hover interactions: Manage interval on the parent row to prevent flickering
+            const statsRow = document.getElementById('hero-stats-accordion');
+            
+            if (statsRow) {
+                statsRow.addEventListener('mouseenter', () => {
+                    if (window.innerWidth < 992) return;
+                    stopAccordionAutoPlay();
+                });
+                
+                statsRow.addEventListener('mouseleave', () => {
+                    if (window.innerWidth < 992) return;
+                    startAccordionAutoPlay();
+                });
+            }
+
+            statsCards.forEach((card, index) => {
+                card.addEventListener('mouseenter', () => {
+                    if (window.innerWidth < 992) return;
+                    // Idempotent activation: won't flicker if called repeatedly
+                    if (!card.classList.contains('active')) {
+                        currentAccordionIndex = index;
+                        activateCard(currentAccordionIndex);
+                    }
+                });
+            });
+
+            // Handle window resize gracefully
+            window.addEventListener('resize', () => {
+                if (window.innerWidth < 992) {
+                    stopAccordionAutoPlay();
+                } else {
+                    startAccordionAutoPlay();
+                }
+            });
         });
     </script>
 }

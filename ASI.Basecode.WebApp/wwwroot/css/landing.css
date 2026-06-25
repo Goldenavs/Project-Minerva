@@ -134,12 +134,16 @@
 
 /* --- Stats Row --- */
 .stats-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
     padding: 2rem 0 3rem;
-    max-width: 700px;
+    max-width: 900px;
     margin: 0 auto;
+    /* Elevate z-index so the logo's negative margin bounding box doesn't steal pointer events */
+    position: relative;
+    z-index: 10;
+    /* Default (Mobile) view: 2x2 Grid */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
 }
 
 .stat-card {
@@ -148,13 +152,15 @@
     border-radius: 14px;
     padding: 1.5rem 1rem;
     text-align: center;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
 }
 
-.stat-card:hover {
-    background: rgba(46, 50, 80, 0.55);
-    border-color: rgba(232, 97, 26, 0.25);
-    transform: translateY(-3px);
+.stat-content {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
 }
 
 .stat-icon {
@@ -162,6 +168,7 @@
     margin-bottom: 0.75rem;
     display: flex;
     justify-content: center;
+    transition: all 0.4s ease;
 }
 
 .stat-number {
@@ -176,8 +183,57 @@
     color: var(--minerva-text-muted);
     margin-top: 0.25rem;
     text-transform: capitalize;
+    white-space: nowrap;
 }
 
+/* Desktop Accordion Behavior */
+@media (min-width: 992px) {
+    .stats-row {
+        display: flex;
+        flex-direction: row;
+        gap: 1.25rem;
+    }
+
+    .stat-card {
+        flex: 1; /* Collapsed state */
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+        overflow: hidden;
+        gap: 0;
+    }
+
+    .stat-card.active {
+        flex: 3.5; /* Expanded state */
+        justify-content: center;
+        gap: 1.5rem;
+        background: rgba(46, 50, 80, 0.6);
+        border-color: rgba(232, 97, 26, 0.4);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start; /* Align text to the left, next to the icon */
+        opacity: 0;
+        width: 0;
+        visibility: hidden;
+    }
+
+    .stat-card.active .stat-content {
+        opacity: 1;
+        width: auto;
+        visibility: visible;
+        transition-delay: 0.15s; /* Fade in text slightly after expansion starts */
+    }
+
+    .stat-icon {
+        margin-bottom: 0; /* Remove bottom margin since they are inline now */
+    }
+}
 /* --- Feature Cards (shared) --- */
 .feature-card {
     background-color: rgba(46, 50, 80, 0.4);
