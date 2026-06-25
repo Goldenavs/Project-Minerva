@@ -125,11 +125,9 @@
                             <a asp-controller="AdminBook" asp-action="Edit" asp-route-id="@book.BookId" class="text-white-50 text-decoration-none" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
                                 <i data-lucide="edit" style="width: 18px; height: 18px;"></i>
                             </a>
-                            <form asp-action="Delete" asp-route-id="@book.BookId" method="post">
-                                <button type="submit" class="btn btn-link text-white-50 p-0 border-0 text-decoration-none" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color=''">
-                                    <i data-lucide="trash-2" style="width: 18px; height: 18px;"></i>
-                                </button>
-                            </form>
+                            <button type="button" class="btn btn-link text-white-50 p-0 border-0 text-decoration-none" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color=''" data-bs-toggle="modal" data-bs-target="#deleteBookModal" data-id="@book.BookId">
+                                <i data-lucide="trash-2" style="width: 18px; height: 18px;"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -151,8 +149,23 @@
 
 <partial name="_BulkImportModal" />
 
+<!-- Delete Book Confirm Modal -->
+<partial name="_ConfirmModal" model='new { Id = "deleteBookModal", Title = "Delete Book", Body = "Are you sure you want to <span class=\"text-danger fw-bold\">delete</span> this book? All associated copies and history will be affected. This action cannot be undone.", ConfirmText = "Delete Book", ActionUrl = Url.Action("Delete", "AdminBook") }' />
+
 <!-- Additional Scripts for UI interactions -->
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteBookModal = document.getElementById('deleteBookModal');
+        if (deleteBookModal) {
+            deleteBookModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const bookId = button.getAttribute('data-id');
+                const idInput = deleteBookModal.querySelector('#deleteBookModal_itemId');
+                if (idInput) idInput.value = bookId;
+            });
+        }
+    });
+
     const style = document.createElement('style');
     style.textContent = `
         select option {
