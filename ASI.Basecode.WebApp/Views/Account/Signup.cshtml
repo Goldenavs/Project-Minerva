@@ -70,10 +70,7 @@
                     <div class="auth-input-wrapper">
                         <lucide-icon name="shield-check" size="18" class="auth-input-icon"></lucide-icon>
                         <input type="password" id="signupConfirmPassword" class="auth-input"
-                               asp-for="ConfirmPassword" placeholder="••••••••" style="padding-right: 2.75rem;" />
-                        <button type="button" class="auth-password-toggle" tabindex="-1">
-                            <lucide-icon name="eye" size="18"></lucide-icon>
-                        </button>
+                               asp-for="ConfirmPassword" placeholder="••••••••" />
                     </div>
                     <span asp-validation-for="ConfirmPassword" class="auth-validation-error"></span>
                 </div>

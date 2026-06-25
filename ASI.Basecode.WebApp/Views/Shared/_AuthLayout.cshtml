@@ -71,6 +71,60 @@
                 lucide.createIcons({ nameAttr: 'name' });
             });
         });
+
+        // Password Match Indicator Logic
+        const passInputs = document.querySelectorAll('input[type="password"]');
+        let mainPassInput = null;
+        let confirmPassInput = null;
+
+        passInputs.forEach(input => {
+            const id = input.id.toLowerCase();
+            if (id.includes('confirm')) {
+                confirmPassInput = input;
+            } else if (id.includes('password') && !id.includes('confirm')) {
+                mainPassInput = input;
+            }
+        });
+
+        if (mainPassInput && confirmPassInput) {
+            // Adjust padding to make room for the match indicator
+            confirmPassInput.style.paddingRight = '2.75rem';
+            
+            // Inject indicator container
+            const indicatorHtml = `
+                <div class="auth-match-indicator">
+                    <lucide-icon name="check-circle-2" class="match-success" size="18"></lucide-icon>
+                    <lucide-icon name="x-circle" class="match-error" size="18"></lucide-icon>
+                </div>
+            `;
+            confirmPassInput.insertAdjacentHTML('afterend', indicatorHtml);
+            
+            lucide.createIcons();
+            
+            const indicator = confirmPassInput.nextElementSibling;
+            
+            function checkPasswordMatch() {
+                const val = confirmPassInput.value;
+                const matchVal = mainPassInput.value;
+                
+                if (!val) {
+                    indicator.className = 'auth-match-indicator';
+                    confirmPassInput.style.borderColor = '';
+                    confirmPassInput.style.boxShadow = '';
+                } else if (val === matchVal) {
+                    indicator.className = 'auth-match-indicator is-match';
+                    confirmPassInput.style.borderColor = '#4ade80';
+                    confirmPassInput.style.boxShadow = '0 0 0 3px rgba(74, 222, 128, 0.1)';
+                } else {
+                    indicator.className = 'auth-match-indicator is-error';
+                    confirmPassInput.style.borderColor = '#f87171';
+                    confirmPassInput.style.boxShadow = '0 0 0 3px rgba(248, 113, 113, 0.1)';
+                }
+            }
+            
+            mainPassInput.addEventListener('input', checkPasswordMatch);
+            confirmPassInput.addEventListener('input', checkPasswordMatch);
+        }
     </script>
     @RenderSection("Scripts", required: false)
 </body>
