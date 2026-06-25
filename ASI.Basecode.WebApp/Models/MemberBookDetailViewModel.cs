@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Services.ServiceModels;
+using ASI.Basecode.Services.ServiceModels;
 using System.Collections.Generic;
 
 namespace ASI.Basecode.WebApp.Models
@@ -14,5 +14,8 @@ namespace ASI.Basecode.WebApp.Models
         // Inventory copy variables
         public int AvailableCopies { get; set; }
         public int TotalCopies { get; set; }
+        
+        // Loan constraint variables
+        public string BorrowRestrictionReason { get; set; }
     }
 }
