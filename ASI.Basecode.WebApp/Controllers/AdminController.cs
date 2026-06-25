@@ -94,6 +94,12 @@ namespace ASI.Basecode.WebApp.Controllers
             if (model.SystemSettings != null)
             {
                 _systemSettingsService.UpdateSystemSetting(model.SystemSettings);
+
+                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                {
+                    _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.SystemSettingsUpdated, "System Configuration", "N/A");
+                }
+
                 TempData["SuccessMessage"] = "System settings updated successfully.";
             }
 
@@ -115,11 +121,23 @@ namespace ASI.Basecode.WebApp.Controllers
                 {
                     genreData.Id = model.Id.Value;
                     _genreService.UpdateGenre(genreData);
+
+                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                    {
+                        _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.GenreUpdated, model.Name, model.Id.Value.ToString());
+                    }
+
                     TempData["SuccessMessage"] = "Genre updated successfully.";
                 }
                 else
                 {
                     _genreService.AddGenre(genreData);
+
+                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                    {
+                        _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.GenreCreated, model.Name, "N/A");
+                    }
+
                     TempData["SuccessMessage"] = "Genre added successfully.";
                 }
             }
@@ -132,7 +150,16 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             try
             {
+                var genre = _genreService.GetGenreById(id);
+                var genreName = genre != null ? genre.Name : "Unknown Genre";
+
                 _genreService.DeleteGenre(id);
+
+                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                {
+                    _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.GenreDeleted, genreName, id.ToString());
+                }
+
                 return Json(new { success = true, message = "Genre deleted successfully." });
             }
             catch (Exception ex)
