@@ -1,1 +1,94 @@
-<div>Review List Component</div>
+@model dynamic
+
+@{
+    var bookId = Model.bookId;
+    var bookTitle = Model.bookTitle;
+    var reviews = Model.reviews;
+}
+
+<!-- Reviews Section -->
+<div class="reviews-section">
+    <div class="container">
+        <div class="reviews-header">
+            <i data-lucide="star" class="filled-star"></i>
+            <h3>Reader Reviews <span class="review-count">(@reviews.Count)</span></h3>
+        </div>
+
+        @if (reviews.Count == 0)
+        {
+            <div class="no-reviews text-center py-5 rounded-4 border border-minerva border-dashed mt-4">
+                <i data-lucide="message-square" style="width: 48px; height: 48px; color: rgba(255,255,255,0.2); margin-bottom: 16px;"></i>
+                <h5 class="text-white">No Reviews Yet</h5>
+                <p class="text-minerva-muted mx-auto" style="max-width: 400px;">Be the first to share your thoughts on this book!</p>
+            </div>
+        }
+        else
+        {
+            <div class="reviews-grid">
+                @{
+                    var avatarColors = new[] { "#E8611A", "#3B82F6", "#8B5CF6", "#10B981", "#F59E0B", "#EF4444" };
+                }
+                @foreach (var review in reviews)
+                {
+                    string fullName = review.UserFullName ?? "";
+                    var parts = fullName.Split(' ').Where(n => !string.IsNullOrEmpty(n)).ToList();
+                    string initials = parts.Count > 0 ? string.Join("", parts.Select(n => n[0])).ToUpper() : "U";
+                    var colorIndex = Math.Abs(fullName.GetHashCode()) % avatarColors.Length;
+
+                    <div class="review-card">
+                        <div class="review-card-header">
+                            <div class="reviewer-avatar" style="background-color: @avatarColors[colorIndex];">
+                                @initials
+                            </div>
+                            <div class="reviewer-info">
+                                <span class="reviewer-name">@fullName</span>
+                                <div class="reviewer-stars">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i data-lucide="star" class="@(i <= review.Rating ? "" : "empty")"></i>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-comment">@review.Comment</p>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Review Modal -->
+<div class="review-modal-overlay" id="reviewModal">
+    <div class="review-modal">
+        <button type="button" class="review-modal-close" onclick="closeReviewModal()">
+            <i data-lucide="x"></i>
+        </button>
+        <h4>Leave a Review</h4>
+        <p class="modal-book-title">@bookTitle</p>
+
+        <form asp-action="AddReview" asp-controller="Catalog" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="BookId" value="@bookId" />
+
+            <label>Your Rating</label>
+            <div class="star-rating-input" id="starRating">
+                <span class="star-wrapper" data-value="1"><i data-lucide="star"></i></span>
+                <span class="star-wrapper" data-value="2"><i data-lucide="star"></i></span>
+                <span class="star-wrapper" data-value="3"><i data-lucide="star"></i></span>
+                <span class="star-wrapper" data-value="4"><i data-lucide="star"></i></span>
+                <span class="star-wrapper" data-value="5"><i data-lucide="star"></i></span>
+            </div>
+            <input type="hidden" name="Rating" id="ratingValue" value="0" />
+            <span class="validation-error" id="ratingError"></span>
+
+            <label>Your Review</label>
+            <textarea class="review-textarea" name="Comment" placeholder="Share what you thought about this book..." required></textarea>
+            <span class="validation-error" id="commentError"></span>
+
+            <button type="submit" class="btn-submit-review">
+                <i data-lucide="send" style="width: 18px; height: 18px;"></i> Submit Review
+            </button>
+        </form>
+    </div>
+</div>

@@ -37,18 +37,32 @@
                 </div>
 
                 <!-- Genre Select -->
-                <div class="d-flex align-items-center rounded-pill px-4 py-2 custom-select-wrapper" style="background-color: var(--minerva-surface); min-width: 150px;">
-                    <select name="genreId" class="form-select bg-transparent border-0 text-white shadow-none p-0 custom-genre-select cursor-pointer" onchange="this.form.submit()">
-                        <option value="" style="background-color: var(--minerva-surface);">Genre</option>
+                <div class="dropdown" style="min-width: 150px;">
+                    <input type="hidden" name="genreId" id="genreIdInput" value="@ViewBag.SelectedGenreId" />
+                    @{
+                        var selectedGenre = Model.Genres.FirstOrDefault(g => g.Id == ViewBag.SelectedGenreId)?.Name ?? "Genre";
+                    }
+                    <button class="btn dropdown-toggle w-100 d-flex align-items-center justify-content-between rounded-pill px-4 py-2 text-white border-0" 
+                            type="button" 
+                            id="genreDropdown" 
+                            data-bs-toggle="dropdown" 
+                            aria-expanded="false"
+                            style="background-color: var(--minerva-surface);">
+                        @selectedGenre
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark border-0 shadow mt-2" aria-labelledby="genreDropdown" style="background-color: var(--minerva-surface); border-radius: 12px; overflow: hidden;">
+                        <li><a class="dropdown-item py-2" href="#" onclick="selectGenre('', this)">All Genres</a></li>
                         @foreach (var genre in Model.Genres)
                         {
-                            <option value="@genre.Id"
-                                    selected="@((ViewBag.SelectedGenreId == genre.Id) ? "selected" : null)"
-                                    style="background-color: var(--minerva-surface);">
-                                @genre.Name
-                            </option>
+                            <li>
+                                <a class="dropdown-item py-2 @(ViewBag.SelectedGenreId == genre.Id ? "active" : "")" 
+                                   href="#" 
+                                   onclick="selectGenre('@genre.Id', this)">
+                                   @genre.Name
+                                </a>
+                            </li>
                         }
-                    </select>
+                    </ul>
                 </div>
             </form>
         </div>
@@ -114,50 +128,12 @@
     </div>
 </div>
 
-<style>
-    /* Custom specific overrides for this view */
-    .minerva-search-input::placeholder {
-        color: var(--minerva-text-muted);
-        opacity: 0.8;
-    }
-    
-    .minerva-search-input:focus {
-        outline: none;
-        box-shadow: none;
-    }
-
-    .custom-genre-select {
-        appearance: none;
-        padding-right: 1.5rem !important;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 0.5rem center;
-        background-size: 1em;
-    }
-
-    .custom-genre-select:focus {
-        outline: none;
-        box-shadow: none;
-    }
-
-    .book-cover-container {
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .book-card-link:hover .book-cover-container {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
-    }
-    
-    .book-cover-img {
-        transition: transform 0.4s ease;
-    }
-    
-    .book-card-link:hover .book-cover-img {
-        transform: scale(1.05);
-    }
-
-    .border-dashed {
-        border-style: dashed !important;
-    }
-</style>
+@section Scripts {
+    <script>
+        function selectGenre(id, element) {
+            event.preventDefault();
+            document.getElementById('genreIdInput').value = id;
+            element.closest('form').submit();
+        }
+    </script>
+}
