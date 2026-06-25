@@ -26,7 +26,9 @@ namespace ASI.Basecode.Services.Services
                 Id = x.Id,
                 BaseFineAmount = x.BaseFineAmount,
                 DailyOverdueRate = x.DailyOverdueRate,
-                MaxLoanLimit = x.MaxLoanLimit
+                MaxLoanLimit = x.MaxLoanLimit,
+                StandardLoanDays = x.StandardLoanDays,
+                MaxRenewals = x.MaxRenewals 
             }).FirstOrDefault();
         }
 
@@ -38,6 +40,8 @@ namespace ASI.Basecode.Services.Services
                 systemSettingEntity.BaseFineAmount = systemSetting.BaseFineAmount;
                 systemSettingEntity.DailyOverdueRate = systemSetting.DailyOverdueRate;
                 systemSettingEntity.MaxLoanLimit = systemSetting.MaxLoanLimit;
+                systemSettingEntity.StandardLoanDays = systemSetting.StandardLoanDays;
+                systemSettingEntity.MaxRenewals = systemSetting.MaxRenewals;    
                 _systemSettingsRepository.UpdateSystemSetting(systemSettingEntity);
             }
         }
