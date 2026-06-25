@@ -8,6 +8,23 @@
 }
 
 /* --- Hero Section --- */
+.hero-fullscreen {
+    min-height: 100vh;
+    width: 100%;
+    /* Ensure content is pushed down so it's not hidden behind the fixed navbar */
+    padding-top: 80px; 
+    overflow: hidden;
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* Extremely low opacity so it is barely seen, blending with the #1a1b26 background */
+    background: linear-gradient(rgba(26, 27, 38, 0.85), rgba(26, 27, 38, 0.95)), url('../img/Landing Hero Background.jpg') center/cover no-repeat;
+    opacity: 0.3;
+    z-index: 0;
+}
+
 .hero-section {
     padding-top: 5rem;
     padding-bottom: 3rem;
