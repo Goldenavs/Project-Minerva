@@ -1,7 +1,177 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.AdminSettingsViewModel *@
+@model ASI.Basecode.WebApp.Models.Admin.AdminSettingsViewModel
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Settings";
+
+    /* 
+     * BACKEND DEV NOTE:
+     * UI extraction and styling is complete. The view is wired to expect the `AdminSettingsViewModel` 
+     * exactly as defined in your guide. Please ensure the GET action passes a populated model 
+     * (SystemSettings + Genres list) to avoid null references.
+     * Modals for Add/Edit Genre and Delete Genre map to POST actions `SaveGenre` and `DeleteGenre`.
+     * The Policy form maps to POST `UpdateSettings`.
+     */
+
+    var displaySettings = Model?.SystemSettings ?? new ASI.Basecode.Services.ServiceModels.SystemSettingsViewModel();
+    var displayGenres = Model?.Genres ?? new List<ASI.Basecode.Services.ServiceModels.GenreViewModel>();
 }
 
-<h1>Settings</h1>
+<div class="max-w-5xl mx-auto animate-list-item" style="animation-delay: 0s;">
+    <!-- Page Header -->
+    <partial name="_PageHeader" model='new { Title = "Settings", Subtitle = "Manage library configuration and policies" }' />
+
+
+    <!-- Main Content Container -->
+    <div class="max-w-3xl d-flex flex-column gap-4">
+        
+        <!-- GENRES SECTION -->
+        <section class="p-4 mb-4 rounded-4" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <h2 class="text-white fw-bold mb-1" style="font-size: 1.125rem;">Genres</h2>
+                    <p class="text-white-50 small m-0">Add or edit book genres available in the catalog</p>
+                </div>
+                <div>
+                    <button type="button" class="btn text-white fw-bold px-3 py-2 rounded-3 d-flex align-items-center gap-2" 
+                            style="background-color: var(--minerva-accent); border: none; font-size: 0.875rem; transition: background-color 0.2s;"
+                            onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'"
+                            data-bs-toggle="modal" data-bs-target="#genreModal" id="addGenreBtn">
+                        <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                        Add Genre
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column">
+                @if (displayGenres.Any())
+                {
+                    foreach (var genre in displayGenres)
+                    {
+                        <partial name="_GenreRow" model="genre" />
+                    }
+                }
+                else
+                {
+                    <partial name="_EmptyState" model='"No genres available."' />
+                }
+            </div>
+        </section>
+
+        <form method="post" asp-action="UpdateSettings">
+            <div class="row g-4 mb-4">
+                <!-- FINE POLICY SECTION -->
+                <div class="col-md-6">
+                    <section class="p-4 rounded-4 h-100" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
+                        <h2 class="text-white fw-bold mb-1" style="font-size: 1.125rem;">Fine Policy</h2>
+                        <p class="text-white-50 small mb-4">Configure overdue fine rates applied to late returns</p>
+
+                        <div class="d-flex flex-column">
+                            <partial name="_SettingField" model='new { Label = "Base Fine", Description = "Flat fee charged when a loan becomes overdue", Prefix = "$", Suffix = "", Step = "0.01", PropertyName = "SystemSettings.BaseFineAmount", Value = displaySettings.BaseFineAmount }' />
+                            <partial name="_SettingField" model='new { Label = "Daily Overdue Rate", Description = "Additional fee charged per day after the due date", Prefix = "$", Suffix = "", Step = "0.01", PropertyName = "SystemSettings.DailyOverdueRate", Value = displaySettings.DailyOverdueRate }' />
+                        </div>
+                    </section>
+                </div>
+
+                <!-- LOAN POLICY SECTION -->
+                <div class="col-md-6">
+                    <section class="p-4 rounded-4 h-100" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
+                        <h2 class="text-white fw-bold mb-1" style="font-size: 1.125rem;">Loan Policy</h2>
+                        <p class="text-white-50 small mb-4">Set borrowing limits for library members</p>
+
+                        <div class="d-flex flex-column">
+                            <partial name="_SettingField" model='new { Label = "Max Loan Limit", Description = "Maximum number of books a member can borrow at one time", Prefix = "", Suffix = "books", Step = "1", PropertyName = "SystemSettings.MaxLoanLimit", Value = displaySettings.MaxLoanLimit }' />
+                            <partial name="_SettingField" model='new { Label = "Standard Loan Days", Description = "Number of days a book can be borrowed before it is due", Prefix = "", Suffix = "days", Step = "1", PropertyName = "SystemSettings.StandardLoanDays", Value = displaySettings.StandardLoanDays }' />
+                            <partial name="_SettingField" model='new { Label = "Max Renewals", Description = "Maximum number of times a loan can be renewed", Prefix = "", Suffix = "times", Step = "1", PropertyName = "SystemSettings.MaxRenewals", Value = displaySettings.MaxRenewals }' />
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="d-flex justify-content-end pt-2 pb-5">
+                <button type="submit" class="btn text-white fw-bold px-5 py-2 rounded-3 d-flex align-items-center gap-2" 
+                        style="background-color: var(--minerva-accent); border: 1px solid rgba(255,255,255,0.05); font-size: 0.875rem; transition: background-color 0.2s;"
+                        onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<!-- Add/Edit Genre Modal -->
+<div class="modal fade" id="genreModal" tabindex="-1" aria-labelledby="genreModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-white" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem;">
+            <div class="modal-header border-bottom border-white-50" style="border-color: rgba(255,255,255,0.05) !important;">
+                <h5 class="modal-title fw-bold" id="genreModalLabel">Genre Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" asp-action="SaveGenre">
+                <div class="modal-body p-4">
+                    <input type="hidden" name="Id" id="genreId" />
+                    
+                    <div class="mb-4">
+                        <label class="form-label text-white-50 small fw-bold mb-2">Genre Name</label>
+                        <input type="text" name="Name" id="genreName" class="form-control form-control-minerva" placeholder="e.g. Science Fiction" required />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label text-white-50 small fw-bold mb-2">Description <span class="fw-normal opacity-50">(Optional)</span></label>
+                        <textarea name="Description" id="genreDescription" class="form-control form-control-minerva" rows="3" placeholder="Brief description of the genre..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn text-white-50" style="background-color: rgba(255,255,255,0.05);" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn text-white fw-bold d-flex align-items-center gap-2" style="background-color: var(--minerva-accent); transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
+                        <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+                        Save Genre
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Genre Confirm Modal -->
+<partial name="_ConfirmModal" model='new { Id = "deleteConfirmModal", Title = "Delete Genre", Body = "Are you sure you want to <span class=\"text-danger fw-bold\">delete</span> this genre? This action cannot be undone and may affect books currently categorized under it.", ConfirmText = "Delete Genre", ActionUrl = Url.Action("DeleteGenre") }' />
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Handle Edit/Add Genre Modal population
+        const genreModal = document.getElementById('genreModal');
+        if (genreModal) {
+            genreModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const id = button.getAttribute('data-id') || '';
+                const name = button.getAttribute('data-name') || '';
+                const desc = button.getAttribute('data-description') || '';
+
+                const modalTitle = genreModal.querySelector('.modal-title');
+                const idInput = genreModal.querySelector('#genreId');
+                const nameInput = genreModal.querySelector('#genreName');
+                const descInput = genreModal.querySelector('#genreDescription');
+
+                idInput.value = id;
+                nameInput.value = name;
+                descInput.value = desc;
+
+                modalTitle.textContent = id ? 'Edit Genre' : 'Add Genre';
+            });
+        }
+
+        // Handle Delete Confirm Modal population
+        const deleteModal = document.getElementById('deleteConfirmModal');
+        if (deleteModal) {
+            deleteModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const id = button.getAttribute('data-id');
+                const idInput = deleteModal.querySelector('#deleteConfirmModal_itemId');
+                if (idInput) idInput.value = id;
+            });
+        }
+    });
+</script>
+}
