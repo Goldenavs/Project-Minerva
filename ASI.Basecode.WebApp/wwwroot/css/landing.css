@@ -27,6 +27,26 @@
     z-index: 0;
 }
 
+.hero-logo {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.9;
+    margin-top: -30px;
+    margin-bottom: -50px;
+}
+
+@media (min-width: 992px) {
+    .hero-logo {
+        max-width: 480px;
+        transform: scale(1.15);
+        /* Shifted top margin to visually align perfectly with the dynamic text */
+        margin-top: -60px;
+        margin-bottom: -120px;
+    }
+}
+
 .hero-section {
     padding-top: 5rem;
     padding-bottom: 3rem;
