@@ -14,113 +14,150 @@
     string timeBasedGreeting = (currentHour < 12) ? "Good Morning" : (currentHour < 17) ? "Good Afternoon" : "Good Evening";
 }
 
-<div class="container-fluid min-vh-100 text-white p-5" style="background-color: #1a1e29; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
-    <div class="max-width-container mx-auto" style="max-width: 1400px;">
+<div class="container-fluid min-vh-100 bg-minerva-bg text-minerva-main p-4 p-md-5">
+    <div class="mx-auto" style="max-width: 1400px;">
 
         <!-- Header -->
-        <div class="mb-4">
-            <h1 class="font-weight-bold mb-1" style="font-size: 2.5rem; letter-spacing: -0.03rem;">
-                @timeBasedGreeting, <span style="color: #e65c00;">@userFirstName</span>
+        <div class="mb-5">
+            <h1 class="font-weight-bold mb-1" style="font-size: 2.5rem; letter-spacing: -0.02em;">
+                @timeBasedGreeting, <span class="text-minerva-accent">@userFirstName</span>
             </h1>
-            <p class="text-muted" style="font-size: 1.05rem; color: #727b8e !important;">Discover your next great read</p>
+            <p class="text-minerva-muted" style="font-size: 1.05rem;">Discover your next great read</p>
         </div>
 
         <!-- Search and Filter Form -->
         <div class="mb-5">
-            <form asp-controller="Catalog" asp-action="Index" method="get" class="d-flex gap-2 align-items-center">
-                <div class="input-group rounded-pill overflow-hidden border-0 p-1 shadow-sm" style="max-width: 500px; background-color: #2b303c;">
-                    <span class="input-group-text bg-transparent border-0 text-muted ps-3">🔍</span>
+            <form asp-controller="Catalog" asp-action="Index" method="get" class="d-flex flex-column flex-md-row gap-3 align-items-stretch">
+                <!-- Search Input -->
+                <div class="flex-grow-1 d-flex align-items-center rounded-pill px-4 py-2" style="background-color: var(--minerva-surface);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-minerva-muted me-2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     <input type="text" name="search" value="@ViewBag.CurrentSearch"
-                           class="form-control bg-transparent border-0 text-white placeholder-muted shadow-none py-2"
-                           placeholder="Search by title, author, ISBN..." />
+                           class="form-control bg-transparent border-0 text-white shadow-none p-0 minerva-search-input"
+                           placeholder="Search by title or author..." />
                 </div>
 
-                <div class="rounded-pill overflow-hidden border-0 p-1 shadow-sm" style="background-color: #2b303c;">
-                    <select name="genreId" class="form-select border-0 shadow-none py-2 px-3"
-                            style="background-color: #2b303c !important; color: #ffffff !important; width: 200px; cursor: pointer;">
-                        <option value="" style="background-color: #2b303c; color: #ffffff;">All Genres</option>
+                <!-- Genre Select -->
+                <div class="d-flex align-items-center rounded-pill px-4 py-2 custom-select-wrapper" style="background-color: var(--minerva-surface); min-width: 150px;">
+                    <select name="genreId" class="form-select bg-transparent border-0 text-white shadow-none p-0 custom-genre-select cursor-pointer" onchange="this.form.submit()">
+                        <option value="" style="background-color: var(--minerva-surface);">Genre</option>
                         @foreach (var genre in Model.Genres)
                         {
                             <option value="@genre.Id"
                                     selected="@((ViewBag.SelectedGenreId == genre.Id) ? "selected" : null)"
-                                    style="background-color: #2b303c; color: #ffffff;">
+                                    style="background-color: var(--minerva-surface);">
                                 @genre.Name
                             </option>
                         }
                     </select>
                 </div>
-                <button type="submit" class="btn btn-outline-light rounded-pill px-4">Filter</button>
             </form>
         </div>
 
         <!-- Book Grid -->
         @if (Model.Books != null && Model.Books.Any())
         {
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4 mb-5">
                 @foreach (var book in Model.Books)
                 {
                     <div class="col">
-                        <a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.Id" class="text-decoration-none card-hover-wrapper d-block">
-                            <div class="card h-100 bg-transparent border-0 position-relative">
-                                <div class="position-relative overflow-hidden rounded-4 mb-3 shadow" style="aspect-ratio: 1/1; background-color: #252a37;">
-                                    @if (!string.IsNullOrEmpty(book.CoverImageURL))
-                                    {
-                                        <img src="@book.CoverImageURL" class="w-100 h-100 object-fit-cover transition-scale" alt="@book.Title Cover" />
-                                    }
-                                    else
-                                    {
-                                        <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-muted p-3 bg-dark">
-                                            <span style="font-size: 2rem;">📚</span>
-                                            <small class="text-center mt-2 font-italic">No Image</small>
-                                        </div>
-                                    }
-                                </div>
-
-                                <div class="px-1">
-                                    <div class="d-flex justify-content-between align-items-start mb-1">
-                                        <h5 class="card-title text-truncate mb-0 font-weight-bold" style="font-size: 1.05rem; color: #ffffff !important; max-width: 70%;">@book.Title</h5>
-                                        <span class="badge rounded-pill" style="background-color: @(book.AvailableCopies > 0 ? "#198754" : "#dc3545"); font-size: 0.70rem; padding: 0.4em 0.6em;">
-                                            @(book.AvailableCopies > 0 ? $"{book.AvailableCopies} Available" : "Unavailable")
-                                        </span>
+                        <a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.BookId" class="text-decoration-none d-block book-card-link group">
+                            <div class="position-relative overflow-hidden rounded-4 mb-3 shadow-sm book-cover-container" style="aspect-ratio: 3/4; background-color: var(--minerva-surface);">
+                                @if (!string.IsNullOrEmpty(book.CoverImageURL))
+                                {
+                                    <img src="@book.CoverImageURL" class="w-100 h-100 object-fit-cover book-cover-img" alt="@book.Title Cover" />
+                                }
+                                else
+                                {
+                                    <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-minerva-muted">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                                        <small>No Cover</small>
                                     </div>
-                                    <p class="card-text small text-truncate mb-0" style="color: #727b8e !important;">@book.Author</p>
+                                }
+                                
+                                <!-- Availability Badge Inside Image -->
+                                <div class="position-absolute top-0 start-0 m-2">
+                                    <span class="badge rounded-pill d-flex align-items-center gap-1" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); padding: 0.4rem 0.6rem; font-size: 0.75rem; font-weight: 500;">
+                                        @if(book.AvailableCopies > 0)
+                                        {
+                                            <span class="text-minerva-success">@book.AvailableCopies/@book.TotalCopies Available</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-minerva-muted" style="opacity: 0.9;">0/@book.TotalCopies Available</span>
+                                        }
+                                    </span>
                                 </div>
+                            </div>
+
+                            <div class="px-1">
+                                <h6 class="text-white mb-1 fw-bold text-truncate" style="font-size: 1rem;">@book.Title</h6>
+                                <p class="small text-minerva-muted text-truncate mb-0">@book.Author</p>
                             </div>
                         </a>
                     </div>
                 }
             </div>
+            
+            @if(Model.Pagination != null && Model.Pagination.TotalPages > 1)
+            {
+                <partial name="_PaginationBar" model="Model.Pagination" />
+            }
         }
         else
         {
-            <div class="text-center py-5 rounded-4 border border-secondary border-dashed mt-4" style="background-color: #131722;">
-                <div class="display-3 text-muted mb-3">📭</div>
-                <h4 class="text-secondary font-weight-bold">The Library Shelves are Currently Empty</h4>
-                <p class="text-muted mx-auto max-w-md">Once the administration staff populates your catalog with books, your updated reading grids will appear right here!</p>
+            <div class="text-center py-5 rounded-4 border border-minerva border-dashed mt-4">
+                <div class="display-3 text-minerva-muted mb-3">📭</div>
+                <h4 class="text-minerva-main font-weight-bold">The Library Shelves are Currently Empty</h4>
+                <p class="text-minerva-muted mx-auto" style="max-width: 500px;">Once the administration staff populates your catalog with books, your updated reading grids will appear right here!</p>
             </div>
         }
     </div>
 </div>
-}
+
 <style>
-    .card-hover-wrapper:hover .transition-scale {
-        transform: scale(1.03);
+    /* Custom specific overrides for this view */
+    .minerva-search-input::placeholder {
+        color: var(--minerva-text-muted);
+        opacity: 0.8;
+    }
+    
+    .minerva-search-input:focus {
+        outline: none;
+        box-shadow: none;
     }
 
-    .transition-scale {
-        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    .custom-genre-select {
+        appearance: none;
+        padding-right: 1.5rem !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.5rem center;
+        background-size: 1em;
+    }
+
+    .custom-genre-select:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+    .book-cover-container {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .book-card-link:hover .book-cover-container {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
+    }
+    
+    .book-cover-img {
+        transition: transform 0.4s ease;
+    }
+    
+    .book-card-link:hover .book-cover-img {
+        transform: scale(1.05);
     }
 
     .border-dashed {
         border-style: dashed !important;
-    }
-
-    .placeholder-muted::placeholder {
-        color: #727b8e !important;
-    }
-
-    .form-select:hover {
-        background-color: #3b4252 !important;
-        color: #ffffff !important;
     }
 </style>

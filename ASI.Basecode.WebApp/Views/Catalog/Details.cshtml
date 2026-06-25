@@ -654,7 +654,13 @@
 
                 <!-- Action Buttons -->
                 <div class="book-actions">
-                    @if (Model.Book.IsAvailable)
+                    @if (!string.IsNullOrEmpty(Model.BorrowRestrictionReason))
+                    {
+                        <button class="btn-borrow" disabled title="@Model.BorrowRestrictionReason">
+                            <i class="fa fa-ban"></i> Borrowing Restricted
+                        </button>
+                    }
+                    else if (Model.Book.IsAvailable)
                     {
                         <form asp-action="Borrow" asp-controller="Catalog" method="post" style="display:inline;">
                             @Html.AntiForgeryToken()
