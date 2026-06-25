@@ -36,6 +36,39 @@
     <!-- Main Content Container -->
     <div class="max-w-3xl d-flex flex-column gap-4">
         
+        <!-- GENRES SECTION -->
+        <section class="p-4 mb-4 rounded-4" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <h2 class="text-white fw-bold mb-1" style="font-size: 1.125rem;">Genres</h2>
+                    <p class="text-white-50 small m-0">Add or edit book genres available in the catalog</p>
+                </div>
+                <div>
+                    <button type="button" class="btn text-white fw-bold px-3 py-2 rounded-3 d-flex align-items-center gap-2" 
+                            style="background-color: var(--minerva-accent); border: none; font-size: 0.875rem; transition: background-color 0.2s;"
+                            onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'"
+                            data-bs-toggle="modal" data-bs-target="#genreModal" id="addGenreBtn">
+                        <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                        Add Genre
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column">
+                @if (displayGenres.Any())
+                {
+                    foreach (var genre in displayGenres)
+                    {
+                        <partial name="_GenreRow" model="genre" />
+                    }
+                }
+                else
+                {
+                    <partial name="_EmptyState" model='"No genres available."' />
+                }
+            </div>
+        </section>
+
         <form method="post" asp-action="UpdateSettings">
             <!-- FINE POLICY SECTION -->
             <section class="p-4 mb-4 rounded-4" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
