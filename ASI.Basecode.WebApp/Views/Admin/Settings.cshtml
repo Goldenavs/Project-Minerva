@@ -1,4 +1,5 @@
 @model ASI.Basecode.WebApp.Models.Admin.AdminSettingsViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Settings";
@@ -33,8 +34,8 @@
                         <p class="text-white-50 small mb-4">Configure overdue fine rates applied to late returns</p>
 
                         <div class="d-flex flex-column">
-                            <partial name="_SettingField" model='new { Label = "Base Fine", Description = "Flat fee charged when a loan becomes overdue", Prefix = "$", Suffix = "", Step = "0.01", PropertyName = "SystemSettings.BaseFineAmount", Value = displaySettings.BaseFineAmount }' />
-                            <partial name="_SettingField" model='new { Label = "Daily Overdue Rate", Description = "Additional fee charged per day after the due date", Prefix = "$", Suffix = "", Step = "0.01", PropertyName = "SystemSettings.DailyOverdueRate", Value = displaySettings.DailyOverdueRate }' />
+                            <partial name="_SettingField" model='new { Label = "Base Fine", Description = "Flat fee charged when a loan becomes overdue", Prefix = Configuration["AppSettings:CurrencySymbol"], Suffix = "", Step = "0.01", PropertyName = "SystemSettings.BaseFineAmount", Value = displaySettings.BaseFineAmount }' />
+                            <partial name="_SettingField" model='new { Label = "Daily Overdue Rate", Description = "Additional fee charged per day after the due date", Prefix = Configuration["AppSettings:CurrencySymbol"], Suffix = "", Step = "0.01", PropertyName = "SystemSettings.DailyOverdueRate", Value = displaySettings.DailyOverdueRate }' />
                         </div>
                     </section>
                 </div>
