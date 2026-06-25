@@ -114,8 +114,8 @@
 
 /* Meta Cards */
 .book-meta-cards {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     margin-bottom: 40px;
 }
@@ -128,8 +128,6 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    flex: 1;
-    min-width: 220px;
 }
 .meta-card-icon {
     width: 36px;

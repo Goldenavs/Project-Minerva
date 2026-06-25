@@ -106,6 +106,13 @@
                             <span class="meta-value">@(Model.Book.PublicationYear?.ToString() ?? "—")</span>
                         </div>
                     </div>
+                    <div class="meta-card">
+                        <div class="meta-card-icon"><i data-lucide="layers" style="width: 20px; height: 20px;"></i></div>
+                        <div class="meta-content">
+                            <span class="meta-label">Edition</span>
+                            <span class="meta-value">@(string.IsNullOrEmpty(Model.Book.Edition) ? "—" : Model.Book.Edition)</span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Action Buttons -->
