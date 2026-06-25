@@ -140,7 +140,7 @@
 </div>
 
 <!-- Delete Genre Confirm Modal -->
-<partial name="_ConfirmModal" model='new { Id = "deleteConfirmModal", Title = "Delete Genre", Body = "Are you sure you want to delete this genre? This action cannot be undone and may affect books currently categorized under it.", ConfirmText = "Delete Genre", ActionUrl = Url.Action("DeleteGenre") }' />
+<partial name="_ConfirmModal" model='new { Id = "deleteConfirmModal", Title = "Delete Genre", Body = "Are you sure you want to <span class=\"text-danger fw-bold\">delete</span> this genre? This action cannot be undone and may affect books currently categorized under it.", ConfirmText = "Delete Genre", ActionUrl = Url.Action("DeleteGenre") }' />
 
 @section Scripts {
 <script>

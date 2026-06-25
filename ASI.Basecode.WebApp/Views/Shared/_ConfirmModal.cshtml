@@ -10,7 +10,7 @@
             <form method="post" action="@Model.ActionUrl">
                 <div class="modal-body p-4">
                     <input type="hidden" name="Id" id="@(Model.Id)_itemId" />
-                    <p class="mb-0 text-white-50" style="font-size: 0.875rem;">@Model.Body</p>
+                    <p class="mb-0 text-white-50" style="font-size: 0.875rem;">@Html.Raw(Model.Body)</p>
                 </div>
                 <div class="modal-footer border-top-0 pt-0 px-4 pb-4">
                     <button type="button" class="btn text-white-50" style="background-color: rgba(255,255,255,0.05);" data-bs-dismiss="modal">Cancel</button>
