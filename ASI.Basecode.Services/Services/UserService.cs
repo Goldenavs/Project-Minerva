@@ -202,5 +202,38 @@ namespace ASI.Basecode.Services.Services
         {
             return _repository.GetUsers().FirstOrDefault(u => u.Id == userId);
         }
+
+        public bool ChangePassword(Guid userId, string currentPassword, string newPassword)
+        {
+            var user = GetUserById(userId);
+            if (user != null)
+            {
+                if (PasswordManager.VerifyPassword(currentPassword, user.PasswordHash))
+                {
+                    user.PasswordHash = PasswordManager.HashPassword(newPassword);
+                    user.UpdatedAt = DateTime.UtcNow;
+                    _repository.UpdateUser(user);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public bool UpdateUserProfile(Guid userId, UserViewModel model)
+        {
+            var user = GetUserById(userId);
+            if (user != null)
+            {
+                user.FirstName = model.FirstName;
+                user.LastName = model.LastName;
+                user.PhoneNumber = model.PhoneNumber;
+                user.Address = model.Address;
+                user.UpdatedAt = DateTime.UtcNow;
+                
+                _repository.UpdateUser(user);
+                return true;
+            }
+            return false;
+        }
     }
 }
