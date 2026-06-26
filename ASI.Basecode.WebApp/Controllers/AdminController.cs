@@ -13,17 +13,20 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly IConfiguration _configuration;
         private readonly ISystemSettingsService _systemSettingsService;
         private readonly IGenreService _genreService;
+        private readonly IUserService _userService;
 
         public AdminController(
             IAdminLogService adminLogService, 
             IConfiguration configuration,
             ISystemSettingsService systemSettingsService,
-            IGenreService genreService)
+            IGenreService genreService,
+            IUserService userService)
         {
             _adminLogService = adminLogService;
             _configuration = configuration;
             _systemSettingsService = systemSettingsService;
             _genreService = genreService;
+            _userService = userService;
         }
 
         public IActionResult Dashboard()
@@ -172,9 +175,82 @@ namespace ASI.Basecode.WebApp.Controllers
             }
         }
 
+        [HttpGet]
         public IActionResult Profile()
         {
-            return View();
+            var userIdString = User.FindFirst("UserId")?.Value;
+            if (string.IsNullOrEmpty(userIdString) || !Guid.TryParse(userIdString, out var userId))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var user = _userService.GetUserById(userId);
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            var viewModel = new AdminProfileViewModel
+            {
+                ProfileInfo = new ASI.Basecode.Services.ServiceModels.UserViewModel
+                {
+                    Id = user.Id,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    Email = user.Email,
+                    PhoneNumber = user.PhoneNumber,
+                    Role = user.Role,
+                    IsActive = user.IsActive,
+                    IsEmailVerified = user.IsEmailVerified,
+                    CreatedTime = user.CreatedAt
+                }
+            };
+
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        public IActionResult ChangePassword(AdminProfileViewModel model)
+        {
+            var userIdString = User.FindFirst("UserId")?.Value;
+            if (string.IsNullOrEmpty(userIdString) || !Guid.TryParse(userIdString, out var userId))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            // Repopulate ProfileInfo for the view in case of validation failure
+            var user = _userService.GetUserById(userId);
+            if (user != null)
+            {
+                model.ProfileInfo = new ASI.Basecode.Services.ServiceModels.UserViewModel
+                {
+                    Id = user.Id,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    Email = user.Email,
+                    PhoneNumber = user.PhoneNumber,
+                    Role = user.Role,
+                    IsActive = user.IsActive,
+                    IsEmailVerified = user.IsEmailVerified,
+                    CreatedTime = user.CreatedAt
+                };
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View("Profile", model);
+            }
+
+            var success = _userService.ChangePassword(userId, model.ChangePasswordForm.CurrentPassword, model.ChangePasswordForm.NewPassword);
+
+            if (success)
+            {
+                TempData["SuccessMessage"] = "Password changed successfully.";
+                return RedirectToAction("Profile");
+            }
+
+            ModelState.AddModelError("ChangePasswordForm.CurrentPassword", "Incorrect current password.");
+            return View("Profile", model);
         }
     }
 }
