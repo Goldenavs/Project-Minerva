@@ -430,5 +430,21 @@ namespace ASI.Basecode.Services.Services
             writer.Flush();
             return memoryStream.ToArray();
         }
+
+        // --- DASHBOARD ---
+        public int GetTotalUniqueTitles()
+        {
+            return _bookRepository.GetTotalUniqueTitles();
+        }
+
+        public int GetTotalPhysicalCopies()
+        {
+            return _bookRepository.GetTotalPhysicalCopies();
+        }
+
+        public (int Available, int Borrowed) GetInventoryStatusOverview()
+        {
+            return _bookRepository.GetInventoryStatusOverview();
+        }
     }
 }
