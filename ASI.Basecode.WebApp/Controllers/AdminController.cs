@@ -14,24 +14,49 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly ISystemSettingsService _systemSettingsService;
         private readonly IGenreService _genreService;
         private readonly IUserService _userService;
+        private readonly IBookService _bookService;
+        private readonly ILoanService _loanService;
 
         public AdminController(
             IAdminLogService adminLogService, 
             IConfiguration configuration,
             ISystemSettingsService systemSettingsService,
             IGenreService genreService,
-            IUserService userService)
+            IUserService userService,
+            IBookService bookService,
+            ILoanService loanService)
         {
             _adminLogService = adminLogService;
             _configuration = configuration;
             _systemSettingsService = systemSettingsService;
             _genreService = genreService;
             _userService = userService;
+            _bookService = bookService;
+            _loanService = loanService;
         }
 
         public IActionResult Dashboard()
         {
-            return View();
+            var inventoryOverview = _bookService.GetInventoryStatusOverview();
+            
+            var viewModel = new AdminDashboardViewModel
+            {
+                TotalUniqueTitles = _bookService.GetTotalUniqueTitles(),
+                TotalPhysicalCopies = _bookService.GetTotalPhysicalCopies(),
+                ActiveLoans = _loanService.GetActiveLoansCount(),
+                OverdueItems = _loanService.GetOverdueItemsCount(),
+                
+                InventoryStatus = new ASI.Basecode.Services.ServiceModels.InventoryStatusStat
+                {
+                    AvailableCount = inventoryOverview.Available,
+                    BorrowedCount = inventoryOverview.Borrowed
+                },
+                BorrowingTrend = _loanService.GetBorrowingTrends(null, null, "Monthly"),
+                TopBorrowedBooks = _loanService.GetTopBorrowedBooks(5),
+                RecentActivity = _adminLogService.GetRecentActivity(5)
+            };
+
+            return View(viewModel);
         }
 
         public IActionResult AuditTrail(string searchQuery, string actionFilter, DateTime? startDate, DateTime? endDate, int page = 1)
