@@ -79,5 +79,25 @@ namespace ASI.Basecode.Data.Repositories
             // Returns the collection of loans from your DbContext
             return this.GetDbSet<Loan>();
         }
+
+        // --- DASHBOARD ---
+        public int GetTotalUniqueTitles()
+        {
+            return this.GetDbSet<Book>().Count(x => !x.IsDeleted);
+        }
+
+        public int GetTotalPhysicalCopies()
+        {
+            return this.GetDbSet<BookCopy>().Count(x => !x.IsDeleted);
+        }
+
+        public (int Available, int Borrowed) GetInventoryStatusOverview()
+        {
+            var copies = this.GetDbSet<BookCopy>().Where(x => !x.IsDeleted);
+            var available = copies.Count(x => x.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Available);
+            var borrowed = copies.Count(x => x.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Unavailable);
+            
+            return (available, borrowed);
+        }
     }
 }
