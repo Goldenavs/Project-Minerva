@@ -1,0 +1,54 @@
+@model List<ASI.Basecode.Services.ServiceModels.BorrowingTrendPoint>
+
+<div class="animate-fade-in-up delay-200" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4); height: 100%;">
+    <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Borrowing Trends</h3>
+    <div style="position: relative; height: 300px; width: 100%;">
+        <canvas id="borrowingTrendChart"></canvas>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('borrowingTrendChart').getContext('2d');
+        const labels = [@Html.Raw(string.Join(",", Model.Select(m => $"'{m.Date:MMM yyyy}'")))];
+        const data = [@string.Join(",", Model.Select(m => m.BorrowCount))];
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Books Borrowed',
+                    data: data,
+                    borderColor: '#E8611A',
+                    backgroundColor: 'rgba(232, 97, 26, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#E8611A',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#E8611A',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { color: 'rgba(255,255,255,0.5)', stepSize: 1 }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: 'rgba(255,255,255,0.5)' }
+                    }
+                }
+            }
+        });
+    });
+</script>

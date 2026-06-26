@@ -1,7 +1,61 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.AdminDashboardViewModel *@
+@model ASI.Basecode.WebApp.Models.Admin.AdminDashboardViewModel
+
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<h1>Admin Dashboard</h1>
+<style>
+    @Html.Raw("@")keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+        animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<partial name="_PageHeader" model='(dynamic)new { Title = "Overview", Subtitle = "Here is what is happening with the library today." }' />
+
+<div class="mt-4">
+    <!-- Top Stat Cards (4 columns) -->
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-sm-6">
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "Unique Titles", Value = Model.TotalUniqueTitles, Icon = "book-open", ColorRgb = "59, 130, 246" }' />
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "Physical Copies", Value = Model.TotalPhysicalCopies, Icon = "layers", ColorRgb = "168, 85, 247" }' />
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "Active Loans", Value = Model.ActiveLoans, Icon = "bookmark", ColorRgb = "74, 222, 128" }' />
+        </div>
+        <div class="col-xl-3 col-sm-6">
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "Overdue Items", Value = Model.OverdueItems, Icon = "alert-triangle", ColorRgb = "248, 113, 113" }' />
+        </div>
+    </div>
+
+    <!-- Charts Row (2 columns) -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <partial name="_DashboardBorrowingTrend" model="Model.BorrowingTrend" />
+        </div>
+        <div class="col-lg-4">
+            <partial name="_DashboardInventoryRing" model="Model.InventoryStatus" />
+        </div>
+    </div>
+
+    <!-- Bottom Row (2 columns) -->
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <partial name="_DashboardTopBorrowed" model="Model.TopBorrowedBooks" />
+        </div>
+        <div class="col-lg-4">
+            <partial name="_DashboardRecentActivity" model="Model.RecentActivity" />
+        </div>
+    </div>
+</div>
