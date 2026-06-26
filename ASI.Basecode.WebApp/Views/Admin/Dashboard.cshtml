@@ -52,7 +52,7 @@ return it to the View, and the charts/UI will automatically render beautifully!
         <!-- Top Row: Charts -->
         <div class="col-lg-8">
             <!-- Borrowing Trends: col-span-8 row-span-2 -->
-            <partial name="_DashboardBorrowingTrend" model="safeModel.BorrowingTrend" />
+            <partial name="_DashboardBorrowingTrend" model="safeModel" />
         </div>
         <div class="col-lg-4">
             <!-- Inventory Status: col-span-4 row-span-2 -->
@@ -78,7 +78,15 @@ return it to the View, and the charts/UI will automatically render beautifully!
             <partial name="_DashboardRecentActivity" model="safeModel.RecentActivity" />
         </div>
         <div class="col-lg-6">
-            <partial name="_DashboardTopBorrowed" model="safeModel.TopBorrowedBooks" />
+            <partial name="_DashboardTopBorrowed" model="safeModel" />
         </div>
     </div>
 </div>
+
+<script>
+    function updateDashboardParams(key, value) {
+        const url = new URL(window.location.href);
+        url.searchParams.set(key, value);
+        window.location.href = url.toString();
+    }
+</script>
