@@ -14,5 +14,8 @@ namespace ASI.Basecode.WebApp.Models.Admin
         public List<BorrowingTrendPoint> BorrowingTrend { get; set; }
         public List<TopBorrowedBook> TopBorrowedBooks { get; set; }
         public List<RecentActivityItem> RecentActivity { get; set; }
+
+        public int SelectedTopN { get; set; }
+        public int SelectedTrendMonths { get; set; }
     }
 }
