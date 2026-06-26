@@ -38,16 +38,16 @@
 
         <!-- Middle Row: Small Stat Cards (col-span-3 each) -->
         <div class="col-xl-3 col-sm-6">
-            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "Unique Titles", Value = Model.TotalUniqueTitles, Icon = "book-open", ColorRgb = "59, 130, 246" }' />
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "UNIQUE TITLES", Value = Model.TotalUniqueTitles, Subtitle = "↑ 14 added this month", SubtitleColor = "#4ade80" }' />
         </div>
         <div class="col-xl-3 col-sm-6">
-            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "Physical Copies", Value = Model.TotalPhysicalCopies, Icon = "layers", ColorRgb = "168, 85, 247" }' />
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "PHYSICAL COPIES", Value = Model.TotalPhysicalCopies, Subtitle = "Across all catalog titles", SubtitleColor = "rgba(255,255,255,0.3)" }' />
         </div>
         <div class="col-xl-3 col-sm-6">
-            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "Active Loans", Value = Model.ActiveLoans, Icon = "bookmark", ColorRgb = "232, 97, 26" }' />
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "ACTIVE LOANS", Value = Model.ActiveLoans, ValueColor = "#E8611A", Subtitle = "Currently checked out", SubtitleColor = "#E8611A" }' />
         </div>
         <div class="col-xl-3 col-sm-6">
-            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "Overdue Items", Value = Model.OverdueItems, Icon = "alert-triangle", ColorRgb = "248, 113, 113" }' />
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "OVERDUE ITEMS", Value = Model.OverdueItems, ValueColor = "#f87171", Subtitle = "Requires action", SubtitleColor = "#f87171" }' />
         </div>
 
         <!-- Bottom Row: Lists (col-span-6 each) -->
