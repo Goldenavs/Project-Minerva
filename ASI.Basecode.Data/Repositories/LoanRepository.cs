@@ -92,7 +92,7 @@ namespace ASI.Basecode.Data.Repositories
         public List<(int BookId, string Title, int BorrowCount)> GetTopBorrowedBooks(int topN)
         {
             return this.GetDbSet<Loan>()
-                .GroupBy(l => new { l.BookCopy.BookId, l.BookCopy.Book.Title })
+                .GroupBy(l => new { l.PhysicalBook.BookId, l.PhysicalBook.Book.Title })
                 .Select(g => new { g.Key.BookId, g.Key.Title, Count = g.Count() })
                 .OrderByDescending(x => x.Count)
                 .Take(topN)
