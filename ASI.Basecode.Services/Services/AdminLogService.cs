@@ -154,5 +154,40 @@ namespace ASI.Basecode.Services.Services
                 _ => $"{action} on {targetEntity} ({targetId})"
             };
         }
+
+        // --- DASHBOARD ---
+        public List<RecentActivityItem> GetRecentActivity(int count = 5)
+        {
+            var logs = _adminLogRepository.GetLogs()
+                .OrderByDescending(l => l.Timestamp)
+                .Take(count)
+                .ToList();
+
+            return logs.Select(l => new RecentActivityItem
+            {
+                Description = GenerateDescription(l.Action, l.TargetEntity, l.TargetID),
+                Timestamp = DateTime.SpecifyKind(l.Timestamp, DateTimeKind.Utc).ToLocalTime(),
+                IconClass = GetIconClassForAction(l.Action)
+            }).ToList();
+        }
+
+        private string GetIconClassForAction(string actionString)
+        {
+            if (!Enum.TryParse<AdminAction>(actionString, out var action))
+                return "bi bi-info-circle"; // Default
+
+            return action switch
+            {
+                AdminAction.BookCreated or AdminAction.CopiesAdded or AdminAction.BulkBooksImported => "bi bi-plus-circle text-success",
+                AdminAction.BookUpdated or AdminAction.BookStatusChanged => "bi bi-pencil-square text-primary",
+                AdminAction.BookDeleted => "bi bi-trash text-danger",
+                AdminAction.LoanMarkedReturned => "bi bi-arrow-return-left text-success",
+                AdminAction.LoanMarkedLost => "bi bi-exclamation-triangle text-danger",
+                AdminAction.MemberFinesCleared => "bi bi-cash-coin text-success",
+                AdminAction.SystemSettingsUpdated => "bi bi-gear text-secondary",
+                AdminAction.GenreCreated or AdminAction.GenreUpdated or AdminAction.GenreDeleted => "bi bi-tags text-info",
+                _ => "bi bi-info-circle"
+            };
+        }
     }
 }
