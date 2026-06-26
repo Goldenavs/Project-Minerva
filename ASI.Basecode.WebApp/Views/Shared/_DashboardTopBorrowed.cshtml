@@ -1,22 +1,24 @@
 @model List<ASI.Basecode.Services.ServiceModels.TopBorrowedBook>
 
-<div class="animate-fade-in-up delay-300" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4); height: 100%;">
-    <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Top Borrowed Books</h3>
+<div class="animate-fade-in-up delay-300 h-100" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem; box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.05);">
+    <h3 style="color: rgba(255,255,255,0.6); font-weight: 700; font-size: 0.75rem; margin: 0 0 1rem 0; letter-spacing: -0.025em; text-transform: uppercase;">
+        TOP BORROWED
+    </h3>
     
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
-        @foreach (var book in Model)
-        {
-            <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem; background-color: rgba(255,255,255,0.03); border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.05); transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.06)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.03)'">
-                <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background-color: rgba(232, 97, 26, 0.15); display: flex; align-items: center; justify-content: center; color: #E8611A;">
-                        <lucide-icon name="book" style="width: 1.25rem; height: 1.25rem;"></lucide-icon>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        @{
+            int index = 1;
+            foreach (var book in Model)
+            {
+                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="color: rgba(255,255,255,0.4); font-family: monospace;">#@index</span>
+                        <span style="color: white; font-weight: 500;">@book.Title</span>
                     </div>
-                    <div style="color: white; font-size: 0.875rem; font-weight: 700;">@book.Title</div>
+                    <span style="color: #E8611A; font-weight: 700;">@book.BorrowCount&times;</span>
                 </div>
-                <div style="padding: 0.25rem 0.75rem; border-radius: 9999px; background-color: rgba(255,255,255,0.1); color: white; font-size: 0.75rem; font-weight: 700;">
-                    @book.BorrowCount borrows
-                </div>
-            </div>
+                index++;
+            }
         }
     </div>
 </div>
