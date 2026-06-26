@@ -32,9 +32,83 @@
             </div>
         </div>
 
-        <!-- Right — Details (To be added in next chunks) -->
+        <!-- Right — Details -->
         <div class="col-lg-8">
-            <!-- Placeholder for Contact Info and Security -->
+            <!-- Contact Info -->
+            <div style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4); margin-bottom: 1.5rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+                    <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0;">Contact Information</h3>
+                    @if (!(Model?.IsEditMode ?? false))
+                    {
+                        <a href="?edit=true" style="padding: 0.375rem 1rem; font-size: 0.875rem; font-weight: 700; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); text-decoration: none; border-radius: 0.5rem; transition: all 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">
+                            Edit
+                        </a>
+                    }
+                </div>
+
+                @if (Model?.IsEditMode ?? false)
+                {
+                    <form method="post" action="/Admin/UpdateProfile" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div>
+                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">First Name</label>
+                            <input type="text" name="FirstName" value="@(Model?.ProfileInfo?.FirstName ?? "Admin")" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                        </div>
+                        <div>
+                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Last Name</label>
+                            <input type="text" name="LastName" value="@(Model?.ProfileInfo?.LastName ?? "Rivera")" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                        </div>
+                        <div>
+                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Email</label>
+                            <input type="email" value="@(Model?.ProfileInfo?.Email ?? "")" disabled style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; opacity: 0.4; cursor: not-allowed;" />
+                        </div>
+                        <div>
+                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Phone</label>
+                            <input type="text" name="PhoneNumber" value="+1 (555) 000-0001" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                        </div>
+                        <div>
+                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Office / Address</label>
+                            <input type="text" name="Address" value="Project Minerva Library, Main Campus" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                        </div>
+                        
+                        <div style="display: flex; gap: 0.75rem; padding-top: 0.25rem;">
+                            <button type="submit" style="flex: 1; padding: 0.625rem; background-color: #E8611A; color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; border: none; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">
+                                Save Changes
+                            </button>
+                            <a href="?" style="flex: 1; padding: 0.625rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; text-decoration: none; text-align: center; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                            <lucide-icon name="mail" style="width: 1.25rem; height: 1.25rem; color: #E8611A; margin-top: 0.125rem; flex-shrink: 0;"></lucide-icon>
+                            <div>
+                                <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem; margin-bottom: 0.125rem;">Email</div>
+                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">@(Model?.ProfileInfo?.Email ?? "admin@projectminerva.com")</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                            <lucide-icon name="phone" style="width: 1.25rem; height: 1.25rem; color: #E8611A; margin-top: 0.125rem; flex-shrink: 0;"></lucide-icon>
+                            <div>
+                                <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem; margin-bottom: 0.125rem;">Phone</div>
+                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">+1 (555) 000-0001</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                            <lucide-icon name="map-pin" style="width: 1.25rem; height: 1.25rem; color: #E8611A; margin-top: 0.125rem; flex-shrink: 0;"></lucide-icon>
+                            <div>
+                                <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem; margin-bottom: 0.125rem;">Office / Address</div>
+                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">Project Minerva Library, Main Campus</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Placeholder for Security -->
         </div>
     </div>
 </div>
