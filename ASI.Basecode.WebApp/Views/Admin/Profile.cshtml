@@ -108,7 +108,22 @@
                 }
             </div>
 
-            <!-- Placeholder for Security -->
+            <!-- Security -->
+            <div style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
+                <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Security</h3>
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <lucide-icon name="lock" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon>
+                        <div>
+                            <div style="color: white; font-weight: 500; font-size: 0.875rem;">Password</div>
+                            <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem;">Last changed 30 days ago</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="window.location.href='/Admin/ChangePassword'" style="padding: 0.5rem 1rem; background-color: #E8611A; color: white; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 700; border: none; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">
+                        Change
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
