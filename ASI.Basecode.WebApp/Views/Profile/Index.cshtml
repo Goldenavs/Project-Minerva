@@ -504,9 +504,9 @@
                                                 {
                                                     <span class="fine-type-badge lost-book">Lost Book</span>
                                                 }
-                                                else
+                                                else if (fine.FineType == Enums.FineType.Damage)
                                                 {
-                                                    <span class="fine-type-badge late-return">@fine.FineType</span>
+                                                    <span class="fine-type-badge late-return">Damage</span>
                                                 }
                                             </td>
                                             <td>@fine.CreatedAt.ToString("yyyy-MM-dd")</td>
