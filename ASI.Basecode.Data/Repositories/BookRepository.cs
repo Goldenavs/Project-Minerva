@@ -4,16 +4,13 @@ using Basecode.Data.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ASI.Basecode.Data.Repositories
 {
     public class BookRepository : BaseRepository, IBookRepository
     {
-        public BookRepository(IUnitOfWork unitOfWork) : base(unitOfWork) 
+        public BookRepository(IUnitOfWork unitOfWork) : base(unitOfWork)
         {
-
         }
 
         public IQueryable<Book> GetBooks()
@@ -67,6 +64,20 @@ namespace ASI.Basecode.Data.Repositories
         {
             this.GetDbSet<BookCopy>().Update(copy);
             UnitOfWork.SaveChanges();
+        }
+
+        // --- REVIEWS ---
+        public void AddReview(Review review)
+        {
+            this.GetDbSet<Review>().Add(review);
+            UnitOfWork.SaveChanges();
+        }
+
+        // --- MY LOANS ---
+        public IQueryable<Loan> GetLoans()
+        {
+            // Returns the collection of loans from your DbContext
+            return this.GetDbSet<Loan>();
         }
     }
 }

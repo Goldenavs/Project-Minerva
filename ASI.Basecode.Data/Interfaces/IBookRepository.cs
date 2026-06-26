@@ -2,8 +2,6 @@ using ASI.Basecode.Data.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ASI.Basecode.Data.Interfaces
 {
@@ -18,5 +16,12 @@ namespace ASI.Basecode.Data.Interfaces
         void AddBookCopies(IEnumerable<BookCopy> copies);
         BookCopy GetBookCopyById(Guid id);
         void UpdateBookCopy(BookCopy copy);
+
+        // --- REVIEWS ---
+        void AddReview(Review review);
+
+        // --- MY LOANS ---
+        // Added this to allow fetching loan history
+        IQueryable<Loan> GetLoans();
     }
 }

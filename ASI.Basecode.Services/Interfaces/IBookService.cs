@@ -7,7 +7,7 @@ namespace ASI.Basecode.Services.Interfaces
 {
     public interface IBookService
     {
-        BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page);
+        BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null);
         AdminBookDetailViewModel GetBookDetails(int bookId);
         void CreateBook(EditBookViewModel model);
         void UpdateBook(EditBookViewModel model);
@@ -16,5 +16,11 @@ namespace ASI.Basecode.Services.Interfaces
         void UpdateBookCopyStatus(Guid copyId, BookStatus status);
         void BulkImportBooks(System.IO.Stream csvStream);
         byte[] ExportBooksCsv(string search, int? genreId, BookAvailabilityStatus? status);
+
+        // --- ADDED FOR THE REVIEWS BACKEND COMPONENT ---
+        void AddBookReview(ReviewViewModel model);
+
+        // --- ADDED FOR THE BORROWING SYSTEM TRANSCRIPTIONS ---
+        (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId);
     }
-}   
+}

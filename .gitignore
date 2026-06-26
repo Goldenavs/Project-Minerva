@@ -199,4 +199,4 @@ node_modules
 */src/*/Scripts/**/*.js.map
 
 # Book Covers
-wwwroot/images/book-covers/*
+ASI.Bascode.WebApp/wwwroot/images/book-covers/

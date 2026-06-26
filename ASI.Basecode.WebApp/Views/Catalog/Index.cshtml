@@ -1,7 +1,139 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.MemberCatalogViewModel *@
+@model ASI.Basecode.WebApp.Models.MemberCatalogViewModel
+@using System.Security.Claims
+
 @{
     Layout = "~/Views/Shared/_MemberLayout.cshtml";
     ViewData["Title"] = "Catalog";
+    ViewData["HideSidebar"] = true;
+
+    var userFirstName = User.FindFirst(ClaimTypes.GivenName)?.Value
+                        ?? User.Identity?.Name
+                        ?? "Reader";
+
+    int currentHour = DateTime.Now.Hour;
+    string timeBasedGreeting = (currentHour < 12) ? "Good Morning" : (currentHour < 17) ? "Good Afternoon" : "Good Evening";
 }
 
-<h1>Catalog</h1>
+<div class="container-fluid min-vh-100 bg-minerva-bg text-minerva-main p-4 p-md-5">
+    <div class="mx-auto" style="max-width: 1400px;">
+
+        <!-- Header -->
+        <div class="mb-5">
+            <h1 class="font-weight-bold mb-1" style="font-size: 2.5rem; letter-spacing: -0.02em;">
+                @timeBasedGreeting, <span class="text-minerva-accent">@userFirstName</span>
+            </h1>
+            <p class="text-minerva-muted" style="font-size: 1.05rem;">Discover your next great read</p>
+        </div>
+
+        <!-- Search and Filter Form -->
+        <div class="mb-5">
+            <form asp-controller="Catalog" asp-action="Index" method="get" class="d-flex flex-column flex-md-row gap-3 align-items-stretch">
+                <!-- Search Input -->
+                <div class="flex-grow-1 d-flex align-items-center rounded-pill px-4 py-2" style="background-color: var(--minerva-surface);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-minerva-muted me-2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" name="search" value="@ViewBag.CurrentSearch"
+                           class="form-control bg-transparent border-0 text-white shadow-none p-0 minerva-search-input"
+                           placeholder="Search by title or author..." />
+                </div>
+
+                <!-- Genre Select -->
+                <div class="dropdown" style="min-width: 150px;">
+                    <input type="hidden" name="genreId" id="genreIdInput" value="@ViewBag.SelectedGenreId" />
+                    @{
+                        var selectedGenre = Model.Genres.FirstOrDefault(g => g.Id == ViewBag.SelectedGenreId)?.Name ?? "Genre";
+                    }
+                    <button class="btn dropdown-toggle w-100 d-flex align-items-center justify-content-between rounded-pill px-4 py-2 text-white border-0" 
+                            type="button" 
+                            id="genreDropdown" 
+                            data-bs-toggle="dropdown" 
+                            aria-expanded="false"
+                            style="background-color: var(--minerva-surface);">
+                        @selectedGenre
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark border-0 shadow mt-2" aria-labelledby="genreDropdown" style="background-color: var(--minerva-surface); border-radius: 12px; overflow: hidden;">
+                        <li><a class="dropdown-item py-2" href="#" onclick="selectGenre('', this)">All Genres</a></li>
+                        @foreach (var genre in Model.Genres)
+                        {
+                            <li>
+                                <a class="dropdown-item py-2 @(ViewBag.SelectedGenreId == genre.Id ? "active" : "")" 
+                                   href="#" 
+                                   onclick="selectGenre('@genre.Id', this)">
+                                   @genre.Name
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </form>
+        </div>
+
+        <!-- Book Grid -->
+        @if (Model.Books != null && Model.Books.Any())
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4 mb-5">
+                @foreach (var book in Model.Books)
+                {
+                    <div class="col">
+                        <a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.BookId" class="text-decoration-none d-block book-card-link group">
+                            <div class="position-relative overflow-hidden rounded-4 mb-3 shadow-sm book-cover-container" style="aspect-ratio: 3/4; background-color: var(--minerva-surface);">
+                                @if (!string.IsNullOrEmpty(book.CoverImageURL))
+                                {
+                                    <img src="@book.CoverImageURL" class="w-100 h-100 object-fit-cover book-cover-img" alt="@book.Title Cover" />
+                                }
+                                else
+                                {
+                                    <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-minerva-muted">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                                        <small>No Cover</small>
+                                    </div>
+                                }
+                                
+                                <!-- Availability Badge Inside Image -->
+                                <div class="position-absolute top-0 start-0 m-2">
+                                    <span class="badge rounded-pill d-flex align-items-center gap-1" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); padding: 0.4rem 0.6rem; font-size: 0.75rem; font-weight: 500;">
+                                        @if(book.AvailableCopies > 0)
+                                        {
+                                            <span class="text-minerva-success">@book.AvailableCopies/@book.TotalCopies Available</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-minerva-muted" style="opacity: 0.9;">0/@book.TotalCopies Available</span>
+                                        }
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="px-1">
+                                <h6 class="text-white mb-1 fw-bold text-truncate" style="font-size: 1rem;">@book.Title</h6>
+                                <p class="small text-minerva-muted text-truncate mb-0">@book.Author</p>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+            
+            @if(Model.Pagination != null && Model.Pagination.TotalPages > 1)
+            {
+                <partial name="_PaginationBar" model="Model.Pagination" />
+            }
+        }
+        else
+        {
+            <div class="text-center py-5 rounded-4 border border-minerva border-dashed mt-4">
+                <div class="display-3 text-minerva-muted mb-3">📭</div>
+                <h4 class="text-minerva-main font-weight-bold">The Library Shelves are Currently Empty</h4>
+                <p class="text-minerva-muted mx-auto" style="max-width: 500px;">Once the administration staff populates your catalog with books, your updated reading grids will appear right here!</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function selectGenre(id, element) {
+            event.preventDefault();
+            document.getElementById('genreIdInput').value = id;
+            element.closest('form').submit();
+        }
+    </script>
+}
