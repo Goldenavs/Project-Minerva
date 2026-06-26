@@ -18,5 +18,6 @@ namespace ASI.Basecode.Services.Interfaces
         (IEnumerable<MemberSummaryItem> Data, int TotalPages, int TotalCount) GetMembers(string search, string statusFilter, int page, int pageSize = 10);
         User GetUserById(Guid userId);
         bool ChangePassword(Guid userId, string currentPassword, string newPassword);
+        bool UpdateUserProfile(Guid userId, UserViewModel model);
     }
 }

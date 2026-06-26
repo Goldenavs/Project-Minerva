@@ -218,5 +218,22 @@ namespace ASI.Basecode.Services.Services
             }
             return false;
         }
+
+        public bool UpdateUserProfile(Guid userId, UserViewModel model)
+        {
+            var user = GetUserById(userId);
+            if (user != null)
+            {
+                user.FirstName = model.FirstName;
+                user.LastName = model.LastName;
+                user.PhoneNumber = model.PhoneNumber;
+                user.Address = model.Address;
+                user.UpdatedAt = DateTime.UtcNow;
+                
+                _repository.UpdateUser(user);
+                return true;
+            }
+            return false;
+        }
     }
 }
