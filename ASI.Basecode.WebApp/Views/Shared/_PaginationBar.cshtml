@@ -1,31 +1,40 @@
 @model ASI.Basecode.WebApp.Models.Shared.PaginationMeta
+@using Microsoft.AspNetCore.WebUtilities
 
-@if (Model != null)
+@if (Model != null && Model.TotalPages > 1)
 {
-    var requestQuery = Context.Request.Query;
-    var currentUrl = Context.Request.Path;
-    
+@functions {
     string GetPageUrl(int pageNumber)
     {
-        var queryStrings = new System.Collections.Generic.Dictionary<string, string>();
-        foreach (var key in requestQuery.Keys)
-        {
-            if (key.ToLower() != "page")
-            {
-                queryStrings[key] = requestQuery[key];
-            }
-        }
-        queryStrings["page"] = pageNumber.ToString();
-        var queryString = string.Join("&", System.Linq.Enumerable.Select(queryStrings, kvp => $"{kvp.Key}={System.Net.WebUtility.UrlEncode(kvp.Value)}"));
-        return $"{currentUrl}?{queryString}";
-    }
+        // Get all existing query parameters
+        var query = QueryHelpers.ParseQuery(Context.Request.QueryString.ToString());
 
-    <div class="d-flex align-items-center justify-content-between mt-4 text-white-50 small">
-        <div>Showing page @Model.CurrentPage of @Model.TotalPages</div>
-        <div class="d-flex gap-2">
-            <a href="@GetPageUrl(Model.CurrentPage - 1)" class="btn btn-sm text-white @(Model.CurrentPage <= 1 ? "disabled" : "")" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">Previous</a>
-            <button class="btn btn-sm text-white fw-bold" style="background-color: var(--minerva-accent);">@Model.CurrentPage</button>
-            <a href="@GetPageUrl(Model.CurrentPage + 1)" class="btn btn-sm text-white @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">Next</a>
-        </div>
+        // Create a dictionary of current parameters
+        var dict = query.ToDictionary(k => k.Key, v => v.Value.ToString());
+
+        // Update or add the page parameter
+        dict["page"] = pageNumber.ToString();
+
+        // Rebuild the query string correctly
+        return QueryHelpers.AddQueryString(Context.Request.Path, dict);
+    }
+}
+
+<div class="d-flex align-items-center justify-content-between mt-4 text-white-50 small">
+    <div>Showing page @Model.CurrentPage of @Model.TotalPages</div>
+    <div class="d-flex gap-2">
+        <!-- Previous Button -->
+        <a href="@(Model.CurrentPage > 1 ? GetPageUrl(Model.CurrentPage - 1) : "#")"
+           class="btn btn-sm text-white @(Model.CurrentPage <= 1 ? "disabled" : "")"
+           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">Previous</a>
+
+        <!-- Current Page -->
+        <button class="btn btn-sm text-white fw-bold" style="background-color: var(--minerva-accent);">@Model.CurrentPage</button>
+
+        <!-- Next Button -->
+        <a href="@(Model.CurrentPage < Model.TotalPages ? GetPageUrl(Model.CurrentPage + 1) : "#")"
+           class="btn btn-sm text-white @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")"
+           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">Next</a>
     </div>
+</div>
 }

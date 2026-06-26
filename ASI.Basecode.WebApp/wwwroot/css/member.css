@@ -127,3 +127,39 @@ body {
     border-top: 1px solid var(--minerva-border);
     margin: 0.5rem 0;
 }
+
+/* Catalog Details styles moved to catalog-details.css */
+/* ==========================================================================
+   Catalog Index Styles
+   ========================================================================== */
+
+.minerva-search-input::placeholder {
+    color: var(--minerva-text-muted);
+    opacity: 0.8;
+}
+
+.minerva-search-input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.book-cover-container {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-card-link:hover .book-cover-container {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
+}
+
+.book-cover-img {
+    transition: transform 0.4s ease;
+}
+
+.book-card-link:hover .book-cover-img {
+    transform: scale(1.05);
+}
+
+.border-dashed {
+    border-style: dashed !important;
+}

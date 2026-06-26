@@ -1,7 +1,223 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.MemberBookDetailViewModel *@
+@model ASI.Basecode.WebApp.Models.MemberBookDetailViewModel
+
 @{
+    ViewData["Title"] = Model.Book.Title + " - Details";
     Layout = "~/Views/Shared/_MemberLayout.cshtml";
-    ViewData["Title"] = "Book Details";
+    ViewData["HideSidebar"] = true;
 }
 
-<h1>Book Details</h1>
+<link rel="stylesheet" href="~/css/catalog-details.css" />
+
+<div class="book-details-page">
+    <div class="container py-4">
+
+        <!-- Back Link -->
+        <a href="@Url.Action("Index", "Catalog")" class="back-to-catalog mb-3 d-inline-block">
+            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Back to Catalog
+        </a>
+
+        <!-- Toast Messages -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="toast-message success">
+                <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="toast-message error">
+                <i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <!-- Book Hero Section -->
+        <div class="book-hero">
+            <!-- Cover Image -->
+            <div class="book-cover-wrapper">
+                <img src="@Model.Book.CoverImageURL" alt="@Model.Book.Title" />
+                <div class="book-availability">
+                    @if (Model.Book.IsAvailable)
+                    {
+                        <span class="status-dot available"></span>
+                        <span class="status-text">Available</span>
+                        <span class="loan-period">· 14-day loan period</span>
+                    }
+                    else
+                    {
+                        <span class="status-dot unavailable"></span>
+                        <span class="status-text unavailable">Unavailable</span>
+                    }
+                </div>
+            </div>
+
+            <!-- Book Info -->
+            <div class="book-info">
+                <span class="genre-pill">@Model.Book.Genre</span>
+                <h1 class="book-title">@Model.Book.Title</h1>
+                <p class="book-author">by @Model.Book.Author</p>
+
+                <!-- Star Rating -->
+                @{
+                    var avgRating = Model.Reviews.Any() ? Model.Reviews.Average(r => r.Rating) : 0;
+                }
+                <div class="book-rating">
+                    <div class="stars">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= Math.Floor(avgRating))
+                            {
+                                <i data-lucide="star" class="filled-star"></i>
+                            }
+                            else if (i - avgRating < 1 && i - avgRating > 0)
+                            {
+                                <i data-lucide="star-half" class="filled-star"></i>
+                            }
+                            else
+                            {
+                                <i data-lucide="star" class="empty"></i>
+                            }
+                        }
+                    </div>
+                    <span class="rating-value">@avgRating.ToString("0.0") <span style="color: rgba(255,255,255,0.4); font-weight: normal; font-size: 14px;">/ 5</span></span>
+                </div>
+
+                <p class="book-description">@Model.Book.Description</p>
+
+                <!-- Meta Cards -->
+                <div class="book-meta-cards">
+                    <div class="meta-card">
+                        <div class="meta-card-icon"><i data-lucide="hash" style="width: 20px; height: 20px;"></i></div>
+                        <div class="meta-content">
+                            <span class="meta-label">ISBN</span>
+                            <span class="meta-value">@Model.Book.ISBN</span>
+                        </div>
+                    </div>
+                    <div class="meta-card">
+                        <div class="meta-card-icon"><i data-lucide="building" style="width: 20px; height: 20px;"></i></div>
+                        <div class="meta-content">
+                            <span class="meta-label">Publisher</span>
+                            <span class="meta-value">@Model.Book.Publisher</span>
+                        </div>
+                    </div>
+                    <div class="meta-card">
+                        <div class="meta-card-icon"><i data-lucide="calendar" style="width: 20px; height: 20px;"></i></div>
+                        <div class="meta-content">
+                            <span class="meta-label">Published</span>
+                            <span class="meta-value">@(Model.Book.PublicationYear?.ToString() ?? "—")</span>
+                        </div>
+                    </div>
+                    <div class="meta-card">
+                        <div class="meta-card-icon"><i data-lucide="layers" style="width: 20px; height: 20px;"></i></div>
+                        <div class="meta-content">
+                            <span class="meta-label">Edition</span>
+                            <span class="meta-value">@(string.IsNullOrEmpty(Model.Book.Edition) ? "—" : Model.Book.Edition)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="book-actions">
+                    @if (!string.IsNullOrEmpty(Model.BorrowRestrictionReason))
+                    {
+                        <button class="btn-borrow" disabled title="@Model.BorrowRestrictionReason">
+                            <i data-lucide="ban" style="width: 18px; height: 18px;"></i> Borrowing Restricted
+                        </button>
+                    }
+                    else if (Model.Book.IsAvailable)
+                    {
+                        <form asp-action="Borrow" asp-controller="Catalog" method="post" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="bookId" value="@Model.Book.Id" />
+                            <button type="submit" class="btn-borrow">
+                                Borrow This Book
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button class="btn-borrow" disabled>
+                            Currently Unavailable
+                        </button>
+                    }
+                    <button type="button" class="btn-leave-review" onclick="openReviewModal()">
+                        <i data-lucide="star" style="width: 16px; height: 16px;"></i> Leave a Review
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @await Component.InvokeAsync("ReviewList", new { bookId = Model.Book.Id, bookTitle = Model.Book.Title, reviews = Model.Reviews })
+
+@section Scripts {
+    <script>
+        // Review Modal
+        function openReviewModal() {
+            document.getElementById('reviewModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('reviewModal').addEventListener('click', function (e) {
+            if (e.target === this) closeReviewModal();
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeReviewModal();
+        });
+
+        // Star Rating Input
+        var starRating = document.getElementById('starRating');
+        var ratingInput = document.getElementById('ratingValue');
+        var stars = starRating.querySelectorAll('.star-wrapper');
+
+        stars.forEach(function (star) {
+            star.addEventListener('click', function () {
+                var value = parseInt(this.getAttribute('data-value'));
+                ratingInput.value = value;
+                updateStars(value);
+            });
+
+            star.addEventListener('mouseenter', function () {
+                var value = parseInt(this.getAttribute('data-value'));
+                highlightStars(value);
+            });
+        });
+
+        starRating.addEventListener('mouseleave', function () {
+            updateStars(parseInt(ratingInput.value));
+        });
+
+        function updateStars(rating) {
+            stars.forEach(function (star) {
+                var val = parseInt(star.getAttribute('data-value'));
+                star.classList.toggle('active', val <= rating);
+            });
+        }
+
+        function highlightStars(rating) {
+            stars.forEach(function (star) {
+                var val = parseInt(star.getAttribute('data-value'));
+                star.classList.toggle('active', val <= rating);
+            });
+        }
+
+        // Client-side validation for rating before submit
+        document.querySelector('#reviewModal form').addEventListener('submit', function (e) {
+            var rating = parseInt(ratingInput.value);
+            var ratingError = document.getElementById('ratingError');
+            if (rating < 1 || rating > 5) {
+                e.preventDefault();
+                ratingError.textContent = 'Please select a rating (1-5 stars).';
+            } else {
+                ratingError.textContent = '';
+            }
+        });
+    </script>
+}

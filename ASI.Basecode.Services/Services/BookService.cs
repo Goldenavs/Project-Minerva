@@ -23,87 +23,190 @@ namespace ASI.Basecode.Services.Services
         private readonly IGenreRepository _genreRepository;
         private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
+        private readonly ILoanService _loanService;
+        private readonly ISystemSettingsService _systemSettingsService;
+        private readonly IFineService _fineService;
 
-        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper)
+        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService)
         {
             _bookRepository = bookRepository;
             _genreRepository = genreRepository;
             _configuration = configuration;
             _mapper = mapper;
+            _loanService = loanService;
+            _systemSettingsService = systemSettingsService;
+            _fineService = fineService;
         }
 
-        public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page)
+        public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null)
         {
-            var books = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
-            
+            var booksQuery = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
+
             if (!string.IsNullOrEmpty(search))
             {
-                search = HttpUtility.UrlDecode(search).ToLower();
-                books = books.Where(b => b.Title.ToLower().Contains(search) || 
-                                         b.Author.ToLower().Contains(search) || 
-                                         (b.ISBN != null && b.ISBN.Contains(search)));
+                search = HttpUtility.UrlDecode(search).ToLower().Trim();
+                booksQuery = booksQuery.Where(b =>
+                    (b.Title != null && b.Title.ToLower().Contains(search)) ||
+                    (b.Author != null && b.Author.ToLower().Contains(search)) ||
+                    (b.ISBN != null && b.ISBN.ToLower().Contains(search))
+                );
             }
-
-            if (genreId.HasValue)
-            {
-                books = books.Where(b => b.GenreId == genreId);
-            }
-
+            if (genreId.HasValue) { booksQuery = booksQuery.Where(b => b.GenreId == genreId); }
             if (status.HasValue)
             {
                 if (status.Value == BookAvailabilityStatus.Available)
                 {
-                    books = books.Where(b => b.Copies.Any(c => c.Status == BookStatus.Available && !c.IsDeleted));
+                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => c.Status == BookStatus.Available && !c.IsDeleted));
                 }
                 else if (status.Value == BookAvailabilityStatus.AllBorrowed)
                 {
-                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) && 
+                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
                                              b.Copies.Where(c => !c.IsDeleted).All(c => c.Status != BookStatus.Available));
                 }
                 else if (status.Value == BookAvailabilityStatus.Discontinued)
                 {
-                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) && 
+                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
                                              b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued));
                 }
             }
 
-            var booksList = books.ToList();
-            var bookViewModels = _mapper.Map<List<BookViewModel>>(booksList);
+            // 2. Count total BEFORE pagination (to get accurate page numbers)
+            var totalCount = booksQuery.Count();
+            var resolvedPageSize = pageSize ?? int.Parse(_configuration["AppSettings:PageSize"] ?? "10");
+            var totalPages = (int)Math.Ceiling(totalCount / (double)resolvedPageSize);
+            var pageNumber = page < 1 ? 1 : (page > totalPages && totalPages > 0 ? totalPages : page);
 
-            var genres = _genreRepository.GetGenres().ToList();
+            // 3. Paginate the Queryable, THEN execute to list
+            var pagedBooksList = booksQuery.Skip((pageNumber - 1) * resolvedPageSize).Take(resolvedPageSize).ToList();
 
-            var pageNumber = page < 1 ? 1 : page;
-            var pageSize = int.Parse(_configuration["AppSettings:PageSize"] ?? "10");
-            var totalPages = (int)Math.Ceiling(bookViewModels.Count / (double)pageSize);
-            var pagedBooks = bookViewModels.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
+            // 4. Map to ViewModels
+            var bookViewModels = _mapper.Map<List<BookViewModel>>(pagedBooksList);
+
+            // 5. Populate AvailableCopies (Logic remains, but now only runs on the small page set)
+            foreach (var vm in bookViewModels)
+            {
+                var bookEntity = pagedBooksList.FirstOrDefault(b => b.Id == vm.Id);
+                if (bookEntity?.Copies != null)
+                {
+                    vm.AvailableCopies = bookEntity.Copies.Count(c => c.Status == BookStatus.Available && !c.IsDeleted);
+                    vm.Quantity = bookEntity.Copies.Count(c => !c.IsDeleted);
+                }
+            }
 
             return new BookListViewModel
             {
-                Books = pagedBooks,
+                Books = bookViewModels,
                 CurrentPage = pageNumber,
                 TotalPages = totalPages,
-                TotalCount = bookViewModels.Count,
-                PageSize = pageSize,
-                Genres = _mapper.Map<List<GenreViewModel>>(genres)
-            };  
+                TotalCount = totalCount,
+                PageSize = resolvedPageSize,
+                Genres = _mapper.Map<List<GenreViewModel>>(_genreRepository.GetGenres().ToList())
+            };
         }
-
         public AdminBookDetailViewModel GetBookDetails(int bookId)
         {
-            var book = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).FirstOrDefault(b => b.Id == bookId);
-            if (book == null)
-                return null;
+            var book = _bookRepository.GetBooks()
+                .Include(b => b.Copies)
+                .Include(b => b.Genre)
+                .Include(b => b.Reviews)
+                    .ThenInclude(r => r.Student) // Ensure Student is loaded!
+                .FirstOrDefault(b => b.Id == bookId);
 
-            var totalCopies = book.Copies?.Count(c => !c.IsDeleted) ?? 0;
-            var availableCopies = book.Copies?.Count(c => c.Status == BookStatus.Available && !c.IsDeleted) ?? 0;
+            if (book == null) return null;
+
+            // Map manually to ensure UserFullName is captured from the Student object
+            var reviewViewModels = book.Reviews?
+                .OrderByDescending(r => r.CreatedAt)
+                .Select(r => new ReviewViewModel
+                {
+                    Id = r.Id,
+                    BookId = r.BookId,
+                    // Grab the name from the linked Student entity
+                    UserFullName = r.Student != null ? r.Student.FirstName : "Unknown",
+                    Rating = r.Rating,
+                    Comment = r.Comment,
+                    CreatedAt = r.CreatedAt
+                }).ToList() ?? new List<ReviewViewModel>();
 
             return new AdminBookDetailViewModel
             {
                 Book = _mapper.Map<BookViewModel>(book),
                 Copies = _mapper.Map<List<BookCopyViewModel>>(book.Copies),
-                TotalCopies = totalCopies,
-                AvailableCopies = availableCopies
+                Reviews = reviewViewModels, // Use our manually mapped list
+                TotalCopies = book.Copies?.Count(c => !c.IsDeleted) ?? 0,
+                AvailableCopies = book.Copies?.Count(c => c.Status == BookStatus.Available && !c.IsDeleted) ?? 0
             };
+        }
+
+        public void AddBookReview(ReviewViewModel model)
+        {
+            if (model == null)
+                throw new ArgumentNullException(nameof(model));
+
+            var reviewEntity = _mapper.Map<Review>(model);
+            _bookRepository.AddReview(reviewEntity);
+        }
+
+        // --- NEW IMPLEMENTATION: BORROW BOOK TRANSACTION ---
+        // --- NEW IMPLEMENTATION: BORROW BOOK TRANSACTION ---
+        public (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId)
+        {
+            var systemSettings = _systemSettingsService.GetSystemSettings();
+            
+            // Check for unpaid fines
+            var unpaidFines = _fineService.GetFinesByUserId(userId, FineStatus.Unpaid);
+            if (unpaidFines.Any())
+            {
+                return (false, "You cannot borrow books while you have unpaid fines.");
+            }
+
+            // Check for overdue loans
+            var overdueLoans = _loanService.GetLoansByUserId(userId, LoanStatus.Overdue);
+            if (overdueLoans.Any())
+            {
+                return (false, "You cannot borrow books while you have overdue loans.");
+            }
+
+            // Check for active loan limit
+            var activeLoans = _loanService.GetLoansByUserId(userId, LoanStatus.Active);
+            if (activeLoans.Count >= systemSettings.MaxLoanLimit)
+            {
+                return (false, "You have reached your maximum active loan limit.");
+            }
+
+            var book = _bookRepository.GetBooks()
+                .Include(b => b.Copies)
+                .FirstOrDefault(b => b.Id == bookId);
+
+            if (book == null)
+                return (false, "Book not found.");
+
+            var availableCopy = book.Copies?
+                .FirstOrDefault(c => c.Status == BookStatus.Available && !c.IsDeleted);
+
+            if (availableCopy == null)
+                return (false, "Sorry, this book is currently out of stock.");
+
+            availableCopy.Status = BookStatus.Unavailable;
+            availableCopy.UpdatedAt = DateTime.UtcNow;
+
+            _bookRepository.UpdateBookCopy(availableCopy);
+
+            // Create the Loan record
+            var loanModel = new LoanViewModel
+            {
+                UserId = userId,
+                BookCopyId = availableCopy.Id,
+                BorrowDate = DateTime.UtcNow,
+                DueDate = DateTime.UtcNow.AddDays(systemSettings.StandardLoanDays),
+                Status = LoanStatus.Active,
+                ReminderStatus = ReminderStatus.None,
+                RenewalCount = 0
+            };
+            
+            _loanService.CreateLoan(loanModel);
+
+            return (true, null);
         }
 
         public void CreateBook(EditBookViewModel model)
@@ -275,8 +378,8 @@ namespace ASI.Basecode.Services.Services
             if (!string.IsNullOrEmpty(search))
             {
                 search = System.Web.HttpUtility.UrlDecode(search).ToLower();
-                books = books.Where(b => b.Title.ToLower().Contains(search) || 
-                                         b.Author.ToLower().Contains(search) || 
+                books = books.Where(b => b.Title.ToLower().Contains(search) ||
+                                         b.Author.ToLower().Contains(search) ||
                                          (b.ISBN != null && b.ISBN.Contains(search)));
             }
 
@@ -293,12 +396,12 @@ namespace ASI.Basecode.Services.Services
                 }
                 else if (status.Value == BookAvailabilityStatus.AllBorrowed)
                 {
-                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) && 
+                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
                                              b.Copies.Where(c => !c.IsDeleted).All(c => c.Status != BookStatus.Available));
                 }
                 else if (status.Value == BookAvailabilityStatus.Discontinued)
                 {
-                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) && 
+                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
                                              b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued));
                 }
             }
