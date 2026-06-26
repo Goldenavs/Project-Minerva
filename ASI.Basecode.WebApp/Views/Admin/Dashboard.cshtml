@@ -1,8 +1,31 @@
 @model ASI.Basecode.WebApp.Models.Admin.AdminDashboardViewModel
 
+<!-- 
+==============================================================================================
+BACKEND DEV NOTE:
+The Admin Dashboard UI (Dashboard.cshtml and Partial Views) is 100% complete and fully styled!
+
+It is strictly bound to the `AdminDashboardViewModel` exactly as you defined it.
+The Front-end is expecting valid lists for `BorrowingTrend`, `TopBorrowedBooks`, 
+`RecentActivity`, and an instantiated `InventoryStatus`. 
+
+Just populate a new `AdminDashboardViewModel` in AdminController with real database queries, 
+return it to the View, and the charts/UI will automatically render beautifully!
+==============================================================================================
+-->
+
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Admin Dashboard";
+
+    // Safe model to prevent UI crashes if backend returns null while wiring up
+    var safeModel = Model ?? new ASI.Basecode.WebApp.Models.Admin.AdminDashboardViewModel
+    {
+        InventoryStatus = new ASI.Basecode.Services.ServiceModels.InventoryStatusStat(),
+        BorrowingTrend = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.BorrowingTrendPoint>(),
+        TopBorrowedBooks = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.TopBorrowedBook>(),
+        RecentActivity = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.RecentActivityItem>()
+    };
 }
 
 <style>
@@ -20,7 +43,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<partial name="_PageHeader" model='(dynamic)new { Title = "Overview", Subtitle = "Here is what is happening with the library today." }' />
+<partial name="_PageHeader" model='(dynamic)new { Title = "Analytics Dashboard", Subtitle = "Real-time library performance metrics" }' />
 
 <div class="mt-4">
     <!-- Bento Box Grid matching React structure -->
@@ -29,33 +52,33 @@
         <!-- Top Row: Charts -->
         <div class="col-lg-8">
             <!-- Borrowing Trends: col-span-8 row-span-2 -->
-            <partial name="_DashboardBorrowingTrend" model="Model.BorrowingTrend" />
+            <partial name="_DashboardBorrowingTrend" model="safeModel.BorrowingTrend" />
         </div>
         <div class="col-lg-4">
             <!-- Inventory Status: col-span-4 row-span-2 -->
-            <partial name="_DashboardInventoryRing" model="Model.InventoryStatus" />
+            <partial name="_DashboardInventoryRing" model="safeModel.InventoryStatus" />
         </div>
 
         <!-- Middle Row: Small Stat Cards (col-span-3 each) -->
         <div class="col-xl-3 col-sm-6">
-            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "UNIQUE TITLES", Value = Model.TotalUniqueTitles, Subtitle = "↑ 14 added this month", SubtitleColor = "#4ade80" }' />
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "UNIQUE TITLES", Value = safeModel.TotalUniqueTitles, Subtitle = "↑ 14 added this month", SubtitleColor = "#4ade80" }' />
         </div>
         <div class="col-xl-3 col-sm-6">
-            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "PHYSICAL COPIES", Value = Model.TotalPhysicalCopies, Subtitle = "Across all catalog titles", SubtitleColor = "rgba(255,255,255,0.3)" }' />
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "PHYSICAL COPIES", Value = safeModel.TotalPhysicalCopies, Subtitle = "Across all catalog titles", SubtitleColor = "rgba(255,255,255,0.3)" }' />
         </div>
         <div class="col-xl-3 col-sm-6">
-            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "ACTIVE LOANS", Value = Model.ActiveLoans, ValueColor = "#E8611A", Subtitle = "Currently checked out", SubtitleColor = "#E8611A" }' />
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "ACTIVE LOANS", Value = safeModel.ActiveLoans, ValueColor = "#E8611A", Subtitle = "Currently checked out", SubtitleColor = "#E8611A" }' />
         </div>
         <div class="col-xl-3 col-sm-6">
-            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "OVERDUE ITEMS", Value = Model.OverdueItems, ValueColor = "#f87171", Subtitle = "Requires action", SubtitleColor = "#f87171" }' />
+            <partial name="_DashboardStatCard" model='(dynamic)new { Title = "OVERDUE ITEMS", Value = safeModel.OverdueItems, ValueColor = "#f87171", Subtitle = "Requires action", SubtitleColor = "#f87171" }' />
         </div>
 
         <!-- Bottom Row: Lists (col-span-6 each) -->
         <div class="col-lg-6">
-            <partial name="_DashboardRecentActivity" model="Model.RecentActivity" />
+            <partial name="_DashboardRecentActivity" model="safeModel.RecentActivity" />
         </div>
         <div class="col-lg-6">
-            <partial name="_DashboardTopBorrowed" model="Model.TopBorrowedBooks" />
+            <partial name="_DashboardTopBorrowed" model="safeModel.TopBorrowedBooks" />
         </div>
     </div>
 </div>

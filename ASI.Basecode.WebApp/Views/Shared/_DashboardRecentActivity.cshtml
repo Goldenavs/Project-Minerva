@@ -8,18 +8,15 @@
     <div style="display: flex; flex-direction: column; gap: 0.75rem;">
         @foreach (var activity in Model)
         {
-            // Determine dot color based on dummy logic (you can adjust this later)
-            var dotColor = "#4ade80"; // Default Green
-            if (activity.Description.Contains("Overdue", StringComparison.OrdinalIgnoreCase)) dotColor = "#f87171"; // Red
-            if (activity.Description.Contains("New member", StringComparison.OrdinalIgnoreCase)) dotColor = "#60a5fa"; // Blue
-
             // Calculate relative time (just for aesthetic rendering)
             var timeDiff = DateTime.Now - activity.Timestamp;
             var timeString = timeDiff.TotalMinutes < 60 ? $"{(int)timeDiff.TotalMinutes}m ago" : $"{(int)timeDiff.TotalHours}h ago";
             if (timeDiff.TotalMinutes < 1) timeString = "just now";
 
             <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.75rem;">
-                <div style="width: 0.375rem; height: 0.375rem; border-radius: 9999px; background-color: @dotColor;"></div>
+                <div style="width: 1.5rem; height: 1.5rem; border-radius: 9999px; background-color: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: #E8611A;">
+                    <i class="bi @activity.IconClass"></i>
+                </div>
                 <span style="color: white; font-weight: 500;">@activity.Description</span>
                 <!-- Since user name isn't explicitly split in our model, it's combined in description -->
                 <span style="color: rgba(255,255,255,0.3); margin-left: auto;">@timeString</span>
