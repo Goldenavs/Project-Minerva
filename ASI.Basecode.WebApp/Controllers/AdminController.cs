@@ -31,7 +31,38 @@ namespace ASI.Basecode.WebApp.Controllers
 
         public IActionResult Dashboard()
         {
-            return View();
+            // DUMMY DATA: To prevent NullReferenceException until backend wires up actual DB logic
+            var viewModel = new AdminDashboardViewModel
+            {
+                TotalUniqueTitles = 1248,
+                TotalPhysicalCopies = 4712,
+                ActiveLoans = 389,
+                OverdueItems = 23,
+                InventoryStatus = new ASI.Basecode.Services.ServiceModels.InventoryStatusStat { AvailableCount = 9234, BorrowedCount = 3111 },
+                BorrowingTrend = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.BorrowingTrendPoint>
+                {
+                    new ASI.Basecode.Services.ServiceModels.BorrowingTrendPoint { Date = new DateTime(2026, 1, 1), BorrowCount = 400 },
+                    new ASI.Basecode.Services.ServiceModels.BorrowingTrendPoint { Date = new DateTime(2026, 2, 1), BorrowCount = 600 },
+                    new ASI.Basecode.Services.ServiceModels.BorrowingTrendPoint { Date = new DateTime(2026, 3, 1), BorrowCount = 800 },
+                    new ASI.Basecode.Services.ServiceModels.BorrowingTrendPoint { Date = new DateTime(2026, 4, 1), BorrowCount = 700 },
+                    new ASI.Basecode.Services.ServiceModels.BorrowingTrendPoint { Date = new DateTime(2026, 5, 1), BorrowCount = 950 },
+                    new ASI.Basecode.Services.ServiceModels.BorrowingTrendPoint { Date = new DateTime(2026, 6, 1), BorrowCount = 1200 }
+                },
+                TopBorrowedBooks = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.TopBorrowedBook>
+                {
+                    new ASI.Basecode.Services.ServiceModels.TopBorrowedBook { Title = "The Great Novel", BorrowCount = 45 },
+                    new ASI.Basecode.Services.ServiceModels.TopBorrowedBook { Title = "Science Explained", BorrowCount = 38 },
+                    new ASI.Basecode.Services.ServiceModels.TopBorrowedBook { Title = "History Chronicles", BorrowCount = 32 }
+                },
+                RecentActivity = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.RecentActivityItem>
+                {
+                    new ASI.Basecode.Services.ServiceModels.RecentActivityItem { Description = "Book borrowed by John Doe", Timestamp = DateTime.Now.AddMinutes(-2), IconClass = "bi-journal-arrow-up" },
+                    new ASI.Basecode.Services.ServiceModels.RecentActivityItem { Description = "New member Jane Smith", Timestamp = DateTime.Now.AddMinutes(-5), IconClass = "bi-person-plus" },
+                    new ASI.Basecode.Services.ServiceModels.RecentActivityItem { Description = "Overdue returned by Bob", Timestamp = DateTime.Now.AddMinutes(-12), IconClass = "bi-exclamation-circle" }
+                }
+            };
+
+            return View(viewModel);
         }
 
         public IActionResult AuditTrail(string searchQuery, string actionFilter, DateTime? startDate, DateTime? endDate, int page = 1)
