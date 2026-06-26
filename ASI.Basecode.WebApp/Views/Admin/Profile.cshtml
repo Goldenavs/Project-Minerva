@@ -5,152 +5,412 @@
     ViewData["Title"] = "My Profile";
 }
 
-<partial name="_PageHeader" model='(dynamic)new { Title = "My Profile", Subtitle = "Manage your admin account details" }' />
-
-<div class="admin-profile-container mt-4">
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div style="background-color: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.3); color: #4ade80; padding: 1rem; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
-            <lucide-icon name="check-circle" style="width: 1.25rem; height: 1.25rem;"></lucide-icon>
-            @TempData["SuccessMessage"]
-        </div>
+<style>
+    /* Profile Page */
+    .profile-page {
+        padding: 32px 0;
     }
 
-    <div class="row g-4">
-        <!-- Left — Avatar card -->
-        <div class="col-lg-4">
-            <div style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
-                <div style="width: 6rem; height: 6rem; border-radius: 50%; background: linear-gradient(to bottom right, #E8611A, #ff7a2e); margin: 0 auto 1rem auto; display: flex; align-items: center; justify-content: center;">
-                    <lucide-icon name="user" style="width: 3rem; height: 3rem; color: white;"></lucide-icon>
-                </div>
-                <h2 style="font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 0.25rem;">
-                    @(Model?.ProfileInfo?.FirstName ?? "Admin") @(Model?.ProfileInfo?.LastName ?? "Rivera")
-                </h2>
-                <p style="color: rgba(255,255,255,0.4); font-size: 0.875rem; margin-bottom: 0.25rem;">
-                    @(Model?.ProfileInfo?.Email ?? "admin@projectminerva.com")
-                </p>
-                <span style="display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; background-color: rgba(232,97,26,0.15); border: 1px solid rgba(232,97,26,0.3); color: #E8611A; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem;">
-                    Administrator
-                </span>
+        .profile-page h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
 
-                <button type="button" onclick="window.location.href='/Account/Logout'" style="margin-top: 2rem; width: 100%; padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 0.75rem; border: 1px solid rgba(239,68,68,0.3); background-color: rgba(239,68,68,0.1); color: #f87171; font-weight: 700; transition: all 0.2s;" onmouseover="this.style.backgroundColor='rgba(239,68,68,0.2)'" onmouseout="this.style.backgroundColor='rgba(239,68,68,0.1)'">
-                    <lucide-icon name="log-out" style="width: 1rem; height: 1rem;"></lucide-icon>
-                    Sign Out
-                </button>
+        .profile-page .page-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 20px;
+        align-items: start;
+    }
+
+    /* User Card (Left) */
+    .user-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 32px 24px;
+        text-align: center;
+    }
+
+    .user-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: rgba(232, 97, 26, 0.15);
+        margin: 0 auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .user-avatar i {
+            font-size: 40px;
+            color: var(--minerva-accent, #E8611A);
+        }
+
+    .user-card .user-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 4px;
+    }
+
+    .user-card .member-since {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 12px;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 24px;
+    }
+
+        .status-badge.active {
+            background: rgba(74, 222, 128, 0.1);
+            color: #4ade80;
+        }
+
+            .status-badge.active::before {
+                content: '';
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #4ade80;
+            }
+
+        .status-badge.inactive {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+    .user-stats {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 20px;
+    }
+
+    /* Right Column Cards */
+    .profile-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 20px;
+    }
+
+        .profile-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+    /* Contact Info */
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 12px 0;
+    }
+
+        .contact-item:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+    .contact-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: rgba(232, 97, 26, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+        .contact-icon i {
+            color: var(--minerva-accent, #E8611A);
+            font-size: 14px;
+        }
+
+    .contact-detail .contact-label {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .contact-detail .contact-value {
+        font-size: 14px;
+        color: #ffffff;
+        font-weight: 500;
+    }
+
+    .btn-edit-info {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        margin-top: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+    }
+
+        .btn-edit-info:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+    /* Security Card */
+    .security-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .security-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .security-info i {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 18px;
+        }
+
+    .security-detail .security-label {
+        font-size: 14px;
+        color: #ffffff;
+        font-weight: 500;
+    }
+
+    .security-detail .security-sub {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-change-password {
+        background: var(--minerva-accent, #E8611A);
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        text-decoration: none;
+    }
+
+        .btn-change-password:hover {
+            background: #d4560f;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+    .form-group label {
+        display: block;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 0.375rem;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 0.625rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.75rem;
+        color: white;
+        font-size: 0.875rem;
+        outline: none;
+        transition: all 0.2s;
+        margin-bottom: 0.5rem;
+    }
+    .form-group input:focus {
+        border-color: #E8611A;
+    }
+    .form-group input:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+    .validation-error {
+        color: #ef4444;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .profile-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="profile-page">
+    <div class="container">
+        
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div style="background-color: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.3); color: #4ade80; padding: 1rem; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                <i class="fa fa-check-circle"></i>
+                @TempData["SuccessMessage"]
             </div>
-        </div>
+        }
 
-        <!-- Right — Details -->
-        <div class="col-lg-8">
-            <!-- Contact Info -->
-            <div style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4); margin-bottom: 1.5rem;">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
-                    <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0;">Contact Information</h3>
-                    @if (!(Model?.IsEditMode ?? false))
+        <partial name="_PageHeader" model='(dynamic)new { Title = "My Profile", Subtitle = "Manage your admin account details" }' />
+
+        <div class="profile-grid">
+            <!-- Left: User Card -->
+            <div class="user-card">
+                <div class="user-avatar">
+                    <i class="fa fa-user"></i>
+                </div>
+                <div class="user-name">@(Model?.ProfileInfo?.FirstName ?? "Admin") @(Model?.ProfileInfo?.LastName ?? "Rivera")</div>
+                <div class="member-since">@(Model?.ProfileInfo?.Email ?? "admin@projectminerva.com")</div>
+
+                <span class="status-badge active" style="margin-bottom: 12px;">Administrator</span>
+
+                <div class="user-stats">
+                    <button type="button" onclick="window.location.href='/Account/Logout'" style="width: 100%; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; border: 1px solid rgba(239,68,68,0.3); background-color: rgba(239,68,68,0.1); color: #ef4444; font-weight: 600; font-size: 14px; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.backgroundColor='rgba(239,68,68,0.2)'" onmouseout="this.style.backgroundColor='rgba(239,68,68,0.1)'">
+                        <i class="fa fa-sign-out-alt"></i> Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Contact Information -->
+                <div class="profile-card">
+                    <h3>Contact Information</h3>
+
+                    @if (Model?.IsEditMode ?? false)
                     {
-                        <a href="?edit=true" style="padding: 0.375rem 1rem; font-size: 0.875rem; font-weight: 700; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); text-decoration: none; border-radius: 0.5rem; transition: all 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">
-                            Edit
-                        </a>
+                        <form method="post" action="/Admin/UpdateProfile" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" name="FirstName" value="@(Model?.ProfileInfo?.FirstName ?? "Admin")" />
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" name="LastName" value="@(Model?.ProfileInfo?.LastName ?? "Rivera")" />
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="@(Model?.ProfileInfo?.Email ?? "")" disabled />
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="text" name="PhoneNumber" value="+1 (555) 000-0001" />
+                            </div>
+                            <div class="form-group">
+                                <label>Office / Address</label>
+                                <input type="text" name="Address" value="Project Minerva Library, Main Campus" />
+                            </div>
+                            
+                            <div style="display: flex; gap: 12px; margin-top: 10px;">
+                                <button type="submit" class="btn-change-password" style="flex: 1;">Save Changes</button>
+                                <a href="?" class="btn-edit-info" style="margin-top: 0; padding: 8px 20px; flex: 1;">Cancel</a>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fa fa-envelope"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <div class="contact-label">Email</div>
+                                <div class="contact-value">@(Model?.ProfileInfo?.Email ?? "admin@projectminerva.com")</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fa fa-phone"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <div class="contact-label">Phone</div>
+                                <div class="contact-value">+1 (555) 000-0001</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fa fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-detail">
+                                <div class="contact-label">Office / Address</div>
+                                <div class="contact-value">Project Minerva Library, Main Campus</div>
+                            </div>
+                        </div>
+
+                        <a href="?edit=true" class="btn-edit-info">Edit Information</a>
                     }
                 </div>
 
-                @if (Model?.IsEditMode ?? false)
-                {
-                    <form method="post" action="/Admin/UpdateProfile" style="display: flex; flex-direction: column; gap: 1rem;">
-                        <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">First Name</label>
-                            <input type="text" name="FirstName" value="@(Model?.ProfileInfo?.FirstName ?? "Admin")" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                <!-- Security & Change Password -->
+                <div class="profile-card">
+                    <h3>Security</h3>
+                    <div class="security-row">
+                        <div class="security-info">
+                            <i class="fa fa-lock"></i>
+                            <div class="security-detail">
+                                <div class="security-label">Change Password</div>
+                                <div class="security-sub">Secure your account by updating your password</div>
+                            </div>
                         </div>
-                        <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Last Name</label>
-                            <input type="text" name="LastName" value="@(Model?.ProfileInfo?.LastName ?? "Rivera")" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                    </div>
+
+                    <form method="post" action="/Admin/ChangePassword" style="display: flex; flex-direction: column;">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input asp-for="ChangePasswordForm.CurrentPassword" type="password" />
+                            <span asp-validation-for="ChangePasswordForm.CurrentPassword" class="validation-error"></span>
                         </div>
-                        <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Email</label>
-                            <input type="email" value="@(Model?.ProfileInfo?.Email ?? "")" disabled style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; opacity: 0.4; cursor: not-allowed;" />
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input asp-for="ChangePasswordForm.NewPassword" type="password" />
+                            <span asp-validation-for="ChangePasswordForm.NewPassword" class="validation-error"></span>
                         </div>
-                        <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Phone</label>
-                            <input type="text" name="PhoneNumber" value="+1 (555) 000-0001" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                        </div>
-                        <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Office / Address</label>
-                            <input type="text" name="Address" value="Project Minerva Library, Main Campus" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input asp-for="ChangePasswordForm.ConfirmPassword" type="password" />
+                            <span asp-validation-for="ChangePasswordForm.ConfirmPassword" class="validation-error"></span>
                         </div>
                         
-                        <div style="display: flex; gap: 0.75rem; padding-top: 0.25rem;">
-                            <button type="submit" style="flex: 1; padding: 0.625rem; background-color: #E8611A; color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; border: none; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">
-                                Save Changes
-                            </button>
-                            <a href="?" style="flex: 1; padding: 0.625rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; text-decoration: none; text-align: center; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'">
-                                Cancel
-                            </a>
+                        <div style="margin-top: 10px;">
+                            <button type="submit" class="btn-change-password" style="width: 100%; padding: 12px;">Update Password</button>
                         </div>
                     </form>
-                }
-                else
-                {
-                    <div style="display: flex; flex-direction: column; gap: 1rem;">
-                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                            <lucide-icon name="mail" style="width: 1.25rem; height: 1.25rem; color: #E8611A; margin-top: 0.125rem; flex-shrink: 0;"></lucide-icon>
-                            <div>
-                                <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem; margin-bottom: 0.125rem;">Email</div>
-                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">@(Model?.ProfileInfo?.Email ?? "admin@projectminerva.com")</div>
-                            </div>
-                        </div>
-                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                            <lucide-icon name="phone" style="width: 1.25rem; height: 1.25rem; color: #E8611A; margin-top: 0.125rem; flex-shrink: 0;"></lucide-icon>
-                            <div>
-                                <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem; margin-bottom: 0.125rem;">Phone</div>
-                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">+1 (555) 000-0001</div>
-                            </div>
-                        </div>
-                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                            <lucide-icon name="map-pin" style="width: 1.25rem; height: 1.25rem; color: #E8611A; margin-top: 0.125rem; flex-shrink: 0;"></lucide-icon>
-                            <div>
-                                <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem; margin-bottom: 0.125rem;">Office / Address</div>
-                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">Project Minerva Library, Main Campus</div>
-                            </div>
-                        </div>
-                    </div>
-                }
-            </div>
-
-            <!-- Security -->
-            <div style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
-                <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Security</h3>
-                
-                <div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
-                    <lucide-icon name="lock" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon>
-                    <div>
-                        <div style="color: white; font-weight: 500; font-size: 0.875rem;">Change Password</div>
-                        <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem;">Secure your account by updating your password</div>
-                    </div>
                 </div>
 
-                <form method="post" action="/Admin/ChangePassword" style="display: flex; flex-direction: column; gap: 1rem;">
-                    <div>
-                        <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Current Password</label>
-                        <input asp-for="ChangePasswordForm.CurrentPassword" type="password" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                        <span asp-validation-for="ChangePasswordForm.CurrentPassword" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
-                    </div>
-                    <div>
-                        <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">New Password</label>
-                        <input asp-for="ChangePasswordForm.NewPassword" type="password" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                        <span asp-validation-for="ChangePasswordForm.NewPassword" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
-                    </div>
-                    <div>
-                        <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Confirm New Password</label>
-                        <input asp-for="ChangePasswordForm.ConfirmPassword" type="password" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                        <span asp-validation-for="ChangePasswordForm.ConfirmPassword" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
-                    </div>
-                    
-                    <div style="padding-top: 0.5rem;">
-                        <button type="submit" style="width: 100%; padding: 0.625rem; background-color: #E8611A; color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; border: none; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">
-                            Update Password
-                        </button>
-                    </div>
-                </form>
             </div>
         </div>
     </div>
