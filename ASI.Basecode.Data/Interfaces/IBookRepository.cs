@@ -23,5 +23,10 @@ namespace ASI.Basecode.Data.Interfaces
         // --- MY LOANS ---
         // Added this to allow fetching loan history
         IQueryable<Loan> GetLoans();
+
+        // --- DASHBOARD ---
+        int GetTotalUniqueTitles();
+        int GetTotalPhysicalCopies();
+        (int Available, int Borrowed) GetInventoryStatusOverview();
     }
 }

@@ -54,5 +54,51 @@ namespace ASI.Basecode.Data.Repositories
             this.GetDbSet<Loan>().UpdateRange(loans);
             this.UnitOfWork.SaveChanges();
         }
+
+        // --- DASHBOARD ---
+        public int GetActiveLoansCount()
+        {
+            return this.GetDbSet<Loan>().Count(l => l.Status == ASI.Basecode.Resources.Constants.Enums.LoanStatus.Active);
+        }
+
+        public int GetOverdueItemsCount()
+        {
+            return this.GetDbSet<Loan>().Count(l => l.Status == ASI.Basecode.Resources.Constants.Enums.LoanStatus.Overdue);
+        }
+
+        public List<(DateTime Date, int BorrowCount)> GetBorrowingTrends(DateTime startDate, DateTime endDate, string grouping)
+        {
+            var loans = this.GetDbSet<Loan>()
+                .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate)
+                .ToList();
+
+            if (grouping.Equals("Monthly", StringComparison.OrdinalIgnoreCase))
+            {
+                return loans
+                    .GroupBy(l => new { l.BorrowDate.Year, l.BorrowDate.Month })
+                    .Select(g => (new DateTime(g.Key.Year, g.Key.Month, 1), g.Count()))
+                    .OrderBy(x => x.Item1)
+                    .ToList();
+            }
+            
+            // Default to Daily if not Monthly
+            return loans
+                .GroupBy(l => l.BorrowDate.Date)
+                .Select(g => (g.Key, g.Count()))
+                .OrderBy(x => x.Item1)
+                .ToList();
+        }
+
+        public List<(int BookId, string Title, int BorrowCount)> GetTopBorrowedBooks(int topN)
+        {
+            return this.GetDbSet<Loan>()
+                .GroupBy(l => new { l.PhysicalBook.BookId, l.PhysicalBook.Book.Title })
+                .Select(g => new { g.Key.BookId, g.Key.Title, Count = g.Count() })
+                .OrderByDescending(x => x.Count)
+                .Take(topN)
+                .AsEnumerable()
+                .Select(x => (x.BookId, x.Title, x.Count))
+                .ToList();
+        }
     }
 }

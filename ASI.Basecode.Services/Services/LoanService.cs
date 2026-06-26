@@ -168,5 +168,42 @@ namespace ASI.Basecode.Services.Services
 
             _loanRepository.UpdateLoan(loan);
         }
+
+        // --- DASHBOARD ---
+        public int GetActiveLoansCount()
+        {
+            return _loanRepository.GetActiveLoansCount();
+        }
+
+        public int GetOverdueItemsCount()
+        {
+            return _loanRepository.GetOverdueItemsCount();
+        }
+
+        public List<BorrowingTrendPoint> GetBorrowingTrends(DateTime? startDate, DateTime? endDate, string grouping = "Monthly")
+        {
+            var end = endDate ?? DateTime.UtcNow;
+            var start = startDate ?? end.AddMonths(-6);
+
+            var data = _loanRepository.GetBorrowingTrends(start, end, grouping);
+            
+            return data.Select(d => new BorrowingTrendPoint 
+            { 
+                Date = d.Date, 
+                BorrowCount = d.BorrowCount 
+            }).ToList();
+        }
+
+        public List<TopBorrowedBook> GetTopBorrowedBooks(int topN = 5)
+        {
+            var data = _loanRepository.GetTopBorrowedBooks(topN);
+            
+            return data.Select(d => new TopBorrowedBook 
+            { 
+                BookId = d.BookId, 
+                Title = d.Title, 
+                BorrowCount = d.BorrowCount 
+            }).ToList();
+        }
     }
 }

@@ -16,5 +16,11 @@ namespace ASI.Basecode.Data.Interfaces
         void AddLoans(IEnumerable<Loan> loans);
         void UpdateLoan(Loan loan);
         void UpdateLoans(IEnumerable<Loan> loans);
+
+        // --- DASHBOARD ---
+        int GetActiveLoansCount();
+        int GetOverdueItemsCount();
+        List<(DateTime Date, int BorrowCount)> GetBorrowingTrends(DateTime startDate, DateTime endDate, string grouping);
+        List<(int BookId, string Title, int BorrowCount)> GetTopBorrowedBooks(int topN);
     }
 }
