@@ -5,16 +5,69 @@
 }
 
 <!-- ==================== HERO SECTION ==================== -->
-<div class="container">
-    <section class="hero-section text-center">
-        <h1 class="hero-title">
-            <span class="text-gradient"><em>Discover Infinite</em></span><br />
-            <span class="text-gradient"><em>Knowledge</em></span>
-        </h1>
-        <p class="hero-subtitle">
-            A modern library management system built for students, faculty, and staff.
-        </p>
-        <div class="hero-buttons">
+<section id="hero" class="hero-fullscreen position-relative d-flex align-items-center">
+    <div class="hero-bg-overlay"></div>
+    <div class="container position-relative z-1 pt-4">
+        <!-- Row 1: Logo and Text -->
+        <div class="row w-100 align-items-center justify-content-center mb-3" style="gap: 1rem 0;">
+            <div class="col-lg-5 text-lg-end text-center d-flex justify-content-lg-end justify-content-center" style="max-height: 250px; overflow: visible;">
+                <img src="~/img/Minerva Word Logo Orange Transparent.png" alt="Minerva Logo" class="hero-logo" />
+            </div>
+            <div class="col-lg-7 text-center">
+                <div class="ms-lg-4">
+                    <h1 class="hero-title mb-3" style="font-size: 3.5rem;">
+                        <span class="text-gradient" style="padding: 0 0.15em;"><em>Discover Infinite</em></span><br />
+                        <span class="text-gradient" id="dynamic-hero-text" style="display: inline-block; transition: opacity 0.5s ease; padding: 0 0.15em;"><em>Knowledge</em></span>
+                    </h1>
+                    <p class="hero-subtitle mb-0 mx-auto px-3" style="font-size: 1.2rem; max-width: 600px;">
+                        A modern library management system built for students, faculty, and staff. Seamlessly access, reserve, and manage thousands of physical and digital resources across multiple genres from anywhere at any&nbsp;time.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: Stats Row -->
+        <div class="stats-row mb-4" id="hero-stats-accordion">
+            <div class="stat-card active">
+                <div class="stat-icon">
+                    <lucide-icon name="book-open" size="22"></lucide-icon>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">1,248</div>
+                    <div class="stat-label">Catalog Titles</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <lucide-icon name="hash" size="22"></lucide-icon>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">4,712</div>
+                    <div class="stat-label">Physical Copies</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <lucide-icon name="users" size="22"></lucide-icon>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">2,847</div>
+                    <div class="stat-label">Active Members</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <lucide-icon name="trending-up" size="22"></lucide-icon>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Genres</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 3: Buttons -->
+        <div class="hero-buttons justify-content-center pb-2">
             <a href="/Account/Login" class="btn-browse-catalog" id="btn-browse-catalog">
                 Browse Catalog
                 <lucide-icon name="arrow-right" size="18"></lucide-icon>
@@ -23,78 +76,69 @@
                 Create Account
             </a>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ==================== STATS ROW ==================== -->
-    <section class="stats-row">
-        <div class="stat-card">
-            <div class="stat-icon">
-                <lucide-icon name="book-open" size="22"></lucide-icon>
-            </div>
-            <div class="stat-number">1,248</div>
-            <div class="stat-label">Catalog Titles</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon">
-                <lucide-icon name="hash" size="22"></lucide-icon>
-            </div>
-            <div class="stat-number">4,712</div>
-            <div class="stat-label">Physical Copies</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon">
-                <lucide-icon name="users" size="22"></lucide-icon>
-            </div>
-            <div class="stat-number">2,847</div>
-            <div class="stat-label">Active Members</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon">
-                <lucide-icon name="trending-up" size="22"></lucide-icon>
-            </div>
-            <div class="stat-number">8</div>
-            <div class="stat-label">Genres</div>
-        </div>
-    </section>
+<div class="container">
 
-    <!-- ==================== FEATURE CARDS - TOP ROW ==================== -->
-    <section class="feature-grid-top">
-        <!-- 50,000+ Premium Titles Card -->
-        <div class="feature-card feature-card-large">
-            <div class="feature-icon-wrapper icon-orange">
-                <lucide-icon name="book-open" size="22"></lucide-icon>
-            </div>
-            <h2 class="feature-card-big-number">50,000+</h2>
-            <h3 class="feature-card-big-title">Premium Titles</h3>
-            <p class="feature-text">
-                From timeless classics to cutting-edge contemporary works across every genre.
-            </p>
-            <div class="book-list-preview">
-                <div class="book-list-item">
-                    <div>
-                        <div class="book-title">The Midnight Garden</div>
-                        <div class="book-author">Clara Ossi</div>
+    <!-- ==================== BENTO BOX FEATURES ==================== -->
+    <section class="bento-grid" id="features" style="scroll-margin-top: 100px;">
+        
+        <!-- 50,000+ Premium Titles (Large Item) -->
+        <div class="feature-card bento-item bento-large bento-large-split">
+            <div class="bento-large-left">
+                <div class="feature-icon-wrapper icon-orange">
+                    <lucide-icon name="book-open" size="22"></lucide-icon>
+                </div>
+                <h2 class="feature-card-big-number">50,000+</h2>
+                <h3 class="feature-card-big-title">Premium Titles</h3>
+                <p class="feature-text">
+                    From timeless classics to cutting-edge contemporary works across every genre.
+                </p>
+                <div class="book-list-preview">
+                    <div class="book-list-item">
+                        <div>
+                            <div class="book-title">Placeholder Book 1</div>
+                            <div class="book-author">Author Name</div>
+                        </div>
+                        <div class="book-rating">
+                            <lucide-icon name="star" size="14"></lucide-icon>
+                            <span>4.8</span>
+                        </div>
                     </div>
-                    <div class="book-rating">
-                        <lucide-icon name="star" size="14"></lucide-icon>
-                        <span>4.8</span>
+                    <div class="book-list-item">
+                        <div>
+                            <div class="book-title">Placeholder Book 2</div>
+                            <div class="book-author">Author Name</div>
+                        </div>
+                        <div class="book-rating">
+                            <lucide-icon name="star" size="14"></lucide-icon>
+                            <span>4.5</span>
+                        </div>
+                    </div>
+                    <div class="book-list-item">
+                        <div>
+                            <div class="book-title">Placeholder Book 3</div>
+                            <div class="book-author">Author Name</div>
+                        </div>
+                        <div class="book-rating">
+                            <lucide-icon name="star" size="14"></lucide-icon>
+                            <span>4.9</span>
+                        </div>
                     </div>
                 </div>
-                <div class="book-list-item">
-                    <div>
-                        <div class="book-title">Leaf & Light</div>
-                        <div class="book-author">Tom Ridge</div>
-                    </div>
-                    <div class="book-rating">
-                        <lucide-icon name="star" size="14"></lucide-icon>
-                        <span>4.5</span>
-                    </div>
+            </div>
+            <div class="bento-large-right">
+                <div class="book-cover-carousel">
+                    <div class="carousel-book cover-1"></div>
+                    <div class="carousel-book cover-2"></div>
+                    <div class="carousel-book cover-3"></div>
                 </div>
             </div>
         </div>
 
-        <!-- 24/7 Access Card -->
-        <div class="feature-card feature-card-access">
+        <!-- 24/7 Access Card (Tall Item) -->
+        <div class="feature-card bento-item bento-tall feature-card-access">
             <span class="badge-always-open">ALWAYS OPEN</span>
             <div class="feature-icon-wrapper icon-brown">
                 <lucide-icon name="clock" size="22"></lucide-icon>
@@ -104,72 +148,509 @@
             <p class="feature-text">
                 Reserve, borrow, and manage your loans anytime — no closing time, no queue.
             </p>
-            <div class="availability-bar">
-                <div class="availability-label">
-                    <span>System Availability</span>
-                    <span>99.9%</span>
-                </div>
-                <div class="availability-track">
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment filled"></div>
-                    <div class="availability-segment"></div>
+            <div class="animated-clock-container">
+                <div class="animated-clock">
+                    <div class="clock-face">
+                        <div class="clock-hour"></div>
+                        <div class="clock-minute"></div>
+                        <div class="clock-center"></div>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- ==================== FEATURE CARDS - BOTTOM ROW ==================== -->
-    <section class="feature-grid-bottom">
-        <!-- Browse by Genre -->
-        <div class="feature-card feature-card-small">
-            <div class="feature-icon-wrapper icon-pink">
-                <lucide-icon name="hash" size="22"></lucide-icon>
+        <!-- Secure & Private -->
+        <div class="feature-card bento-item feature-card-small">
+            <div class="scanning-laser"></div>
+            <div class="feature-icon-wrapper icon-green-bright">
+                <lucide-icon name="shield-check" size="22"></lucide-icon>
             </div>
-            <h4 class="feature-small-title">Browse by Genre</h4>
-            <div class="genre-tags">
-                <span class="genre-tag">Fiction</span>
-                <span class="genre-tag">Non-Fiction</span>
-                <span class="genre-tag">Science</span>
-                <span class="genre-tag">History</span>
-                <span class="genre-tag">Biography</span>
-                <span class="genre-tag">Technology</span>
+            <h4 class="feature-small-title">Secure & Private</h4>
+            <p class="feature-text-sm">Your data, protected</p>
+            <div class="security-list-wrapper">
+                <ul class="security-list">
+                    <li><span class="dot dot-green"></span> Encrypted accounts</li>
+                    <li><span class="dot dot-green"></span> Role-based access</li>
+                    <li><span class="dot dot-green"></span> Audit trail</li>
+                </ul>
             </div>
         </div>
 
         <!-- Reader Community -->
-        <div class="feature-card feature-card-small">
+        <div class="feature-card bento-item bento-medium feature-card-small">
             <div class="feature-icon-wrapper icon-teal">
                 <lucide-icon name="users" size="22"></lucide-icon>
             </div>
             <h4 class="feature-small-title">Reader Community</h4>
-            <p class="feature-text-sm">Join 2,847 active members</p>
+            <p class="feature-text-sm d-flex align-items-center">
+                <span class="live-pulse"></span> Join 2,847 active members
+            </p>
             <div class="community-avatars">
                 <span class="avatar avatar-red">BD</span>
                 <span class="avatar avatar-green">SM</span>
                 <span class="avatar avatar-blue">RC</span>
                 <span class="avatar avatar-purple">PN</span>
                 <span class="avatar avatar-orange">MC</span>
-                <span class="avatar-more">+2,842 more</span>
+                <span class="avatar-more">+2,842</span>
             </div>
         </div>
 
-        <!-- Secure & Private -->
-        <div class="feature-card feature-card-small">
-            <div class="feature-icon-wrapper icon-green-bright">
-                <lucide-icon name="shield-check" size="22"></lucide-icon>
+        <!-- Browse by Genre (Wide Item) -->
+        <div class="feature-card bento-item bento-wide feature-card-small" style="padding: 1.5rem 0;">
+            <div style="padding: 0 1.5rem;">
+                <div class="feature-icon-wrapper icon-pink" style="margin-bottom: 0.5rem;">
+                    <lucide-icon name="hash" size="22"></lucide-icon>
+                </div>
+                <h4 class="feature-small-title">Browse by Genre</h4>
             </div>
-            <h4 class="feature-small-title">Secure & Private</h4>
-            <p class="feature-text-sm">Your data, protected</p>
-            <ul class="security-list">
-                <li><span class="dot dot-green"></span> Encrypted accounts</li>
-                <li><span class="dot dot-green"></span> Role-based access</li>
-                <li><span class="dot dot-green"></span> Audit trail</li>
-            </ul>
+            
+            <div class="genre-marquee-container">
+                <div class="genre-marquee-track track-left">
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Fiction</span>
+                        <span class="genre-tag">Science Fiction</span>
+                        <span class="genre-tag">Fantasy</span>
+                        <span class="genre-tag">Mystery</span>
+                        <span class="genre-tag">Thriller</span>
+                        <span class="genre-tag">Romance</span>
+                        <span class="genre-tag">Horror</span>
+                        <span class="genre-tag">Historical</span>
+                    </div>
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Fiction</span>
+                        <span class="genre-tag">Science Fiction</span>
+                        <span class="genre-tag">Fantasy</span>
+                        <span class="genre-tag">Mystery</span>
+                        <span class="genre-tag">Thriller</span>
+                        <span class="genre-tag">Romance</span>
+                        <span class="genre-tag">Horror</span>
+                        <span class="genre-tag">Historical</span>
+                    </div>
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Fiction</span>
+                        <span class="genre-tag">Science Fiction</span>
+                        <span class="genre-tag">Fantasy</span>
+                        <span class="genre-tag">Mystery</span>
+                        <span class="genre-tag">Thriller</span>
+                        <span class="genre-tag">Romance</span>
+                        <span class="genre-tag">Horror</span>
+                        <span class="genre-tag">Historical</span>
+                    </div>
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Fiction</span>
+                        <span class="genre-tag">Science Fiction</span>
+                        <span class="genre-tag">Fantasy</span>
+                        <span class="genre-tag">Mystery</span>
+                        <span class="genre-tag">Thriller</span>
+                        <span class="genre-tag">Romance</span>
+                        <span class="genre-tag">Horror</span>
+                        <span class="genre-tag">Historical</span>
+                    </div>
+                </div>
+                <div class="genre-marquee-track track-right">
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Non-Fiction</span>
+                        <span class="genre-tag">Biography</span>
+                        <span class="genre-tag">Self-Help</span>
+                        <span class="genre-tag">Philosophy</span>
+                        <span class="genre-tag">History</span>
+                        <span class="genre-tag">Technology</span>
+                        <span class="genre-tag">Science</span>
+                        <span class="genre-tag">Art</span>
+                    </div>
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Non-Fiction</span>
+                        <span class="genre-tag">Biography</span>
+                        <span class="genre-tag">Self-Help</span>
+                        <span class="genre-tag">Philosophy</span>
+                        <span class="genre-tag">History</span>
+                        <span class="genre-tag">Technology</span>
+                        <span class="genre-tag">Science</span>
+                        <span class="genre-tag">Art</span>
+                    </div>
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Non-Fiction</span>
+                        <span class="genre-tag">Biography</span>
+                        <span class="genre-tag">Self-Help</span>
+                        <span class="genre-tag">Philosophy</span>
+                        <span class="genre-tag">History</span>
+                        <span class="genre-tag">Technology</span>
+                        <span class="genre-tag">Science</span>
+                        <span class="genre-tag">Art</span>
+                    </div>
+                    <div class="genre-marquee-content">
+                        <span class="genre-tag">Non-Fiction</span>
+                        <span class="genre-tag">Biography</span>
+                        <span class="genre-tag">Self-Help</span>
+                        <span class="genre-tag">Philosophy</span>
+                        <span class="genre-tag">History</span>
+                        <span class="genre-tag">Technology</span>
+                        <span class="genre-tag">Science</span>
+                        <span class="genre-tag">Art</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS SECTION ==================== -->
+    <section id="how-it-works" class="how-it-works-section py-5 position-relative border-t border-minerva-border" style="scroll-margin-top: 100px;">
+        <!-- Background Glows -->
+        <div class="flowchart-glow-left"></div>
+        <div class="flowchart-glow-right"></div>
+
+        <div class="container position-relative z-1">
+            <!-- Header -->
+            <div class="text-center mb-5 reveal-item">
+                <h2 class="section-title mb-3">
+                    <span class="text-gradient" style="padding-right: 0.3em;"><em>How it Works</em></span>
+                </h2>
+                <p class="section-subtitle mx-auto">
+                    A high-performance ASP.NET Core web architecture backed by Microsoft SQL Server and structured for secure, responsive library management.
+                </p>
+            </div>
+
+            <!-- The Animated Flowchart -->
+            <div class="flowchart-wrapper reveal-item mb-5 shadow-2xl">
+                <div class="flowchart-scroll-container">
+                    <div class="flowchart-content">
+                        <!-- Tech Grid Background Pattern -->
+                        <div class="flowchart-grid-bg"></div>
+
+                        <!-- SVG Connecting Lines & Particles -->
+                        <svg class="flowchart-svg" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="var(--color-accent)" stop-opacity="0.2" />
+                                    <stop offset="50%" stop-color="var(--color-primary)" stop-opacity="0.5" />
+                                    <stop offset="100%" stop-color="var(--color-success)" stop-opacity="0.2" />
+                                </linearGradient>
+                                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <!-- Base Dashed Line -->
+                            <line x1="15%" y1="50%" x2="85%" y2="50%" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6 6" class="opacity-50" />
+
+                            <!-- Auto Particles Left to Center (Vault to Core) -->
+                            <circle cx="15%" cy="50%" r="4" fill="var(--color-accent)" filter="url(#glow)">
+                                <animate attributeName="cx" from="15%" to="50%" dur="3s" begin="0s" repeatCount="indefinite" />
+                                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3s" begin="0s" repeatCount="indefinite" />
+                            </circle>
+                            <circle cx="15%" cy="50%" r="4" fill="var(--color-accent)" filter="url(#glow)">
+                                <animate attributeName="cx" from="15%" to="50%" dur="3s" begin="1.5s" repeatCount="indefinite" />
+                                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3s" begin="1.5s" repeatCount="indefinite" />
+                            </circle>
+
+                            <!-- Auto Particles Center to Right (Core to Interface) -->
+                            <circle cx="50%" cy="50%" r="4" fill="var(--color-primary)" filter="url(#glow)">
+                                <animate attributeName="cx" from="50%" to="85%" dur="2s" begin="0s" repeatCount="indefinite" />
+                                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2s" begin="0s" repeatCount="indefinite" />
+                            </circle>
+                            <circle cx="50%" cy="50%" r="4" fill="var(--color-primary)" filter="url(#glow)">
+                                <animate attributeName="cx" from="50%" to="85%" dur="2s" begin="1s" repeatCount="indefinite" />
+                                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2s" begin="1s" repeatCount="indefinite" />
+                            </circle>
+                        </svg>
+
+                        <!-- Architecture Nodes -->
+                        <div class="nodes-container">
+                            <!-- Node 1: The Vault -->
+                            <div class="flowchart-node-wrapper left-node group-node">
+                                <div class="flowchart-node node-vault shadow-glow-accent">
+                                    <div class="node-icon text-minerva-accent">
+                                        <lucide-icon name="database" size="32"></lucide-icon>
+                                    </div>
+                                </div>
+                                <div class="node-label">The Vault</div>
+                            </div>
+
+                            <!-- Node 2: Core Engine -->
+                            <div class="flowchart-node-wrapper center-node group-node">
+                                <div class="flowchart-node node-core shadow-glow-primary">
+                                    <div class="node-icon text-primary-glow">
+                                        <lucide-icon name="cpu" size="32"></lucide-icon>
+                                    </div>
+                                </div>
+                                <div class="node-label">Core Engine</div>
+                            </div>
+
+                            <!-- Node 3: The Interface -->
+                            <div class="flowchart-node-wrapper right-node group-node">
+                                <div class="flowchart-node node-interface shadow-glow-success">
+                                    <div class="node-icon text-minerva-success">
+                                        <lucide-icon name="monitor" size="32"></lucide-icon>
+                                    </div>
+                                </div>
+                                <div class="node-label">The Interface</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Engine Stats / Sub-features -->
+            <div class="tech-cards-wrapper d-flex flex-column flex-md-row gap-4 reveal-item">
+                <!-- Card 1: SQL Server -->
+                <div class="tech-card group">
+                    <div class="tech-card-inner d-flex flex-column flex-md-row align-items-center justify-content-center">
+                        <div class="tech-card-left d-flex flex-column align-items-center justify-content-center text-center shrink-0">
+                            <div class="tech-icon-box mb-3 text-minerva-accent shadow-accent-glow">
+                                <lucide-icon name="database" size="24"></lucide-icon>
+                            </div>
+                            <h4 class="tech-title">SQL Database</h4>
+                            <p class="tech-desc">Relational schema powered by MS SQL Server.</p>
+                        </div>
+                        <div class="tech-card-right">
+                            <div class="tech-extra-info">
+                                Storing books, physical copies, user transactions, and system logs. Utilizing relational schemas with strict constraint checks and indexed search tables.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Core BLL -->
+                <div class="tech-card group">
+                    <div class="tech-card-inner d-flex flex-column flex-md-row align-items-center justify-content-center">
+                        <div class="tech-card-left d-flex flex-column align-items-center justify-content-center text-center shrink-0">
+                            <div class="tech-icon-box mb-3 text-primary-glow shadow-primary-glow">
+                                <lucide-icon name="shield-check" size="24"></lucide-icon>
+                            </div>
+                            <h4 class="tech-title">C# Service Layer</h4>
+                            <p class="tech-desc">Business logic & dependency injection.</p>
+                        </div>
+                        <div class="tech-card-right">
+                            <div class="tech-extra-info">
+                                Secure request validation, custom authentication filters, and modular services. Decoupled using DI to keep services lightweight and testable.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Razor UI -->
+                <div class="tech-card group">
+                    <div class="tech-card-inner d-flex flex-column flex-md-row align-items-center justify-content-center">
+                        <div class="tech-card-left d-flex flex-column align-items-center justify-content-center text-center shrink-0">
+                            <div class="tech-icon-box mb-3 text-minerva-success shadow-success-glow">
+                                <lucide-icon name="monitor" size="24"></lucide-icon>
+                            </div>
+                            <h4 class="tech-title">Razor & Bootstrap</h4>
+                            <p class="tech-desc">Server-rendered UI with high responsiveness.</p>
+                        </div>
+                        <div class="tech-card-right">
+                            <div class="tech-extra-info">
+                                Layout pages, partial views, and tag helpers render dynamic content. Styled using responsive grid systems and glassmorphic micro-animations.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT US SECTION ==================== -->
+    <section id="about-us" class="about-us-section py-5 position-relative border-t border-minerva-border" style="scroll-margin-top: 100px;">
+        <div class="container position-relative z-1">
+            <!-- Header -->
+            <div class="text-center mb-5 reveal-item">
+                <h2 class="section-title mb-3">
+                    <span class="text-gradient" style="padding-right: 0.3em;"><em>Meet Sharp Mindz</em></span>
+                </h2>
+                <p class="section-subtitle mx-auto">
+                    We are Group 3 from the Alliance Summer Bridge Training Program. Brought together by a shared passion for crafting elegant software, we built Project Minerva to redefine the modern library experience.
+                </p>
+            </div>
+
+            <!-- Team Grid -->
+            <div class="row g-4 justify-content-center">
+                <!-- John Michael Nave -->
+                <div class="col-12 col-md-6 col-lg-3 reveal-item">
+                    <div class="team-card card-orange group">
+                        <div class="team-card-inner">
+                            <div class="team-avatar avatar-orange shadow-orange-glow">
+                                <span class="avatar-initials">JN</span>
+                            </div>
+                            <h4 class="team-name">John Michael Nave</h4>
+                            <p class="team-role">Project Manager &amp; Frontend</p>
+                            <div class="team-skills">
+                                <span class="skill-tag skill-orange">Leadership</span>
+                                <span class="skill-tag skill-orange">UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jamir Oasis Andrade -->
+                <div class="col-12 col-md-6 col-lg-3 reveal-item">
+                    <div class="team-card card-primary group">
+                        <div class="team-card-inner">
+                            <div class="team-avatar avatar-primary shadow-primary-glow">
+                                <span class="avatar-initials">JA</span>
+                            </div>
+                            <h4 class="team-name">Jamir Oasis Andrade</h4>
+                            <p class="team-role">Technical Lead &amp; Backend</p>
+                            <div class="team-skills">
+                                <span class="skill-tag skill-primary">Architecture</span>
+                                <span class="skill-tag skill-primary">C# Core</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selena Therese Malig -->
+                <div class="col-12 col-md-6 col-lg-3 reveal-item">
+                    <div class="team-card card-success group">
+                        <div class="team-card-inner">
+                            <div class="team-avatar avatar-success shadow-success-glow">
+                                <span class="avatar-initials">SM</span>
+                            </div>
+                            <h4 class="team-name">Selena Therese Malig</h4>
+                            <p class="team-role">Frontend Developer &amp; QA</p>
+                            <div class="team-skills">
+                                <span class="skill-tag skill-success">Frontend</span>
+                                <span class="skill-tag skill-success">Testing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sol Angelo Singson -->
+                <div class="col-12 col-md-6 col-lg-3 reveal-item">
+                    <div class="team-card card-purple group">
+                        <div class="team-card-inner">
+                            <div class="team-avatar avatar-purple shadow-purple-glow">
+                                <span class="avatar-initials">SS</span>
+                            </div>
+                            <h4 class="team-name">Sol Angelo Singson</h4>
+                            <p class="team-role">Backend Developer &amp; QA</p>
+                            <div class="team-skills">
+                                <span class="skill-tag skill-purple">Backend</span>
+                                <span class="skill-tag skill-purple">Quality</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dynamicTextElement = document.getElementById("dynamic-hero-text");
+            if (!dynamicTextElement) return;
+
+            const words = ["Knowledge", "Stories", "Possibilities", "Adventures", "Worlds"];
+            let currentIndex = 0;
+
+            setInterval(() => {
+                // Fade out
+                dynamicTextElement.style.opacity = 0;
+                
+                setTimeout(() => {
+                    // Change word while invisible
+                    currentIndex = (currentIndex + 1) % words.length;
+                    dynamicTextElement.innerHTML = `<em>${words[currentIndex]}</em>`;
+                    
+                    // Fade back in
+                    dynamicTextElement.style.opacity = 1;
+                }, 500); // Wait for the 0.5s CSS transition to finish fading out
+            }, 3000); // Change word every 3 seconds
+
+            // --- Stats Accordion Auto-Play ---
+            const statsCards = document.querySelectorAll('#hero-stats-accordion .stat-card');
+            if (statsCards.length === 0) return;
+
+            let currentAccordionIndex = 0;
+            let accordionInterval;
+
+            const activateCard = (index) => {
+                statsCards.forEach(c => c.classList.remove('active'));
+                statsCards[index].classList.add('active');
+            };
+
+            const startAccordionAutoPlay = () => {
+                if (window.innerWidth < 992) return;
+                
+                // Clear any existing interval to prevent overlap
+                clearInterval(accordionInterval);
+                accordionInterval = setInterval(() => {
+                    currentAccordionIndex = (currentAccordionIndex + 1) % statsCards.length;
+                    activateCard(currentAccordionIndex);
+                }, 3500); // Change every 3.5 seconds
+            };
+
+            const stopAccordionAutoPlay = () => {
+                clearInterval(accordionInterval);
+            };
+
+            // Initialize auto-play
+            startAccordionAutoPlay();
+
+            // Hover interactions: Manage interval on the parent row to prevent flickering
+            const statsRow = document.getElementById('hero-stats-accordion');
+            
+            if (statsRow) {
+                statsRow.addEventListener('mouseenter', () => {
+                    if (window.innerWidth < 992) return;
+                    stopAccordionAutoPlay();
+                });
+                
+                statsRow.addEventListener('mouseleave', () => {
+                    if (window.innerWidth < 992) return;
+                    startAccordionAutoPlay();
+                });
+            }
+
+            statsCards.forEach((card, index) => {
+                card.addEventListener('mouseenter', () => {
+                    if (window.innerWidth < 992) return;
+                    // Idempotent activation: won't flicker if called repeatedly
+                    if (!card.classList.contains('active')) {
+                        currentAccordionIndex = index;
+                        activateCard(currentAccordionIndex);
+                    }
+                });
+            });
+
+            // Handle window resize gracefully
+            window.addEventListener('resize', () => {
+                if (window.innerWidth < 992) {
+                    stopAccordionAutoPlay();
+                } else {
+                    startAccordionAutoPlay();
+                }
+            });
+
+            // --- Scroll Reveal Animations & Micro-Interactions ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            const revealItems = document.querySelectorAll('.bento-item, .reveal-item');
+            revealItems.forEach((item, idx) => {
+                // Add staggered transition delays via inline style so they load sequentially
+                item.style.transitionDelay = `${(idx % 4) * 0.15}s`;
+                revealObserver.observe(item);
+            });
+
+        });
+    </script>
+}

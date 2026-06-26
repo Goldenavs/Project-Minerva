@@ -33,8 +33,29 @@
 }
 
 /* ---------- Base Global Styles ---------- */
+html {
+    scroll-behavior: smooth;
+}
 body {
     font-family: 'Outfit', sans-serif;
+}
+
+/* ---------- Navbar Utilities ---------- */
+@media (min-width: 992px) {
+    .nav-center-lg {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+.nav-link-minerva {
+    color: var(--minerva-text-main) !important;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+.nav-link-minerva:hover,
+.nav-link-minerva.active {
+    color: var(--minerva-accent) !important;
 }
 
 /* ---------- 2. Background Utilities ---------- */

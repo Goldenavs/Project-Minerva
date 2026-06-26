@@ -1,15 +1,29 @@
 @* Expected Model: None *@
-<nav class="navbar navbar-expand-lg navbar-dark bg-transparent pt-4 pb-4">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="/" style="color: #f9a826; letter-spacing: 1px;">
-            PROJECT MINERVA
+<nav class="navbar navbar-expand-lg navbar-dark pt-3 pb-3" style="background-color: rgba(28, 28, 46, 0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.05);">
+    <div class="container position-relative">
+        <a class="navbar-brand" href="#hero">
+            <img src="~/img/Minerva Plain Word Long.png" alt="Project Minerva" height="35" style="object-fit: contain;" />
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#publicNavbar" aria-controls="publicNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavbar" aria-controls="publicNavbar" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="publicNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
-                <li class="nav-item me-3">
+            <!-- Center Navigation Links -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-center nav-center-lg" style="gap: 1.5rem;">
+                <li class="nav-item">
+                    <a class="nav-link nav-link-minerva" href="/#features">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-minerva" href="/#how-it-works">How it works</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-minerva" href="/#about-us">About Us</a>
+                </li>
+            </ul>
+            
+            <!-- Right Side Auth Buttons -->
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center mt-3 mt-lg-0">
+                <li class="nav-item me-lg-3 mb-3 mb-lg-0">
                     <a class="nav-link text-white btn-login" href="/Account/Login">Login</a>
                 </li>
                 <li class="nav-item">

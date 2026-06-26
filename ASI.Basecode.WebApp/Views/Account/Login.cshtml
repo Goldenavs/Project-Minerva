@@ -11,9 +11,9 @@
     <div class="auth-wrapper">
         <div class="auth-card">
             <!-- Brand -->
-            <a href="/" style="text-decoration: none;">
-                <div class="auth-brand">Project Minerva</div>
-            </a>
+            <div class="auth-brand">
+                <img src="~/img/Minerva Plain Word Long.png" alt="Minerva Logo" style="max-height: 45px; width: auto;" />
+            </div>
 
             <!-- Heading -->
             <h1 class="auth-heading">Welcome Back</h1>
@@ -36,7 +36,10 @@
                     <div class="auth-input-wrapper">
                         <lucide-icon name="lock" size="18" class="auth-input-icon"></lucide-icon>
                         <input type="password" id="loginPassword" class="auth-input"
-                               asp-for="Password" placeholder="••••••••" />
+                               asp-for="Password" placeholder="••••••••" style="padding-right: 2.75rem;" />
+                        <button type="button" class="auth-password-toggle" tabindex="-1">
+                            <lucide-icon name="eye" size="18"></lucide-icon>
+                        </button>
                     </div>
                     <span asp-validation-for="Password" class="auth-validation-error"></span>
                 </div>

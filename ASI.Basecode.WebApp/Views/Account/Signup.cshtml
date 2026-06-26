@@ -8,9 +8,9 @@
     <div class="auth-wrapper">
         <div class="auth-card">
             <!-- Brand -->
-            <a href="/" style="text-decoration: none;">
-                <div class="auth-brand">Project Minerva</div>
-            </a>
+            <div class="auth-brand">
+                <img src="~/img/Minerva Plain Word Long.png" alt="Minerva Logo" style="max-height: 45px; width: auto;" />
+            </div>
 
             <!-- Heading -->
             <h1 class="auth-heading">Create Account</h1>
@@ -28,24 +28,28 @@
                     <span asp-validation-for="Email" class="auth-validation-error"></span>
                 </div>
 
-                <div class="auth-field">
-                    <label class="auth-label" for="signupFirstName">First Name</label>
-                    <div class="auth-input-wrapper">
-                        <lucide-icon name="user" size="18" class="auth-input-icon"></lucide-icon>
-                        <input type="text" id="signupFirstName" class="auth-input"
-                               asp-for="FirstName" placeholder="Juan" />
+                <div class="row gx-3">
+                    <div class="col-7">
+                        <div class="auth-field">
+                            <label class="auth-label" for="signupFirstName">First Name</label>
+                            <div class="auth-input-wrapper">
+                                <lucide-icon name="user" size="18" class="auth-input-icon"></lucide-icon>
+                                <input type="text" id="signupFirstName" class="auth-input"
+                                       asp-for="FirstName" placeholder="Juan" />
+                            </div>
+                            <span asp-validation-for="FirstName" class="auth-validation-error"></span>
+                        </div>
                     </div>
-                    <span asp-validation-for="FirstName" class="auth-validation-error"></span>
-                </div>
-
-                <div class="auth-field">
-                    <label class="auth-label" for="signupLastName">Last Name</label>
-                    <div class="auth-input-wrapper">
-                        <lucide-icon name="user" size="18" class="auth-input-icon"></lucide-icon>
-                        <input type="text" id="signupLastName" class="auth-input"
-                               asp-for="LastName" placeholder="Dela Cruz" />
+                    <div class="col-5">
+                        <div class="auth-field">
+                            <label class="auth-label" for="signupLastName">Last Name</label>
+                            <div class="auth-input-wrapper">
+                                <input type="text" id="signupLastName" class="auth-input"
+                                       asp-for="LastName" placeholder="Dela Cruz" style="padding-left: 1rem;" />
+                            </div>
+                            <span asp-validation-for="LastName" class="auth-validation-error"></span>
+                        </div>
                     </div>
-                    <span asp-validation-for="LastName" class="auth-validation-error"></span>
                 </div>
 
                 <div class="auth-field">
@@ -53,7 +57,10 @@
                     <div class="auth-input-wrapper">
                         <lucide-icon name="lock" size="18" class="auth-input-icon"></lucide-icon>
                         <input type="password" id="signupPassword" class="auth-input"
-                               asp-for="Password" placeholder="••••••••" />
+                               asp-for="Password" placeholder="••••••••" style="padding-right: 2.75rem;" />
+                        <button type="button" class="auth-password-toggle" tabindex="-1">
+                            <lucide-icon name="eye" size="18"></lucide-icon>
+                        </button>
                     </div>
                     <span asp-validation-for="Password" class="auth-validation-error"></span>
                 </div>
