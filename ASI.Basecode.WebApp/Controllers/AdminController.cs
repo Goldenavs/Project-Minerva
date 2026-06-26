@@ -35,10 +35,13 @@ namespace ASI.Basecode.WebApp.Controllers
             _loanService = loanService;
         }
 
-        public IActionResult Dashboard()
+        public IActionResult Dashboard(int topN = 5, int trendMonths = 6)
         {
             var inventoryOverview = _bookService.GetInventoryStatusOverview();
             
+            var end = DateTime.UtcNow;
+            var start = end.AddMonths(-trendMonths);
+
             var viewModel = new AdminDashboardViewModel
             {
                 TotalUniqueTitles = _bookService.GetTotalUniqueTitles(),
@@ -51,9 +54,12 @@ namespace ASI.Basecode.WebApp.Controllers
                     AvailableCount = inventoryOverview.Available,
                     BorrowedCount = inventoryOverview.Borrowed
                 },
-                BorrowingTrend = _loanService.GetBorrowingTrends(null, null, "Monthly"),
-                TopBorrowedBooks = _loanService.GetTopBorrowedBooks(5),
-                RecentActivity = _adminLogService.GetRecentActivity(5)
+                BorrowingTrend = _loanService.GetBorrowingTrends(start, end, "Monthly"),
+                TopBorrowedBooks = _loanService.GetTopBorrowedBooks(topN),
+                RecentActivity = _adminLogService.GetRecentActivity(5),
+                
+                SelectedTopN = topN,
+                SelectedTrendMonths = trendMonths
             };
 
             return View(viewModel);
