@@ -202,5 +202,21 @@ namespace ASI.Basecode.Services.Services
         {
             return _repository.GetUsers().FirstOrDefault(u => u.Id == userId);
         }
+
+        public bool ChangePassword(Guid userId, string currentPassword, string newPassword)
+        {
+            var user = GetUserById(userId);
+            if (user != null)
+            {
+                if (PasswordManager.VerifyPassword(currentPassword, user.PasswordHash))
+                {
+                    user.PasswordHash = PasswordManager.HashPassword(newPassword);
+                    user.UpdatedAt = DateTime.UtcNow;
+                    _repository.UpdateUser(user);
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }
