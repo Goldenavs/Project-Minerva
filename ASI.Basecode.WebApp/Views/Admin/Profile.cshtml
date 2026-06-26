@@ -76,7 +76,7 @@
             
             <!-- Contact Information -->
             <div class="animate-fade-in-up delay-200" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4); margin-bottom: 1.5rem;">
-                <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Contact Information</h3>
+                <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Personal & Contact Information</h3>
 
                 @if (Model?.IsEditMode ?? false)
                 {
@@ -97,6 +97,10 @@
                             <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Phone Number</label>
                             <input type="text" name="PhoneNumber" value="@Model?.ProfileInfo?.PhoneNumber" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
                         </div>
+                        <div>
+                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Address</label>
+                            <input type="text" name="Address" value="@Model?.ProfileInfo?.Address" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: all 0.2s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                        </div>
                         
                         <div style="display: flex; gap: 1rem; padding-top: 0.5rem;">
                             <button type="submit" style="flex: 1; padding: 0.625rem; background-color: #E8611A; color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; border: none; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">
@@ -113,6 +117,16 @@
                     <div style="display: flex; flex-direction: column; gap: 1rem;">
                         <div style="display: flex; align-items: center; gap: 1rem;">
                             <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background-color: rgba(232, 97, 26, 0.1); display: flex; align-items: center; justify-content: center;">
+                                <lucide-icon name="user" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon>
+                            </div>
+                            <div>
+                                <div style="color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.125rem;">Full Name</div>
+                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">@Model?.ProfileInfo?.FirstName @Model?.ProfileInfo?.LastName</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background-color: rgba(232, 97, 26, 0.1); display: flex; align-items: center; justify-content: center;">
                                 <lucide-icon name="mail" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon>
                             </div>
                             <div>
@@ -127,7 +141,17 @@
                             </div>
                             <div>
                                 <div style="color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.125rem;">Phone</div>
-                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">@Model?.ProfileInfo?.PhoneNumber</div>
+                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">@(string.IsNullOrEmpty(Model?.ProfileInfo?.PhoneNumber) ? "N/A" : Model.ProfileInfo.PhoneNumber)</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background-color: rgba(232, 97, 26, 0.1); display: flex; align-items: center; justify-content: center;">
+                                <lucide-icon name="map-pin" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon>
+                            </div>
+                            <div>
+                                <div style="color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.125rem;">Address</div>
+                                <div style="color: white; font-size: 0.875rem; font-weight: 500;">@(string.IsNullOrEmpty(Model?.ProfileInfo?.Address) ? "N/A" : Model.ProfileInfo.Address)</div>
                             </div>
                         </div>
 

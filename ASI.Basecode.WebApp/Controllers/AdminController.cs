@@ -176,7 +176,7 @@ namespace ASI.Basecode.WebApp.Controllers
         }
 
         [HttpGet]
-        public IActionResult Profile()
+        public IActionResult Profile([FromQuery] bool edit = false)
         {
             var userIdString = User.FindFirst("UserId")?.Value;
             if (string.IsNullOrEmpty(userIdString) || !Guid.TryParse(userIdString, out var userId))
@@ -202,8 +202,10 @@ namespace ASI.Basecode.WebApp.Controllers
                     Role = user.Role,
                     IsActive = user.IsActive,
                     IsEmailVerified = user.IsEmailVerified,
-                    CreatedTime = user.CreatedAt
-                }
+                    CreatedTime = user.CreatedAt,
+                    Address = user.Address
+                },
+                IsEditMode = edit
             };
 
             return View(viewModel);
@@ -232,7 +234,8 @@ namespace ASI.Basecode.WebApp.Controllers
                     Role = user.Role,
                     IsActive = user.IsActive,
                     IsEmailVerified = user.IsEmailVerified,
-                    CreatedTime = user.CreatedAt
+                    CreatedTime = user.CreatedAt,
+                    Address = user.Address
                 };
             }
 
@@ -251,6 +254,30 @@ namespace ASI.Basecode.WebApp.Controllers
 
             ModelState.AddModelError("ChangePasswordForm.CurrentPassword", "Incorrect current password.");
             return View("Profile", model);
+        }
+
+        [HttpPost]
+        public IActionResult UpdateProfile(ASI.Basecode.Services.ServiceModels.UserViewModel model)
+        {
+            var userIdString = User.FindFirst("UserId")?.Value;
+            if (string.IsNullOrEmpty(userIdString) || !Guid.TryParse(userIdString, out var userId))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var success = _userService.UpdateUserProfile(userId, model);
+            
+            if (success)
+            {
+                if (Guid.TryParse(userIdString, out var adminId))
+                {
+                    _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.SystemSettingsUpdated, "Admin Profile", userIdString);
+                }
+
+                TempData["SuccessMessage"] = "Profile updated successfully.";
+            }
+
+            return RedirectToAction("Profile");
         }
     }
 }
