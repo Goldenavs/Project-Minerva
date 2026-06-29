@@ -52,6 +52,8 @@ namespace ASI.Basecode.WebApp.Controllers
                     AverageRating = 0 // Not fully implemented yet
                 }).ToList(),
                 Genres = catalogData.Genres,
+                SearchQuery = search,
+                ActiveGenreId = genreId,
                 Pagination = new PaginationMeta
                 {
                     CurrentPage = catalogData.CurrentPage,
@@ -60,9 +62,6 @@ namespace ASI.Basecode.WebApp.Controllers
                     ItemsPerPage = catalogData.PageSize
                 }
             };
-
-            ViewBag.SelectedGenreId = genreId;
-            ViewBag.CurrentSearch = search;
 
             return View(viewModel);
         }
@@ -78,12 +77,15 @@ namespace ASI.Basecode.WebApp.Controllers
                 return NotFound();
             }
 
+            var isAvailable = adminBookDetail.AvailableCopies > 0;
+
             var memberDetailModel = new MemberBookDetailViewModel
             {
-                Book = adminBookDetail.Book,
+                BookDetails = adminBookDetail.Book,
                 Reviews = adminBookDetail.Reviews,
                 AvailableCopies = adminBookDetail.AvailableCopies,
                 TotalCopies = adminBookDetail.TotalCopies,
+                IsAvailable = isAvailable,
                 BorrowRestrictionReason = null
             };
 
@@ -133,10 +135,11 @@ namespace ASI.Basecode.WebApp.Controllers
 
                 var memberDetailModel = new MemberBookDetailViewModel
                 {
-                    Book = adminBookDetail.Book,
+                    BookDetails = adminBookDetail.Book,
                     Reviews = adminBookDetail.Reviews,
                     AvailableCopies = adminBookDetail.AvailableCopies,
-                    TotalCopies = adminBookDetail.TotalCopies
+                    TotalCopies = adminBookDetail.TotalCopies,
+                    IsAvailable = adminBookDetail.AvailableCopies > 0
                 };
 
                 return View("Details", memberDetailModel);
