@@ -177,27 +177,27 @@ namespace ASI.Basecode.WebApp.Controllers
                 },
                 TopBorrowers = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.TopMemberData>
                 {
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "James Alvarez", Loans = 14 },
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Mei Zhang", Loans = 11 },
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Daniel Okafor", Loans = 10 },
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Aisha Patel", Loans = 9 },
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Robert Chen", Loans = 8 },
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Carlos Reyes", Loans = 7 },
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Priya Nair", Loans = 6 },
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Sarah Mitchell", Loans = 6 },
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Tom Richards", Loans = 5 },
-                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Linda Foster", Loans = 4 }
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "James Alvarez", TotalLoans = 14 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "Mei Zhang", TotalLoans = 11 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "Daniel Okafor", TotalLoans = 10 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "Aisha Patel", TotalLoans = 9 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "Robert Chen", TotalLoans = 8 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "Carlos Reyes", TotalLoans = 7 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "Priya Nair", TotalLoans = 6 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "Sarah Mitchell", TotalLoans = 6 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "Tom Richards", TotalLoans = 5 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { MemberName = "Linda Foster", TotalLoans = 4 }
                 },
                 TopUnpaidFines = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.TopFinesData>
                 {
-                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Robert Chen", Amount = 45.49m },
-                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Priya Nair", Amount = 32.00m },
-                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Carlos Reyes", Amount = 12.50m },
-                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Tom Richards", Amount = 8.75m },
-                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Linda Foster", Amount = 6.00m },
-                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Grace Okonkwo", Amount = 5.50m },
-                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Mark Sullivan", Amount = 4.25m },
-                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Yuki Tanaka", Amount = 3.00m }
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Robert Chen", UnpaidAmount = 45.49m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Priya Nair", UnpaidAmount = 32.00m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Carlos Reyes", UnpaidAmount = 12.50m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Tom Richards", UnpaidAmount = 8.75m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Linda Foster", UnpaidAmount = 6.00m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Grace Okonkwo", UnpaidAmount = 5.50m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Mark Sullivan", UnpaidAmount = 4.25m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Yuki Tanaka", UnpaidAmount = 3.00m }
                 }
             };
 

@@ -1,4 +1,5 @@
 @model ASI.Basecode.WebApp.Models.Admin.MemberReportViewModel
+@using ASI.Basecode.WebApp.Models.Admin
 @{
     ViewData["Title"] = "Member Report";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -58,26 +59,88 @@
                     <!-- Total Members -->
                     <div class="col-md-3">
                         <partial name="_ReportKpiCard" 
-                                 model='new ReportKpiModel { Title = "Total Members", Value = (Model?.TotalMembers ?? 0).ToString("N0") }' 
+                                 model='new ReportKpiCardModel { Label = "Total Members", Value = (Model?.TotalMembers ?? 0).ToString("N0") }' 
                                  view-data='new ViewDataDictionary(ViewData) { { "Icon", "users" }, { "Color", "#E8611A" }, { "SubText", "registered accounts" } }' />
                     </div>
                     <!-- Active -->
                     <div class="col-md-3">
                         <partial name="_ReportKpiCard" 
-                                 model='new ReportKpiModel { Title = "Active", Value = (Model?.ActiveMembers ?? 0).ToString("N0") }' 
+                                 model='new ReportKpiCardModel { Label = "Active", Value = (Model?.ActiveMembers ?? 0).ToString("N0") }' 
                                  view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-check" }, { "Color", "#16a34a" }, { "SubText", (Model?.TotalMembers > 0 ? (Model.ActiveMembers / (double)Model.TotalMembers * 100).ToString("0.0") : "0") + "% of all members" } }' />
                     </div>
                     <!-- Suspended -->
                     <div class="col-md-3">
                         <partial name="_ReportKpiCard" 
-                                 model='new ReportKpiModel { Title = "Suspended", Value = (Model?.SuspendedMembers ?? 0).ToString("N0") }' 
+                                 model='new ReportKpiCardModel { Label = "Suspended", Value = (Model?.SuspendedMembers ?? 0).ToString("N0") }' 
                                  view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-x" }, { "Color", "#dc2626" }, { "SubText", "unpaid fines or overdue" } }' />
                     </div>
                     <!-- New in Period -->
                     <div class="col-md-3">
                         <partial name="_ReportKpiCard" 
-                                 model='new ReportKpiModel { Title = "New in Period", Value = (Model?.NewRegistrations ?? 0).ToString("N0") }' 
+                                 model='new ReportKpiCardModel { Label = "New in Period", Value = (Model?.NewRegistrations ?? 0).ToString("N0") }' 
                                  view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-plus" }, { "Color", "#2563eb" }, { "SubText", "registered in selected range" } }' />
+                    </div>
+                </div>
+
+                <!-- ── 3. Data Visualizations ── -->
+                <p class="fw-bold text-uppercase mb-4" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #94a3b8;">
+                    Data Visualizations
+                </p>
+                <div class="row mb-5">
+                    
+                    <!-- Left 1/3 — Donut -->
+                    <div class="col-lg-4 mb-4 mb-lg-0">
+                        <div class="h-100 rounded p-4" style="border: 1px solid #e2e8f0; display: flex; flex-direction: column;">
+                            <partial name="_ReportChartRenderer" 
+                                 model='new ReportChartModel { 
+                                     CanvasId = "memberStatusChart", 
+                                     ChartType = "pie", 
+                                     Title = "Member Status", 
+                                     LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Active", "Suspended" }), 
+                                     DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.ActiveMembers ?? 0, Model?.SuspendedMembers ?? 0 }) 
+                                 }' 
+                                 view-data='new ViewDataDictionary(ViewData) { { "Subtitle", (Model?.TotalMembers ?? 0).ToString("N0") + " total members" } }' />
+                                 
+                            <!-- Custom Legend below canvas -->
+                            <div class="mt-4 pt-3" style="border-top: 1px dashed #e2e8f0;">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="rounded-circle flex-shrink-0" style="width: 0.5rem; height: 0.5rem; background-color: #2563eb;"></div>
+                                        <span style="font-size: 0.625rem; color: #475569;">Active</span>
+                                    </div>
+                                    <div class="fw-bold" style="font-size: 0.625rem; color: #334155;">
+                                        @((Model?.ActiveMembers ?? 0).ToString("N0"))
+                                        <span class="fw-normal ms-1" style="color: #94a3b8;">(@((Model?.TotalMembers > 0 ? (Model.ActiveMembers / (double)Model.TotalMembers * 100) : 0).ToString("0.0"))%)</span>
+                                    </div>
+                                </div>
+                                <!-- suspended -->
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="rounded-circle flex-shrink-0" style="width: 0.5rem; height: 0.5rem; background-color: #16a34a;"></div>
+                                        <span style="font-size: 0.625rem; color: #475569;">Suspended</span>
+                                    </div>
+                                    <div class="fw-bold" style="font-size: 0.625rem; color: #334155;">
+                                        @((Model?.SuspendedMembers ?? 0).ToString("N0"))
+                                        <span class="fw-normal ms-1" style="color: #94a3b8;">(@((Model?.TotalMembers > 0 ? (Model.SuspendedMembers / (double)Model.TotalMembers * 100) : 0).ToString("0.0"))%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 2/3 — Line (Growth) -->
+                    <div class="col-lg-8">
+                        <div class="h-100 rounded p-4" style="border: 1px solid #e2e8f0;">
+                            <partial name="_ReportChartRenderer" 
+                                     model='new ReportChartModel { 
+                                         CanvasId = "memberGrowthChart", 
+                                         ChartType = "line", 
+                                         Title = "Member Growth", 
+                                         LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Label) ?? new List<string>()), 
+                                         DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Count) ?? new List<int>()) 
+                                     }' 
+                                     view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Total registered members within selected period" } }' />
+                        </div>
                     </div>
                 </div>
 
