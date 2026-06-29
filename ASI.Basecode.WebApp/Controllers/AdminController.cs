@@ -107,7 +107,7 @@ namespace ASI.Basecode.WebApp.Controllers
 
         public IActionResult Reports()
         {
-            return View();
+            return View("Reports/Index");
         }
 
         [HttpGet]
