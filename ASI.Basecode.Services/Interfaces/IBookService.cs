@@ -22,5 +22,10 @@ namespace ASI.Basecode.Services.Interfaces
 
         // --- ADDED FOR THE BORROWING SYSTEM TRANSCRIPTIONS ---
         (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId);
+
+        // --- DASHBOARD ---
+        int GetTotalUniqueTitles();
+        int GetTotalPhysicalCopies();
+        (int Available, int Borrowed) GetInventoryStatusOverview();
     }
 }

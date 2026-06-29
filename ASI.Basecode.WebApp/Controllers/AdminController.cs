@@ -14,24 +14,55 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly ISystemSettingsService _systemSettingsService;
         private readonly IGenreService _genreService;
         private readonly IUserService _userService;
+        private readonly IBookService _bookService;
+        private readonly ILoanService _loanService;
 
         public AdminController(
             IAdminLogService adminLogService, 
             IConfiguration configuration,
             ISystemSettingsService systemSettingsService,
             IGenreService genreService,
-            IUserService userService)
+            IUserService userService,
+            IBookService bookService,
+            ILoanService loanService)
         {
             _adminLogService = adminLogService;
             _configuration = configuration;
             _systemSettingsService = systemSettingsService;
             _genreService = genreService;
             _userService = userService;
+            _bookService = bookService;
+            _loanService = loanService;
         }
 
-        public IActionResult Dashboard()
+        public IActionResult Dashboard(int topN = 5, int trendMonths = 6)
         {
-            return View();
+            var inventoryOverview = _bookService.GetInventoryStatusOverview();
+            
+            var end = DateTime.UtcNow;
+            var start = end.AddMonths(-trendMonths);
+
+            var viewModel = new AdminDashboardViewModel
+            {
+                TotalUniqueTitles = _bookService.GetTotalUniqueTitles(),
+                TotalPhysicalCopies = _bookService.GetTotalPhysicalCopies(),
+                ActiveLoans = _loanService.GetActiveLoansCount(),
+                OverdueItems = _loanService.GetOverdueItemsCount(),
+                
+                InventoryStatus = new ASI.Basecode.Services.ServiceModels.InventoryStatusStat
+                {
+                    AvailableCount = inventoryOverview.Available,
+                    BorrowedCount = inventoryOverview.Borrowed
+                },
+                BorrowingTrend = _loanService.GetBorrowingTrends(start, end, "Monthly"),
+                TopBorrowedBooks = _loanService.GetTopBorrowedBooks(topN),
+                RecentActivity = _adminLogService.GetRecentActivity(5),
+                
+                SelectedTopN = topN,
+                SelectedTrendMonths = trendMonths
+            };
+
+            return View(viewModel);
         }
 
         public IActionResult AuditTrail(string searchQuery, string actionFilter, DateTime? startDate, DateTime? endDate, int page = 1)
