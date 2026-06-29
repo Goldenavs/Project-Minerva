@@ -72,6 +72,103 @@
                          view-data='new ViewDataDictionary(ViewData) { { "Icon", "dollar-sign" }, { "Color", "#ea580c" }, { "SubText", "total period fines" } }' />
             </div>
 
+            <!-- ── 3. Visualizations ── -->
+            <p class="fw-bold text-uppercase mb-4" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #94a3b8;">
+                Data Visualizations
+            </p>
+            <div class="row mb-5">
+                
+                <!-- Left 1/3 — Donut -->
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="h-100 rounded p-4" style="border: 1px solid #e2e8f0; display: flex; flex-direction: column;">
+                        <partial name="_ReportChartRenderer" 
+                             model='new ReportChartModel { 
+                                 CanvasId = "loanStatusChart", 
+                                 ChartType = "doughnut", 
+                                 Title = "Loan Status", 
+                                 LabelsJson = Html.Raw(Json.Serialize(new[] { "Returned", "Active", "Overdue", "Lost" })), 
+                                 DataJson = Html.Raw(Json.Serialize(new[] { Model?.LoanStatusDistribution?.Returned ?? 0, Model?.LoanStatusDistribution?.Active ?? 0, Model?.LoanStatusDistribution?.Overdue ?? 0, Model?.LoanStatusDistribution?.Lost ?? 0 })) 
+                             }' 
+                             view-data='new ViewDataDictionary(ViewData) { { "Subtitle", (Model?.TotalLoans ?? 0) + " total loans" } }' />
+                             
+                        <!-- Custom Legend below canvas -->
+                        <div class="mt-4 pt-3" style="border-top: 1px dashed #e2e8f0;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle flex-shrink-0" style="width: 0.5rem; height: 0.5rem; background-color: #2563eb;"></div>
+                                    <span style="font-size: 0.625rem; color: #475569;">Returned</span>
+                                </div>
+                                <div class="fw-bold" style="font-size: 0.625rem; color: #334155;">
+                                    @(Model?.LoanStatusDistribution?.Returned ?? 0)
+                                    <span class="fw-normal ms-1" style="color: #94a3b8;">(@((Model?.TotalLoans > 0 ? (Model.LoanStatusDistribution.Returned / (double)Model.TotalLoans * 100) : 0).ToString("0"))%)</span>
+                                </div>
+                            </div>
+                            <!-- active -->
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle flex-shrink-0" style="width: 0.5rem; height: 0.5rem; background-color: #16a34a;"></div>
+                                    <span style="font-size: 0.625rem; color: #475569;">Active</span>
+                                </div>
+                                <div class="fw-bold" style="font-size: 0.625rem; color: #334155;">
+                                    @(Model?.LoanStatusDistribution?.Active ?? 0)
+                                    <span class="fw-normal ms-1" style="color: #94a3b8;">(@((Model?.TotalLoans > 0 ? (Model.LoanStatusDistribution.Active / (double)Model.TotalLoans * 100) : 0).ToString("0"))%)</span>
+                                </div>
+                            </div>
+                            <!-- overdue -->
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle flex-shrink-0" style="width: 0.5rem; height: 0.5rem; background-color: #dc2626;"></div>
+                                    <span style="font-size: 0.625rem; color: #475569;">Overdue</span>
+                                </div>
+                                <div class="fw-bold" style="font-size: 0.625rem; color: #334155;">
+                                    @(Model?.LoanStatusDistribution?.Overdue ?? 0)
+                                    <span class="fw-normal ms-1" style="color: #94a3b8;">(@((Model?.TotalLoans > 0 ? (Model.LoanStatusDistribution.Overdue / (double)Model.TotalLoans * 100) : 0).ToString("0"))%)</span>
+                                </div>
+                            </div>
+                            <!-- lost -->
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle flex-shrink-0" style="width: 0.5rem; height: 0.5rem; background-color: #ea580c;"></div>
+                                    <span style="font-size: 0.625rem; color: #475569;">Lost</span>
+                                </div>
+                                <div class="fw-bold" style="font-size: 0.625rem; color: #334155;">
+                                    @(Model?.LoanStatusDistribution?.Lost ?? 0)
+                                    <span class="fw-normal ms-1" style="color: #94a3b8;">(@((Model?.TotalLoans > 0 ? (Model.LoanStatusDistribution.Lost / (double)Model.TotalLoans * 100) : 0).ToString("0"))%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 2/3 — Horizontal bar (top books) -->
+                <div class="col-lg-8">
+                    <div class="h-100 rounded p-4" style="border: 1px solid #e2e8f0;">
+                        <partial name="_ReportChartRenderer" 
+                                 model='new ReportChartModel { 
+                                     CanvasId = "topBooksChart", 
+                                     ChartType = "bar", 
+                                     Title = "Top 10 Most Borrowed", 
+                                     LabelsJson = Html.Raw(Json.Serialize(Model?.TopBorrowedBooks?.Select(b => b.Title) ?? new List<string>())), 
+                                     DataJson = Html.Raw(Json.Serialize(Model?.TopBorrowedBooks?.Select(b => b.BorrowCount) ?? new List<int>())) 
+                                 }' 
+                                 view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "By loan count in selected period" }, { "IndexAxis", "y" } }' />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly trend — full width -->
+            <div class="rounded p-4 mb-5" style="border: 1px solid #e2e8f0;">
+                <partial name="_ReportChartRenderer" 
+                         model='new ReportChartModel { 
+                             CanvasId = "monthlyTrendChart", 
+                             ChartType = "line", 
+                             Title = "Monthly Borrowing Trend", 
+                             LabelsJson = Html.Raw(Json.Serialize(Model?.BorrowingTrend?.Select(t => t.Label) ?? new List<string>())), 
+                             DataJson = Html.Raw(Json.Serialize(Model?.BorrowingTrend?.Select(t => t.Count) ?? new List<int>())) 
+                         }' 
+                         view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Total loans per month — selected period" } }' />
+            </div>
+
             <!-- REST OF REPORT GOES HERE -->
 
         </div>
