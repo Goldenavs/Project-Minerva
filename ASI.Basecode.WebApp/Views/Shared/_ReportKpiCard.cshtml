@@ -1,10 +1,21 @@
 @model ASI.Basecode.WebApp.Models.Admin.ReportKpiCardModel
+@{
+    var icon = ViewData["Icon"]?.ToString() ?? "info";
+    var color = ViewData["Color"]?.ToString() ?? "#64748b";
+    var subText = ViewData["SubText"]?.ToString() ?? "";
+}
 
-<div class="col-md-3 mb-4">
-    <div class="card h-100 shadow-sm border-0">
-        <div class="card-body text-center">
-            <h6 class="text-muted text-uppercase mb-2">@Model.Label</h6>
-            <h3 class="mb-0 fw-bold">@Model.Value</h3>
+<div class="col-lg-3 col-sm-6 mb-4">
+    <div class="h-100 rounded p-3" style="border: 1px solid #e2e8f0; background-color: #f8fafc;">
+        <div class="d-flex align-items-center gap-2 mb-2">
+            <i data-lucide="@icon" style="color: @color; width: 0.875rem; height: 0.875rem;"></i>
+            <span class="fw-bold text-uppercase" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #64748b;">@Model.Label</span>
+        </div>
+        <div class="tracking-tight mb-1" style="font-size: 1.5rem; color: @color; font-weight: 900;">
+            @Model.Value
+        </div>
+        <div style="font-size: 0.625rem; color: #94a3b8;">
+            @subText
         </div>
     </div>
 </div>
