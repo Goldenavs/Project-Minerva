@@ -3,6 +3,14 @@
 @{
     ViewData["Title"] = "Borrowing Report Preview";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    // FRONTEND MOCK DATA
+    // Backend Dev: Replace "mockRecentActivity" in the loop below with "Model.RecentActivity" (once you add it to the ViewModel).
+    var mockRecentActivity = new[] {
+        new { Action = "Deleted", ActionType = "Deleted", Description = "Book \"Lost Archives\"" },
+        new { Action = "Waived", ActionType = "Waived", Description = "Fines for Robert Chen" },
+        new { Action = "Created", ActionType = "Created", Description = "Book \"Leaf & Light\"" }
+    };
 }
 
 <div class="animate-fade-in-up py-4">
@@ -140,9 +148,9 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (Model?.RecentActivity != null)
+                                @if (mockRecentActivity != null)
                                 {
-                                    foreach (var activity in Model.RecentActivity.Take(4))
+                                    foreach (var activity in mockRecentActivity.Take(4))
                                     {
                                         string badgeColor = activity.ActionType == "Deleted" ? "#b91c1c" : (activity.ActionType == "Waived" ? "#7e22ce" : "#15803d");
                                         string badgeBg = activity.ActionType == "Deleted" ? "#fef2f2" : (activity.ActionType == "Waived" ? "#faf5ff" : "#f0fdf4");

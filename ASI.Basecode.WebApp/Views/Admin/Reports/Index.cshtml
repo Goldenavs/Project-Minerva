@@ -2,6 +2,11 @@
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Reports Center";
+
+    // BACKEND NOTE:
+    // When you start wiring up the actual data for the Preview Hub,
+    // Please use real data aggregations for the Preview endpoints in AdminController.
+    // Also, please implement the actual PDF export endpoints (e.g., ExportBorrowingPdf) using QuestPDF and ScottPlot.
 }
 
 <style>

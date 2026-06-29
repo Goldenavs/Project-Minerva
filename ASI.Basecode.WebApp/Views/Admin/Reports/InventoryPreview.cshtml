@@ -3,6 +3,17 @@
 @{
     ViewData["Title"] = "Inventory Report Preview";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    // FRONTEND MOCK DATA
+    // Backend Dev: Replace these mock lists with the respective Model properties once added to the ViewModel.
+    var mockHealthIssues = new[] {
+        new { Issue = "Missing/Lost Copies", ItemsAffected = "42 items" },
+        new { Issue = "Damaged Copies needing review", ItemsAffected = "15 items" }
+    };
+    var mockRecentAdditions = new[] {
+        new { Title = "Leaf & Light", Quantity = 5 },
+        new { Title = "A Brief History", Quantity = 2 }
+    };
 }
 
 <div class="animate-fade-in-up py-4">
@@ -88,9 +99,9 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (Model?.HealthIssues != null)
+                                @if (mockHealthIssues != null)
                                 {
-                                    foreach (var issue in Model.HealthIssues.Take(4))
+                                    foreach (var issue in mockHealthIssues.Take(4))
                                     {
                                         <tr>
                                             <td class="py-1 pe-2" style="color: #334155;">@issue.Issue</td>
@@ -114,9 +125,9 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (Model?.RecentAdditions != null)
+                                @if (mockRecentAdditions != null)
                                 {
-                                    foreach (var addition in Model.RecentAdditions.Take(4))
+                                    foreach (var addition in mockRecentAdditions.Take(4))
                                     {
                                         <tr>
                                             <td class="py-1 pe-2 text-truncate" style="color: #334155; max-width: 120px;">@addition.Title</td>

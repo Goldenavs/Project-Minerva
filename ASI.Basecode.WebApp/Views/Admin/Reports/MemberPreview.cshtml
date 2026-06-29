@@ -3,6 +3,12 @@
 @{
     ViewData["Title"] = "Member Report Preview";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    // FRONTEND MOCK DATA
+    // Backend Dev: Replace "mockRecentSuspensions" in the loop below with "Model.RecentSuspensions"
+    var mockRecentSuspensions = new[] {
+        new { MemberName = "John Doe", Reason = "Max Overdue" }
+    };
 }
 
 <div class="animate-fade-in-up py-4">
@@ -144,9 +150,9 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (Model?.RecentSuspensions != null)
+                                @if (mockRecentSuspensions != null)
                                 {
-                                    foreach (var suspension in Model.RecentSuspensions.Take(3))
+                                    foreach (var suspension in mockRecentSuspensions.Take(3))
                                     {
                                         <tr>
                                             <td class="py-1 pe-2" style="color: #334155;">@suspension.MemberName</td>
