@@ -56,19 +56,19 @@
                 <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "New Registrations", Value = (Model?.NewRegistrations ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-plus" }, { "Color", "#2563eb" }, { "SubText", "registered in selected range" } }' />
             </div>
 
-            <!-- ── Data Visualizations (Dynamic Squeeze) ── -->
-            <div class="d-flex flex-column flex-grow-1" style="min-height: 0;">
-                <p class="fw-bold text-uppercase mb-2 flex-shrink-0" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">
+            <!-- ── Data Visualizations ── -->
+            <div>
+                <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">
                     Data Visualizations
                 </p>
-                <div class="row g-2 mb-3 flex-grow-1" style="min-height: 0;">
+                <div class="row g-2 mb-3">
                 <div class="col-lg-4">
-                    <div class="h-100 rounded p-2" style="border: 1px solid #e2e8f0; display: flex; flex-direction: column;">
+                    <div class="rounded p-2" style="border: 1px solid #e2e8f0; display: flex; flex-direction: column; height: 240px;">
                         <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberStatusChart", ChartType = "pie", Title = "Member Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Active", "Suspended" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.ActiveMembers ?? 0, Model?.SuspendedMembers ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Current statuses" } }' />
                     </div>
                 </div>
                 <div class="col-lg-8">
-                    <div class="h-100 rounded p-2" style="border: 1px solid #e2e8f0;">
+                    <div class="rounded p-2" style="border: 1px solid #e2e8f0; height: 240px;">
                         <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberRegistrationTrend", ChartType = "line", Title = "New Registrations Trend", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Label) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Count) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Monthly new accounts" } }' />
                     </div>
                 </div>

@@ -21,7 +21,7 @@
     <!-- ── Paper (Strict A4 Size) ── -->
     <div class="mx-auto bg-white position-relative" style="width: 794px; height: 1123px; box-shadow: 0 8px 48px rgba(0,0,0,0.22); border-radius: 2px; overflow: hidden;">
         
-        <div class="d-flex flex-column h-100" style="padding: 2rem 2.5rem;">
+        <div class="d-flex flex-column h-100" style="padding: 1.5rem 2.5rem;">
 
             <!-- ── 1. Report Header ── -->
             <div class="d-flex align-items-start justify-content-between mb-1">
@@ -44,7 +44,7 @@
                 </div>
             </div>
             
-            <div class="mb-3 mt-3" style="border-bottom: 2px solid #e2e8f0;"></div>
+            <div class="my-2" style="border-bottom: 2px solid #e2e8f0;"></div>
 
             <!-- ── 2. Executive Summary ── -->
             <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">
@@ -57,14 +57,14 @@
                 <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Fines Collected", Value = "₱" + (Model?.FinesCollected ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "dollar-sign" }, { "Color", "#ea580c" }, { "SubText", "total period fines" } }' />
             </div>
 
-            <!-- ── 3. Data Visualizations (Dynamic Squeeze) ── -->
-            <div class="d-flex flex-column flex-grow-1" style="min-height: 0;">
-                <p class="fw-bold text-uppercase mb-2 flex-shrink-0" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">
+            <!-- ── 3. Data Visualizations ── -->
+            <div>
+                <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">
                     Data Visualizations
                 </p>
-                <div class="row g-3 mb-3 flex-grow-1" style="min-height: 0;">
+                <div class="row g-3 mb-3">
                 <div class="col-lg-4">
-                    <div class="h-100 rounded p-2" style="border: 1px solid #e2e8f0; display: flex; flex-direction: column;">
+                    <div class="h-100 rounded p-2" style="border: 1px solid #e2e8f0; display: flex; flex-direction: column; height: 240px;">
                         <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "loanStatusChart", ChartType = "doughnut", Title = "Loan Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Returned", "Active", "Overdue", "Lost" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.LoanStatusDistribution?.Returned ?? 0, Model?.LoanStatusDistribution?.Active ?? 0, Model?.LoanStatusDistribution?.Overdue ?? 0, Model?.LoanStatusDistribution?.Lost ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", (Model?.TotalLoans ?? 0) + " total loans" } }' />
                         <div class="mt-2 pt-2" style="border-top: 1px dashed #e2e8f0;">
                             <div class="d-flex align-items-center justify-content-between mb-1">
@@ -83,19 +83,18 @@
                     </div>
                 </div>
                 <div class="col-lg-8">
-                    <div class="h-100 rounded p-2" style="border: 1px solid #e2e8f0;">
+                    <div class="h-100 rounded p-2" style="border: 1px solid #e2e8f0; height: 240px;">
                         <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "genreChart", ChartType = "bar", Title = "Top 10 Most Borrowed", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.Title) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.BorrowCount) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "By loan count in selected period" }, { "IndexAxis", "y" } }' />
                     </div>
                 </div>
             </div>
 
-            <div class="row mb-3 flex-grow-1" style="min-height: 0;">
+            <div class="row mb-3">
                 <div class="col-12">
-                    <div class="h-100 rounded p-2" style="border: 1px solid #e2e8f0;">
+                    <div class="rounded p-2" style="border: 1px solid #e2e8f0; height: 180px;">
                         <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "monthlyTrendChart", ChartType = "line", Title = "Monthly Borrowing Trend", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Label) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Count) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Total loans per month" } }' />
                     </div>
                 </div>
-            </div>
             </div>
 
             <!-- ── Tables Side-by-Side ── -->
@@ -115,7 +114,7 @@
                                 @if (Model?.TopBorrowedBooks != null)
                                 {
                                     int rank = 1;
-                                    foreach (var book in Model.TopBorrowedBooks.Take(8))
+                                    foreach (var book in Model.TopBorrowedBooks.Take(5))
                                     {
                                         <tr>
                                             <td class="py-1 pe-2" style="color: #94a3b8;">@rank.ToString("D2")</td>
@@ -152,10 +151,6 @@
                                 <tr>
                                     <td class="py-1 pe-2"><span class="fw-bold rounded" style="padding: 0.1rem 0.2rem; font-size: 0.45rem; border: 1px solid #bbf7d0; color: #15803d; background-color: #f0fdf4;">Created</span></td>
                                     <td class="py-1 text-truncate" style="color: #475569; max-width: 120px;">Book "Leaf & Light"</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 pe-2"><span class="fw-bold rounded" style="padding: 0.1rem 0.2rem; font-size: 0.45rem; border: 1px solid #bbf7d0; color: #15803d; background-color: #f0fdf4;">Created</span></td>
-                                    <td class="py-1 text-truncate" style="color: #475569; max-width: 120px;">Book "A Brief History"</td>
                                 </tr>
                             </tbody>
                         </table>
