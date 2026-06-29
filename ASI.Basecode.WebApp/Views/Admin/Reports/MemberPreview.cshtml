@@ -57,29 +57,21 @@
                 </p>
                 <div class="row g-4 mb-5">
                     <!-- Total Members -->
-                    <div class="col-md-3">
-                        <partial name="_ReportKpiCard" 
-                                 model='new ReportKpiCardModel { Label = "Total Members", Value = (Model?.TotalMembers ?? 0).ToString("N0") }' 
-                                 view-data='new ViewDataDictionary(ViewData) { { "Icon", "users" }, { "Color", "#E8611A" }, { "SubText", "registered accounts" } }' />
-                    </div>
+                    <partial name="_ReportKpiCard" 
+                             model='new ReportKpiCardModel { Label = "Total Members", Value = (Model?.TotalMembers ?? 0).ToString("N0") }' 
+                             view-data='new ViewDataDictionary(ViewData) { { "Icon", "users" }, { "Color", "#E8611A" }, { "SubText", "registered accounts" } }' />
                     <!-- Active -->
-                    <div class="col-md-3">
-                        <partial name="_ReportKpiCard" 
-                                 model='new ReportKpiCardModel { Label = "Active", Value = (Model?.ActiveMembers ?? 0).ToString("N0") }' 
-                                 view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-check" }, { "Color", "#16a34a" }, { "SubText", (Model?.TotalMembers > 0 ? (Model.ActiveMembers / (double)Model.TotalMembers * 100).ToString("0.0") : "0") + "% of all members" } }' />
-                    </div>
+                    <partial name="_ReportKpiCard" 
+                             model='new ReportKpiCardModel { Label = "Active", Value = (Model?.ActiveMembers ?? 0).ToString("N0") }' 
+                             view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-check" }, { "Color", "#16a34a" }, { "SubText", (Model?.TotalMembers > 0 ? (Model.ActiveMembers / (double)Model.TotalMembers * 100).ToString("0.0") : "0") + "% of all members" } }' />
                     <!-- Suspended -->
-                    <div class="col-md-3">
-                        <partial name="_ReportKpiCard" 
-                                 model='new ReportKpiCardModel { Label = "Suspended", Value = (Model?.SuspendedMembers ?? 0).ToString("N0") }' 
-                                 view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-x" }, { "Color", "#dc2626" }, { "SubText", "unpaid fines or overdue" } }' />
-                    </div>
+                    <partial name="_ReportKpiCard" 
+                             model='new ReportKpiCardModel { Label = "Suspended", Value = (Model?.SuspendedMembers ?? 0).ToString("N0") }' 
+                             view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-x" }, { "Color", "#dc2626" }, { "SubText", "unpaid fines or overdue" } }' />
                     <!-- New in Period -->
-                    <div class="col-md-3">
-                        <partial name="_ReportKpiCard" 
-                                 model='new ReportKpiCardModel { Label = "New in Period", Value = (Model?.NewRegistrations ?? 0).ToString("N0") }' 
-                                 view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-plus" }, { "Color", "#2563eb" }, { "SubText", "registered in selected range" } }' />
-                    </div>
+                    <partial name="_ReportKpiCard" 
+                             model='new ReportKpiCardModel { Label = "New in Period", Value = (Model?.NewRegistrations ?? 0).ToString("N0") }' 
+                             view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-plus" }, { "Color", "#2563eb" }, { "SubText", "registered in selected range" } }' />
                 </div>
 
                 <!-- ── 3. Data Visualizations ── -->

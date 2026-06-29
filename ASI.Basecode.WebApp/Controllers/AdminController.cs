@@ -204,6 +204,40 @@ namespace ASI.Basecode.WebApp.Controllers
             return View("Reports/MemberPreview", viewModel);
         }
 
+        // TEMP: Added for UI testing. Backend dev needs to implement real data aggregation here.
+        public IActionResult InventoryPreview()
+        {
+            var viewModel = new InventoryReportViewModel
+            {
+                GeneratedAt = DateTime.Now,
+                UniqueTitles = 1248,
+                PhysicalCopies = 4712,
+                AvailabilityRate = 72.2,
+                AverageReplacementPrice = 28.40m,
+                StatusDistribution = new ASI.Basecode.Services.ServiceModels.CopyStatusDistribution
+                {
+                    Available = 3401,
+                    AllBorrowed = 1037,
+                    Discontinued = 274
+                },
+                BooksPerGenre = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.GenreCountData>
+                {
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Fiction", TitleCount = 312 },
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Non-Fiction", TitleCount = 198 },
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Science", TitleCount = 154 },
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "History", TitleCount = 143 },
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Technology", TitleCount = 128 },
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Biography", TitleCount = 97 },
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Classics", TitleCount = 86 },
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Philosophy", TitleCount = 71 },
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Psychology", TitleCount = 59 }
+                },
+                DiscontinuedCopies = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.DiscontinuedCopyItem>()
+            };
+
+            return View("Reports/InventoryPreview", viewModel);
+        }
+
         [HttpGet]
         public IActionResult Settings()
         {
