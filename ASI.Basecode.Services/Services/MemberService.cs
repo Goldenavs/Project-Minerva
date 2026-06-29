@@ -1,8 +1,7 @@
 ﻿using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.ServiceModels;
-using ASI.Basecode.WebApp.Models;
-using Microsoft.EntityFrameworkCore; // Required for .Include()
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
 
@@ -13,27 +12,26 @@ namespace ASI.Basecode.Services.Services
         private readonly IUserRepository _userRepository;
         private readonly ILoanRepository _loanRepository;
         private readonly IFineRepository _fineRepository;
+        private readonly IUserService _userService; // Injected to handle password logic
 
-        public MemberService(IUserRepository userRepo, ILoanRepository loanRepo, IFineRepository fineRepo)
+        public MemberService(IUserRepository userRepo, ILoanRepository loanRepo, IFineRepository fineRepo, IUserService userService)
         {
             _userRepository = userRepo;
             _loanRepository = loanRepo;
             _fineRepository = fineRepo;
+            _userService = userService;
         }
 
         public MemberProfileViewModel GetMemberProfile(string userId)
         {
-            Guid userGuid = Guid.Parse(userId); // Ensure correct type conversion
+            Guid userGuid = Guid.Parse(userId);
 
-            // 1. Fetch User
             var user = _userRepository.GetUsers().FirstOrDefault(u => u.Id == userGuid);
             if (user == null) return null;
 
-            // 2. Fetch Loans (Active only)
             var activeLoans = _loanRepository.GetLoansByUserId(userGuid)
                                              .Where(l => l.Status == Resources.Constants.Enums.LoanStatus.Active);
 
-            // 3. Fetch Fines with Eager Loading (Navigating the ERD relationships)
             var fines = _fineRepository.GetFines()
                 .Where(f => f.UserId == userGuid)
                 .Include(f => f.Loan)
@@ -41,7 +39,6 @@ namespace ASI.Basecode.Services.Services
                         .ThenInclude(bc => bc.Book)
                 .ToList();
 
-            // 4. Map to ViewModel
             return new MemberProfileViewModel
             {
                 User = new UserViewModel
@@ -64,6 +61,54 @@ namespace ASI.Basecode.Services.Services
                 }).ToList(),
                 ActiveLoanCount = activeLoans.Count()
             };
+        }
+
+        // Implementation of the new interface method
+        public (bool Success, string Message) UpdatePassword(string userId, ChangePasswordModel model)
+        {
+            Guid userGuid = Guid.Parse(userId);
+
+            // Calling your existing IUserService logic
+            bool success = _userService.ChangePassword(userGuid, model.CurrentPassword, model.NewPassword);
+
+            if (success)
+            {
+                return (true, "Password updated successfully.");
+            }
+
+            return (false, "Failed to update password. Please verify your current password.");
+        }
+
+        public (bool Success, string Message) UpdateProfile(
+     string userId,
+     UserViewModel model)
+        {
+            try
+            {
+                Guid userGuid = Guid.Parse(userId);
+
+                var user = _userRepository
+                    .GetUsers()
+                    .FirstOrDefault(u => u.Id == userGuid);
+
+                if (user == null)
+                {
+                    return (false, "User not found.");
+                }
+
+                user.FirstName = model.FirstName;
+                user.LastName = model.LastName;
+                user.PhoneNumber = model.PhoneNumber;
+                user.Address = model.Address;
+
+                _userRepository.UpdateUser(user);
+
+                return (true, "Profile updated successfully.");
+            }
+            catch (Exception ex)
+            {
+                return (false, ex.Message);
+            }
         }
     }
 }

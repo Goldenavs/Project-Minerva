@@ -1,15 +1,16 @@
-﻿using ASI.Basecode.WebApp.Models;
+﻿using ASI.Basecode.Services.ServiceModels;
 
-namespace ASI.Basecode.Services.Interfaces
+public interface IMemberService
 {
-    public interface IMemberService
-    {
-        /// <summary>
-        /// Fetches the profile data required by the Member/Index view.
-        /// Includes user details, fine history, and active loan statistics.
-        /// </summary>
-        /// <param name="userId">The unique GUID of the user.</param>
-        /// <returns>A populated MemberProfileViewModel</returns>
-        MemberProfileViewModel GetMemberProfile(string userId);
-    }
+    MemberProfileViewModel GetMemberProfile(string userId);
+
+    (bool Success, string Message) UpdatePassword(
+        string userId,
+        ChangePasswordModel model
+    );
+
+    (bool Success, string Message) UpdateProfile(
+        string userId,
+        UserViewModel model
+    );
 }
