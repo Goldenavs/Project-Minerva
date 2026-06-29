@@ -4,8 +4,21 @@
     ViewData["Title"] = "Reports Center";
 }
 
+<style>
+    @Html.Raw("@")keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+        animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+</style>
+
 <!-- Page Header -->
-<div class="mb-5">
+<div class="mb-5 animate-fade-in-up">
     <h1 class="fw-bold text-white tracking-tight mb-1" style="font-size: 1.875rem;">Reports Center</h1>
     <p class="text-white-50 small">
         Configure a report period below, then generate a formal PDF-ready preview.
@@ -13,16 +26,16 @@
 </div>
 
 <!-- Three report cards -->
-<div class="row g-4 align-items-start">
+<div class="row g-4">
     
     <!-- ── Borrowing Report ── -->
-    <div class="col-lg-4">
-        <form method="get" action="@Url.Action("BorrowingPreview", "Reports", new { area = "Admin" })" class="card h-100 border-0 rounded-4 overflow-hidden" style="background-color: #2E3250; box-shadow: 0 8px 32px rgba(0,0,0,0.35);">
+    <div class="col-lg-4 animate-fade-in-up delay-100">
+        <form method="get" action="@Url.Action("BorrowingPreview", "Reports", new { area = "Admin" })" class="card h-100 border-0 rounded-4 overflow-hidden d-flex flex-column" style="background-color: #2E3250; box-shadow: 0 8px 32px rgba(0,0,0,0.35);">
             
             <!-- Card header -->
             <div class="card-body border-bottom px-4 pt-4 pb-3" style="border-color: rgba(255,255,255,0.05) !important;">
                 <div class="d-flex align-items-center justify-content-center rounded-3 mb-3 shadow" style="width: 2.5rem; height: 2.5rem; background-color: #E8611A; box-shadow: 0 4px 15px rgba(232,97,26,0.3) !important;">
-                    <i class="fas fa-chart-line text-white"></i>
+                    <i class="bi bi-graph-up-arrow text-white"></i>
                 </div>
                 <h5 class="text-white fw-bold mb-1">Borrowing Report</h5>
                 <p class="small text-white-50 mb-0" style="line-height: 1.5;">
@@ -31,7 +44,7 @@
             </div>
 
             <!-- Date inputs -->
-            <div class="card-body border-bottom px-4 py-3" style="border-color: rgba(255,255,255,0.05) !important;">
+            <div class="card-body border-bottom px-4 py-3 flex-grow-1" style="border-color: rgba(255,255,255,0.05) !important;">
                 <p class="text-uppercase fw-bold mb-3" style="font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.3);">Report Period</p>
                 <div class="mb-3">
                     <label class="form-label text-white-50 fw-medium mb-1" style="font-size: 0.75rem;">Start Date</label>
@@ -45,22 +58,22 @@
 
             <!-- CTA -->
             <div class="card-footer bg-transparent border-0 px-4 py-3 mt-auto">
-                <button type="submit" class="btn w-100 text-white fw-bold d-flex align-items-center justify-content-center gap-2" style="background-color: #E8611A; box-shadow: 0 4px 20px rgba(232,97,26,0.35); padding: 0.75rem;">
+                <button type="submit" class="btn w-100 text-white fw-bold d-flex align-items-center justify-content-center gap-2" style="background-color: #E8611A; box-shadow: 0 4px 20px rgba(232,97,26,0.35); padding: 0.75rem;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">
                     Generate Preview
-                    <i class="fas fa-arrow-right" style="font-size: 0.875rem;"></i>
+                    <i class="bi bi-arrow-right" style="font-size: 0.875rem;"></i>
                 </button>
             </div>
         </form>
     </div>
 
     <!-- ── Member Report ── -->
-    <div class="col-lg-4">
-        <form method="get" action="@Url.Action("MemberPreview", "Reports", new { area = "Admin" })" class="card h-100 border-0 rounded-4 overflow-hidden" style="background-color: #2E3250; box-shadow: 0 8px 32px rgba(0,0,0,0.35);">
+    <div class="col-lg-4 animate-fade-in-up delay-200">
+        <form method="get" action="@Url.Action("MemberPreview", "Reports", new { area = "Admin" })" class="card h-100 border-0 rounded-4 overflow-hidden d-flex flex-column" style="background-color: #2E3250; box-shadow: 0 8px 32px rgba(0,0,0,0.35);">
             
             <!-- Card header -->
             <div class="card-body border-bottom px-4 pt-4 pb-3" style="border-color: rgba(255,255,255,0.05) !important;">
                 <div class="d-flex align-items-center justify-content-center rounded-3 mb-3 shadow" style="width: 2.5rem; height: 2.5rem; background-color: #9333EA; box-shadow: 0 4px 15px rgba(147,51,234,0.3) !important;">
-                    <i class="fas fa-users text-white"></i>
+                    <i class="bi bi-people text-white"></i>
                 </div>
                 <h5 class="text-white fw-bold mb-1">Member Report</h5>
                 <p class="small text-white-50 mb-0" style="line-height: 1.5;">
@@ -69,7 +82,7 @@
             </div>
 
             <!-- Date inputs -->
-            <div class="card-body border-bottom px-4 py-3" style="border-color: rgba(255,255,255,0.05) !important;">
+            <div class="card-body border-bottom px-4 py-3 flex-grow-1" style="border-color: rgba(255,255,255,0.05) !important;">
                 <p class="text-uppercase fw-bold mb-3" style="font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.3);">Report Period</p>
                 <div class="mb-3">
                     <label class="form-label text-white-50 fw-medium mb-1" style="font-size: 0.75rem;">Start Date</label>
@@ -85,20 +98,20 @@
             <div class="card-footer bg-transparent border-0 px-4 py-3 mt-auto">
                 <button type="submit" class="btn w-100 text-white fw-bold d-flex align-items-center justify-content-center gap-2" style="background-color: #9333EA; box-shadow: 0 4px 20px rgba(147,51,234,0.35); padding: 0.75rem;" onmouseover="this.style.backgroundColor='#7E22CE'" onmouseout="this.style.backgroundColor='#9333EA'">
                     Generate Preview
-                    <i class="fas fa-arrow-right" style="font-size: 0.875rem;"></i>
+                    <i class="bi bi-arrow-right" style="font-size: 0.875rem;"></i>
                 </button>
             </div>
         </form>
     </div>
 
     <!-- ── Inventory Report ── -->
-    <div class="col-lg-4">
+    <div class="col-lg-4 animate-fade-in-up delay-300">
         <div class="card h-100 border-0 rounded-4 overflow-hidden d-flex flex-column" style="background-color: #2E3250; box-shadow: 0 8px 32px rgba(0,0,0,0.35);">
             
             <!-- Card header -->
             <div class="card-body border-bottom px-4 pt-4 pb-3" style="border-color: rgba(255,255,255,0.05) !important;">
                 <div class="d-flex align-items-center justify-content-center rounded-3 mb-3 shadow" style="width: 2.5rem; height: 2.5rem; background-color: #2563EB; box-shadow: 0 4px 15px rgba(37,99,235,0.3) !important;">
-                    <i class="fas fa-book-open text-white"></i>
+                    <i class="bi bi-book text-white"></i>
                 </div>
                 <h5 class="text-white fw-bold mb-1">Inventory Report</h5>
                 <p class="small text-white-50 mb-0" style="line-height: 1.5;">
@@ -108,8 +121,8 @@
 
             <!-- Snapshot notice (No inputs) -->
             <div class="card-body border-bottom px-4 py-3 flex-grow-1" style="border-color: rgba(255,255,255,0.05) !important;">
-                <div class="d-flex align-items-start gap-2 p-3 rounded-3 border" style="background-color: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.2) !important;">
-                    <i class="fas fa-info-circle mt-1 flex-shrink-0" style="color: #60A5FA; font-size: 0.875rem;"></i>
+                <div class="d-flex align-items-start gap-2 p-3 rounded-3 border h-100" style="background-color: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.2) !important;">
+                    <i class="bi bi-info-circle mt-1 flex-shrink-0" style="color: #60A5FA; font-size: 0.875rem;"></i>
                     <div>
                         <p class="fw-bold mb-1" style="color: #93C5FD; font-size: 0.75rem;">Snapshot Report</p>
                         <p class="mb-0" style="color: rgba(147,197,253,0.6); font-size: 0.75rem; line-height: 1.5;">
@@ -123,7 +136,7 @@
             <div class="card-footer bg-transparent border-0 px-4 py-3 mt-auto">
                 <a href="@Url.Action("InventoryPreview", "Reports", new { area = "Admin" })" class="btn w-100 text-white fw-bold d-flex align-items-center justify-content-center gap-2 text-decoration-none" style="background-color: #2563EB; box-shadow: 0 4px 20px rgba(37,99,235,0.35); padding: 0.75rem;" onmouseover="this.style.backgroundColor='#1D4ED8'" onmouseout="this.style.backgroundColor='#2563EB'">
                     Generate Current Snapshot
-                    <i class="fas fa-arrow-right" style="font-size: 0.875rem;"></i>
+                    <i class="bi bi-arrow-right" style="font-size: 0.875rem;"></i>
                 </a>
             </div>
         </div>
