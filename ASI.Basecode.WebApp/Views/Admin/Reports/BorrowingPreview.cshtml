@@ -86,8 +86,8 @@
                                  CanvasId = "loanStatusChart", 
                                  ChartType = "doughnut", 
                                  Title = "Loan Status", 
-                                 LabelsJson = Html.Raw(Json.Serialize(new[] { "Returned", "Active", "Overdue", "Lost" })), 
-                                 DataJson = Html.Raw(Json.Serialize(new[] { Model?.LoanStatusDistribution?.Returned ?? 0, Model?.LoanStatusDistribution?.Active ?? 0, Model?.LoanStatusDistribution?.Overdue ?? 0, Model?.LoanStatusDistribution?.Lost ?? 0 })) 
+                                 LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Returned", "Active", "Overdue", "Lost" }), 
+                                 DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.LoanStatusDistribution?.Returned ?? 0, Model?.LoanStatusDistribution?.Active ?? 0, Model?.LoanStatusDistribution?.Overdue ?? 0, Model?.LoanStatusDistribution?.Lost ?? 0 }) 
                              }' 
                              view-data='new ViewDataDictionary(ViewData) { { "Subtitle", (Model?.TotalLoans ?? 0) + " total loans" } }' />
                              
@@ -148,8 +148,8 @@
                                      CanvasId = "topBooksChart", 
                                      ChartType = "bar", 
                                      Title = "Top 10 Most Borrowed", 
-                                     LabelsJson = Html.Raw(Json.Serialize(Model?.TopBorrowedBooks?.Select(b => b.Title) ?? new List<string>())), 
-                                     DataJson = Html.Raw(Json.Serialize(Model?.TopBorrowedBooks?.Select(b => b.BorrowCount) ?? new List<int>())) 
+                                     LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.Title) ?? new List<string>()), 
+                                     DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.BorrowCount) ?? new List<int>()) 
                                  }' 
                                  view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "By loan count in selected period" }, { "IndexAxis", "y" } }' />
                     </div>
@@ -163,8 +163,8 @@
                              CanvasId = "monthlyTrendChart", 
                              ChartType = "line", 
                              Title = "Monthly Borrowing Trend", 
-                             LabelsJson = Html.Raw(Json.Serialize(Model?.BorrowingTrend?.Select(t => t.Label) ?? new List<string>())), 
-                             DataJson = Html.Raw(Json.Serialize(Model?.BorrowingTrend?.Select(t => t.Count) ?? new List<int>())) 
+                             LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Label) ?? new List<string>()), 
+                             DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Count) ?? new List<int>()) 
                          }' 
                          view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Total loans per month — selected period" } }' />
             </div>
@@ -268,3 +268,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+}

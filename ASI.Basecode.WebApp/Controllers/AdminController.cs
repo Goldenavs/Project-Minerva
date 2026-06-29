@@ -110,6 +110,100 @@ namespace ASI.Basecode.WebApp.Controllers
             return View("Reports/Index");
         }
 
+        // TEMP: Added for UI testing. Backend dev needs to implement real data aggregation here.
+        public IActionResult BorrowingPreview(DateTime? startDate, DateTime? endDate)
+        {
+            var viewModel = new BorrowingReportViewModel
+            {
+                StartDate = startDate ?? new DateTime(2026, 6, 1),
+                EndDate = endDate ?? new DateTime(2026, 6, 30),
+                TotalLoans = 399,
+                OnTimeReturnRate = 80.2,
+                OverdueRate = 13.4,
+                FinesCollected = 1247m,
+                LoanStatusDistribution = new ASI.Basecode.Services.ServiceModels.LoanStatusDistribution
+                {
+                    Returned = 249,
+                    Active = 89,
+                    Overdue = 54,
+                    Lost = 12
+                },
+                TopBorrowedBooks = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.TopBookData>
+                {
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "The Great Novel", BorrowCount = 45 },
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "Science Explained", BorrowCount = 38 },
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "History Chronicles", BorrowCount = 32 },
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "Mystery Tales", BorrowCount = 28 },
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "Adventure Stories", BorrowCount = 24 },
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "Code & Beyond", BorrowCount = 21 },
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "Leaf & Light", BorrowCount = 19 },
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "The Secret Lives", BorrowCount = 17 },
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "Poetry Collection", BorrowCount = 15 },
+                    new ASI.Basecode.Services.ServiceModels.TopBookData { Title = "Classics Anthology", BorrowCount = 12 }
+                },
+                BorrowingTrend = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.TimeTrendData>
+                {
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Jan", Count = 312 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Feb", Count = 287 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Mar", Count = 401 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Apr", Count = 356 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "May", Count = 428 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Jun", Count = 389 }
+                }
+            };
+
+            return View("Reports/BorrowingPreview", viewModel);
+        }
+
+        // TEMP: Added for UI testing. Backend dev needs to implement real data aggregation here.
+        public IActionResult MemberPreview(DateTime? startDate, DateTime? endDate)
+        {
+            var viewModel = new MemberReportViewModel
+            {
+                StartDate = startDate ?? new DateTime(2026, 6, 1),
+                EndDate = endDate ?? new DateTime(2026, 6, 30),
+                TotalMembers = 2847,
+                ActiveMembers = 2839,
+                SuspendedMembers = 8,
+                NewRegistrations = 34,
+                RegistrationTrend = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.TimeTrendData>
+                {
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Jan", Count = 2541 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Feb", Count = 2604 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Mar", Count = 2689 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Apr", Count = 2742 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "May", Count = 2801 },
+                    new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Jun", Count = 2847 }
+                },
+                TopBorrowers = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.TopMemberData>
+                {
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "James Alvarez", Loans = 14 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Mei Zhang", Loans = 11 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Daniel Okafor", Loans = 10 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Aisha Patel", Loans = 9 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Robert Chen", Loans = 8 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Carlos Reyes", Loans = 7 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Priya Nair", Loans = 6 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Sarah Mitchell", Loans = 6 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Tom Richards", Loans = 5 },
+                    new ASI.Basecode.Services.ServiceModels.TopMemberData { Name = "Linda Foster", Loans = 4 }
+                },
+                TopUnpaidFines = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.TopFinesData>
+                {
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Robert Chen", Amount = 45.49m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Priya Nair", Amount = 32.00m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Carlos Reyes", Amount = 12.50m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Tom Richards", Amount = 8.75m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Linda Foster", Amount = 6.00m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Grace Okonkwo", Amount = 5.50m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Mark Sullivan", Amount = 4.25m },
+                    new ASI.Basecode.Services.ServiceModels.TopFinesData { Name = "Yuki Tanaka", Amount = 3.00m }
+                }
+            };
+
+            return View("Reports/MemberPreview", viewModel);
+        }
+
         [HttpGet]
         public IActionResult Settings()
         {
