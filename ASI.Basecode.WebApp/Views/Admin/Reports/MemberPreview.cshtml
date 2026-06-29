@@ -144,7 +144,127 @@
                     </div>
                 </div>
 
-                <!-- REST OF REPORT GOES HERE -->
+                <!-- ── 4. Detailed Data Table ── -->
+                <p class="fw-bold text-uppercase mb-4" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #94a3b8;">
+                    Detailed Data
+                </p>
+
+                <div class="row g-4 mb-5">
+                    <!-- Top 10 borrowers -->
+                    <div class="col-md-6">
+                        <div class="rounded overflow-hidden" style="border: 1px solid #e2e8f0;">
+                            <div class="px-3 py-2" style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                                <p class="mb-0 fw-bold text-uppercase" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #64748b;">Top 10 Members by Loans</p>
+                            </div>
+                            <table class="w-100 mb-0" style="font-size: 0.75rem;">
+                                <tbody>
+                                    @if (Model?.TopBorrowers != null && Model.TopBorrowers.Any())
+                                    {
+                                        for (int i = 0; i < Model.TopBorrowers.Count; i++)
+                                        {
+                                            var m = Model.TopBorrowers[i];
+                                            var bgClass = i % 2 == 0 ? "bg-white" : "bg-light";
+                                            <tr class="@bgClass">
+                                                <td class="py-2 px-3 font-monospace text-muted" style="width: 1.5rem; font-size: 0.625rem;">@(i + 1)</td>
+                                                <td class="py-2 px-3 text-secondary" style="font-size: 0.625rem;">@m.MemberName</td>
+                                                <td class="py-2 px-3 text-end fw-bold" style="color: #E8611A; font-size: 0.625rem;">@m.TotalLoans</td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr><td colspan="3" class="text-center py-3 text-muted small">No data available.</td></tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Top members with unpaid fines -->
+                    <div class="col-md-6">
+                        <div class="rounded overflow-hidden" style="border: 1px solid #e2e8f0;">
+                            <div class="px-3 py-2" style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                                <p class="mb-0 fw-bold text-uppercase" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #64748b;">Top Members — Unpaid Fines</p>
+                            </div>
+                            <div class="p-3 d-flex flex-column gap-2" style="background-color: #fff;">
+                                @if (Model?.TopUnpaidFines != null && Model.TopUnpaidFines.Any())
+                                {
+                                    var maxFine = Model.TopUnpaidFines.Max(f => f.UnpaidAmount);
+                                    if (maxFine == 0) maxFine = 1m;
+
+                                    for (int i = 0; i < Model.TopUnpaidFines.Count; i++)
+                                    {
+                                        var f = Model.TopUnpaidFines[i];
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="font-monospace text-muted flex-shrink-0" style="font-size: 0.5625rem; width: 1rem;">@(i + 1)</span>
+                                            <span class="text-truncate flex-shrink-0" style="font-size: 0.625rem; color: #475569; width: 6rem;">@f.MemberName</span>
+                                            <div class="flex-grow-1 rounded-pill overflow-hidden" style="background-color: #f1f5f9; height: 0.5rem;">
+                                                <div class="h-100 rounded-pill" style="background-color: #f87171; width: @((f.UnpaidAmount / maxFine) * 100)%;"></div>
+                                            </div>
+                                            <span class="fw-bold text-end flex-shrink-0" style="font-size: 0.625rem; color: #dc2626; width: 3.5rem;">₱@f.UnpaidAmount.ToString("0.00")</span>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="text-center py-2 text-muted small">No data available.</div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── 5. Recent Admin Activity (audit trail) ── -->
+                <!-- BACKEND NOTE: The MemberReportViewModel does not currently contain an audit trail property. 
+                     This is rendered with static mock data for the UI layout. 
+                     To make this fully dynamic, add 'public List<AuditLog> RecentActivity { get; set; }' to the ViewModel. -->
+                <div class="pt-4" style="border-top: 1px solid #e2e8f0;">
+                    <p class="fw-bold text-uppercase mb-4" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #94a3b8;">
+                        Recent Administrative Activity — Security Audit Trail
+                    </p>
+                    <table class="w-100" style="font-size: 0.75rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <th class="pb-2 text-start fw-bold text-uppercase" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #94a3b8;">Timestamp</th>
+                                <th class="pb-2 text-start fw-bold text-uppercase" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #94a3b8;">Action</th>
+                                <th class="pb-2 text-start fw-bold text-uppercase" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #94a3b8;">Description</th>
+                                <th class="pb-2 text-start fw-bold text-uppercase" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #94a3b8;">Admin</th>
+                            </tr>
+                        </thead>
+                        <tbody style="border-top: 1px solid transparent;">
+                            <tr>
+                                <td class="py-2 font-monospace pe-3" style="color: #94a3b8; font-size: 0.625rem; white-space: nowrap;">2026-06-11 11:28</td>
+                                <td class="py-2 pe-3">
+                                    <span class="fw-bold rounded" style="padding: 0.125rem 0.375rem; font-size: 0.5625rem; border: 1px solid #fecaca; color: #b91c1c; background-color: #fef2f2;">Suspended</span>
+                                </td>
+                                <td class="py-2 pe-3" style="color: #475569; font-size: 0.625rem;">Suspended account for James Alvarez (excessive fines)</td>
+                                <td class="py-2 fw-medium" style="color: #334155; font-size: 0.625rem; white-space: nowrap;">Admin Rivera</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 font-monospace pe-3" style="color: #94a3b8; font-size: 0.625rem; white-space: nowrap;">2026-06-10 10:03</td>
+                                <td class="py-2 pe-3">
+                                    <span class="fw-bold rounded" style="padding: 0.125rem 0.375rem; font-size: 0.5625rem; border: 1px solid #e9d5ff; color: #7e22ce; background-color: #faf5ff;">Fines Waived</span>
+                                </td>
+                                <td class="py-2 pe-3" style="color: #475569; font-size: 0.625rem;">Waived all outstanding fines for Robert Chen</td>
+                                <td class="py-2 fw-medium" style="color: #334155; font-size: 0.625rem; white-space: nowrap;">Admin Santos</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 font-monospace pe-3" style="color: #94a3b8; font-size: 0.625rem; white-space: nowrap;">2026-06-09 08:55</td>
+                                <td class="py-2 pe-3">
+                                    <span class="fw-bold rounded" style="padding: 0.125rem 0.375rem; font-size: 0.5625rem; border: 1px solid #bbf7d0; color: #15803d; background-color: #f0fdf4;">Registered</span>
+                                </td>
+                                <td class="py-2 pe-3" style="color: #475569; font-size: 0.625rem;">Registered new member Mei Zhang</td>
+                                <td class="py-2 fw-medium" style="color: #334155; font-size: 0.625rem; white-space: nowrap;">Admin Rivera</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Paper footer -->
+                <div class="d-flex align-items-center justify-content-between pt-3 mt-5" style="border-top: 1px solid #f1f5f9;">
+                    <p class="mb-0" style="font-size: 0.5625rem; color: #cbd5e1;">Project Minerva Library System — Confidential</p>
+                    <p class="mb-0" style="font-size: 0.5625rem; color: #cbd5e1;">Page 1 of 1</p>
+                </div>
 
             </div>
         </div>
