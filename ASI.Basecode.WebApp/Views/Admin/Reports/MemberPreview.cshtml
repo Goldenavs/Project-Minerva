@@ -50,6 +50,37 @@
                 </div>
                 <div class="mb-5 mt-4" style="border-bottom: 2px solid #e2e8f0;"></div>
 
+                <!-- ── 2. Executive Summary ── -->
+                <p class="fw-bold text-uppercase mb-4" style="font-size: 0.5625rem; letter-spacing: 0.18em; color: #94a3b8;">
+                    Executive Summary
+                </p>
+                <div class="row g-4 mb-5">
+                    <!-- Total Members -->
+                    <div class="col-md-3">
+                        <partial name="_ReportKpiCard" 
+                                 model='new ReportKpiModel { Title = "Total Members", Value = (Model?.TotalMembers ?? 0).ToString("N0") }' 
+                                 view-data='new ViewDataDictionary(ViewData) { { "Icon", "users" }, { "Color", "#E8611A" }, { "SubText", "registered accounts" } }' />
+                    </div>
+                    <!-- Active -->
+                    <div class="col-md-3">
+                        <partial name="_ReportKpiCard" 
+                                 model='new ReportKpiModel { Title = "Active", Value = (Model?.ActiveMembers ?? 0).ToString("N0") }' 
+                                 view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-check" }, { "Color", "#16a34a" }, { "SubText", (Model?.TotalMembers > 0 ? (Model.ActiveMembers / (double)Model.TotalMembers * 100).ToString("0.0") : "0") + "% of all members" } }' />
+                    </div>
+                    <!-- Suspended -->
+                    <div class="col-md-3">
+                        <partial name="_ReportKpiCard" 
+                                 model='new ReportKpiModel { Title = "Suspended", Value = (Model?.SuspendedMembers ?? 0).ToString("N0") }' 
+                                 view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-x" }, { "Color", "#dc2626" }, { "SubText", "unpaid fines or overdue" } }' />
+                    </div>
+                    <!-- New in Period -->
+                    <div class="col-md-3">
+                        <partial name="_ReportKpiCard" 
+                                 model='new ReportKpiModel { Title = "New in Period", Value = (Model?.NewRegistrations ?? 0).ToString("N0") }' 
+                                 view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-plus" }, { "Color", "#2563eb" }, { "SubText", "registered in selected range" } }' />
+                    </div>
+                </div>
+
                 <!-- REST OF REPORT GOES HERE -->
 
             </div>
