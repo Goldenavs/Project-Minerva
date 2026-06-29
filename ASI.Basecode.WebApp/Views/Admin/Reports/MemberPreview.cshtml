@@ -12,10 +12,10 @@
             <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
             Back to Reports
         </a>
-        <button class="btn d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3" style="background-color: #E8611A; padding: 0.5rem 1.25rem; font-size: 0.875rem;" onclick="window.print()">
+        <a href="@Url.Action("ExportMemberPdf", "Admin", new { startDate = Model?.StartDate, endDate = Model?.EndDate })" class="btn d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none" style="background-color: #2563eb; padding: 0.5rem 1.25rem; font-size: 0.875rem;">
             <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
             Download PDF
-        </button>
+        </a>
     </div>
 
     <!-- ── Paper (Strict A4 Size) ── -->
@@ -144,10 +144,16 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td class="py-1 pe-2" style="color: #334155;">John Doe</td>
-                                    <td class="py-1" style="color: #64748b;">Max Overdue</td>
-                                </tr>
+                                @if (Model?.RecentSuspensions != null)
+                                {
+                                    foreach (var suspension in Model.RecentSuspensions.Take(3))
+                                    {
+                                        <tr>
+                                            <td class="py-1 pe-2" style="color: #334155;">@suspension.MemberName</td>
+                                            <td class="py-1 text-truncate" style="color: #64748b; max-width: 100px;">@suspension.Reason</td>
+                                        </tr>
+                                    }
+                                }
                             </tbody>
                         </table>
                     </div>

@@ -12,10 +12,10 @@
             <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
             Back to Reports
         </a>
-        <button class="btn d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3" style="background-color: #E8611A; padding: 0.5rem 1.25rem; font-size: 0.875rem;" onclick="window.print()">
+        <a href="@Url.Action("ExportInventoryPdf", "Admin")" class="btn d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none" style="background-color: #d97706; padding: 0.5rem 1.25rem; font-size: 0.875rem;">
             <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
             Download PDF
-        </button>
+        </a>
     </div>
 
     <!-- ── Paper (Strict A4 Size) ── -->
@@ -88,14 +88,16 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td class="py-1 pe-2" style="color: #334155;">Missing/Lost Copies</td>
-                                    <td class="py-1 fw-bold" style="color: #ea580c;">42 items</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 pe-2" style="color: #334155;">Damaged Copies needing review</td>
-                                    <td class="py-1 fw-bold" style="color: #ea580c;">15 items</td>
-                                </tr>
+                                @if (Model?.HealthIssues != null)
+                                {
+                                    foreach (var issue in Model.HealthIssues.Take(4))
+                                    {
+                                        <tr>
+                                            <td class="py-1 pe-2" style="color: #334155;">@issue.Issue</td>
+                                            <td class="py-1 fw-bold" style="color: #ea580c;">@issue.ItemsAffected</td>
+                                        </tr>
+                                    }
+                                }
                             </tbody>
                         </table>
                     </div>
@@ -112,14 +114,16 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td class="py-1 pe-2 text-truncate" style="color: #334155; max-width: 120px;">Leaf & Light</td>
-                                    <td class="py-1" style="color: #16a34a;">+5</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 pe-2 text-truncate" style="color: #334155; max-width: 120px;">A Brief History</td>
-                                    <td class="py-1" style="color: #16a34a;">+2</td>
-                                </tr>
+                                @if (Model?.RecentAdditions != null)
+                                {
+                                    foreach (var addition in Model.RecentAdditions.Take(4))
+                                    {
+                                        <tr>
+                                            <td class="py-1 pe-2 text-truncate" style="color: #334155; max-width: 120px;">@addition.Title</td>
+                                            <td class="py-1" style="color: #16a34a;">+@addition.Quantity</td>
+                                        </tr>
+                                    }
+                                }
                             </tbody>
                         </table>
                     </div>

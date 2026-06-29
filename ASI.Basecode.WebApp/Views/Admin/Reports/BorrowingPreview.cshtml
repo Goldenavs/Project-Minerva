@@ -12,10 +12,10 @@
             <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
             Back to Reports
         </a>
-        <button class="btn d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3" style="background-color: #E8611A; padding: 0.5rem 1.25rem; font-size: 0.875rem;" onclick="window.print()">
+        <a href="@Url.Action("ExportBorrowingPdf", "Admin", new { startDate = Model?.StartDate, endDate = Model?.EndDate })" class="btn d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none" style="background-color: #E8611A; padding: 0.5rem 1.25rem; font-size: 0.875rem;">
             <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
             Download PDF
-        </button>
+        </a>
     </div>
 
     <!-- ── Paper (Strict A4 Size) ── -->
@@ -140,18 +140,20 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td class="py-1 pe-2"><span class="fw-bold rounded" style="padding: 0.1rem 0.2rem; font-size: 0.45rem; border: 1px solid #fecaca; color: #b91c1c; background-color: #fef2f2;">Deleted</span></td>
-                                    <td class="py-1 text-truncate" style="color: #475569; max-width: 120px;">Book "Lost Archives"</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 pe-2"><span class="fw-bold rounded" style="padding: 0.1rem 0.2rem; font-size: 0.45rem; border: 1px solid #e9d5ff; color: #7e22ce; background-color: #faf5ff;">Waived</span></td>
-                                    <td class="py-1 text-truncate" style="color: #475569; max-width: 120px;">Fines for Robert Chen</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 pe-2"><span class="fw-bold rounded" style="padding: 0.1rem 0.2rem; font-size: 0.45rem; border: 1px solid #bbf7d0; color: #15803d; background-color: #f0fdf4;">Created</span></td>
-                                    <td class="py-1 text-truncate" style="color: #475569; max-width: 120px;">Book "Leaf & Light"</td>
-                                </tr>
+                                @if (Model?.RecentActivity != null)
+                                {
+                                    foreach (var activity in Model.RecentActivity.Take(4))
+                                    {
+                                        string badgeColor = activity.ActionType == "Deleted" ? "#b91c1c" : (activity.ActionType == "Waived" ? "#7e22ce" : "#15803d");
+                                        string badgeBg = activity.ActionType == "Deleted" ? "#fef2f2" : (activity.ActionType == "Waived" ? "#faf5ff" : "#f0fdf4");
+                                        string badgeBorder = activity.ActionType == "Deleted" ? "#fecaca" : (activity.ActionType == "Waived" ? "#e9d5ff" : "#bbf7d0");
+
+                                        <tr>
+                                            <td class="py-1 pe-2"><span class="fw-bold rounded" style="padding: 0.1rem 0.2rem; font-size: 0.45rem; border: 1px solid @badgeBorder; color: @badgeColor; background-color: @badgeBg;">@activity.Action</span></td>
+                                            <td class="py-1 text-truncate" style="color: #475569; max-width: 120px;">@activity.Description</td>
+                                        </tr>
+                                    }
+                                }
                             </tbody>
                         </table>
                     </div>

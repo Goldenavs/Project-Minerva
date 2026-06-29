@@ -110,6 +110,8 @@ namespace ASI.Basecode.WebApp.Controllers
             return View("Reports/Index");
         }
 
+        // BACKEND NOTE: Implement real data aggregation here to replace mock data.
+        // BACKEND NOTE: Also implement PDF export endpoints (e.g., ExportBorrowingPdf) using QuestPDF and ScottPlot.
         // TEMP: Added for UI testing. Backend dev needs to implement real data aggregation here.
         public IActionResult BorrowingPreview(DateTime? startDate, DateTime? endDate)
         {
@@ -149,12 +151,20 @@ namespace ASI.Basecode.WebApp.Controllers
                     new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Apr", Count = 356 },
                     new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "May", Count = 428 },
                     new ASI.Basecode.Services.ServiceModels.TimeTrendData { Label = "Jun", Count = 389 }
+                },
+                RecentActivity = new System.Collections.Generic.List<RecentActivityData>
+                {
+                    new RecentActivityData { Action = "Deleted", ActionType = "Deleted", Description = "Book \"Lost Archives\"" },
+                    new RecentActivityData { Action = "Waived", ActionType = "Waived", Description = "Fines for Robert Chen" },
+                    new RecentActivityData { Action = "Created", ActionType = "Created", Description = "Book \"Leaf & Light\"" }
                 }
             };
 
             return View("Reports/BorrowingPreview", viewModel);
         }
 
+        // BACKEND NOTE: Implement real data aggregation here to replace mock data.
+        // BACKEND NOTE: Also implement PDF export endpoints (e.g., ExportMemberPdf) using QuestPDF and ScottPlot.
         // TEMP: Added for UI testing. Backend dev needs to implement real data aggregation here.
         public IActionResult MemberPreview(DateTime? startDate, DateTime? endDate)
         {
@@ -198,12 +208,18 @@ namespace ASI.Basecode.WebApp.Controllers
                     new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Grace Okonkwo", UnpaidAmount = 5.50m },
                     new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Mark Sullivan", UnpaidAmount = 4.25m },
                     new ASI.Basecode.Services.ServiceModels.TopFinesData { MemberName = "Yuki Tanaka", UnpaidAmount = 3.00m }
+                },
+                RecentSuspensions = new System.Collections.Generic.List<RecentSuspensionData>
+                {
+                    new RecentSuspensionData { MemberName = "John Doe", Reason = "Max Overdue" }
                 }
             };
 
             return View("Reports/MemberPreview", viewModel);
         }
 
+        // BACKEND NOTE: Implement real data aggregation here to replace mock data.
+        // BACKEND NOTE: Also implement PDF export endpoints (e.g., ExportInventoryPdf) using QuestPDF and ScottPlot.
         // TEMP: Added for UI testing. Backend dev needs to implement real data aggregation here.
         public IActionResult InventoryPreview()
         {
@@ -229,10 +245,20 @@ namespace ASI.Basecode.WebApp.Controllers
                     new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Technology", TitleCount = 128 },
                     new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Biography", TitleCount = 97 },
                     new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Classics", TitleCount = 86 },
-                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Philosophy", TitleCount = 71 },
+                    new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Religion", TitleCount = 76 },
                     new ASI.Basecode.Services.ServiceModels.GenreCountData { Genre = "Psychology", TitleCount = 59 }
                 },
-                DiscontinuedCopies = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.DiscontinuedCopyItem>()
+                DiscontinuedCopies = new System.Collections.Generic.List<ASI.Basecode.Services.ServiceModels.DiscontinuedCopyItem>(),
+                HealthIssues = new System.Collections.Generic.List<InventoryHealthData>
+                {
+                    new InventoryHealthData { Issue = "Missing/Lost Copies", ItemsAffected = "42 items" },
+                    new InventoryHealthData { Issue = "Damaged Copies needing review", ItemsAffected = "15 items" }
+                },
+                RecentAdditions = new System.Collections.Generic.List<RecentAdditionData>
+                {
+                    new RecentAdditionData { Title = "Leaf & Light", Quantity = 5 },
+                    new RecentAdditionData { Title = "A Brief History", Quantity = 2 }
+                }
             };
 
             return View("Reports/InventoryPreview", viewModel);
