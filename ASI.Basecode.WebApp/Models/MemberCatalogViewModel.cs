@@ -9,12 +9,14 @@ namespace ASI.Basecode.WebApp.Models
         // Holds the list of books to display on the grid
         public List<BookCardItem> Books { get; set; } = new();
 
-        // Holds the genres to display on the left sidebar
+        // Holds the genres to display on the sidebar/dropdown
         public List<GenreViewModel> Genres { get; set; } = new();
 
-        // Pagination tracking properties
-        public int CurrentPage { get; set; }
-        public int TotalPages { get; set; }
+        // Search and filter state
+        public string SearchQuery { get; set; }
+        public int? ActiveGenreId { get; set; }
+
+        // Pagination tracking
         public PaginationMeta Pagination { get; set; }
     }
 }

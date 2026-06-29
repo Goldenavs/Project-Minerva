@@ -19,7 +19,7 @@
 
         <!-- Header -->
         <div class="mb-5">
-            <h1 class="font-weight-bold mb-1" style="font-size: 2.5rem; letter-spacing: -0.02em;">
+            <h1 class="fw-bold mb-1" style="font-size: 2.5rem; letter-spacing: -0.02em;">
                 @timeBasedGreeting, <span class="text-minerva-accent">@userFirstName</span>
             </h1>
             <p class="text-minerva-muted" style="font-size: 1.05rem;">Discover your next great read</p>
@@ -29,33 +29,32 @@
         <div class="mb-5">
             <form asp-controller="Catalog" asp-action="Index" method="get" class="d-flex flex-column flex-md-row gap-3 align-items-stretch">
                 <!-- Search Input -->
-                <div class="flex-grow-1 d-flex align-items-center rounded-pill px-4 py-2" style="background-color: var(--minerva-surface);">
+                <div class="flex-grow-1 d-flex align-items-center rounded-pill px-4 py-2 bg-minerva-surface">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-minerva-muted me-2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" name="search" value="@ViewBag.CurrentSearch"
+                    <input type="text" name="search" value="@Model.SearchQuery"
                            class="form-control bg-transparent border-0 text-white shadow-none p-0 minerva-search-input"
                            placeholder="Search by title or author..." />
                 </div>
 
                 <!-- Genre Select -->
                 <div class="dropdown" style="min-width: 150px;">
-                    <input type="hidden" name="genreId" id="genreIdInput" value="@ViewBag.SelectedGenreId" />
+                    <input type="hidden" name="genreId" id="genreIdInput" value="@Model.ActiveGenreId" />
                     @{
-                        var selectedGenre = Model.Genres.FirstOrDefault(g => g.Id == ViewBag.SelectedGenreId)?.Name ?? "Genre";
+                        var selectedGenre = Model.Genres.FirstOrDefault(g => g.Id == Model.ActiveGenreId)?.Name ?? "Genre";
                     }
-                    <button class="btn dropdown-toggle w-100 d-flex align-items-center justify-content-between rounded-pill px-4 py-2 text-white border-0" 
+                    <button class="btn dropdown-toggle w-100 d-flex align-items-center justify-content-between rounded-pill px-4 py-2 text-white border-0 bg-minerva-surface" 
                             type="button" 
                             id="genreDropdown" 
                             data-bs-toggle="dropdown" 
-                            aria-expanded="false"
-                            style="background-color: var(--minerva-surface);">
+                            aria-expanded="false">
                         @selectedGenre
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-dark border-0 shadow mt-2" aria-labelledby="genreDropdown" style="background-color: var(--minerva-surface); border-radius: 12px; overflow: hidden;">
+                    <ul class="dropdown-menu dropdown-menu-dark border-0 shadow mt-2 bg-minerva-surface" aria-labelledby="genreDropdown" style="border-radius: 12px; overflow: hidden;">
                         <li><a class="dropdown-item py-2" href="#" onclick="selectGenre('', this)">All Genres</a></li>
                         @foreach (var genre in Model.Genres)
                         {
                             <li>
-                                <a class="dropdown-item py-2 @(ViewBag.SelectedGenreId == genre.Id ? "active" : "")" 
+                                <a class="dropdown-item py-2 @(Model.ActiveGenreId == genre.Id ? "active" : "")" 
                                    href="#" 
                                    onclick="selectGenre('@genre.Id', this)">
                                    @genre.Name
@@ -75,7 +74,7 @@
                 {
                     <div class="col">
                         <a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.BookId" class="text-decoration-none d-block book-card-link group">
-                            <div class="position-relative overflow-hidden rounded-4 mb-3 shadow-sm book-cover-container" style="aspect-ratio: 3/4; background-color: var(--minerva-surface);">
+                            <div class="position-relative overflow-hidden rounded-4 mb-3 shadow-sm book-cover-container bg-minerva-surface" style="aspect-ratio: 3/4;">
                                 @if (!string.IsNullOrEmpty(book.CoverImageURL))
                                 {
                                     <img src="@book.CoverImageURL" class="w-100 h-100 object-fit-cover book-cover-img" alt="@book.Title Cover" />
@@ -119,11 +118,7 @@
         }
         else
         {
-            <div class="text-center py-5 rounded-4 border border-minerva border-dashed mt-4">
-                <div class="display-3 text-minerva-muted mb-3">📭</div>
-                <h4 class="text-minerva-main font-weight-bold">The Library Shelves are Currently Empty</h4>
-                <p class="text-minerva-muted mx-auto" style="max-width: 500px;">Once the administration staff populates your catalog with books, your updated reading grids will appear right here!</p>
-            </div>
+            <partial name="_EmptyState" model='"Once the administration staff populates the catalog with books, your reading grid will appear right here!"' />
         }
     </div>
 </div>
