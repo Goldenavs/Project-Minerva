@@ -1,7 +1,7 @@
 @model ASI.Basecode.WebApp.Models.MemberBookDetailViewModel
 
 @{
-    ViewData["Title"] = Model.Book.Title + " - Details";
+    ViewData["Title"] = Model.BookDetails.Title + " - Details";
     Layout = "~/Views/Shared/_MemberLayout.cshtml";
     ViewData["HideSidebar"] = true;
 }
@@ -34,13 +34,12 @@
         <div class="book-hero">
             <!-- Cover Image -->
             <div class="book-cover-wrapper">
-                <img src="@Model.Book.CoverImageURL" alt="@Model.Book.Title" />
+                <img src="@Model.BookDetails.CoverImageURL" alt="@Model.BookDetails.Title" />
                 <div class="book-availability">
-                    @if (Model.Book.IsAvailable)
+                    @if (Model.IsAvailable)
                     {
                         <span class="status-dot available"></span>
                         <span class="status-text">Available</span>
-                        <span class="loan-period">· 14-day loan period</span>
                     }
                     else
                     {
@@ -52,9 +51,9 @@
 
             <!-- Book Info -->
             <div class="book-info">
-                <span class="genre-pill">@Model.Book.Genre</span>
-                <h1 class="book-title">@Model.Book.Title</h1>
-                <p class="book-author">by @Model.Book.Author</p>
+                <span class="genre-pill">@Model.BookDetails.Genre</span>
+                <h1 class="book-title">@Model.BookDetails.Title</h1>
+                <p class="book-author">by @Model.BookDetails.Author</p>
 
                 <!-- Star Rating -->
                 @{
@@ -81,7 +80,7 @@
                     <span class="rating-value">@avgRating.ToString("0.0") <span style="color: rgba(255,255,255,0.4); font-weight: normal; font-size: 14px;">/ 5</span></span>
                 </div>
 
-                <p class="book-description">@Model.Book.Description</p>
+                <p class="book-description">@Model.BookDetails.Description</p>
 
                 <!-- Meta Cards -->
                 <div class="book-meta-cards">
@@ -89,28 +88,28 @@
                         <div class="meta-card-icon"><i data-lucide="hash" style="width: 20px; height: 20px;"></i></div>
                         <div class="meta-content">
                             <span class="meta-label">ISBN</span>
-                            <span class="meta-value">@Model.Book.ISBN</span>
+                            <span class="meta-value">@Model.BookDetails.ISBN</span>
                         </div>
                     </div>
                     <div class="meta-card">
                         <div class="meta-card-icon"><i data-lucide="building" style="width: 20px; height: 20px;"></i></div>
                         <div class="meta-content">
                             <span class="meta-label">Publisher</span>
-                            <span class="meta-value">@Model.Book.Publisher</span>
+                            <span class="meta-value">@Model.BookDetails.Publisher</span>
                         </div>
                     </div>
                     <div class="meta-card">
                         <div class="meta-card-icon"><i data-lucide="calendar" style="width: 20px; height: 20px;"></i></div>
                         <div class="meta-content">
                             <span class="meta-label">Published</span>
-                            <span class="meta-value">@(Model.Book.PublicationYear?.ToString() ?? "—")</span>
+                            <span class="meta-value">@(Model.BookDetails.PublicationYear?.ToString() ?? "—")</span>
                         </div>
                     </div>
                     <div class="meta-card">
                         <div class="meta-card-icon"><i data-lucide="layers" style="width: 20px; height: 20px;"></i></div>
                         <div class="meta-content">
                             <span class="meta-label">Edition</span>
-                            <span class="meta-value">@(string.IsNullOrEmpty(Model.Book.Edition) ? "—" : Model.Book.Edition)</span>
+                            <span class="meta-value">@(string.IsNullOrEmpty(Model.BookDetails.Edition) ? "—" : Model.BookDetails.Edition)</span>
                         </div>
                     </div>
                 </div>
@@ -123,11 +122,11 @@
                             <i data-lucide="ban" style="width: 18px; height: 18px;"></i> Borrowing Restricted
                         </button>
                     }
-                    else if (Model.Book.IsAvailable)
+                    else if (Model.IsAvailable)
                     {
                         <form asp-action="Borrow" asp-controller="Catalog" method="post" style="display:inline;">
                             @Html.AntiForgeryToken()
-                            <input type="hidden" name="bookId" value="@Model.Book.Id" />
+                            <input type="hidden" name="bookId" value="@Model.BookDetails.Id" />
                             <button type="submit" class="btn-borrow">
                                 Borrow This Book
                             </button>
@@ -147,7 +146,7 @@
         </div>
     </div>
 
-    @await Component.InvokeAsync("ReviewList", new { bookId = Model.Book.Id, bookTitle = Model.Book.Title, reviews = Model.Reviews })
+    @await Component.InvokeAsync("ReviewList", new { bookId = Model.BookDetails.Id, bookTitle = Model.BookDetails.Title, reviews = Model.Reviews })
 
 @section Scripts {
     <script>

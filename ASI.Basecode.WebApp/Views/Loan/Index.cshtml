@@ -1,8 +1,101 @@
-@* Expected Model: ASI.Basecode.WebApp.Models.MemberLoansViewModel *@
+@model ASI.Basecode.WebApp.Models.MemberLoansViewModel
+@using ASI.Basecode.Resources.Constants
+
 @{
     Layout = "~/Views/Shared/_MemberLayout.cshtml";
     ViewData["Title"] = "My Loans";
     ViewData["HideSidebar"] = true;
+
+    var isCurrentTab = Model?.ActiveTab != "History";
 }
 
-<h1>My Loans</h1>
+<div class="loans-page">
+    <div class="container">
+        <h1>My Loans</h1>
+        <p class="page-subtitle">Track your current loans and borrowing history</p>
+
+        <!-- Toast Messages -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="toast-message success">
+                <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="toast-message error">
+                <i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        @if (Model == null)
+        {
+            <partial name="_EmptyState" model='"Loan data is not yet available. Please check back later."' />
+        }
+        else
+        {
+            <!-- Tabs -->
+            <div class="loan-tabs">
+                <button class="loan-tab @(isCurrentTab ? "active" : "inactive")" id="tabCurrent" onclick="switchTab('current')">
+                    Current Loans (@Model.CurrentLoans.Count)
+                </button>
+                <button class="loan-tab @(!isCurrentTab ? "active" : "inactive")" id="tabHistory" onclick="switchTab('history')">
+                    History (@Model.LoanHistory.Count)
+                </button>
+            </div>
+
+            <!-- Current Loans Tab -->
+            <div class="tab-content @(isCurrentTab ? "active" : "")" id="contentCurrent">
+                @if (!Model.CurrentLoans.Any())
+                {
+                    <partial name="_EmptyState" model='"No active loans. Visit the catalog to borrow a book!"' />
+                }
+                else
+                {
+                    @foreach (var loan in Model.CurrentLoans)
+                    {
+                        <partial name="_LoanRow" model="loan" />
+                    }
+                }
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content @(!isCurrentTab ? "active" : "")" id="contentHistory">
+                @if (!Model.LoanHistory.Any())
+                {
+                    <partial name="_EmptyState" model='"No borrowing history yet."' />
+                }
+                else
+                {
+                    @foreach (var loan in Model.LoanHistory)
+                    {
+                        <partial name="_LoanRow" model="loan" />
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function switchTab(tab) {
+            var tabCurrent = document.getElementById('tabCurrent');
+            var tabHistory = document.getElementById('tabHistory');
+            var contentCurrent = document.getElementById('contentCurrent');
+            var contentHistory = document.getElementById('contentHistory');
+
+            if (tab === 'current') {
+                tabCurrent.className = 'loan-tab active';
+                tabHistory.className = 'loan-tab inactive';
+                contentCurrent.className = 'tab-content active';
+                contentHistory.className = 'tab-content';
+            } else {
+                tabCurrent.className = 'loan-tab inactive';
+                tabHistory.className = 'loan-tab active';
+                contentCurrent.className = 'tab-content';
+                contentHistory.className = 'tab-content active';
+            }
+        }
+    </script>
+}
