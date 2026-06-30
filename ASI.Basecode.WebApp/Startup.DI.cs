@@ -41,6 +41,7 @@ namespace ASI.Basecode.WebApp
             this._services.AddScoped<IFineService, FineService>();
             this._services.AddScoped<ILoanService, LoanService>();
             this._services.AddScoped<IAdminLogService, AdminLogService>();
+            this._services.AddScoped<IMemberService, MemberService>();
             this._services.AddScoped<ISystemSettingsService, SystemSettingsService>();
             this._services.AddScoped<IReportService, ReportService>();
 

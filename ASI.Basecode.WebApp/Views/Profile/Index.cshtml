@@ -1,5 +1,4 @@
-@model ASI.Basecode.WebApp.Models.MemberProfileViewModel
-@using ASI.Basecode.Resources.Constants
+@model ASI.Basecode.Services.ServiceModels.MemberProfileViewModel
 
 @{
     Layout = "~/Views/Shared/_MemberLayout.cshtml";
@@ -7,533 +6,241 @@
     ViewData["HideSidebar"] = true;
 }
 
-<style>
-    /* Profile Page */
-    .profile-page {
-        padding: 32px 0;
+<partial name="_PageHeader" model='(dynamic)new { Title = "My Profile", Subtitle = "View and manage your profile information" }' />
+
+<div class="member-profile-container mt-4">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="profile-success-alert">
+            <i data-lucide="check-circle" style="width: 1.25rem; height: 1.25rem;"></i>
+            @TempData["SuccessMessage"]
+        </div>
     }
 
-        .profile-page h1 {
-            font-size: 28px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
+    <partial name="_SuspensionBanner" model="Model.TotalUnpaidFines" />
 
-        .profile-page .page-subtitle {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 14px;
-            margin-bottom: 28px;
-        }
+    <div class="row g-4">
+        <!-- Left — Avatar card -->
+        <div class="col-lg-4">
+            <div class="animate-fade-in-up delay-100 profile-avatar-card">
 
-    .profile-grid {
-        display: grid;
-        grid-template-columns: 300px 1fr;
-        gap: 20px;
-        align-items: start;
-    }
-
-    /* User Card (Left) */
-    .user-card {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        padding: 32px 24px;
-        text-align: center;
-    }
-
-    .user-avatar {
-        width: 90px;
-        height: 90px;
-        border-radius: 50%;
-        background: rgba(232, 97, 26, 0.15);
-        margin: 0 auto 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-        .user-avatar i {
-            font-size: 40px;
-            color: var(--minerva-accent, #E8611A);
-        }
-
-    .user-card .user-name {
-        font-size: 20px;
-        font-weight: 700;
-        color: #ffffff;
-        margin-bottom: 4px;
-    }
-
-    .user-card .member-since {
-        font-size: 13px;
-        color: rgba(255, 255, 255, 0.4);
-        margin-bottom: 12px;
-    }
-
-    .status-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 14px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 600;
-        margin-bottom: 24px;
-    }
-
-        .status-badge.active {
-            background: rgba(74, 222, 128, 0.1);
-            color: #4ade80;
-        }
-
-            .status-badge.active::before {
-                content: '';
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: #4ade80;
-            }
-
-        .status-badge.inactive {
-            background: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-        }
-
-    .user-stats {
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding-top: 20px;
-    }
-
-    .user-stat-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 0;
-    }
-
-        .user-stat-row .stat-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 14px;
-        }
-
-            .user-stat-row .stat-label i {
-                font-size: 14px;
-                width: 18px;
-                text-align: center;
-            }
-
-        .user-stat-row .stat-value {
-            font-size: 14px;
-            font-weight: 600;
-            color: #ffffff;
-        }
-
-            .user-stat-row .stat-value.danger {
-                color: var(--minerva-accent, #E8611A);
-            }
-
-    /* Right Column Cards */
-    .profile-card {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        padding: 24px;
-        margin-bottom: 20px;
-    }
-
-        .profile-card h3 {
-            font-size: 18px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 20px;
-        }
-
-    /* Contact Info */
-    .contact-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 14px;
-        padding: 12px 0;
-    }
-
-        .contact-item:not(:last-child) {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-    .contact-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        background: rgba(232, 97, 26, 0.1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-    }
-
-        .contact-icon i {
-            color: var(--minerva-accent, #E8611A);
-            font-size: 14px;
-        }
-
-    .contact-detail .contact-label {
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.4);
-    }
-
-    .contact-detail .contact-value {
-        font-size: 14px;
-        color: #ffffff;
-        font-weight: 500;
-    }
-
-    .btn-edit-info {
-        display: block;
-        width: 100%;
-        padding: 14px;
-        margin-top: 20px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 10px;
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 14px;
-        font-weight: 500;
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.2s;
-        text-decoration: none;
-    }
-
-        .btn-edit-info:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            text-decoration: none;
-        }
-
-    /* Security Card */
-    .security-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .security-info {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-        .security-info i {
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 18px;
-        }
-
-    .security-detail .security-label {
-        font-size: 14px;
-        color: #ffffff;
-        font-weight: 500;
-    }
-
-    .security-detail .security-sub {
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.4);
-    }
-
-    .btn-change-password {
-        background: var(--minerva-accent, #E8611A);
-        color: #ffffff;
-        border: none;
-        border-radius: 8px;
-        padding: 8px 20px;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.2s;
-        text-decoration: none;
-    }
-
-        .btn-change-password:hover {
-            background: #d4560f;
-            color: #ffffff;
-            text-decoration: none;
-        }
-
-    /* Fines Table */
-    .fines-table {
-        width: 100%;
-        border-collapse: separate;
-        border-spacing: 0;
-    }
-
-        .fines-table th {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.4);
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 8px 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .fines-table td {
-            padding: 14px 12px;
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.7);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-        }
-
-        .fines-table .book-title-cell {
-            color: #ffffff;
-            font-weight: 500;
-        }
-
-    .fine-type-badge {
-        display: inline-block;
-        padding: 3px 10px;
-        border-radius: 4px;
-        font-size: 12px;
-        font-weight: 500;
-    }
-
-        .fine-type-badge.late-return {
-            background: rgba(232, 97, 26, 0.1);
-            color: var(--minerva-accent, #E8611A);
-        }
-
-        .fine-type-badge.lost-book {
-            background: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-        }
-
-    .fine-status {
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-        .fine-status.unpaid {
-            color: var(--minerva-accent, #E8611A);
-        }
-
-        .fine-status.paid {
-            color: #4ade80;
-        }
-
-    .fine-amount {
-        font-weight: 600;
-        color: #ffffff !important;
-    }
-
-    .fines-total-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 16px 12px 0;
-        margin-top: 8px;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-        .fines-total-row .total-label {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 14px;
-        }
-
-        .fines-total-row .total-value {
-            color: var(--minerva-accent, #E8611A);
-            font-size: 18px;
-            font-weight: 700;
-        }
-
-    .no-fines {
-        text-align: center;
-        color: rgba(255, 255, 255, 0.4);
-        padding: 24px;
-        font-size: 14px;
-    }
-
-    /* Responsive */
-    @@media (max-width: 992px) {
-        .profile-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
-
-<div class="profile-page">
-    <div class="container">
-        <h1>My Profile</h1>
-        <p class="page-subtitle">Manage your account settings and preferences</p>
-
-        @if (Model == null)
-        {
-            <div class="profile-card">
-                <p style="color: rgba(255,255,255,0.5); text-align: center; padding: 40px 0;">
-                    Profile data is not yet available. Please check back later.
-                </p>
-            </div>
-        }
-        else
-        {
-            <div class="profile-grid">
-                <!-- Left: User Card -->
-                <div class="user-card">
-                    <div class="user-avatar">
-                        <i class="fa fa-user"></i>
-                    </div>
-                    <div class="user-name">@Model.FullName</div>
-                    <div class="member-since">Member since @Model.User.CreatedTime.ToString("MMMM yyyy")</div>
-
-                    @if (Model.User.IsActive)
-                    {
-                        <span class="status-badge active">Active</span>
-                    }
-                    else
-                    {
-                        <span class="status-badge inactive">Inactive</span>
-                    }
-
-                    <div class="user-stats">
-                        <div class="user-stat-row">
-                            <span class="stat-label">
-                                <i class="fa fa-book"></i> Active Loans
-                            </span>
-                            <span class="stat-value">@Model.ActiveLoanCount</span>
-                        </div>
-                        <div class="user-stat-row">
-                            <span class="stat-label">
-                                <i class="fa fa-dollar-sign"></i> Unpaid Fines
-                            </span>
-                            <span class="stat-value @(Model.TotalUnpaidFines > 0 ? "danger" : "")">
-                                $@Model.TotalUnpaidFines.ToString("N2")
-                            </span>
-                        </div>
-                    </div>
+                <div class="profile-avatar-circle">
+                    <i data-lucide="user" style="width: 3.5rem; height: 3.5rem; color: var(--minerva-accent);"></i>
                 </div>
 
-                <!-- Right Column -->
-                <div>
-                    <!-- Contact Information -->
-                    <div class="profile-card">
-                        <h3>Contact Information</h3>
+                <h2 class="profile-name">@Model?.FullName</h2>
+                <div class="profile-member-since">
+                    Member since @(Model?.User?.CreatedTime.ToString("MMMM yyyy") ?? "N/A")
+                </div>
 
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fa fa-envelope"></i>
-                            </div>
-                            <div class="contact-detail">
-                                <div class="contact-label">Email</div>
-                                <div class="contact-value">@Model.User.Email</div>
-                            </div>
-                        </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <partial name="_StatusBadge" model='Model.User.IsActive ? "Active" : "InActive"' />
+                </div>
 
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fa fa-phone"></i>
-                            </div>
-                            <div class="contact-detail">
-                                <div class="contact-label">Phone</div>
-                                <div class="contact-value">@(Model.User.PhoneNumber ?? "—")</div>
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fa fa-map-marker-alt"></i>
-                            </div>
-                            <div class="contact-detail">
-                                <div class="contact-label">Address</div>
-                                <div class="contact-value">@(Model.User.Address ?? "—")</div>
-                            </div>
-                        </div>
-
-                        <a href="#" class="btn-edit-info">Edit Information</a>
+                <div class="profile-stat-row">
+                    <div class="profile-stat-label">
+                        <i data-lucide="book" style="width: 1rem; height: 1rem;"></i>
+                        <span>Active Loans</span>
                     </div>
+                    <div class="profile-stat-value">@Model?.ActiveLoanCount</div>
+                </div>
 
-                    <!-- Security -->
-                    <div class="profile-card">
-                        <h3>Security</h3>
-                        <div class="security-row">
-                            <div class="security-info">
-                                <i class="fa fa-lock"></i>
-                                <div class="security-detail">
-                                    <div class="security-label">Password</div>
-                                    <div class="security-sub">Last changed 30 days ago</div>
-                                </div>
-                            </div>
-                            <a href="@Url.Action("ForgotPassword", "Account")" class="btn-change-password">Change</a>
-                        </div>
-                    </div>
-
-                    <!-- Fines & Penalties -->
-                    <div class="profile-card">
-                        <h3>Fines & Penalties</h3>
-
-                        @if (!Model.Fines.Any())
-                        {
-                            <div class="no-fines">
-                                <p>No fines or penalties. Keep up the good reading habits!</p>
-                            </div>
-                        }
-                        else
-                        {
-                            <table class="fines-table">
-                                <thead>
-                                    <tr>
-                                        <th>Book</th>
-                                        <th>Type</th>
-                                        <th>Date</th>
-                                        <th>Amount</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach (var fine in Model.Fines)
-                                    {
-                                        <tr>
-                                            <td class="book-title-cell">@fine.BookTitle</td>
-                                            <td>
-                                                @if (fine.FineType == Enums.FineType.Overdue)
-                                                {
-                                                    <span class="fine-type-badge late-return">Late Return</span>
-                                                }
-                                                else if (fine.FineType == Enums.FineType.LostBook)
-                                                {
-                                                    <span class="fine-type-badge lost-book">Lost Book</span>
-                                                }
-                                                else
-                                                {
-                                                    <span class="fine-type-badge late-return">@fine.FineType</span>
-                                                }
-                                            </td>
-                                            <td>@fine.CreatedAt.ToString("yyyy-MM-dd")</td>
-                                            <td class="fine-amount">$@fine.Amount.ToString("N2")</td>
-                                            <td>
-                                                @if (fine.Status == Enums.FineStatus.Unpaid)
-                                                {
-                                                    <span class="fine-status unpaid">Unpaid</span>
-                                                }
-                                                else
-                                                {
-                                                    <span class="fine-status paid">Paid</span>
-                                                }
-                                            </td>
-                                        </tr>
-                                    }
-                                </tbody>
-                            </table>
-
-                            <div class="fines-total-row">
-                                <span class="total-label">Total Unpaid</span>
-                                <span class="total-value">$@Model.TotalUnpaidFines.ToString("N2")</span>
-                            </div>
-                        }
-                    </div>
+                <div class="profile-signout-section">
+                    <button type="button" onclick="window.location.href='/Account/SignOutUser'" class="btn-signout">
+                        <i data-lucide="log-out" style="width: 1.25rem; height: 1.25rem;"></i>
+                        Sign Out
+                    </button>
                 </div>
             </div>
-        }
+        </div>
+
+        <!-- Right — Details -->
+        <div class="col-lg-8">
+
+            <!-- Contact Information -->
+            <div class="animate-fade-in-up delay-200 profile-section-card">
+                <h3 class="profile-section-title">Personal & Contact Information</h3>
+
+                @if (Model?.IsEditMode ?? false)
+                {
+                    <form method="post" action="/Profile/UpdateProfile" style="display: flex; flex-direction: column; gap: 1rem;">
+                        @Html.AntiForgeryToken()
+
+                        <div>
+                            <label class="profile-form-label">First Name</label>
+                            <input type="text" name="User.FirstName" value="@Model?.User?.FirstName" class="profile-form-input" />
+                        </div>
+
+                        <div>
+                            <label class="profile-form-label">Last Name</label>
+                            <input type="text" name="User.LastName" value="@Model?.User?.LastName" class="profile-form-input" />
+                        </div>
+
+                        <div>
+                            <label class="profile-form-label">Email</label>
+                            <input type="email" value="@Model?.User?.Email" disabled class="profile-form-input" />
+                        </div>
+
+                        <div>
+                            <label class="profile-form-label">Phone Number</label>
+                            <input type="text" name="User.PhoneNumber" value="@Model?.User?.PhoneNumber" class="profile-form-input" />
+                        </div>
+
+                        <div>
+                            <label class="profile-form-label">Address</label>
+                            <input type="text" name="User.Address" value="@Model?.User?.Address" class="profile-form-input" />
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; padding-top: 0.5rem;">
+                            <button type="submit" class="btn-profile-save">Save Changes</button>
+                            <button type="button" onclick="window.location.href='?'" class="btn-profile-cancel">Cancel</button>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="profile-info-row">
+                            <div class="profile-info-icon">
+                                <i data-lucide="user" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="profile-info-label">Full Name</div>
+                                <div class="profile-info-value">@Model?.FullName</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-info-row">
+                            <div class="profile-info-icon">
+                                <i data-lucide="mail" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="profile-info-label">Email</div>
+                                <div class="profile-info-value">@Model?.User?.Email</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-info-row">
+                            <div class="profile-info-icon">
+                                <i data-lucide="phone" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="profile-info-label">Phone</div>
+                                <div class="profile-info-value">@(string.IsNullOrEmpty(Model?.User?.PhoneNumber) ? "N/A" : Model.User.PhoneNumber)</div>
+                            </div>
+                        </div>
+
+                        <div class="profile-info-row">
+                            <div class="profile-info-icon">
+                                <i data-lucide="map-pin" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i>
+                            </div>
+                            <div>
+                                <div class="profile-info-label">Address</div>
+                                <div class="profile-info-value">@(string.IsNullOrEmpty(Model?.User?.Address) ? "N/A" : Model.User.Address)</div>
+                            </div>
+                        </div>
+
+                        <div style="padding-top: 0.5rem;">
+                            <button type="button" onclick="window.location.href='?edit=true'" class="btn-profile-edit">
+                                Edit Information
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Security -->
+            <div class="animate-fade-in-up delay-300 profile-section-card">
+                <h3 class="profile-section-title">Security</h3>
+
+                <div class="security-row">
+                    <div class="security-info">
+                        <i data-lucide="lock" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i>
+                        <div>
+                            <div class="security-label">Password</div>
+                            <div class="security-hint">Secure your account by updating your password</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="togglePasswordForm()" class="btn-change-password">
+                        Change
+                    </button>
+                </div>
+
+                @{
+                    bool showPasswordForm = !ViewData.ModelState.IsValid;
+                }
+
+                <div id="password-form-container" class="password-form-container" style="display: @(showPasswordForm ? "block" : "none");">
+                    <form method="post" action="/Profile/ChangePassword" style="display: flex; flex-direction: column; gap: 1rem;">
+                        @Html.AntiForgeryToken()
+                        <div>
+                            <label class="profile-form-label">Current Password</label>
+                            <div style="position: relative;">
+                                <input id="CurrentPassword" asp-for="ChangePasswordForm.CurrentPassword" type="password" class="profile-form-input-password" />
+                                <button type="button" onclick="toggleVisibility('CurrentPassword', 'eyeIconCurrent')" class="password-toggle-btn">
+                                    <i data-lucide="eye" id="eyeIconCurrent" style="width: 1.25rem; height: 1.25rem;"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="ChangePasswordForm.CurrentPassword" class="profile-validation-error"></span>
+                        </div>
+                        <div>
+                            <label class="profile-form-label">New Password</label>
+                            <div style="position: relative;">
+                                <input id="NewPassword" asp-for="ChangePasswordForm.NewPassword" type="password" class="profile-form-input-password" />
+                                <button type="button" onclick="toggleVisibility('NewPassword', 'eyeIconNew')" class="password-toggle-btn">
+                                    <i data-lucide="eye" id="eyeIconNew" style="width: 1.25rem; height: 1.25rem;"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="ChangePasswordForm.NewPassword" class="profile-validation-error"></span>
+                        </div>
+                        <div>
+                            <label class="profile-form-label">Confirm New Password</label>
+                            <div style="position: relative;">
+                                <input id="ConfirmPassword" asp-for="ChangePasswordForm.ConfirmPassword" type="password" class="profile-form-input-password" />
+                                <button type="button" onclick="toggleVisibility('ConfirmPassword', 'eyeIconConfirm')" class="password-toggle-btn">
+                                    <i data-lucide="eye" id="eyeIconConfirm" style="width: 1.25rem; height: 1.25rem;"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="ChangePasswordForm.ConfirmPassword" class="profile-validation-error"></span>
+                        </div>
+
+                        <div style="padding-top: 0.5rem; display: flex; gap: 1rem;">
+                            <button type="submit" class="btn-profile-save">Update Password</button>
+                            <button type="button" onclick="togglePasswordForm()" class="btn-profile-cancel">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Fines & Penalties -->
+            <div class="animate-fade-in-up delay-400">
+                <partial name="_FineBreakdownPanel" model="Model" />
+            </div>
+        </div>
     </div>
 </div>
+
+<script>
+    function togglePasswordForm() {
+        var container = document.getElementById('password-form-container');
+        if (container.style.display === 'none' || container.style.display === '') {
+            container.style.display = 'block';
+        } else {
+            container.style.display = 'none';
+        }
+    }
+
+    function toggleVisibility(inputId, iconId) {
+        var input = document.getElementById(inputId);
+        var icon = document.getElementById(iconId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.setAttribute('data-lucide', 'eye-off');
+        } else {
+            input.type = 'password';
+            icon.setAttribute('data-lucide', 'eye');
+        }
+        lucide.createIcons();
+    }
+</script>
