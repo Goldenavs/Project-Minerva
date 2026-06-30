@@ -7,7 +7,7 @@
     <a href="/Admin/Dashboard" class="admin-nav-link me-2 @(controller == "Admin" && action == "Dashboard" ? "active" : "")">Dashboard</a>
     <a href="/AdminBook/Index" class="admin-nav-link me-2 @(controller == "AdminBook" ? "active" : "")">Books</a>
     <a href="/AdminMember/Index" class="admin-nav-link me-2 @(controller == "AdminMember" ? "active" : "")">Members</a>
-    <a href="/Admin/Reports" class="admin-nav-link me-2 @(controller == "Admin" && action == "Reports" ? "active" : "")">Reports</a>
+    <a href="@Url.Action("Index", "AdminReports")" class="admin-nav-link me-2 @(controller == "AdminReports" && action == "Index" ? "active" : "")">Reports</a>
     <a href="/Admin/AuditTrail" class="admin-nav-link me-2 @(controller == "Admin" && action == "AuditTrail" ? "active" : "")">Audit Trail</a>
     <a href="/Admin/Settings" class="admin-nav-link me-4 @(controller == "Admin" && action == "Settings" ? "active" : "")">Settings</a>
     
