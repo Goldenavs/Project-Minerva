@@ -3,6 +3,10 @@ using System.Linq;
 using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.ServiceModels;
+using ASI.Basecode.Services.Utilities;
+using ASI.Basecode.Services.Utilities.PdfDocuments;
+using QuestPDF.Fluent;
+using QuestPDF.Infrastructure;
 
 namespace ASI.Basecode.Services.Services
 {
@@ -13,6 +17,7 @@ namespace ASI.Basecode.Services.Services
         public ReportService(IReportRepository reportRepository)
         {
             _reportRepository = reportRepository;
+            QuestPDF.Settings.License = LicenseType.Community;
         }
 
         public BorrowingReportViewModel GetBorrowingReportData(DateTime startDate, DateTime endDate)
@@ -107,20 +112,85 @@ namespace ASI.Basecode.Services.Services
 
         public byte[] GenerateBorrowingReportPdf(DateTime startDate, DateTime endDate)
         {
-            // TODO: Implement PDF generation using QuestPDF and ScottPlot
-            return Array.Empty<byte>();
+            var data = GetBorrowingReportData(startDate, endDate);
+            
+            var loanStatusChart = ChartGenerator.GenerateDoughnutChart(
+                new[] { "Returned", "Active", "Overdue", "Lost" },
+                new[] { (double)data.LoanStatusDistribution.Returned, data.LoanStatusDistribution.Active, data.LoanStatusDistribution.Overdue, data.LoanStatusDistribution.Lost },
+                "Loan Status",
+                new[] { "#16a34a", "#2563eb", "#dc2626", "#94a3b8" }
+            );
+
+            var topBorrowedChart = ChartGenerator.GenerateBarChart(
+                data.TopBorrowedBooks.Select(b => b.Title).ToArray(),
+                data.TopBorrowedBooks.Select(b => (double)b.BorrowCount).ToArray(),
+                "Top 10 Most Borrowed",
+                horizontal: true,
+                hexColor: "#2563eb",
+                width: 800,
+                height: 400
+            );
+
+            var borrowingTrendChart = ChartGenerator.GenerateLineChart(
+                data.BorrowingTrend.Select(t => t.Label).ToArray(),
+                data.BorrowingTrend.Select(t => (double)t.Count).ToArray(),
+                "Monthly Borrowing Trend",
+                hexColor: "#16a34a",
+                width: 1000,
+                height: 250
+            );
+
+            var document = new BorrowingReportDocument(data, loanStatusChart, topBorrowedChart, borrowingTrendChart);
+            return document.GeneratePdf();
         }
 
         public byte[] GenerateInventoryReportPdf()
         {
-            // TODO: Implement PDF generation using QuestPDF and ScottPlot
-            return Array.Empty<byte>();
+            var data = GetInventoryReportData();
+
+            var copyStatusChart = ChartGenerator.GenerateDoughnutChart(
+                new[] { "Available", "Borrowed", "Discontinued" },
+                new[] { (double)data.StatusDistribution.Available, data.StatusDistribution.AllBorrowed, data.StatusDistribution.Discontinued },
+                "Copy Status",
+                new[] { "#16a34a", "#2563eb", "#ea580c" }
+            );
+
+            var genreChart = ChartGenerator.GenerateBarChart(
+                data.BooksPerGenre.Select(g => g.Genre).ToArray(),
+                data.BooksPerGenre.Select(g => (double)g.TitleCount).ToArray(),
+                "Genre Distribution",
+                horizontal: true,
+                hexColor: "#475569",
+                width: 800,
+                height: 400
+            );
+
+            var document = new InventoryReportDocument(data, copyStatusChart, genreChart);
+            return document.GeneratePdf();
         }
 
         public byte[] GenerateMemberReportPdf(DateTime startDate, DateTime endDate)
         {
-            // TODO: Implement PDF generation using QuestPDF and ScottPlot
-            return Array.Empty<byte>();
+            var data = GetMemberReportData(startDate, endDate);
+
+            var memberStatusChart = ChartGenerator.GenerateDoughnutChart(
+                new[] { "Active", "Suspended" },
+                new[] { (double)data.ActiveMembers, data.SuspendedMembers },
+                "Member Status",
+                new[] { "#16a34a", "#dc2626" }
+            );
+
+            var registrationTrendChart = ChartGenerator.GenerateLineChart(
+                data.RegistrationTrend.Select(t => t.Label).ToArray(),
+                data.RegistrationTrend.Select(t => (double)t.Count).ToArray(),
+                "New Registrations Trend",
+                hexColor: "#2563eb",
+                width: 1000,
+                height: 250
+            );
+
+            var document = new MemberReportDocument(data, memberStatusChart, registrationTrendChart);
+            return document.GeneratePdf();
         }
     }
 }
