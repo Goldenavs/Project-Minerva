@@ -13,6 +13,7 @@ namespace ASI.Basecode.Data.Interfaces
         List<TopBookData> GetTopBorrowedBooks(DateTime startDate, DateTime endDate, int topN);
         LoanStatusDistribution GetLoanStatusDistribution(DateTime startDate, DateTime endDate);
         List<TimeTrendData> GetBorrowingTrend(DateTime startDate, DateTime endDate, string timeBinning);
+        List<RecentOverdueLoanData> GetRecentOverdueLoans(DateTime startDate, DateTime endDate, int limit = 5);
 
         // Inventory Queries
         int GetUniqueTitlesCount();
@@ -21,6 +22,7 @@ namespace ASI.Basecode.Data.Interfaces
         CopyStatusDistribution GetCopyStatusDistribution();
         List<GenreCountData> GetBooksPerGenre(); // Handles Top 10 + Others logic
         List<DiscontinuedCopyItem> GetDiscontinuedCopies();
+        List<RecentAdditionData> GetNewlyCatalogedBooks(int limit = 5);
 
         // Member Queries
         (int Active, int Suspended) GetMemberStatusDistribution();
@@ -28,5 +30,6 @@ namespace ASI.Basecode.Data.Interfaces
         List<TopMemberData> GetTopBorrowers(DateTime startDate, DateTime endDate, int topN);
         List<TimeTrendData> GetRegistrationTrend(DateTime startDate, DateTime endDate, string timeBinning);
         List<TopFinesData> GetTopUnpaidFines(int topN);
+        List<RecentSuspensionData> GetRecentSuspensions(DateTime startDate, DateTime endDate, int limit = 5);
     }
 }

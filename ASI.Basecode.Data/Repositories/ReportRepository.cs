@@ -275,5 +275,54 @@ namespace ASI.Basecode.Data.Repositories
                 .Take(topN)
                 .ToList();
         }
+        public List<RecentOverdueLoanData> GetRecentOverdueLoans(DateTime startDate, DateTime endDate, int limit = 5)
+        {
+            var now = DateTime.Now;
+            var loans = _dbContext.Loans
+                .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .Include(l => l.Student)
+                .AsNoTracking()
+                .Where(l => (l.Status == Enums.LoanStatus.Overdue || (l.DueDate < now && l.ReturnDate == null)))
+                .OrderByDescending(l => l.DueDate)
+                .Take(limit)
+                .ToList();
+
+            return loans.Select(l => new RecentOverdueLoanData
+            {
+                Title = l.PhysicalBook.Book.Title,
+                BorrowerName = l.Student.FirstName + " " + l.Student.LastName,
+                DaysOverdue = (int)(now - l.DueDate).TotalDays
+            }).ToList();
+        }
+
+        public List<RecentAdditionData> GetNewlyCatalogedBooks(int limit = 5)
+        {
+            return _dbContext.Books
+                .AsNoTracking()
+                .Where(b => !b.IsDeleted)
+                .OrderByDescending(b => b.CreatedAt)
+                .Select(b => new RecentAdditionData
+                {
+                    Title = b.Title,
+                    DateAdded = b.CreatedAt
+                })
+                .Take(limit)
+                .ToList();
+        }
+
+        public List<RecentSuspensionData> GetRecentSuspensions(DateTime startDate, DateTime endDate, int limit = 5)
+        {
+            return _dbContext.Users
+                .AsNoTracking()
+                .Where(u => u.Role == Enums.UserRole.Member && !u.IsActive)
+                .OrderByDescending(u => u.UpdatedAt)
+                .Select(u => new RecentSuspensionData
+                {
+                    MemberName = u.FirstName + " " + u.LastName,
+                    Reason = "Account Suspended"
+                })
+                .Take(limit)
+                .ToList();
+        }
     }
 }
