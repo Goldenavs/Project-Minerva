@@ -15,6 +15,16 @@ namespace ASI.Basecode.Data.Models
         public int Overdue { get; set; }
     }
 
+    public class BorrowingKPIs
+    {
+        public int TotalLoans { get; set; }
+        public int ActiveLoans { get; set; }
+        public int ReturnedLoans { get; set; }
+        public int OverdueLoans { get; set; }
+        public int OnTimeReturns { get; set; }
+        public int LateReturns { get; set; }
+    }
+
     public class TimeTrendData
     {
         public string TimeLabel { get; set; } // e.g., "Jan 2026", "2026-06-01"
