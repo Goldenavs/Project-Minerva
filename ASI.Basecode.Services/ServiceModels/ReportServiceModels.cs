@@ -17,6 +17,7 @@ namespace ASI.Basecode.Services.ServiceModels
         public List<TopBookData> TopBorrowedBooks { get; set; }
         public LoanStatusDistribution LoanStatusDistribution { get; set; }
         public List<TimeTrendData> BorrowingTrend { get; set; }
+        public List<RecentOverdueLoanData> RecentOverdueLoans { get; set; }
     }
 
     public class InventoryReportViewModel
@@ -31,6 +32,7 @@ namespace ASI.Basecode.Services.ServiceModels
         public CopyStatusDistribution StatusDistribution { get; set; }
         public List<GenreCountData> BooksPerGenre { get; set; }
         public List<DiscontinuedCopyItem> DiscontinuedCopies { get; set; }
+        public List<RecentAdditionData> RecentAdditions { get; set; }
     }
 
     public class MemberReportViewModel
@@ -46,5 +48,6 @@ namespace ASI.Basecode.Services.ServiceModels
         public List<TopMemberData> TopBorrowers { get; set; }
         public List<TimeTrendData> RegistrationTrend { get; set; }
         public List<TopFinesData> TopUnpaidFines { get; set; }
+        public List<RecentSuspensionData> RecentSuspensions { get; set; }
     }
 }

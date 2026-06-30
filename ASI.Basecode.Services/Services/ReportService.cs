@@ -44,7 +44,8 @@ namespace ASI.Basecode.Services.Services
                     .Select(x => new TopBookData { Title = x.Title, BorrowCount = x.BorrowCount }).ToList(),
                 LoanStatusDistribution = new LoanStatusDistribution { Active = dataLoanDist.Active, Returned = dataLoanDist.Returned, Overdue = dataLoanDist.Overdue },
                 BorrowingTrend = _reportRepository.GetBorrowingTrend(startDate, endDate, binning)
-                    .Select(x => new TimeTrendData { Label = x.TimeLabel, Count = x.Count }).ToList()
+                    .Select(x => new TimeTrendData { Label = x.TimeLabel, Count = x.Count }).ToList(),
+                RecentOverdueLoans = _reportRepository.GetRecentOverdueLoans(startDate, endDate, 5)
             };
         }
 
@@ -63,7 +64,8 @@ namespace ASI.Basecode.Services.Services
                 BooksPerGenre = _reportRepository.GetBooksPerGenre()
                     .Select(x => new GenreCountData { Genre = x.GenreName, TitleCount = x.BookCount }).ToList(),
                 DiscontinuedCopies = _reportRepository.GetDiscontinuedCopies()
-                    .Select(x => new DiscontinuedCopyItem { Title = x.Title, AccessionNumber = x.Barcode, ConditionRemarks = x.Notes }).ToList()
+                    .Select(x => new DiscontinuedCopyItem { Title = x.Title, AccessionNumber = x.Barcode, ConditionRemarks = x.Notes }).ToList(),
+                RecentAdditions = _reportRepository.GetNewlyCatalogedBooks(5)
             };
         }
 
@@ -98,7 +100,8 @@ namespace ASI.Basecode.Services.Services
                 RegistrationTrend = _reportRepository.GetRegistrationTrend(startDate, endDate, binning)
                     .Select(x => new TimeTrendData { Label = x.TimeLabel, Count = x.Count }).ToList(),
                 TopUnpaidFines = _reportRepository.GetTopUnpaidFines(10)
-                    .Select(x => new TopFinesData { MemberName = x.FullName, UnpaidAmount = x.UnpaidAmount }).ToList()
+                    .Select(x => new TopFinesData { MemberName = x.FullName, UnpaidAmount = x.UnpaidAmount }).ToList(),
+                RecentSuspensions = _reportRepository.GetRecentSuspensions(startDate, endDate, 5)
             };
         }
 
