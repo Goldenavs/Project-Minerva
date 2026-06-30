@@ -9,6 +9,9 @@ using Microsoft.Extensions.Configuration;
 using System;
 using System.Linq;
 using System.Security.Claims; // Required for User Identity
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using ASI.Basecode.Services.Helpers;
 using static ASI.Basecode.Resources.Constants.Enums;
 
 namespace ASI.Basecode.WebApp.Controllers
@@ -21,14 +24,25 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly ISystemSettingsService _systemSettingsService;
         private readonly IFineService _fineService;
         private readonly IConfiguration _configuration;
+        private readonly IUserService _userService;
+        private readonly IEmailService _emailService;
 
-        public CatalogController(IBookService bookService, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService, IConfiguration configuration)
+        public CatalogController(
+            IBookService bookService, 
+            ILoanService loanService, 
+            ISystemSettingsService systemSettingsService, 
+            IFineService fineService, 
+            IConfiguration configuration,
+            IUserService userService,
+            IEmailService emailService)
         {
             _bookService = bookService;
             _loanService = loanService;
             _systemSettingsService = systemSettingsService;
             _fineService = fineService;
             _configuration = configuration;
+            _userService = userService;
+            _emailService = emailService;
         }
 
         // GET: /Catalog
@@ -152,7 +166,7 @@ namespace ASI.Basecode.WebApp.Controllers
         // POST: /Catalog/Borrow
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Borrow(int bookId)
+        public async Task<IActionResult> Borrow(int bookId)
         {
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (string.IsNullOrEmpty(userIdClaim) || !Guid.TryParse(userIdClaim, out Guid loggedInUserId))
@@ -166,6 +180,31 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 TempData["ErrorMessage"] = borrowResult.ErrorMessage ?? "Sorry, this book is currently out of stock, or you have reached your loan limit.";
                 return RedirectToAction(nameof(Details), new { id = bookId });
+            }
+
+            // --- EMAIL NOTIFICATION logic ---
+            var user = _userService.GetUserById(loggedInUserId);
+            if (user != null && !string.IsNullOrEmpty(user.Email))
+            {
+                var systemSettings = _systemSettingsService.GetSystemSettings();
+                var dueDate = DateTime.UtcNow.AddDays(systemSettings.StandardLoanDays);
+                var bookDetails = _bookService.GetBookDetails(bookId);
+                var bookTitle = bookDetails?.Book?.Title ?? "N/A";
+
+                var details = new Dictionary<string, string>
+                {
+                    { "Book Title", bookTitle },
+                    { "Borrow Date", DateTime.UtcNow.ToString("MMMM dd, yyyy") },
+                    { "Due Date", dueDate.ToString("MMMM dd, yyyy") }
+                };
+
+                var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                    "Book Borrowed Successfully",
+                    "You have successfully borrowed a book. Please remember to return it on or before the due date to avoid fines.",
+                    details
+                );
+
+                await _emailService.SendEmailAsync(user.Email, "Book Borrowed Successfully — Project Minerva", emailBody);
             }
 
             TempData["SuccessMessage"] = "Book successfully borrowed! Enjoy your read.";
