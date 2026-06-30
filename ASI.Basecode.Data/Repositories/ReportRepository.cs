@@ -17,25 +17,22 @@ namespace ASI.Basecode.Data.Repositories
             _dbContext = dbContext;
         }
 
-        public int GetTotalLoans(DateTime startDate, DateTime endDate)
+        public BorrowingKPIs GetBorrowingKPIs(DateTime startDate, DateTime endDate)
         {
             return _dbContext.Loans
                 .AsNoTracking()
-                .Count(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate);
-        }
-
-        public (int OnTime, int Overdue) GetLoanReturnStats(DateTime startDate, DateTime endDate)
-        {
-            var loans = _dbContext.Loans
-                .AsNoTracking()
-                .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate && l.Status == Enums.LoanStatus.Returned)
-                .Select(l => new { l.ReturnDate, l.DueDate })
-                .ToList();
-
-            int onTime = loans.Count(l => l.ReturnDate <= l.DueDate);
-            int overdue = loans.Count(l => l.ReturnDate > l.DueDate);
-
-            return (onTime, overdue);
+                .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate)
+                .GroupBy(l => 1)
+                .Select(g => new BorrowingKPIs
+                {
+                    TotalLoans = g.Count(),
+                    ActiveLoans = g.Count(l => l.Status == Enums.LoanStatus.Active),
+                    ReturnedLoans = g.Count(l => l.Status == Enums.LoanStatus.Returned),
+                    OverdueLoans = g.Count(l => l.Status == Enums.LoanStatus.Overdue),
+                    OnTimeReturns = g.Count(l => l.Status == Enums.LoanStatus.Returned && l.ReturnDate <= l.DueDate),
+                    LateReturns = g.Count(l => l.Status == Enums.LoanStatus.Returned && l.ReturnDate > l.DueDate)
+                })
+                .FirstOrDefault() ?? new BorrowingKPIs();
         }
 
         public decimal GetFinesCollected(DateTime startDate, DateTime endDate)
@@ -48,72 +45,65 @@ namespace ASI.Basecode.Data.Repositories
 
         public List<TopBookData> GetTopBorrowedBooks(DateTime startDate, DateTime endDate, int topN)
         {
-            return _dbContext.Loans
+            var topBookIds = _dbContext.Loans
                 .AsNoTracking()
                 .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate)
-                .GroupBy(l => l.PhysicalBook.Book.Title)
-                .Select(g => new TopBookData
+                .GroupBy(l => l.PhysicalBook.BookId)
+                .Select(g => new
                 {
-                    Title = g.Key,
+                    BookId = g.Key,
                     BorrowCount = g.Count()
                 })
                 .OrderByDescending(x => x.BorrowCount)
                 .Take(topN)
                 .ToList();
-        }
 
-        public LoanStatusDistribution GetLoanStatusDistribution(DateTime startDate, DateTime endDate)
-        {
-            var statuses = _dbContext.Loans
+            var bookIds = topBookIds.Select(t => t.BookId).ToList();
+            var books = _dbContext.Books
                 .AsNoTracking()
-                .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate)
-                .GroupBy(l => l.Status)
-                .Select(g => new { Status = g.Key, Count = g.Count() })
-                .ToList();
+                .Where(b => bookIds.Contains(b.Id))
+                .ToDictionary(b => b.Id, b => b.Title);
 
-            var dist = new LoanStatusDistribution();
-            foreach (var s in statuses)
+            return topBookIds.Select(t => new TopBookData
             {
-                if (s.Status == Enums.LoanStatus.Active) dist.Active = s.Count;
-                else if (s.Status == Enums.LoanStatus.Returned) dist.Returned = s.Count;
-                else if (s.Status == Enums.LoanStatus.Overdue) dist.Overdue = s.Count;
-            }
-            return dist;
+                Title = books.ContainsKey(t.BookId) ? books[t.BookId] : "Unknown",
+                BorrowCount = t.BorrowCount
+            }).ToList();
         }
 
         public List<TimeTrendData> GetBorrowingTrend(DateTime startDate, DateTime endDate, string timeBinning)
         {
-            var loans = _dbContext.Loans
+            // Fetch daily aggregates from the database
+            var dailyCounts = _dbContext.Loans
                 .AsNoTracking()
                 .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate)
-                .Select(l => l.BorrowDate)
+                .GroupBy(l => l.BorrowDate.Date)
+                .Select(g => new { Date = g.Key, Count = g.Count() })
                 .ToList();
 
             // Client-side grouping based on timeBinning
             if (timeBinning == "Day")
             {
-                return loans.GroupBy(d => d.ToString("yyyy-MM-dd"))
-                            .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Count() })
-                            .OrderBy(x => x.TimeLabel).ToList();
+                return dailyCounts.Select(g => new TimeTrendData { TimeLabel = g.Date.ToString("yyyy-MM-dd"), Count = g.Count })
+                                  .OrderBy(x => x.TimeLabel).ToList();
             }
             else if (timeBinning == "Week")
             {
-                // Simple week grouping (ISO 8601 can be complex, using start of week logic)
-                return loans.GroupBy(d => d.AddDays(-(int)d.DayOfWeek).ToString("yyyy-MM-dd"))
-                            .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Count() })
-                            .OrderBy(x => x.TimeLabel).ToList();
+                return dailyCounts.GroupBy(d => d.Date.AddDays(-(int)d.Date.DayOfWeek).ToString("yyyy-MM-dd"))
+                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
+                                  .OrderBy(x => x.TimeLabel).ToList();
             }
             else if (timeBinning == "Month")
             {
-                return loans.GroupBy(d => d.ToString("yyyy-MM"))
-                            .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Count() })
-                            .OrderBy(x => x.TimeLabel).ToList();
+                return dailyCounts.GroupBy(d => d.Date.ToString("yyyy-MM"))
+                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
+                                  .OrderBy(x => x.TimeLabel).ToList();
             }
             else // Year
             {
-                return loans.GroupBy(d => d.ToString("yyyy"))
-                            .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Count() })
-                            .OrderBy(x => x.TimeLabel).ToList();
+                return dailyCounts.GroupBy(d => d.Date.ToString("yyyy"))
+                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
+                                  .OrderBy(x => x.TimeLabel).ToList();
             }
         }
 
@@ -228,35 +218,35 @@ namespace ASI.Basecode.Data.Repositories
 
         public List<TimeTrendData> GetRegistrationTrend(DateTime startDate, DateTime endDate, string timeBinning)
         {
-            var registrations = _dbContext.Users
+            var dailyCounts = _dbContext.Users
                 .AsNoTracking()
                 .Where(u => u.Role == Enums.UserRole.Member && u.CreatedAt >= startDate && u.CreatedAt <= endDate)
-                .Select(u => u.CreatedAt)
+                .GroupBy(u => u.CreatedAt.Date)
+                .Select(g => new { Date = g.Key, Count = g.Count() })
                 .ToList();
 
             if (timeBinning == "Day")
             {
-                return registrations.GroupBy(d => d.ToString("yyyy-MM-dd"))
-                            .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Count() })
-                            .OrderBy(x => x.TimeLabel).ToList();
+                return dailyCounts.Select(g => new TimeTrendData { TimeLabel = g.Date.ToString("yyyy-MM-dd"), Count = g.Count })
+                                  .OrderBy(x => x.TimeLabel).ToList();
             }
             else if (timeBinning == "Week")
             {
-                return registrations.GroupBy(d => d.AddDays(-(int)d.DayOfWeek).ToString("yyyy-MM-dd"))
-                            .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Count() })
-                            .OrderBy(x => x.TimeLabel).ToList();
+                return dailyCounts.GroupBy(d => d.Date.AddDays(-(int)d.Date.DayOfWeek).ToString("yyyy-MM-dd"))
+                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
+                                  .OrderBy(x => x.TimeLabel).ToList();
             }
             else if (timeBinning == "Month")
             {
-                return registrations.GroupBy(d => d.ToString("yyyy-MM"))
-                            .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Count() })
-                            .OrderBy(x => x.TimeLabel).ToList();
+                return dailyCounts.GroupBy(d => d.Date.ToString("yyyy-MM"))
+                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
+                                  .OrderBy(x => x.TimeLabel).ToList();
             }
             else
             {
-                return registrations.GroupBy(d => d.ToString("yyyy"))
-                            .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Count() })
-                            .OrderBy(x => x.TimeLabel).ToList();
+                return dailyCounts.GroupBy(d => d.Date.ToString("yyyy"))
+                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
+                                  .OrderBy(x => x.TimeLabel).ToList();
             }
         }
 

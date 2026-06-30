@@ -7,11 +7,9 @@ namespace ASI.Basecode.Data.Interfaces
     public interface IReportRepository
     {
         // Borrowing Queries
-        int GetTotalLoans(DateTime startDate, DateTime endDate);
-        (int OnTime, int Overdue) GetLoanReturnStats(DateTime startDate, DateTime endDate);
+        BorrowingKPIs GetBorrowingKPIs(DateTime startDate, DateTime endDate);
         decimal GetFinesCollected(DateTime startDate, DateTime endDate);
         List<TopBookData> GetTopBorrowedBooks(DateTime startDate, DateTime endDate, int topN);
-        LoanStatusDistribution GetLoanStatusDistribution(DateTime startDate, DateTime endDate);
         List<TimeTrendData> GetBorrowingTrend(DateTime startDate, DateTime endDate, string timeBinning);
         List<RecentOverdueLoanData> GetRecentOverdueLoans(DateTime startDate, DateTime endDate, int limit = 5);
 
