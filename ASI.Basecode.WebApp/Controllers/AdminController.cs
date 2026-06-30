@@ -105,10 +105,7 @@ namespace ASI.Basecode.WebApp.Controllers
             return Json(new { hasLogs = result.TotalCount > 0 });
         }
 
-        public IActionResult Reports()
-        {
-            return View();
-        }
+
 
         [HttpGet]
         public IActionResult Settings()
