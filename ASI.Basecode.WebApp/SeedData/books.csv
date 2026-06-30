@@ -1,0 +1,201 @@
+Id,GenreId,Title,Author,ISBN,Edition,Publisher,PublicationYear,Description,CoverImageURL,ReplacementPrice,IsDeleted,CreatedAt,UpdatedAt
+1,7,Can We Be Strangers Again?,Shrijeet Shandilya,,1st,,2024,A great book by Shrijeet Shandilya.,https://covers.openlibrary.org/b/id/15073759-L.jpg,70.37,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+2,6,Caraval,Stephanie Garber,,1st,,2000,A great book by Stephanie Garber.,https://covers.openlibrary.org/b/id/7990753-L.jpg,92.97,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+3,6,Mexican Gothic,Silvia Moreno-Garcia,,1st,,2020,A great book by Silvia Moreno-Garcia.,https://covers.openlibrary.org/b/id/10239163-L.jpg,65.82,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+4,2,Malibu Rising,Taylor Jenkins Reid,,1st,,2021,A great book by Taylor Jenkins Reid.,https://covers.openlibrary.org/b/id/10447065-L.jpg,28.09,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+5,2,Legendary,Stephanie Garber,,1st,,2018,A great book by Stephanie Garber.,https://covers.openlibrary.org/b/id/9242465-L.jpg,97.44,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+6,10,Love Theoretically,Ali Hazelwood,,1st,,2023,A great book by Ali Hazelwood.,https://covers.openlibrary.org/b/id/13264824-L.jpg,146.43,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+7,2,King of Sloth,Ana Huang,,1st,,2024,A great book by Ana Huang.,https://covers.openlibrary.org/b/id/14751192-L.jpg,147.77,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+8,7,Things We Never Got Over,Lucy Score,,1st,,2022,A great book by Lucy Score.,https://covers.openlibrary.org/b/id/14418599-L.jpg,68.29,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+9,9,How to Write Best-Selling Fiction,Dean Koontz,,1st,,1981,A great book by Dean Koontz.,https://covers.openlibrary.org/b/id/9144523-L.jpg,70.83,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+10,11,It Ends With Us,Colleen Hoover,,1st,,2012,A great book by Colleen Hoover.,https://covers.openlibrary.org/b/id/10473609-L.jpg,81.13,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+11,6,Why Has Nobody Told Me This Before?,Julie Smith,,1st,,2022,A great book by Julie Smith.,https://covers.openlibrary.org/b/id/12821544-L.jpg,77.45,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+12,11,Bride,Ali Hazelwood,,1st,,2024,A great book by Ali Hazelwood.,https://covers.openlibrary.org/b/id/14591818-L.jpg,30.73,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+13,10,Lapvona,Ottessa Moshfegh,,1st,,2022,A great book by Ottessa Moshfegh.,https://covers.openlibrary.org/b/id/12780849-L.jpg,134.72,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+14,1,The Ballad of Never After,Stephanie Garber,,1st,,2022,A great book by Stephanie Garber.,https://covers.openlibrary.org/b/id/12945180-L.jpg,81.53,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+15,1,Belladonna,Adalyn Grace,,1st,,2022,A great book by Adalyn Grace.,https://covers.openlibrary.org/b/id/12905843-L.jpg,54.13,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+16,11,Whirlwind,Charlotte Lamb,,1st,,1987,A great book by Charlotte Lamb.,https://covers.openlibrary.org/b/id/13166360-L.jpg,128.37,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+17,1,The Anthropocene Reviewed,John Green,,1st,,2019,A great book by John Green.,https://covers.openlibrary.org/b/id/11426520-L.jpg,40.0,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+18,12,Snuff,Terry Pratchett,,1st,,2011,A great book by Terry Pratchett.,https://covers.openlibrary.org/b/id/9478731-L.jpg,48.11,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+19,10,Hamnet,Maggie O'Farrell,,1st,,2020,A great book by Maggie O'Farrell.,https://covers.openlibrary.org/b/id/10306590-L.jpg,62.62,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+20,2,The Tattooist of Auschwitz: the heart-breaking and unforgettable international bestseller,Heather Morris,,1st,,2018,A great book by Heather Morris.,https://covers.openlibrary.org/b/id/8572962-L.jpg,100.76,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+21,8,Iron Widow,Xiran Jay Zhao,,1st,,2019,A great book by Xiran Jay Zhao.,https://covers.openlibrary.org/b/id/11945085-L.jpg,72.63,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+22,11,The Push,Ashley Audrain,,1st,,2021,A great book by Ashley Audrain.,https://covers.openlibrary.org/b/id/10540935-L.jpg,100.47,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+23,2,Manifest,Roxie Nafousi,,1st,,2022,A great book by Roxie Nafousi.,https://covers.openlibrary.org/b/id/13162460-L.jpg,87.26,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+24,3,The Intelligent Investor,Benjamin Graham,,1st,,1949,A great book by Benjamin Graham.,https://covers.openlibrary.org/b/id/36434-L.jpg,34.22,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+25,1,Kingdom of Ash,Sarah J. Maas,,1st,,2018,A great book by Sarah J. Maas.,https://covers.openlibrary.org/b/id/8465438-L.jpg,70.1,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+26,12,The Whistler,John Grisham,,1st,,2016,A great book by John Grisham.,https://covers.openlibrary.org/b/id/9323434-L.jpg,33.23,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+27,10,Black Cake,Charmaine Wilkerson,,1st,,2022,A great book by Charmaine Wilkerson.,https://covers.openlibrary.org/b/id/11518965-L.jpg,106.48,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+28,7,Tearsmith,Erin Doom,,1st,,2024,A great book by Erin Doom.,https://covers.openlibrary.org/b/id/14614806-L.jpg,42.57,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+29,4,The bestseller,Olivia Goldsmith,,1st,,1996,A great book by Olivia Goldsmith.,https://covers.openlibrary.org/b/id/22418-L.jpg,108.34,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+30,3,Educated,Tara Westover,,1st,,2018,A great book by Tara Westover.,https://covers.openlibrary.org/b/id/8314077-L.jpg,112.61,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+31,2,Holly,Stephen King,,1st,,2023,A great book by Stephen King.,https://covers.openlibrary.org/b/id/14655773-L.jpg,78.69,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+32,11,Hello Beautiful,Ann Napolitano,,1st,,2023,A great book by Ann Napolitano.,https://covers.openlibrary.org/b/id/14359793-L.jpg,93.15,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+33,9,The Girls,Emma Cline,,1st,,2016,A great book by Emma Cline.,https://covers.openlibrary.org/b/id/7435133-L.jpg,25.93,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+34,8,The Maidens,Alex Michaelides,,1st,,2021,A great book by Alex Michaelides.,https://covers.openlibrary.org/b/id/11252354-L.jpg,82.81,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+35,1,Solito,Javier Zamora,,1st,,2022,A great book by Javier Zamora.,https://covers.openlibrary.org/b/id/13330013-L.jpg,134.17,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+36,4,Nine perfect strangers,Liane Moriarty,,1st,,2018,A great book by Liane Moriarty.,https://covers.openlibrary.org/b/id/9331101-L.jpg,97.47,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+37,1,Lessons in Chemistry,Bonnie Garmus,,1st,,2022,A great book by Bonnie Garmus.,https://covers.openlibrary.org/b/id/12725772-L.jpg,57.61,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+38,5,"Heartstopper, Volume 2",Alice Oseman,,1st,,2019,A great book by Alice Oseman.,https://covers.openlibrary.org/b/id/9020890-L.jpg,142.65,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+39,7,The Circle,Dave Eggers,,1st,,2013,A great book by Dave Eggers.,https://covers.openlibrary.org/b/id/8334682-L.jpg,103.79,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+40,11,Splendid,Julia Quinn,,1st,,1995,A great book by Julia Quinn.,https://covers.openlibrary.org/b/id/6416675-L.jpg,50.99,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+41,6,Big Little Lies,Liane Moriarty,,1st,,2014,A great book by Liane Moriarty.,https://covers.openlibrary.org/b/id/7352410-L.jpg,22.12,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+42,7,Violeta,Isabel Allende,,1st,,2022,A great book by Isabel Allende.,https://covers.openlibrary.org/b/id/11110264-L.jpg,65.36,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+43,3,Dear Edward,Ann Napolitano,,1st,,2020,A great book by Ann Napolitano.,https://covers.openlibrary.org/b/id/9247193-L.jpg,74.7,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+44,10,Stone Blind,Natalie Haynes,,1st,,2022,A great book by Natalie Haynes.,https://covers.openlibrary.org/b/id/13010832-L.jpg,73.25,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+45,8,Anxious People,Fredrik Backman,,1st,,2020,A great book by Fredrik Backman.,https://covers.openlibrary.org/b/id/10087939-L.jpg,146.46,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+46,11,Untamed,Glennon Doyle Melton,,1st,,2020,A great book by Glennon Doyle Melton.,https://covers.openlibrary.org/b/id/9295686-L.jpg,35.21,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+47,4,The Travelling Cat Chronicles,有川ひろ,,1st,,2017,A great book by 有川ひろ.,https://covers.openlibrary.org/b/id/8523132-L.jpg,21.76,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+48,11,Our Violent Ends,Chloe Gong,,1st,,2021,A great book by Chloe Gong.,https://covers.openlibrary.org/b/id/12366289-L.jpg,32.68,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+49,7,Burn After Writing,Sharon Jones,,1st,,2014,A great book by Sharon Jones.,https://covers.openlibrary.org/b/id/7721274-L.jpg,36.77,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+50,7,Happy Place,Emily Henry,,1st,,2023,A great book by Emily Henry.,https://covers.openlibrary.org/b/id/13233403-L.jpg,109.3,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+51,9,Bookshop Woman,Nanako Hanada,,1st,,2024,A great book by Nanako Hanada.,https://covers.openlibrary.org/b/id/14798646-L.jpg,141.26,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+52,2,Strange the Dreamer,Laini Taylor,,1st,,2016,A great book by Laini Taylor.,https://covers.openlibrary.org/b/id/8597976-L.jpg,102.47,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+53,12,They Both Die at the End,Adam Silvera,,1st,,2017,A great book by Adam Silvera.,https://covers.openlibrary.org/b/id/9280553-L.jpg,40.21,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+54,10,Acts of Desperation,Megan Nolan,,1st,,2021,A great book by Megan Nolan.,https://covers.openlibrary.org/b/id/10517644-L.jpg,98.83,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+55,7,Cold Mountain,Charles Frazier,,1st,,1997,A great book by Charles Frazier.,https://covers.openlibrary.org/b/id/827781-L.jpg,49.69,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+56,4,Check & Mate,Ali Hazelwood,,1st,,2023,A great book by Ali Hazelwood.,https://covers.openlibrary.org/b/id/13818883-L.jpg,74.08,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+57,3,The Book You Wish Your Parents Had Read,Philippa Perry,,1st,,2019,A great book by Philippa Perry.,https://covers.openlibrary.org/b/id/9277845-L.jpg,86.42,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+58,3,Thinking in systems,Donella H. Meadows,,1st,,2008,A great book by Donella H. Meadows.,https://covers.openlibrary.org/b/id/14420637-L.jpg,76.7,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+59,10,The Things We Leave Unfinished,Rebecca Yarros,,1st,,2021,A great book by Rebecca Yarros.,https://covers.openlibrary.org/b/id/10240342-L.jpg,67.88,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+60,9,A Gentleman in Moscow,Amor Towles,,1st,,2016,A great book by Amor Towles.,https://covers.openlibrary.org/b/id/11326818-L.jpg,26.69,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+61,12,The Running Man,Stephen King,,1st,,1982,A great book by Stephen King.,https://covers.openlibrary.org/b/id/14651762-L.jpg,29.41,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+62,10,Parable of the Sower,Octavia E. Butler,,1st,,1993,A great book by Octavia E. Butler.,https://covers.openlibrary.org/b/id/10466266-L.jpg,79.39,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+63,1,Utopia Avenue,David Mitchell,,1st,,2020,A great book by David Mitchell.,https://covers.openlibrary.org/b/id/10201756-L.jpg,48.5,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+64,2,The Girl Who Fell Beneath the Sea,Axie Oh,,1st,,2022,A great book by Axie Oh.,https://covers.openlibrary.org/b/id/11980866-L.jpg,56.14,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+65,2,Eleanor Oliphant is Completely Fine,Gail Honeyman,,1st,,2017,A great book by Gail Honeyman.,https://covers.openlibrary.org/b/id/8415055-L.jpg,76.19,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+66,5,Ghosts,Dolly Alderton,,1st,,2020,A great book by Dolly Alderton.,https://covers.openlibrary.org/b/id/10203184-L.jpg,54.12,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+67,11,Circe,Madeline Miller,,1st,,2018,A great book by Madeline Miller.,https://covers.openlibrary.org/b/id/8739376-L.jpg,47.86,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+68,10,The Turn of the Key,Ruth Ware,,1st,,2019,A great book by Ruth Ware.,https://covers.openlibrary.org/b/id/8753735-L.jpg,149.39,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+69,1,Ready Player One,Ernest Cline,,1st,,2008,A great book by Ernest Cline.,https://covers.openlibrary.org/b/id/8737626-L.jpg,124.92,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+70,9,One Italian Summer,Rebecca Serle,,1st,,2022,A great book by Rebecca Serle.,https://covers.openlibrary.org/b/id/12711722-L.jpg,93.88,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+71,7,Matrix,Lauren Groff,,1st,,2021,A great book by Lauren Groff.,https://covers.openlibrary.org/b/id/10831680-L.jpg,32.99,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+72,10,The Starless Sea,Erin Morgenstern,,1st,,2019,A great book by Erin Morgenstern.,https://covers.openlibrary.org/b/id/9084503-L.jpg,40.06,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+73,4,The Infinite Game,Simon Sinek,,1st,,2019,A great book by Simon Sinek.,https://covers.openlibrary.org/b/id/10189716-L.jpg,25.92,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+74,5,The Woman in the Window: A Novel,A. J. Finn,,1st,,2017,A great book by A. J. Finn.,https://covers.openlibrary.org/b/id/8315362-L.jpg,109.35,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+75,10,Atomic Habits,James Clear,,1st,,2016,A great book by James Clear.,https://covers.openlibrary.org/b/id/12539702-L.jpg,79.68,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+76,6,Local Woman Missing,Mary Kubica,,1st,,2021,A great book by Mary Kubica.,https://covers.openlibrary.org/b/id/10677491-L.jpg,38.44,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+77,9,Gangsta Granny,David Walliams,,1st,,2001,A great book by David Walliams.,https://covers.openlibrary.org/b/id/11565609-L.jpg,41.89,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+78,2,Bellefleur,Joyce Carol Oates,,1st,,1980,A great book by Joyce Carol Oates.,https://covers.openlibrary.org/b/id/5731528-L.jpg,48.43,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+79,10,Show Your Work!,Austin Kleon,,1st,,2014,A great book by Austin Kleon.,https://covers.openlibrary.org/b/id/7284188-L.jpg,80.85,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+80,11,Dopamine Nation,Anna Lembke,,1st,,2021,A great book by Anna Lembke.,https://covers.openlibrary.org/b/id/11757830-L.jpg,71.93,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+81,4,The Deal,Elle Kennedy,,1st,,2000,A great book by Elle Kennedy.,https://covers.openlibrary.org/b/id/10201611-L.jpg,99.82,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+82,11,People We Meet On Vacation,Emily Henry,,1st,,2021,A great book by Emily Henry.,https://covers.openlibrary.org/b/id/10476782-L.jpg,103.99,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+83,3,Firekeeper's Daughter,Angeline Boulley,,1st,,2021,A great book by Angeline Boulley.,https://covers.openlibrary.org/b/id/12774156-L.jpg,140.06,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+84,2,Such a Fun Age,Kiley Reid,,1st,,2019,A great book by Kiley Reid.,https://covers.openlibrary.org/b/id/9255831-L.jpg,46.59,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+85,8,The Seven Husbands of Evelyn Hugo,Taylor Jenkins Reid,,1st,,2017,A great book by Taylor Jenkins Reid.,https://covers.openlibrary.org/b/id/8354226-L.jpg,89.62,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+86,8,A game of chance,Linda Howard,,1st,,2000,A great book by Linda Howard.,https://covers.openlibrary.org/b/id/1470359-L.jpg,109.54,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+87,2,Klara and the Sun,Kazuo Ishiguro,,1st,,2019,A great book by Kazuo Ishiguro.,https://covers.openlibrary.org/b/id/10648686-L.jpg,74.26,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+88,12,She Who Became the Sun,Shelley Parker-Chan,,1st,,2021,A great book by Shelley Parker-Chan.,https://covers.openlibrary.org/b/id/10609174-L.jpg,89.8,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+89,2,Loving Evangeline,Linda Howard,,1st,,1994,A great book by Linda Howard.,https://covers.openlibrary.org/b/id/1471386-L.jpg,36.34,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+90,7,Discipline is Destiny,Ryan Holiday,,1st,,2022,A great book by Ryan Holiday.,https://covers.openlibrary.org/b/id/13153179-L.jpg,67.43,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+91,5,Book Lovers,Emily Henry,,1st,,2022,A great book by Emily Henry.,https://covers.openlibrary.org/b/id/11567819-L.jpg,76.57,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+92,5,The Perfect Marriage,Jeneva Rose,,1st,,2020,A great book by Jeneva Rose.,https://covers.openlibrary.org/b/id/10833503-L.jpg,109.71,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+93,9,Devolution,Max Brooks,,1st,,2020,A great book by Max Brooks.,https://covers.openlibrary.org/b/id/10123856-L.jpg,68.58,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+94,9,Goldenhand,Garth Nix,,1st,,2016,A great book by Garth Nix.,https://covers.openlibrary.org/b/id/9137846-L.jpg,135.89,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+95,7,"Tomorrow, and Tomorrow, and Tomorrow",Gabrielle Zevin,,1st,,2022,A great book by Gabrielle Zevin.,https://covers.openlibrary.org/b/id/12859975-L.jpg,113.71,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+96,11,Caste,Isabel Wilkerson,,1st,,2020,A great book by Isabel Wilkerson.,https://covers.openlibrary.org/b/id/10201429-L.jpg,107.85,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+97,6,All Tomorrow's Parties,William Gibson,,1st,,1999,A great book by William Gibson.,https://covers.openlibrary.org/b/id/258725-L.jpg,104.07,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+98,10,Men at Arms,Terry Pratchett,,1st,,1993,A great book by Terry Pratchett.,https://covers.openlibrary.org/b/id/14648019-L.jpg,119.13,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+99,7,Riders,Jilly Cooper,,1st,,1985,A great book by Jilly Cooper.,https://covers.openlibrary.org/b/id/207251-L.jpg,72.56,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+100,3,Feet of Clay,Terry Pratchett,,1st,,1996,A great book by Terry Pratchett.,https://covers.openlibrary.org/b/id/14648799-L.jpg,120.42,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+101,3,Not in Love,Ali Hazelwood,,1st,,2024,A great book by Ali Hazelwood.,https://covers.openlibrary.org/b/id/14817057-L.jpg,131.94,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+102,10,One Dark Window,Rachel Gillig,,1st,,2022,A great book by Rachel Gillig.,https://covers.openlibrary.org/b/id/12431959-L.jpg,53.24,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+103,2,"Mary Higgins Clark, three bestselling novels",Mary Higgins Clark,,1st,,2001,A great book by Mary Higgins Clark.,https://covers.openlibrary.org/b/id/6684126-L.jpg,104.13,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+104,12,Deep End,Ali Hazelwood,,1st,,2025,A great book by Ali Hazelwood.,https://covers.openlibrary.org/b/id/15120659-L.jpg,115.71,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+105,12,Freed,E. L. James,,1st,,2021,A great book by E. L. James.,https://covers.openlibrary.org/b/id/14566889-L.jpg,120.48,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+106,1,Heavenly Tyrant,Xiran Jay Zhao,,1st,,2023,A great book by Xiran Jay Zhao.,https://covers.openlibrary.org/b/id/15152997-L.jpg,80.1,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+107,7,For the Wolf,Hannah Whitten,,1st,,2021,A great book by Hannah Whitten.,https://covers.openlibrary.org/b/id/10859816-L.jpg,74.53,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+108,12,A Not So Meet Cute,Meghan Quinn,,1st,,2021,A great book by Meghan Quinn.,https://covers.openlibrary.org/b/id/13240821-L.jpg,92.7,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+109,6,The Lincoln Highway,Amor Towles,,1st,,2021,A great book by Amor Towles.,https://covers.openlibrary.org/b/id/10648601-L.jpg,106.08,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+110,7,Daisy Jones & The Six,Taylor Jenkins Reid,,1st,,2019,A great book by Taylor Jenkins Reid.,https://covers.openlibrary.org/b/id/8742674-L.jpg,126.04,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+111,1,The Lost Apothecary,Sarah Penner,,1st,,2021,A great book by Sarah Penner.,https://covers.openlibrary.org/b/id/10713533-L.jpg,117.1,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+112,5,Carrie Soto Is Back,Taylor Jenkins Reid,,1st,,2022,A great book by Taylor Jenkins Reid.,https://covers.openlibrary.org/b/id/12900643-L.jpg,27.61,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+113,4,Guards! Guards!,Terry Pratchett,,1st,,1989,A great book by Terry Pratchett.,https://covers.openlibrary.org/b/id/13095550-L.jpg,57.19,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+114,6,Apples Never Fall,Liane Moriarty,,1st,,2021,A great book by Liane Moriarty.,https://covers.openlibrary.org/b/id/11135449-L.jpg,103.47,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+115,4,Everything Is Figure Outable,Marie Forleo,,1st,,2019,A great book by Marie Forleo.,https://covers.openlibrary.org/b/id/8780412-L.jpg,29.65,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+116,3,The Kill Order,James Dashner,,1st,,2012,A great book by James Dashner.,https://covers.openlibrary.org/b/id/8157057-L.jpg,75.31,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+117,4,Wedding Bell Blues,Heather Graham,,1st,,1990,A great book by Heather Graham.,https://covers.openlibrary.org/b/id/8026416-L.jpg,103.8,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+118,10,These Twisted Bonds,Lexi Ryan,,1st,,2022,A great book by Lexi Ryan.,https://covers.openlibrary.org/b/id/12847317-L.jpg,99.33,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+119,11,To Catch An Heiress,Julia Quinn,,1st,,2002,A great book by Julia Quinn.,https://covers.openlibrary.org/b/id/236214-L.jpg,83.69,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+120,6,The Searcher,Tana French,,1st,,2020,A great book by Tana French.,https://covers.openlibrary.org/b/id/10213619-L.jpg,55.25,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+121,12,Helgoland,Carlo Rovelli,,1st,,2020,A great book by Carlo Rovelli.,https://covers.openlibrary.org/b/id/11140844-L.jpg,37.45,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+122,7,Everything and the Moon,Julia Quinn,,1st,,1997,A great book by Julia Quinn.,https://covers.openlibrary.org/b/id/4309815-L.jpg,53.45,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+123,5,Three Women,Lisa Taddeo,,1st,,2019,A great book by Lisa Taddeo.,https://covers.openlibrary.org/b/id/9359719-L.jpg,112.34,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+124,12,Taste,Stanley Tucci,,1st,,2021,A great book by Stanley Tucci.,https://covers.openlibrary.org/b/id/11320064-L.jpg,57.05,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+125,9,Dreamland,Nicholas Sparks,,1st,,2022,A great book by Nicholas Sparks.,https://covers.openlibrary.org/b/id/12568272-L.jpg,75.35,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+126,6,Night Watch,Terry Pratchett,,1st,,2002,A great book by Terry Pratchett.,https://covers.openlibrary.org/b/id/14649312-L.jpg,35.02,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+127,4,Fool Me Once,Harlan Coben,,1st,,2016,A great book by Harlan Coben.,https://covers.openlibrary.org/b/id/10665020-L.jpg,59.79,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+128,1,The bestseller code,Jodie Archer,,1st,,2016,A great book by Jodie Archer.,https://covers.openlibrary.org/b/id/8881854-L.jpg,46.54,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+129,6,Six of Crows,Leigh Bardugo,,1st,,2015,A great book by Leigh Bardugo.,https://covers.openlibrary.org/b/id/12667417-L.jpg,88.9,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+130,5,Wish You Were Here,Jodi Picoult,,1st,,2021,A great book by Jodi Picoult.,https://covers.openlibrary.org/b/id/11126598-L.jpg,144.56,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+131,9,The Mister,E. L. James,,1st,,2006,A great book by E. L. James.,https://covers.openlibrary.org/b/id/10192514-L.jpg,65.7,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+132,1,Wrong Place Wrong Time,Gillian McAllister,,1st,,2022,A great book by Gillian McAllister.,https://covers.openlibrary.org/b/id/12911290-L.jpg,129.14,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+133,12,If I had your face,Frances Cha,,1st,,2020,A great book by Frances Cha.,https://covers.openlibrary.org/b/id/9366899-L.jpg,147.31,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+134,1,Jingo,Terry Pratchett,,1st,,1996,A great book by Terry Pratchett.,https://covers.openlibrary.org/b/id/14649227-L.jpg,83.35,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+135,8,Sorrow and Bliss,Meg Mason,,1st,,2021,A great book by Meg Mason.,https://covers.openlibrary.org/b/id/10658763-L.jpg,132.74,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+136,2,Trying Patience,Carla Neggers,,1st,,1992,A great book by Carla Neggers.,https://covers.openlibrary.org/b/id/8083583-L.jpg,142.38,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+137,2,Rogue Lawyer,John Grisham,,1st,,2015,A great book by John Grisham.,https://covers.openlibrary.org/b/id/9323460-L.jpg,109.24,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+138,12,Big Panda and Tiny Dragon,James Norbury,,1st,,2021,A great book by James Norbury.,https://covers.openlibrary.org/b/id/14686370-L.jpg,58.11,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+139,8,The Lost Duke of Wyndham,Julia Quinn,,1st,,2008,A great book by Julia Quinn.,https://covers.openlibrary.org/b/id/6952143-L.jpg,84.05,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+140,12,Strong Female Character,Fern Brady,,1st,,2023,A great book by Fern Brady.,https://covers.openlibrary.org/b/id/15118955-L.jpg,136.45,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+141,11,Yoga,Emmanuel Carrère,,1st,,2020,A great book by Emmanuel Carrère.,https://covers.openlibrary.org/b/id/10480658-L.jpg,60.4,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+142,12,Start with why,Simon Sinek,,1st,,2009,A great book by Simon Sinek.,https://covers.openlibrary.org/b/id/6395237-L.jpg,147.34,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+143,6,Whiskey Beach,Nora Roberts,,1st,,2013,A great book by Nora Roberts.,https://covers.openlibrary.org/b/id/7480978-L.jpg,112.38,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+144,12,Empire of Storms,Sarah J. Maas,,1st,,2016,A great book by Sarah J. Maas.,https://covers.openlibrary.org/b/id/14349313-L.jpg,45.39,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+145,9,Kingdom of the Feared,Kerri Maniscalco,,1st,,2022,A great book by Kerri Maniscalco.,https://covers.openlibrary.org/b/id/12945191-L.jpg,125.82,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+146,11,Sing Backwards and Weep,Mark Lanegan,,1st,,2020,A great book by Mark Lanegan.,https://covers.openlibrary.org/b/id/10215717-L.jpg,113.87,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+147,8,Invisible Girl,Lisa Jewell,,1st,,2020,A great book by Lisa Jewell.,https://covers.openlibrary.org/b/id/10332750-L.jpg,114.62,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+148,4,The Serpent & the Wings of Night,Carissa Broadbent,,1st,,2022,A great book by Carissa Broadbent.,https://covers.openlibrary.org/b/id/13451855-L.jpg,26.86,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+149,8,The House of Silk,Anthony Horowitz,,1st,,2011,A great book by Anthony Horowitz.,https://covers.openlibrary.org/b/id/8345964-L.jpg,29.29,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+150,10,Love for Imperfect Things : The Sunday Times Bestseller,Haemin Sunim,,1st,,2019,A great book by Haemin Sunim.,https://covers.openlibrary.org/b/id/14671320-L.jpg,60.83,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+151,2,Overkill,Sandra Brown,,1st,,2022,A great book by Sandra Brown.,https://covers.openlibrary.org/b/id/14540904-L.jpg,29.52,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+152,2,Healing,Francis MacNutt,,1st,,1974,A great book by Francis MacNutt.,https://covers.openlibrary.org/b/id/238885-L.jpg,98.28,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+153,5,The Marriage Portrait,Maggie O'Farrell,,1st,,2022,A great book by Maggie O'Farrell.,https://covers.openlibrary.org/b/id/12941223-L.jpg,97.63,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+154,5,More happy than not,Adam Silvera,,1st,,2015,A great book by Adam Silvera.,https://covers.openlibrary.org/b/id/12357256-L.jpg,57.2,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+155,9,She Said,Jodi Kantor,,1st,,2019,A great book by Jodi Kantor.,https://covers.openlibrary.org/b/id/8788745-L.jpg,145.35,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+156,3,Caramelo,Sandra Cisneros,,1st,,2002,A great book by Sandra Cisneros.,https://covers.openlibrary.org/b/id/1047162-L.jpg,87.65,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+157,10,Before I Go to Sleep,S. J. Watson,,1st,,2011,A great book by S. J. Watson.,https://covers.openlibrary.org/b/id/8541749-L.jpg,144.42,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+158,9,Foul Lady Fortune,Chloe Gong,,1st,,2022,A great book by Chloe Gong.,https://covers.openlibrary.org/b/id/12937778-L.jpg,20.14,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+159,11,Les lois de la nature humaine,Robert Greene,,1st,,2019,A great book by Robert Greene.,https://covers.openlibrary.org/b/id/15138530-L.jpg,85.25,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+160,1,Heart That Works,Rob Delaney,,1st,,2022,A great book by Rob Delaney.,https://covers.openlibrary.org/b/id/13106024-L.jpg,79.38,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+161,12,Basic Laws of Human Stupidity,Carlo M. Cipolla,,1st,,2019,A great book by Carlo M. Cipolla.,https://covers.openlibrary.org/b/id/11140313-L.jpg,78.33,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+162,2,The Word is Murder,Anthony Horowitz,,1st,,2017,A great book by Anthony Horowitz.,https://covers.openlibrary.org/b/id/9155652-L.jpg,75.57,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+163,2,"Heartstopper, Volume 1",Alice Oseman,,1st,,2018,A great book by Alice Oseman.,https://covers.openlibrary.org/b/id/9020805-L.jpg,51.14,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+164,6,"Mary Higgins Clark, three New York times bestselling novels",Mary Higgins Clark,,1st,,1996,A great book by Mary Higgins Clark.,https://covers.openlibrary.org/b/id/321114-L.jpg,106.45,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+165,3,Homeland,R. A. Salvatore,,1st,,1990,A great book by R. A. Salvatore.,https://covers.openlibrary.org/b/id/1005941-L.jpg,93.37,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+166,9,Disclaimer,Renée Knight,,1st,,1915,A great book by Renée Knight.,https://covers.openlibrary.org/b/id/10602474-L.jpg,77.42,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+167,12,"Glory, Glory",Linda Lael Miller,,1st,,1990,A great book by Linda Lael Miller.,https://covers.openlibrary.org/b/id/771185-L.jpg,22.13,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+168,10,Still Me,Jojo Moyes,,1st,,2018,A great book by Jojo Moyes.,https://covers.openlibrary.org/b/id/8839284-L.jpg,32.07,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+169,2,Crooked Kingdom,Leigh Bardugo,,1st,,2016,A great book by Leigh Bardugo.,https://covers.openlibrary.org/b/id/12667428-L.jpg,66.16,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+170,4,Darker,E. L. James,,1st,,2017,A great book by E. L. James.,https://covers.openlibrary.org/b/id/14566776-L.jpg,32.02,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+171,9,The Wolf and the Woodsman,Ava Reid,,1st,,2021,A great book by Ava Reid.,https://covers.openlibrary.org/b/id/10675667-L.jpg,98.19,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+172,8,The Rooster Bar,John Grisham,,1st,,2017,A great book by John Grisham.,https://covers.openlibrary.org/b/id/9323578-L.jpg,71.34,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+173,1,Writing Romance,Vanessa Grant,,1st,,2001,A great book by Vanessa Grant.,https://covers.openlibrary.org/b/id/771765-L.jpg,100.97,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+174,11,Reckless,Elsie Silver,,1st,,2023,A great book by Elsie Silver.,https://covers.openlibrary.org/b/id/13569536-L.jpg,121.69,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+175,11,How Democracies Die,Steven Levitsky,,1st,,2017,A great book by Steven Levitsky.,https://covers.openlibrary.org/b/id/8311412-L.jpg,92.36,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+176,7,Sidney Sheldon's The Silent Widow,Tilly Bagshawe Sidney Sheldon,,1st,,2018,A great book by Tilly Bagshawe Sidney Sheldon.,https://covers.openlibrary.org/b/id/9237623-L.jpg,41.29,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+177,2,"Heartstopper, Volume Five",Alice Oseman,,1st,,2021,A great book by Alice Oseman.,https://covers.openlibrary.org/b/id/13273878-L.jpg,144.81,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+178,11,Sanatorium,Sarah Pearse,,1st,,2020,A great book by Sarah Pearse.,https://covers.openlibrary.org/b/id/10567531-L.jpg,101.84,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+179,4,Breaking Dawn,Stephenie Meyer,,1st,,2000,A great book by Stephenie Meyer.,https://covers.openlibrary.org/b/id/12643419-L.jpg,37.4,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+180,5,Dragonfall,L. R. Lam,,1st,,2023,A great book by L. R. Lam.,https://covers.openlibrary.org/b/id/14303822-L.jpg,99.44,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+181,9,City of Girls: A Novel,Elizabeth Gilbert,,1st,,2019,A great book by Elizabeth Gilbert.,https://covers.openlibrary.org/b/id/8578230-L.jpg,123.67,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+182,3,"Detransition, Baby",Torrey Peters,,1st,,2021,A great book by Torrey Peters.,https://covers.openlibrary.org/b/id/10201288-L.jpg,26.78,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+183,2,Honey and Spice,Bolu Babalola,,1st,,2022,A great book by Bolu Babalola.,https://covers.openlibrary.org/b/id/12801037-L.jpg,142.01,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+184,6,Tales from the Cafe,川口俊和,,1st,,2021,A great book by 川口俊和.,https://covers.openlibrary.org/b/id/12198651-L.jpg,149.84,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+185,4,Janet Evanovich's how I write,Janet Evanovich,,1st,,2006,A great book by Janet Evanovich.,https://covers.openlibrary.org/b/id/181030-L.jpg,144.11,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+186,2,Wings Bestsellers,Judith McNaught,,1st,,1994,A great book by Judith McNaught.,,145.93,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+187,5,My Absolute Darling: A Novel,Gabriel Tallent,,1st,,2017,A great book by Gabriel Tallent.,https://covers.openlibrary.org/b/id/8466570-L.jpg,39.66,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+188,5,Freida Mcfadden Bestsellers,Freida McFadden,,1st,,2024,A great book by Freida McFadden.,,115.94,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+189,6,The Oxford Bookworms Library Stage 1 Best-seller Pack,Tricia Hedge,,1st,,2000,A great book by Tricia Hedge.,https://covers.openlibrary.org/b/id/120376-L.jpg,68.81,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+190,9,Brutally Honest,Melanie Brown,,1st,,2018,A great book by Melanie Brown.,https://covers.openlibrary.org/b/id/10158208-L.jpg,83.61,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+191,10,The 19th Christmas,James Patterson,,1st,,2019,A great book by James Patterson.,https://covers.openlibrary.org/b/id/8790645-L.jpg,32.39,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+192,1,Crush,Tracy Wolff,,1st,,2020,A great book by Tracy Wolff.,https://covers.openlibrary.org/b/id/10138062-L.jpg,52.08,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+193,2,The Heaven & Earth Grocery Store,James McBride,,1st,,2023,A great book by James McBride.,https://covers.openlibrary.org/b/id/13161648-L.jpg,132.6,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+194,2,Navy Husband (Bestselling Author Collection),Debbie Macomber,,1st,,2005,A great book by Debbie Macomber.,https://covers.openlibrary.org/b/id/9560910-L.jpg,132.82,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+195,4,Sojourn,R. A. Salvatore,,1st,,1991,A great book by R. A. Salvatore.,https://covers.openlibrary.org/b/id/1005943-L.jpg,145.76,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+196,4,Someone We Know,Shari Lapena,,1st,,2019,A great book by Shari Lapena.,https://covers.openlibrary.org/b/id/8765503-L.jpg,116.23,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+197,2,The Betsy,Harold Robbins,,1st,,1972,A great book by Harold Robbins.,https://covers.openlibrary.org/b/id/9684722-L.jpg,24.57,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+198,1,Hello Stranger,Katherine Center,,1st,,2023,A great book by Katherine Center.,https://covers.openlibrary.org/b/id/13213074-L.jpg,21.64,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+199,9,Sea Prayer,Khaled Hosseini,,1st,,2018,A great book by Khaled Hosseini.,https://covers.openlibrary.org/b/id/8240369-L.jpg,85.79,0,2026-01-01 06:55:46,2026-01-01 06:55:46
+200,10,There And Now,Linda Lael Miller,,1st,,1992,A great book by Linda Lael Miller.,https://covers.openlibrary.org/b/id/771204-L.jpg,93.61,0,2026-01-01 06:55:46,2026-01-01 06:55:46
