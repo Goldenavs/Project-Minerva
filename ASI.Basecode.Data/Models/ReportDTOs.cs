@@ -53,4 +53,23 @@ namespace ASI.Basecode.Data.Models
         public string FullName { get; set; }
         public decimal UnpaidAmount { get; set; }
     }
+
+    public class RecentOverdueLoanData
+    {
+        public string Title { get; set; }
+        public string BorrowerName { get; set; }
+        public int DaysOverdue { get; set; }
+    }
+
+    public class RecentAdditionData
+    {
+        public string Title { get; set; }
+        public DateTime DateAdded { get; set; }
+    }
+
+    public class RecentSuspensionData
+    {
+        public string MemberName { get; set; }
+        public string Reason { get; set; }
+    }
 }
