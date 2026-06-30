@@ -3,14 +3,6 @@
 @{
     ViewData["Title"] = "Borrowing Report Preview";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
-
-    // FRONTEND MOCK DATA
-    // Backend Dev: Replace "mockRecentActivity" in the loop below with "Model.RecentActivity" (once you add it to the ViewModel).
-    var mockRecentActivity = new[] {
-        new { Action = "Deleted", ActionType = "Deleted", Description = "Book \"Lost Archives\"" },
-        new { Action = "Waived", ActionType = "Waived", Description = "Fines for Robert Chen" },
-        new { Action = "Created", ActionType = "Created", Description = "Book \"Leaf & Light\"" }
-    };
 }
 
 <div class="animate-fade-in-up py-4">
@@ -119,7 +111,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (Model?.TopBorrowedBooks != null)
+                                @if (Model?.TopBorrowedBooks != null && Model.TopBorrowedBooks.Any())
                                 {
                                     int rank = 1;
                                     foreach (var book in Model.TopBorrowedBooks.Take(5))
@@ -132,6 +124,12 @@
                                         rank++;
                                     }
                                 }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="3" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No borrowing data available.</td>
+                                    </tr>
+                                }
                             </tbody>
                         </table>
                     </div>
@@ -139,28 +137,30 @@
 
                 <div class="col-lg-5">
                     <div class="pt-2" style="border-top: 1px solid #e2e8f0;">
-                        <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">Audit Trail</p>
+                        <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">Recent Overdue Loans</p>
                         <table class="w-100" style="font-size: 0.6rem;">
                             <thead>
                                 <tr style="border-bottom: 1px solid #e2e8f0;">
-                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Action</th>
-                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Desc</th>
+                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Borrower</th>
+                                    <th class="pb-1 text-end fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Days</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (mockRecentActivity != null)
+                                @if (Model?.RecentOverdueLoans != null && Model.RecentOverdueLoans.Any())
                                 {
-                                    foreach (var activity in mockRecentActivity.Take(4))
+                                    foreach (var loan in Model.RecentOverdueLoans.Take(4))
                                     {
-                                        string badgeColor = activity.ActionType == "Deleted" ? "#b91c1c" : (activity.ActionType == "Waived" ? "#7e22ce" : "#15803d");
-                                        string badgeBg = activity.ActionType == "Deleted" ? "#fef2f2" : (activity.ActionType == "Waived" ? "#faf5ff" : "#f0fdf4");
-                                        string badgeBorder = activity.ActionType == "Deleted" ? "#fecaca" : (activity.ActionType == "Waived" ? "#e9d5ff" : "#bbf7d0");
-
                                         <tr>
-                                            <td class="py-1 pe-2"><span class="fw-bold rounded" style="padding: 0.1rem 0.2rem; font-size: 0.45rem; border: 1px solid @badgeBorder; color: @badgeColor; background-color: @badgeBg;">@activity.Action</span></td>
-                                            <td class="py-1 text-truncate" style="color: #475569; max-width: 120px;">@activity.Description</td>
+                                            <td class="py-1 text-truncate" style="color: #475569; max-width: 120px;" title="@loan.Title">@loan.BorrowerName</td>
+                                            <td class="py-1 text-end fw-bold" style="color: #dc2626;">@loan.DaysOverdue</td>
                                         </tr>
                                     }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="2" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No overdue loans found.</td>
+                                    </tr>
                                 }
                             </tbody>
                         </table>

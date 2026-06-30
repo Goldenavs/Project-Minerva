@@ -3,12 +3,6 @@
 @{
     ViewData["Title"] = "Member Report Preview";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
-
-    // FRONTEND MOCK DATA
-    // Backend Dev: Replace "mockRecentSuspensions" in the loop below with "Model.RecentSuspensions"
-    var mockRecentSuspensions = new[] {
-        new { MemberName = "John Doe", Reason = "Max Overdue" }
-    };
 }
 
 <div class="animate-fade-in-up py-4">
@@ -96,7 +90,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (Model?.TopBorrowers != null)
+                                @if (Model?.TopBorrowers != null && Model.TopBorrowers.Any())
                                 {
                                     int rank = 1;
                                     foreach (var member in Model.TopBorrowers.Take(8))
@@ -109,6 +103,12 @@
                                         </tr>
                                         rank++;
                                     }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No borrower data available.</td>
+                                    </tr>
                                 }
                             </tbody>
                         </table>
@@ -126,7 +126,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (Model?.TopUnpaidFines != null)
+                                @if (Model?.TopUnpaidFines != null && Model.TopUnpaidFines.Any())
                                 {
                                     foreach (var fine in Model.TopUnpaidFines.Take(6))
                                     {
@@ -135,6 +135,12 @@
                                             <td class="py-1 text-end fw-bold" style="color: #dc2626;">₱@fine.UnpaidAmount.ToString("N0")</td>
                                         </tr>
                                     }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="2" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No unpaid fines.</td>
+                                    </tr>
                                 }
                             </tbody>
                         </table>
@@ -150,15 +156,21 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (mockRecentSuspensions != null)
+                                @if (Model?.RecentSuspensions != null && Model.RecentSuspensions.Any())
                                 {
-                                    foreach (var suspension in mockRecentSuspensions.Take(3))
+                                    foreach (var suspension in Model.RecentSuspensions.Take(3))
                                     {
                                         <tr>
-                                            <td class="py-1 pe-2" style="color: #334155;">@suspension.MemberName</td>
+                                            <td class="py-1 pe-2 text-truncate" style="color: #334155; max-width: 120px;" title="@suspension.MemberName">@suspension.MemberName</td>
                                             <td class="py-1 text-truncate" style="color: #64748b; max-width: 100px;">@suspension.Reason</td>
                                         </tr>
                                     }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="2" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No recent suspensions.</td>
+                                    </tr>
                                 }
                             </tbody>
                         </table>
