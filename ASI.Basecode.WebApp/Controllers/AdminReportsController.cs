@@ -34,28 +34,28 @@ namespace ASI.Basecode.WebApp.Controllers
                     EndDate = DateTime.Today 
                 }
             };
-            return View(model);
+            return View("~/Views/Admin/Reports/Index.cshtml", model);
         }
 
         [HttpGet]
         public IActionResult BorrowingPreview(DateTime startDate, DateTime endDate)
         {
             var data = _reportService.GetBorrowingReportData(startDate, endDate);
-            return View(data);
+            return View("~/Views/Admin/Reports/BorrowingPreview.cshtml", data);
         }
 
         [HttpGet]
         public IActionResult InventoryPreview()
         {
             var data = _reportService.GetInventoryReportData();
-            return View(data);
+            return View("~/Views/Admin/Reports/InventoryPreview.cshtml", data);
         }
 
         [HttpGet]
         public IActionResult MemberPreview(DateTime startDate, DateTime endDate)
         {
             var data = _reportService.GetMemberReportData(startDate, endDate);
-            return View(data);
+            return View("~/Views/Admin/Reports/MemberPreview.cshtml", data);
         }
 
         [HttpGet]
