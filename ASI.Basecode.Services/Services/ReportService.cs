@@ -22,11 +22,10 @@ namespace ASI.Basecode.Services.Services
 
         public BorrowingReportViewModel GetBorrowingReportData(DateTime startDate, DateTime endDate)
         {
-            var returnStats = _reportRepository.GetLoanReturnStats(startDate, endDate);
-            int totalLoans = _reportRepository.GetTotalLoans(startDate, endDate);
+            var kpis = _reportRepository.GetBorrowingKPIs(startDate, endDate);
             
-            double onTimeRate = totalLoans > 0 ? (double)returnStats.OnTime / totalLoans * 100 : 0;
-            double overdueRate = totalLoans > 0 ? (double)returnStats.Overdue / totalLoans * 100 : 0;
+            double onTimeRate = kpis.TotalLoans > 0 ? (double)kpis.OnTimeReturns / kpis.TotalLoans * 100 : 0;
+            double overdueRate = kpis.TotalLoans > 0 ? (double)kpis.LateReturns / kpis.TotalLoans * 100 : 0;
 
             // Determine binning based on date range difference
             var daysDiff = (endDate - startDate).TotalDays;
@@ -35,19 +34,17 @@ namespace ASI.Basecode.Services.Services
             else if (daysDiff <= 90) binning = "Week";
             else if (daysDiff > 730) binning = "Year";
 
-            var dataLoanDist = _reportRepository.GetLoanStatusDistribution(startDate, endDate);
-
             return new BorrowingReportViewModel
             {
                 StartDate = startDate,
                 EndDate = endDate,
-                TotalLoans = totalLoans,
+                TotalLoans = kpis.TotalLoans,
                 OnTimeReturnRate = Math.Round(onTimeRate, 2),
                 OverdueRate = Math.Round(overdueRate, 2),
                 FinesCollected = _reportRepository.GetFinesCollected(startDate, endDate),
                 TopBorrowedBooks = _reportRepository.GetTopBorrowedBooks(startDate, endDate, 10)
                     .Select(x => new TopBookData { Title = x.Title, BorrowCount = x.BorrowCount }).ToList(),
-                LoanStatusDistribution = new LoanStatusDistribution { Active = dataLoanDist.Active, Returned = dataLoanDist.Returned, Overdue = dataLoanDist.Overdue },
+                LoanStatusDistribution = new LoanStatusDistribution { Active = kpis.ActiveLoans, Returned = kpis.ReturnedLoans, Overdue = kpis.OverdueLoans },
                 BorrowingTrend = _reportRepository.GetBorrowingTrend(startDate, endDate, binning)
                     .Select(x => new TimeTrendData { Label = x.TimeLabel, Count = x.Count }).ToList(),
                 RecentOverdueLoans = _reportRepository.GetRecentOverdueLoans(startDate, endDate, 5)
@@ -63,7 +60,7 @@ namespace ASI.Basecode.Services.Services
                 GeneratedAt = DateTime.UtcNow,
                 UniqueTitles = _reportRepository.GetUniqueTitlesCount(),
                 PhysicalCopies = _reportRepository.GetPhysicalCopiesCount(),
-                AvailabilityRate = CalculateAvailabilityRate(),
+                AvailabilityRate = CalculateAvailabilityRate(dataDist),
                 AverageReplacementPrice = _reportRepository.GetAverageReplacementPrice(),
                 StatusDistribution = new CopyStatusDistribution { Available = dataDist.Available, AllBorrowed = dataDist.Loaned, Discontinued = dataDist.Lost },
                 BooksPerGenre = _reportRepository.GetBooksPerGenre()
@@ -74,9 +71,8 @@ namespace ASI.Basecode.Services.Services
             };
         }
 
-        private double CalculateAvailabilityRate()
+        private double CalculateAvailabilityRate(ASI.Basecode.Data.Models.CopyStatusDistribution dist)
         {
-            var dist = _reportRepository.GetCopyStatusDistribution();
             int total = dist.Available + dist.Loaned + dist.Maintenance + dist.Lost;
             if (total == 0) return 0;
             return Math.Round((double)dist.Available / total * 100, 2);
