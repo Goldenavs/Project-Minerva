@@ -123,6 +123,8 @@ namespace ASI.Basecode.WebApp.Controllers
                 {
                     memberDetailModel.BorrowRestrictionReason = "You have reached your maximum active loan limit.";
                 }
+
+                memberDetailModel.UserReview = _bookService.GetReviewByUserAndBook(loggedInUserId, id);
             }
 
             return View(memberDetailModel);
@@ -140,7 +142,6 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             model.UserId = loggedInUserId;
-            model.CreatedAt = DateTime.UtcNow;
 
             if (!ModelState.IsValid)
             {
@@ -153,13 +154,25 @@ namespace ASI.Basecode.WebApp.Controllers
                     Reviews = adminBookDetail.Reviews,
                     AvailableCopies = adminBookDetail.AvailableCopies,
                     TotalCopies = adminBookDetail.TotalCopies,
-                    IsAvailable = adminBookDetail.AvailableCopies > 0
+                    IsAvailable = adminBookDetail.AvailableCopies > 0,
+                    UserReview = _bookService.GetReviewByUserAndBook(loggedInUserId, model.BookId)
                 };
 
                 return View("Details", memberDetailModel);
             }
 
-            _bookService.AddBookReview(model);
+            var existingReview = _bookService.GetReviewByUserAndBook(loggedInUserId, model.BookId);
+            if (existingReview != null)
+            {
+                model.Id = existingReview.Id;
+                _bookService.UpdateReview(model);
+            }
+            else
+            {
+                model.CreatedAt = DateTime.UtcNow;
+                _bookService.AddBookReview(model);
+            }
+
             return RedirectToAction(nameof(Details), new { id = model.BookId });
         }
 
