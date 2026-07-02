@@ -135,7 +135,7 @@ namespace ASI.Basecode.WebApp.Controllers
                                     calculatedFine = replacementPrice;
                                 }
 
-                                var existingFine = dbLoan.Fines.FirstOrDefault(f => f.Status == FineStatus.Unpaid && f.FineType == FineType.Overdue);
+                                var existingFine = dbLoan.Fines.FirstOrDefault(f => f.FineType == FineType.Overdue);
                                 if (existingFine == null)
                                 {
                                     existingFine = new Fine
