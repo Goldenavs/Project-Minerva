@@ -138,15 +138,24 @@
                             Currently Unavailable
                         </button>
                     }
-                    <button type="button" class="btn-leave-review" onclick="openReviewModal()">
-                        <i data-lucide="star" style="width: 16px; height: 16px;"></i> Leave a Review
-                    </button>
+                    @if (Model.UserReview != null)
+                    {
+                        <button type="button" class="btn-leave-review" onclick="openReviewModal()">
+                            <i data-lucide="edit" style="width: 16px; height: 16px;"></i> Edit Review
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn-leave-review" onclick="openReviewModal()">
+                            <i data-lucide="star" style="width: 16px; height: 16px;"></i> Leave a Review
+                        </button>
+                    }
                 </div>
             </div>
         </div>
     </div>
 
-    @await Component.InvokeAsync("ReviewList", new { bookId = Model.BookDetails.Id, bookTitle = Model.BookDetails.Title, reviews = Model.Reviews })
+    @await Component.InvokeAsync("ReviewList", new { bookId = Model.BookDetails.Id, bookTitle = Model.BookDetails.Title, reviews = Model.Reviews, userReview = Model.UserReview })
 
 @section Scripts {
     <script>
