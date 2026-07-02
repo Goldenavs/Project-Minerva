@@ -37,11 +37,37 @@
            <i data-lucide="chevron-left" style="width: 16px; height: 16px;"></i>
         </a>
 
-        <!-- Current Page -->
-        <button class="btn btn-sm text-white fw-bold d-flex align-items-center justify-content-center" 
-                style="background-color: var(--minerva-accent); width: 32px; height: 32px; padding: 0;">
-                @Model.CurrentPage
-        </button>
+        <!-- Page Numbers (Moving Window) -->
+        @{
+            int windowSize = 5;
+            int startPage = Math.Max(1, Model.CurrentPage - (windowSize / 2));
+            int endPage = Math.Min(Model.TotalPages, startPage + windowSize - 1);
+
+            // Adjust startPage if we're near the end to always show 5 buttons if possible
+            if (endPage - startPage + 1 < windowSize)
+            {
+                startPage = Math.Max(1, endPage - windowSize + 1);
+            }
+        }
+
+        @for (int i = startPage; i <= endPage; i++)
+        {
+            if (i == Model.CurrentPage)
+            {
+                <button class="btn btn-sm text-white fw-bold d-flex align-items-center justify-content-center" 
+                        style="background-color: var(--minerva-accent); width: 32px; height: 32px; padding: 0;">
+                        @i
+                </button>
+            }
+            else
+            {
+                <a href="@GetPageUrl(i)"
+                   class="btn btn-sm text-white d-flex align-items-center justify-content-center"
+                   style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); width: 32px; height: 32px; padding: 0;">
+                   @i
+                </a>
+            }
+        }
 
         <!-- Next Button -->
         <a href="@(Model.CurrentPage < Model.TotalPages ? GetPageUrl(Model.CurrentPage + 1) : "#")"
