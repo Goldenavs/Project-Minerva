@@ -9,10 +9,10 @@
 }
 
 <a asp-controller="AdminMember" asp-action="Details" asp-route-id="@Model.UserId" 
-   class="d-block rounded p-3 animate-list-item text-decoration-none group mb-2" 
-   style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); transition: all 0.2s;"
-   onmouseover="this.style.borderColor='rgba(232,97,26,0.4)'"
-   onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'">
+   class="d-block p-3 animate-list-item text-decoration-none group mb-2" 
+   style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; transition: all 0.2s;"
+   onmouseover="this.style.backgroundColor='rgba(46,50,80,0.8)'; this.style.borderColor='rgba(232,97,26,0.4)'"
+   onmouseout="this.style.backgroundColor='var(--minerva-surface)'; this.style.borderColor='rgba(255,255,255,0.05)'">
     
     <div class="row align-items-center m-0">
         <!-- Avatar + Name -->
