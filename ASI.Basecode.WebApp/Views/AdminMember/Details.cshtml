@@ -133,15 +133,15 @@
                                                 }
                                             </div>
                                         </div>
-                                        <div class="d-flex align-items-center justify-content-between w-100 flex-md-shrink-0 mt-2 mt-md-0" style="max-width: 100%; @(loan.Status.ToString() == "Active" || loan.Status.ToString() == "Overdue" ? "" : "justify-content-md-end w-md-auto")">
+                                        <div class="d-flex align-items-center justify-content-between justify-content-md-end w-100 w-md-auto mt-2 mt-md-0" style="max-width: 100%;">
                                             <span class="badge rounded-pill border @statusColor">
                                                 @loan.Status
                                             </span>
                                             @if (loan.Status.ToString() == "Active" || loan.Status.ToString() == "Overdue")
                                             {
-                                                <div class="dropdown m-0 flex-shrink-0 ms-md-3">
+                                                <div class="dropdown m-0 flex-shrink-0 ms-3 ms-md-3">
                                                     <button class="btn btn-sm rounded-3 d-flex align-items-center gap-1 fw-bold border-0" 
-                                                            type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                                                            type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-boundary="window"
                                                             style="color: var(--minerva-accent); background-color: rgba(232, 97, 26, 0.15); transition: background-color 0.2s;"
                                                             onmouseover="this.style.backgroundColor='rgba(232, 97, 26, 0.25)'" onmouseout="this.style.backgroundColor='rgba(232, 97, 26, 0.15)'">
                                                         Options
@@ -293,6 +293,21 @@
                 if (idInput) idInput.value = loanId;
             });
         }
+        
+        // Fix for dropdown z-index clipping in stacking contexts created by CSS animations
+        document.addEventListener('show.bs.dropdown', function (e) {
+            const row = e.target.closest('.animate-list-item');
+            if (row) {
+                row.style.position = 'relative';
+                row.style.zIndex = '9999';
+            }
+        });
+        document.addEventListener('hide.bs.dropdown', function (e) {
+            const row = e.target.closest('.animate-list-item');
+            if (row) {
+                row.style.zIndex = '';
+            }
+        });
     });
 </script>
 }
