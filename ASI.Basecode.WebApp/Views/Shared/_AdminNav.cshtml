@@ -26,11 +26,19 @@
         <li class="nav-item me-lg-3">
             <a href="/Admin/Settings" class="admin-nav-link nav-link @(controller == "Admin" && action == "Settings" ? "active" : "")">Settings</a>
         </li>
-        <li class="nav-item">
+        <li class="nav-item d-none d-lg-block">
             @{
                 ViewData["ProfileUrl"] = "/Admin/Profile";
             }
             @await Html.PartialAsync("_AvatarDropdown", ViewData)
+        </li>
+        
+        <!-- Mobile Profile & Auth Links -->
+        <li class="nav-item d-lg-none w-100 mt-2 pt-2 border-top text-center" style="border-color: rgba(255,255,255,0.1) !important;">
+            <a href="/Admin/Profile" class="admin-nav-link nav-link @(controller == "Admin" && action == "Profile" ? "active" : "")">My Profile</a>
+        </li>
+        <li class="nav-item d-lg-none w-100 text-center pb-2">
+            <a href="/Account/SignOutUser" class="admin-nav-link nav-link text-danger">Sign Out</a>
         </li>
     </ul>
 </div>
