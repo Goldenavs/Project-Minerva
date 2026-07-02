@@ -38,8 +38,8 @@ namespace ASI.Basecode.WebApp.Controllers
 
             var viewModel = new MemberLoansViewModel
             {
-                CurrentLoans = allLoans.Where(l => l.Status != Enums.LoanStatus.Returned).ToList(),
-                LoanHistory = allLoans.Where(l => l.Status == Enums.LoanStatus.Returned).ToList(),
+                CurrentLoans = allLoans.Where(l => l.Status == Enums.LoanStatus.Active || l.Status == Enums.LoanStatus.Overdue).ToList(),
+                LoanHistory = allLoans.Where(l => l.Status == Enums.LoanStatus.Returned || l.Status == Enums.LoanStatus.Lost).ToList(),
                 ActiveTab = tab
             };
 

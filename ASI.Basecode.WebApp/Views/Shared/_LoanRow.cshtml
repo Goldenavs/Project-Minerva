@@ -2,7 +2,7 @@
 @using ASI.Basecode.Resources.Constants
 
 @{
-    var isCurrentLoan = Model.Status != Enums.LoanStatus.Returned;
+    var isCurrentLoan = Model.Status == Enums.LoanStatus.Active || Model.Status == Enums.LoanStatus.Overdue;
     var daysLeft = (Model.DueDate - DateTime.Today).Days;
     var daysClass = daysLeft > 7 ? "ok" : (daysLeft > 0 ? "warning" : "danger");
     var isOverdue = Model.Status == Enums.LoanStatus.Overdue;
@@ -25,7 +25,14 @@
             }
             else
             {
-                <span class="loan-status-badge returned">Returned</span>
+                if (Model.Status == Enums.LoanStatus.Lost)
+                {
+                    <span class="loan-status-badge overdue"><i data-lucide="x-circle" style="width: 12px; height: 12px;"></i> Lost</span>
+                }
+                else
+                {
+                    <span class="loan-status-badge returned"><i data-lucide="check" style="width: 12px; height: 12px;"></i> Returned</span>
+                }
             }
         </div>
         <div class="loan-card-author">@Model.BookAuthor</div>
