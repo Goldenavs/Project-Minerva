@@ -13,7 +13,7 @@ body {
 .admin-navbar {
     padding-left: 2rem;
     padding-right: 2rem;
-    height: 60px;
+    min-height: 60px;
 }
 
 .admin-nav-link {
