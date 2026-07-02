@@ -54,3 +54,16 @@ body {
     opacity: 0;
     animation: listFadeInUp 0.4s ease-out forwards;
 }
+
+/* Mobile Navbar Overlay */
+@media (max-width: 991.98px) {
+    #adminNavbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        margin-top: 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+}
