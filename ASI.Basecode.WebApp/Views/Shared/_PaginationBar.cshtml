@@ -20,31 +20,42 @@
     }
 }
 
-<div class="d-flex align-items-center justify-content-between mt-4 text-white-50 small">
-    <div>Showing page @Model.CurrentPage of @Model.TotalPages</div>
-    <div class="d-flex gap-2">
+<div class="d-flex flex-column flex-md-row align-items-center justify-content-between mt-4 text-white-50 small gap-3">
+    <div class="text-center text-md-start">Showing page <span class="text-white fw-medium">@Model.CurrentPage</span> of <span class="text-white fw-medium">@Model.TotalPages</span></div>
+    <div class="d-flex flex-wrap justify-content-center gap-1 gap-md-2">
         <!-- First Button -->
         <a href="@(Model.CurrentPage > 1 ? GetPageUrl(1) : "#")"
-           class="btn btn-sm text-white @(Model.CurrentPage <= 1 ? "disabled" : "")"
-           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">First</a>
+           class="btn btn-sm text-white d-flex align-items-center justify-content-center @(Model.CurrentPage <= 1 ? "disabled" : "")"
+           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); width: 32px; height: 32px; padding: 0;">
+           <i data-lucide="chevrons-left" style="width: 16px; height: 16px;"></i>
+        </a>
 
         <!-- Previous Button -->
         <a href="@(Model.CurrentPage > 1 ? GetPageUrl(Model.CurrentPage - 1) : "#")"
-           class="btn btn-sm text-white @(Model.CurrentPage <= 1 ? "disabled" : "")"
-           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">Previous</a>
+           class="btn btn-sm text-white d-flex align-items-center justify-content-center @(Model.CurrentPage <= 1 ? "disabled" : "")"
+           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); width: 32px; height: 32px; padding: 0;">
+           <i data-lucide="chevron-left" style="width: 16px; height: 16px;"></i>
+        </a>
 
         <!-- Current Page -->
-        <button class="btn btn-sm text-white fw-bold" style="background-color: var(--minerva-accent);">@Model.CurrentPage</button>
+        <button class="btn btn-sm text-white fw-bold d-flex align-items-center justify-content-center" 
+                style="background-color: var(--minerva-accent); width: 32px; height: 32px; padding: 0;">
+                @Model.CurrentPage
+        </button>
 
         <!-- Next Button -->
         <a href="@(Model.CurrentPage < Model.TotalPages ? GetPageUrl(Model.CurrentPage + 1) : "#")"
-           class="btn btn-sm text-white @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")"
-           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">Next</a>
+           class="btn btn-sm text-white d-flex align-items-center justify-content-center @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")"
+           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); width: 32px; height: 32px; padding: 0;">
+           <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
+        </a>
 
         <!-- Last Button -->
         <a href="@(Model.CurrentPage < Model.TotalPages ? GetPageUrl(Model.TotalPages) : "#")"
-           class="btn btn-sm text-white @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")"
-           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">Last</a>
+           class="btn btn-sm text-white d-flex align-items-center justify-content-center @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")"
+           style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); width: 32px; height: 32px; padding: 0;">
+           <i data-lucide="chevrons-right" style="width: 16px; height: 16px;"></i>
+        </a>
     </div>
 </div>
 }
