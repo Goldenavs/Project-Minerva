@@ -38,7 +38,7 @@ namespace ASI.Basecode.WebApp.Data
                 };
 
                 // 1. Users
-                if (!context.Users.Any(u => u.Role == 0) && File.Exists(Path.Combine(basePath, "users.csv")))
+                if (context.Users.Count() <= 2 && File.Exists(Path.Combine(basePath, "users.csv")))
                 {
                     using var reader = new StreamReader(Path.Combine(basePath, "users.csv"));
                     using var csv = new CsvReader(reader, csvConfig);
