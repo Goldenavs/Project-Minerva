@@ -122,9 +122,6 @@
 
                         <!-- Actions -->
                         <div class="col-6 col-lg-2 d-flex align-items-center justify-content-start justify-content-lg-end gap-3 mt-2 mt-lg-0" onclick="event.stopPropagation();">
-                            <a asp-controller="AdminBook" asp-action="Details" asp-route-id="@book.BookId" class="text-white-50 text-decoration-none" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
-                                <i data-lucide="eye" style="width: 18px; height: 18px;"></i>
-                            </a>
                             <a asp-controller="AdminBook" asp-action="Edit" asp-route-id="@book.BookId" class="text-white-50 text-decoration-none" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
                                 <i data-lucide="edit" style="width: 18px; height: 18px;"></i>
                             </a>
