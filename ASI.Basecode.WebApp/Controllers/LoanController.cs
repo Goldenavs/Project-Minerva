@@ -78,7 +78,7 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             // Check if loan is overdue — cannot renew an overdue loan
-            if (loan.Status == Enums.LoanStatus.Overdue || loan.DueDate < DateTime.UtcNow)
+            if (loan.Status == Enums.LoanStatus.Overdue || loan.DueDate.Date < DateTime.UtcNow.Date)
             {
                 TempData["ErrorMessage"] = "You cannot renew an overdue loan. Please contact the librarian.";
                 return RedirectToAction("Index");
