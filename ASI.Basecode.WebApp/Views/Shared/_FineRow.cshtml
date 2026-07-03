@@ -7,7 +7,7 @@
         <div class="fine-row-meta">@Model.FineType.ToString() • @Model.CreatedAt.ToString("yyyy-MM-dd")</div>
     </div>
     <div class="fine-row-amount">
-        <div class="fine-row-price">$@Model.Amount.ToString("F2")</div>
+        <div class="fine-row-price">₱@Model.Amount.ToString("F2")</div>
         <div class="fine-row-status @(Model.Status == Enums.FineStatus.Unpaid ? "unpaid" : "paid")">
             @Model.Status.ToString()
         </div>
