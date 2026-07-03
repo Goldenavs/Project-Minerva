@@ -5,6 +5,40 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
+<style>
+    @@media (max-width: 850px) {
+        .report-paper {
+            width: 100% !important;
+            height: auto !important;
+            min-height: auto !important;
+            overflow: visible !important;
+        }
+        .report-paper .row {
+            flex-direction: column;
+        }
+        .report-paper .col-lg-3,
+        .report-paper .col-lg-4,
+        .report-paper .col-lg-5,
+        .report-paper .col-lg-7,
+        .report-paper .col-lg-8,
+        .report-paper .col-sm-6 {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+        }
+        .report-paper h1 {
+            font-size: 1rem !important;
+        }
+        .report-paper .d-flex.align-items-start {
+            flex-direction: column !important;
+            gap: 0.5rem;
+        }
+        .report-paper .text-end {
+            text-align: start !important;
+        }
+    }
+</style>
+
 <div class="animate-fade-in-up py-4">
     <!-- ── Action bar ── -->
     <div class="d-flex align-items-center justify-content-between mb-4">
@@ -19,7 +53,7 @@
     </div>
 
     <!-- ── Paper (Strict A4 Size) ── -->
-    <div class="mx-auto bg-white position-relative" style="width: 794px; height: 1123px; box-shadow: 0 8px 48px rgba(0,0,0,0.22); border-radius: 2px; overflow: hidden;">
+    <div class="mx-auto bg-white position-relative report-paper" style="width: 794px; height: 1123px; box-shadow: 0 8px 48px rgba(0,0,0,0.22); border-radius: 2px; overflow: hidden;">
         
         <div class="d-flex flex-column h-100" style="padding: 2rem 2.5rem;">
 
