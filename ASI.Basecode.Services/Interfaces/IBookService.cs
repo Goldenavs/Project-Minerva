@@ -1,6 +1,7 @@
-using System;
 using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.ServiceModels;
+using System;
+using System.Collections.Generic;
 using static ASI.Basecode.Resources.Constants.Enums;
 
 namespace ASI.Basecode.Services.Interfaces
@@ -9,6 +10,7 @@ namespace ASI.Basecode.Services.Interfaces
     {
         BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null);
         AdminBookDetailViewModel GetBookDetails(int bookId);
+        List<FeaturedBookViewModel> GetFeaturedBooks(int count);
         void CreateBook(EditBookViewModel model);
         void UpdateBook(EditBookViewModel model);
         void DeleteBook(int bookId);

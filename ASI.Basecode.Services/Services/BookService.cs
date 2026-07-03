@@ -1,19 +1,20 @@
-using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Data.Models;
+using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.ServiceModels;
-using Microsoft.Extensions.Configuration;
-using System.Web;
-using System.Linq;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Globalization;
+using AutoMapper;
 using CsvHelper;
 using CsvHelper.Configuration;
-using static ASI.Basecode.Resources.Constants.Enums;
 using Microsoft.EntityFrameworkCore;
-using AutoMapper;
+using Microsoft.Extensions.Configuration;
+using NuGet.Protocol.Core.Types;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Web;
+using static ASI.Basecode.Resources.Constants.Enums;
 
 namespace ASI.Basecode.Services.Services
 {
@@ -445,6 +446,21 @@ namespace ASI.Basecode.Services.Services
         public (int Available, int Borrowed) GetInventoryStatusOverview()
         {
             return _bookRepository.GetInventoryStatusOverview();
+        }
+        public List<FeaturedBookViewModel> GetFeaturedBooks(int count)
+        {
+            return _bookRepository.GetBooks()
+                .Where(b => !b.IsDeleted)
+                .OrderByDescending(b => b.CreatedAt)
+                .Take(count)
+                .Select(b => new FeaturedBookViewModel
+                {
+                    Title = b.Title,
+                    Author = b.Author,
+                    CoverImageURL = b.CoverImageURL,
+                    Rating = 0 // replace later with actual review average if needed
+                })
+                .ToList();
         }
     }
 }
