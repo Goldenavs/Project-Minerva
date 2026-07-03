@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.ServiceModels;
 using Microsoft.EntityFrameworkCore;
@@ -33,6 +33,7 @@ namespace ASI.Basecode.Services.Services
                                              .Where(l => l.Status == Resources.Constants.Enums.LoanStatus.Active);
 
             var fines = _fineRepository.GetFines()
+                .IgnoreQueryFilters()
                 .Where(f => f.UserId == userGuid)
                 .Include(f => f.Loan)
                     .ThenInclude(l => l.PhysicalBook)

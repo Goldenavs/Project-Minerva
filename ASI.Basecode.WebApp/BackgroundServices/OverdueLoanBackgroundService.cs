@@ -75,13 +75,14 @@ namespace ASI.Basecode.WebApp.BackgroundServices
             var dailyOverdueRate = systemSettings.DailyOverdueRate;
 
             var currentDate = DateTime.UtcNow;
+            var todayStart = currentDate.Date;
 
             var overdueLoans = await dbContext.Loans
                 .Include(l => l.PhysicalBook)
                 .ThenInclude(pb => pb.Book)
                 .Include(l => l.Student)
                 .Include(l => l.Fines)
-                .Where(l => (l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue) && l.DueDate < currentDate)
+                .Where(l => (l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue) && l.DueDate < todayStart)
                 .ToListAsync(stoppingToken);
 
             if (!overdueLoans.Any())
@@ -101,7 +102,7 @@ namespace ASI.Basecode.WebApp.BackgroundServices
                     loan.UpdatedAt = currentDate;
                 }
 
-                int daysOverdue = (int)Math.Floor((currentDate - loan.DueDate).TotalDays);
+                int daysOverdue = (currentDate.Date - loan.DueDate.Date).Days;
                 if (daysOverdue < 0) daysOverdue = 0;
 
                 decimal calculatedFine = baseFineAmount + (daysOverdue * dailyOverdueRate);

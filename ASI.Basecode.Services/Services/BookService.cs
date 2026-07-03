@@ -143,8 +143,37 @@ namespace ASI.Basecode.Services.Services
             if (model == null)
                 throw new ArgumentNullException(nameof(model));
 
+            bool reviewExists = _bookRepository.GetReviewByUserAndBook(model.UserId, model.BookId) != null;
+
+            if(reviewExists)
+            {
+                return;
+            }
+
             var reviewEntity = _mapper.Map<Review>(model);
             _bookRepository.AddReview(reviewEntity);
+        }
+
+        public ReviewViewModel GetReviewByUserAndBook(Guid userId, int bookId)
+        {
+            var review = _bookRepository.GetReviewByUserAndBook(userId, bookId);
+            var reviewViewModel = _mapper.Map<ReviewViewModel>(review);
+            return reviewViewModel;
+        }
+
+        public void UpdateReview(ReviewViewModel review)
+        {
+            if(review == null)
+            {
+                throw new ArgumentNullException(nameof(review));
+            }
+            var existingReview = _bookRepository.GetReviewByUserAndBook(review.UserId, review.BookId);
+            if (existingReview != null)
+            {
+                existingReview.Rating = review.Rating;
+                existingReview.Comment = review.Comment;
+                _bookRepository.UpdateReview(existingReview);
+            }
         }
 
         // --- NEW IMPLEMENTATION: BORROW BOOK TRANSACTION ---

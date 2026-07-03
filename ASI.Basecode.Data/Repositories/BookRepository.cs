@@ -73,6 +73,17 @@ namespace ASI.Basecode.Data.Repositories
             UnitOfWork.SaveChanges();
         }
 
+        public Review GetReviewByUserAndBook(Guid userId, int bookId)
+        {
+            return this.GetDbSet<Review>().FirstOrDefault(x => x.UserId == userId && x.BookId == bookId);
+        }
+
+        public void UpdateReview(Review review)
+        {
+            this.GetDbSet<Review>().Update(review);
+            UnitOfWork.SaveChanges();
+        }
+
         // --- MY LOANS ---
         public IQueryable<Loan> GetLoans()
         {
