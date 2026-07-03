@@ -31,7 +31,7 @@
     </div>
 
     <!-- Filters -->
-    <form method="get" asp-action="AuditTrail" class="d-flex align-items-center gap-2 mb-4">
+    <form method="get" asp-action="AuditTrail" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 mb-4">
         <!-- Search Bar -->
         <div class="d-flex flex-grow-1 align-items-center gap-2 px-3 py-2 rounded" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">
             <i data-lucide="search" class="text-white-50 flex-shrink-0" style="width: 16px; height: 16px;"></i>
@@ -59,7 +59,7 @@
     </form>
     
     <!-- Column Header -->
-    <div class="sticky-top z-3 py-3 px-3 mb-2 border-bottom" style="background-color: rgba(28, 28, 46, 0.9); backdrop-filter: blur(16px); border-color: rgba(255,255,255,0.05) !important;">
+    <div class="sticky-top z-3 py-3 px-3 mb-2 border-bottom d-none d-lg-block" style="background-color: rgba(28, 28, 46, 0.9); backdrop-filter: blur(16px); border-color: rgba(255,255,255,0.05) !important;">
         <div class="row align-items-center text-white-50 small fw-bold m-0" style="letter-spacing: 0.05em;">
             <div class="col-2">TIMESTAMP</div>
             <div class="col-2">ACTION</div>

@@ -15,17 +15,25 @@ body {
 .member-navbar {
     padding-left: 2rem;
     padding-right: 2rem;
-    height: 60px;
+    min-height: 60px;
 }
 
 .member-nav-link {
     color: var(--minerva-text-main);
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.2s ease;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
 }
 
 .member-nav-link:hover {
+    color: var(--minerva-accent);
+}
+
+.member-nav-link.active {
+    background-color: rgba(232, 97, 26, 0.15); /* Tint of accent */
     color: var(--minerva-accent);
 }
 
@@ -186,6 +194,19 @@ body {
 .delay-200 { animation-delay: 0.2s; }
 .delay-300 { animation-delay: 0.3s; }
 .delay-400 { animation-delay: 0.4s; }
+
+/* Mobile Navbar Overlay */
+@media (max-width: 991.98px) {
+    #memberNavbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        margin-top: 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+}
 
 /* ==========================================================================
    Member Profile Styles
