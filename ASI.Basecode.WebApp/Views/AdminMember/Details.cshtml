@@ -9,6 +9,7 @@
     var displayFines = Model?.Fines ?? new List<ASI.Basecode.Services.ServiceModels.FineViewModel>();
     
     var unpaidFines = displayFines.Where(f => f.Status.ToString() == "Unpaid").ToList();
+    var hasUnreturnedBooks = unpaidFines.Any(f => displayLoans.Any(l => l.Id == f.LoanId));
     var totalUnpaid = Model?.TotalUnpaidFines > 0 ? Model.TotalUnpaidFines : unpaidFines.Sum(f => f.Amount);
     var finesCleared = totalUnpaid == 0;
 
@@ -260,16 +261,26 @@
                 else
                 {
                     <form asp-action="ClearFines" asp-route-id="@displayMember.Id" method="post" class="w-100 m-0">
-                        <button type="submit" class="w-100 py-3 rounded-3 d-flex align-items-center justify-content-center gap-2 transition-all fw-black border-0 text-white"
+                        <button type="submit" class="w-100 py-3 rounded-3 d-flex align-items-center justify-content-center gap-2 transition-all fw-black border-0 text-white @(hasUnreturnedBooks ? "opacity-50" : "")"
                                 style="background: linear-gradient(135deg, var(--minerva-accent) 0%, #ff7a2e 100%); box-shadow: 0 8px 32px rgba(232,97,26,0.4);"
-                                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='none'">
+                                @(hasUnreturnedBooks ? "disabled" : "")
+                                @(hasUnreturnedBooks ? "" : "onmouseover=\"this.style.transform='scale(1.02)'\" onmouseout=\"this.style.transform='none'\"")>
                             <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
                             <span>Clear Fines & Restore Account</span>
                         </button>
                     </form>
-                    <p class="text-white-50 text-center mt-3 mb-0" style="font-size: 0.75rem;">
-                        Waives all outstanding fines and reactivates borrowing privileges.
-                    </p>
+                    @if (hasUnreturnedBooks)
+                    {
+                        <p class="text-danger text-center mt-3 mb-0 fw-bold" style="font-size: 0.75rem;">
+                            Books must be returned first before fines are cleared.
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="text-white-50 text-center mt-3 mb-0" style="font-size: 0.75rem;">
+                            Waives all outstanding fines and reactivates borrowing privileges.
+                        </p>
+                    }
                 }
             </section>
         </div>

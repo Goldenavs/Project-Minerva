@@ -21,6 +21,8 @@ namespace ASI.Basecode.Services.Interfaces
 
         // --- ADDED FOR THE REVIEWS BACKEND COMPONENT ---
         void AddBookReview(ReviewViewModel model);
+        ReviewViewModel GetReviewByUserAndBook(Guid userId, int bookId);
+        void UpdateReview(ReviewViewModel review);
 
         // --- ADDED FOR THE BORROWING SYSTEM TRANSCRIPTIONS ---
         (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId);

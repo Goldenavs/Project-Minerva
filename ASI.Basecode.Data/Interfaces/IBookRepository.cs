@@ -19,6 +19,8 @@ namespace ASI.Basecode.Data.Interfaces
 
         // --- REVIEWS ---
         void AddReview(Review review);
+        Review GetReviewByUserAndBook(Guid userId, int bookId);
+        void UpdateReview(Review review);
 
         // --- MY LOANS ---
         // Added this to allow fetching loan history

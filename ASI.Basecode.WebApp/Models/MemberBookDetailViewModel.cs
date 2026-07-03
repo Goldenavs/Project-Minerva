@@ -20,5 +20,8 @@ namespace ASI.Basecode.WebApp.Models
 
         // Loan constraint variables
         public string BorrowRestrictionReason { get; set; }
+
+        // The review left by the current logged-in user, if any
+        public ReviewViewModel UserReview { get; set; }
     }
 }

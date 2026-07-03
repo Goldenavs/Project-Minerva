@@ -124,7 +124,7 @@ namespace ASI.Basecode.WebApp.Controllers
 
                             if (dbLoan != null)
                             {
-                                int daysOverdue = (int)Math.Floor((DateTime.UtcNow - dbLoan.DueDate).TotalDays);
+                                int daysOverdue = (DateTime.UtcNow.Date - dbLoan.DueDate.Date).Days;
                                 if (daysOverdue < 0) daysOverdue = 0;
                                 
                                 decimal calculatedFine = systemSettings.BaseFineAmount + (daysOverdue * systemSettings.DailyOverdueRate);
@@ -135,7 +135,7 @@ namespace ASI.Basecode.WebApp.Controllers
                                     calculatedFine = replacementPrice;
                                 }
 
-                                var existingFine = dbLoan.Fines.FirstOrDefault(f => f.Status == FineStatus.Unpaid && f.FineType == FineType.Overdue);
+                                var existingFine = dbLoan.Fines.FirstOrDefault(f => f.FineType == FineType.Overdue);
                                 if (existingFine == null)
                                 {
                                     existingFine = new Fine

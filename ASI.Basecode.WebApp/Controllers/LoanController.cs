@@ -38,8 +38,8 @@ namespace ASI.Basecode.WebApp.Controllers
 
             var viewModel = new MemberLoansViewModel
             {
-                CurrentLoans = allLoans.Where(l => l.Status != Enums.LoanStatus.Returned).ToList(),
-                LoanHistory = allLoans.Where(l => l.Status == Enums.LoanStatus.Returned).ToList(),
+                CurrentLoans = allLoans.Where(l => l.Status == Enums.LoanStatus.Active || l.Status == Enums.LoanStatus.Overdue).ToList(),
+                LoanHistory = allLoans.Where(l => l.Status == Enums.LoanStatus.Returned || l.Status == Enums.LoanStatus.Lost).ToList(),
                 ActiveTab = tab
             };
 
@@ -78,7 +78,7 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             // Check if loan is overdue — cannot renew an overdue loan
-            if (loan.Status == Enums.LoanStatus.Overdue || loan.DueDate < DateTime.UtcNow)
+            if (loan.Status == Enums.LoanStatus.Overdue || loan.DueDate.Date < DateTime.UtcNow.Date)
             {
                 TempData["ErrorMessage"] = "You cannot renew an overdue loan. Please contact the librarian.";
                 return RedirectToAction("Index");
