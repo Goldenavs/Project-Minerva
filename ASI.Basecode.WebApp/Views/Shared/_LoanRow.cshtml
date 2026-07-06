@@ -49,6 +49,10 @@
                         {
                             @:@Math.Abs(daysLeft) days overdue
                         }
+                        else if (daysLeft == 0)
+                        {
+                            @:Due Today
+                        }
                         else
                         {
                             @:@daysLeft days left
