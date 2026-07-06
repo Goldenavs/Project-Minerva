@@ -23,6 +23,13 @@
                 @timeBasedGreeting, <span class="text-minerva-accent">@userFirstName</span>
             </h1>
             <p class="text-minerva-muted" style="font-size: 1.05rem;">Discover your next great read</p>
+            @if (Model.LoansAvailable.HasValue)
+            {
+                <span class="badge rounded-pill bg-minerva-accent text-white px-3 py-2 mt-2 shadow-sm" style="font-size: 0.9rem;">
+                    <i data-lucide="book" style="width: 14px; height: 14px; margin-right: 4px;"></i>
+                    @Model.LoansAvailable loans available
+                </span>
+            }
         </div>
 
         <!-- Search and Filter Form -->
@@ -96,7 +103,14 @@
                                         }
                                         else
                                         {
-                                            <span class="text-minerva-muted" style="opacity: 0.9;">0/@book.TotalCopies Available</span>
+                                            @if (book.EarliestReturnDate.HasValue)
+                                            {
+                                                <span class="text-warning" style="opacity: 0.9;">Expected back: @book.EarliestReturnDate.Value.ToString("MMM dd")</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-minerva-muted" style="opacity: 0.9;">0/@book.TotalCopies Available</span>
+                                            }
                                         }
                                     </span>
                                 </div>
