@@ -171,8 +171,12 @@ namespace ASI.Basecode.Services.Services
 
         public DateTime? GetEarliestReturnDateByBookId(int bookId)
         {
+            var today = DateTime.UtcNow.Date;
+
             return _loanRepository.GetLoans()
-                .Where(l => l.PhysicalBook.BookId == bookId && (l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue))
+                .Where(l => l.PhysicalBook.BookId == bookId
+                            && l.Status == LoanStatus.Active
+                            && l.DueDate >= today)
                 .Min(l => (DateTime?)l.DueDate);
         }
 
