@@ -192,7 +192,7 @@
         </div>
 
         <!-- Reader Community -->
-        <div class="feature-card bento-item bento-medium feature-card-small">
+        <div class="feature-card bento-item bento-small feature-card-small">
             <div class="feature-icon-wrapper icon-teal">
                 <lucide-icon name="users" size="22"></lucide-icon>
             </div>
@@ -668,36 +668,8 @@
             });
 
                     // --- Featured Books Carousel ---
-            const books = document.querySelectorAll('.carousel-book');
-
-            if (books.length > 0) {
-
-                let currentBook = 0;
-
-                function updateBookCarousel() {
-
-                    books.forEach(book => {
-                        book.classList.remove('active', 'prev', 'next');
-                    });
-
-                    books[currentBook].classList.add('active');
-
-                    books[
-                        (currentBook - 1 + books.length) % books.length
-                    ].classList.add('prev');
-
-                    books[
-                        (currentBook + 1) % books.length
-                    ].classList.add('next');
-                }
-
-                updateBookCarousel();
-
-                setInterval(() => {
-                    currentBook = (currentBook + 1) % books.length;
-                    updateBookCarousel();
-                }, 3000);
-            }
+            // The carousel is now powered entirely by pure CSS animations (carousel-swipe @keyframes).
+            // No Javascript interval needed!
             });
     </script>
 }
