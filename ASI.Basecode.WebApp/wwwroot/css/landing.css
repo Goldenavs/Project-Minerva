@@ -385,8 +385,9 @@ html {
 /* Book Cover Carousel (3D Swipe) */
 .book-cover-carousel {
     position: relative;
-    width: 220px;
-    height: 320px;
+    width: 100%;
+    max-width: 320px;
+    height: 420px;
     transform-style: preserve-3d;
 }
 
@@ -428,12 +429,12 @@ html {
         z-index: 3;
     }
     25%, 53% {
-        transform: translateX(-120px) translateZ(-100px) rotateY(-15deg);
+        transform: translateX(-55%) translateZ(-100px) rotateY(-15deg);
         opacity: 0.6;
         z-index: 2;
     }
     58%, 86% {
-        transform: translateX(120px) translateZ(-100px) rotateY(15deg);
+        transform: translateX(55%) translateZ(-100px) rotateY(15deg);
         opacity: 0.6;
         z-index: 1;
     }
