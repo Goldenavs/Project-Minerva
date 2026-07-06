@@ -10,7 +10,11 @@ namespace ASI.Basecode.Services.ServiceModels
     public class UserViewModel
     {
         public Guid Id { get; set; }
+
+        [MaxLength(50, ErrorMessage = "First Name cannot exceed 50 characters.")]
         public string FirstName { get; set; }
+
+        [MaxLength(50, ErrorMessage = "Last Name cannot exceed 50 characters.")]
         public string LastName { get; set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
