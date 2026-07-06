@@ -8,7 +8,7 @@
     var isOverdue = Model.Status == Enums.LoanStatus.Overdue;
 }
 
-<div class="loan-card">
+<div class="loan-card" data-status="@Model.Status">
     <div class="loan-card-info">
         <div class="loan-card-title-row">
             <span class="loan-card-title">@Model.BookTitle</span>
