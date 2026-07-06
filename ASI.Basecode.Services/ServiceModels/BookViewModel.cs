@@ -19,5 +19,6 @@ namespace ASI.Basecode.Services.ServiceModels
         public bool IsAvailable { get; set; }
         public int Quantity { get; set; }
         public int AvailableCopies { get; set; }
+        public DateTime? EarliestReturnDate { get; set; }
     }
 }

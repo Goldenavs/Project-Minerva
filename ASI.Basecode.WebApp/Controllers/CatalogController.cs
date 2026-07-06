@@ -53,6 +53,25 @@ namespace ASI.Basecode.WebApp.Controllers
 
             var catalogData = _bookService.GetBookList(search, genreId, null, page, pageSize);
 
+            int? loansAvailable = null;
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!string.IsNullOrEmpty(userIdClaim) && Guid.TryParse(userIdClaim, out Guid loggedInUserId))
+            {
+                var systemSettings = _systemSettingsService.GetSystemSettings();
+                var activeLoans = _loanService.GetLoansByUserId(loggedInUserId, LoanStatus.Active);
+                var overdueLoans = _loanService.GetLoansByUserId(loggedInUserId, LoanStatus.Overdue);
+                var unpaidFines = _fineService.GetFinesByUserId(loggedInUserId, FineStatus.Unpaid);
+
+                if (unpaidFines.Any() || overdueLoans.Any())
+                {
+                    loansAvailable = 0;
+                }
+                else
+                {
+                    loansAvailable = Math.Max(0, systemSettings.MaxLoanLimit - activeLoans.Count);
+                }
+            }
+
             var viewModel = new MemberCatalogViewModel
             {
                 Books = catalogData.Books.Select(b => new BookCardItem
@@ -63,7 +82,8 @@ namespace ASI.Basecode.WebApp.Controllers
                     CoverImageURL = b.CoverImageURL,
                     TotalCopies = b.Quantity,
                     AvailableCopies = b.AvailableCopies,
-                    AverageRating = 0 // Not fully implemented yet
+                    AverageRating = 0, // Not fully implemented yet
+                    EarliestReturnDate = b.EarliestReturnDate
                 }).ToList(),
                 Genres = catalogData.Genres,
                 SearchQuery = search,
@@ -74,7 +94,8 @@ namespace ASI.Basecode.WebApp.Controllers
                     TotalPages = catalogData.TotalPages,
                     TotalItems = catalogData.TotalCount,
                     ItemsPerPage = catalogData.PageSize
-                }
+                },
+                LoansAvailable = loansAvailable
             };
 
             return View(viewModel);
@@ -103,6 +124,11 @@ namespace ASI.Basecode.WebApp.Controllers
                 BorrowRestrictionReason = null
             };
 
+            if (!isAvailable)
+            {
+                memberDetailModel.EarliestReturnDate = _loanService.GetEarliestReturnDateByBookId(id);
+            }
+
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (!string.IsNullOrEmpty(userIdClaim) && Guid.TryParse(userIdClaim, out Guid loggedInUserId))
             {
@@ -114,14 +140,21 @@ namespace ASI.Basecode.WebApp.Controllers
                 if (unpaidFines.Any())
                 {
                     memberDetailModel.BorrowRestrictionReason = "You have unpaid fines.";
+                    memberDetailModel.LoansAvailable = 0;
                 }
                 else if (overdueLoans.Any())
                 {
                     memberDetailModel.BorrowRestrictionReason = "You have overdue loans.";
+                    memberDetailModel.LoansAvailable = 0;
                 }
                 else if (activeLoans.Count >= systemSettings.MaxLoanLimit)
                 {
                     memberDetailModel.BorrowRestrictionReason = "You have reached your maximum active loan limit.";
+                    memberDetailModel.LoansAvailable = 0;
+                }
+                else
+                {
+                    memberDetailModel.LoansAvailable = Math.Max(0, systemSettings.MaxLoanLimit - activeLoans.Count);
                 }
 
                 memberDetailModel.UserReview = _bookService.GetReviewByUserAndBook(loggedInUserId, id);
