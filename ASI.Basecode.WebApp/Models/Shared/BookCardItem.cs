@@ -1,3 +1,5 @@
+using System;
+
 namespace ASI.Basecode.WebApp.Models.Shared
 {
     public class BookCardItem
@@ -9,5 +11,6 @@ namespace ASI.Basecode.WebApp.Models.Shared
         public int TotalCopies { get; set; }
         public int AvailableCopies { get; set; }
         public double AverageRating { get; set; }
+        public DateTime? EarliestReturnDate { get; set; }
     }
 }
