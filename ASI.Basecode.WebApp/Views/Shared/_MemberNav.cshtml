@@ -1,0 +1,34 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<a class="navbar-brand" href="/Catalog/Index">
+    <img src="~/img/Minerva Plain Word Long.png" alt="Project Minerva" height="35" style="object-fit: contain;" />
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#memberNavbar" aria-controls="memberNavbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse rounded p-3 p-lg-0 mt-2 mt-lg-0" id="memberNavbar" style="background-color: rgba(28, 28, 46, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center" style="gap: 1rem;">
+        <li class="nav-item">
+            <a href="/Catalog/Index" class="member-nav-link nav-link @(controller == "Catalog" ? "active" : "")">Catalog</a>
+        </li>
+        <li class="nav-item">
+            <a href="/Loan/Index" class="member-nav-link nav-link @(controller == "Loan" ? "active" : "")">My Loans</a>
+        </li>
+        <li class="nav-item d-none d-lg-block">
+            @{
+                ViewData["ProfileUrl"] = "/Profile/Index";
+            }
+            @await Html.PartialAsync("_AvatarDropdown", ViewData)
+        </li>
+        
+        <!-- Mobile Profile & Auth Links -->
+        <li class="nav-item d-lg-none w-100 mt-2 pt-2 border-top text-center" style="border-color: rgba(255,255,255,0.1) !important;">
+            <a href="/Profile/Index" class="member-nav-link nav-link @(controller == "Profile" ? "active" : "")">My Profile</a>
+        </li>
+        <li class="nav-item d-lg-none w-100 text-center pb-2">
+            <a href="/Account/SignOutUser" class="member-nav-link nav-link text-danger">Sign Out</a>
+        </li>
+    </ul>
+</div>

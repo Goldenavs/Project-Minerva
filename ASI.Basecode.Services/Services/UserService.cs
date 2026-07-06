@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.Manager;
@@ -8,6 +8,8 @@ using System;
 using System.IO;
 using System.Linq;
 using static ASI.Basecode.Resources.Constants.Enums;
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 
 namespace ASI.Basecode.Services.Services
 {
@@ -22,32 +24,225 @@ namespace ASI.Basecode.Services.Services
             _repository = repository;
         }
 
-        public LoginResult AuthenticateUser(Guid Id, string password, ref User user)
+        public LoginResult AuthenticateUser(string email, string password, ref User user)
         {
             user = new User();
-            var passwordKey = PasswordManager.EncryptPassword(password);
-            user = _repository.GetUsers().Where(x => x.Id == Id &&
-                                                     x.PasswordHash == passwordKey).FirstOrDefault();
+            var foundUser = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
 
-            return user != null ? LoginResult.Success : LoginResult.Failed;
+            if (foundUser != null)
+            {
+                if (!foundUser.IsActive)
+                {
+                    return LoginResult.LockedOut;
+                }
+
+                if (!foundUser.IsEmailVerified)
+                {
+                    return LoginResult.EmailNotVerified;
+                }
+
+                if (PasswordManager.VerifyPassword(password, foundUser.PasswordHash))
+                {
+                    foundUser.FailedLoginCount = 0;
+                    foundUser.LastLoginAt = DateTime.UtcNow;
+                    _repository.UpdateUser(foundUser);
+                    
+                    user = foundUser;
+                    return LoginResult.Success;
+                }
+                else
+                {
+                    foundUser.FailedLoginCount++;
+                    if (foundUser.FailedLoginCount >= 5)
+                    {
+                        foundUser.IsActive = false;
+                    }
+                    _repository.UpdateUser(foundUser);
+                }
+            }
+            
+            return LoginResult.Failed;
         }
 
-        public void AddUser(UserViewModel model)
+        public string AddUser(User user, string password)
         {
-            var user = new User();
-            if (!_repository.UserExists(model.Id))
+            if (!_repository.UserExistsByEmail(user.Email))
             {
-                _mapper.Map(model, user);
-                user.PasswordHash = PasswordManager.EncryptPassword(model.Password);
-                user.CreatedAt = DateTime.Now;
-                user.UpdatedAt = DateTime.Now;
+                user.PasswordHash = PasswordManager.HashPassword(password);
+                user.IsActive = true;
+                user.IsEmailVerified = false;
+                
+                var plainToken = TokenManager.GenerateSecureToken();
+                user.EmailVerificationToken = TokenManager.HashTokenWithSHA256(plainToken);
+                user.EmailTokenExpiry = DateTime.UtcNow.AddHours(24);
+                
+                user.CreatedAt = DateTime.UtcNow;
+                user.UpdatedAt = DateTime.UtcNow;
 
                 _repository.AddUser(user);
+                
+                return plainToken;
             }
             else
             {
                 throw new InvalidDataException(Resources.Messages.Errors.UserExists);
             }
+        }
+
+        public string GeneratePasswordResetToken(string email)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
+            if (user != null)
+            {
+                var plainToken = TokenManager.GenerateSecureToken();
+                user.PasswordResetToken = TokenManager.HashTokenWithSHA256(plainToken);
+                user.PasswordTokenExpiry = DateTime.UtcNow.AddHours(1);
+                _repository.UpdateUser(user);
+                return plainToken;
+            }
+            return null;
+        }
+
+        public string GenerateEmailVerificationToken(string email)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
+            if (user != null && !user.IsEmailVerified)
+            {
+                var plainToken = TokenManager.GenerateSecureToken();
+                user.EmailVerificationToken = TokenManager.HashTokenWithSHA256(plainToken);
+                user.EmailTokenExpiry = DateTime.UtcNow.AddHours(24);
+                _repository.UpdateUser(user);
+                return plainToken;
+            }
+            return null;
+        }
+
+        public bool ResetPassword(string email, string plainToken, string newPassword)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
+            if (user != null && !string.IsNullOrEmpty(user.PasswordResetToken) && user.PasswordTokenExpiry > DateTime.UtcNow)
+            {
+                var hashedToken = TokenManager.HashTokenWithSHA256(plainToken);
+                if (user.PasswordResetToken == hashedToken)
+                {
+                    user.PasswordHash = PasswordManager.HashPassword(newPassword);
+                    user.PasswordResetToken = null;
+                    user.PasswordTokenExpiry = null;
+                    user.FailedLoginCount = 0;
+                    user.IsActive = true; 
+                    _repository.UpdateUser(user);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public bool VerifyEmail(string email, string plainToken)
+        {
+            var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
+            if (user != null && !user.IsEmailVerified && !string.IsNullOrEmpty(user.EmailVerificationToken) && user.EmailTokenExpiry > DateTime.UtcNow)
+            {
+                var hashedToken = TokenManager.HashTokenWithSHA256(plainToken);
+                if (user.EmailVerificationToken == hashedToken)
+                {
+                    user.IsEmailVerified = true;
+                    user.EmailVerificationToken = null;
+                    user.EmailTokenExpiry = null;
+                    _repository.UpdateUser(user);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public (IEnumerable<MemberSummaryItem> Data, int TotalPages, int TotalCount) GetMembers(string search, string statusFilter, int page, int pageSize = 10)
+        {
+            var query = _repository.GetUsers()
+                .AsNoTracking()
+                .Where(u => u.Role == UserRole.Member);
+
+            // Search — no .ToLower() needed, SQL Server collation is case-insensitive
+            if (!string.IsNullOrEmpty(search))
+            {
+                query = query.Where(u =>
+                    (u.FirstName + " " + u.LastName).Contains(search)
+                    || u.Email.Contains(search));
+            }
+
+            // Status filter
+            if (!string.IsNullOrEmpty(statusFilter))
+            {
+                if (statusFilter.Equals("Active", StringComparison.OrdinalIgnoreCase))
+                    query = query.Where(u => u.IsActive);
+                else if (statusFilter.Equals("Inactive", StringComparison.OrdinalIgnoreCase)
+                      || statusFilter.Equals("Suspended", StringComparison.OrdinalIgnoreCase))
+                    query = query.Where(u => !u.IsActive);
+            }
+
+            // Count on the lightweight query — no JOINs
+            var totalCount = query.Count();
+            var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+            // Project directly into DTO — aggregation becomes SQL subqueries
+            var memberSummaries = query
+                .OrderByDescending(u => u.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(u => new MemberSummaryItem
+                {
+                    UserId = u.Id,
+                    Name = u.FirstName + " " + u.LastName,
+                    Email = u.Email,
+                    PhoneNumber = u.PhoneNumber,
+                    ActiveLoansCount = u.LoanHistory.Count(l => l.Status == LoanStatus.Active),
+                    TotalUnpaidFines = u.Fines
+                        .Where(f => f.Status == FineStatus.Unpaid)
+                        .Sum(f => f.Amount),
+                    IsActive = u.IsActive,
+                    IsEmailVerified = u.IsEmailVerified,
+                    CreatedTime = u.CreatedAt
+                })
+                .ToList();
+
+            return (memberSummaries, totalPages, totalCount);
+        }
+
+        public User GetUserById(Guid userId)
+        {
+            return _repository.GetUsers().FirstOrDefault(u => u.Id == userId);
+        }
+
+        public bool ChangePassword(Guid userId, string currentPassword, string newPassword)
+        {
+            var user = GetUserById(userId);
+            if (user != null)
+            {
+                if (PasswordManager.VerifyPassword(currentPassword, user.PasswordHash))
+                {
+                    user.PasswordHash = PasswordManager.HashPassword(newPassword);
+                    user.UpdatedAt = DateTime.UtcNow;
+                    _repository.UpdateUser(user);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public bool UpdateUserProfile(Guid userId, UserViewModel model)
+        {
+            var user = GetUserById(userId);
+            if (user != null)
+            {
+                user.FirstName = model.FirstName;
+                user.LastName = model.LastName;
+                user.PhoneNumber = model.PhoneNumber;
+                user.Address = model.Address;
+                user.UpdatedAt = DateTime.UtcNow;
+                
+                _repository.UpdateUser(user);
+                return true;
+            }
+            return false;
         }
     }
 }

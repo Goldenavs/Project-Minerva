@@ -1,0 +1,9 @@
+@model dynamic
+
+<div class="mb-5">
+    <h1 class="text-white fw-black mb-1 tracking-tight" style="font-size: 1.875rem;">@Model.Title</h1>
+    @if (Model.Subtitle != null)
+    {
+        <p class="text-white-50 small m-0">@Model.Subtitle</p>
+    }
+</div>

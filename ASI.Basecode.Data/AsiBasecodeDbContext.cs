@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ASI.Basecode.Data.Models;
+using ASI.Basecode.Resources.Constants;
 using System;
 
 namespace ASI.Basecode.Data
@@ -64,6 +65,60 @@ namespace ASI.Basecode.Data
                     MaxLoanLimit = 3,
                     UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
                 }
+            );
+
+            // Pre-hashed passwords (BCrypt, cost 11):
+            //   Admin123!   -> the hash below
+            //   Student123! -> the hash below
+            // Using static values to prevent EF Core model instability.
+            modelBuilder.Entity<User>().HasData(
+                // 1. The Admin Account (Password is admin123)
+                new User
+                {
+                    Id = Guid.Parse("11111111-1111-1111-1111-111111111111"), 
+                    FirstName = "System",
+                    LastName = "Admin",
+                    Email = "admin@admin.com",
+                    PasswordHash = "$2a$11$FZrWL3nHzpkLqTh20AZlwOP0s/dqzoSMJb4QBkCcguCiLO/4.QyCm",
+                    Role = Enums.UserRole.Admin,
+                    IsActive = true,
+                    IsEmailVerified = true,
+                    FailedLoginCount = 0,
+                    CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc),
+                    UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
+                },
+                // 2. The Member Account (Password is member123)
+                new User
+                {
+                    Id = Guid.Parse("22222222-2222-2222-2222-222222222222"), 
+                    FirstName = "Regular",
+                    LastName = "Member",
+                    Email = "member@member.com",
+                    PasswordHash = "$2a$11$pw4yJXIxNdXrp84zV3bSJe/Fe8IRIis30wMPkHNVK3y/jZSRLo4Tq",
+                    Role = Enums.UserRole.Member,
+                    IsActive = true,
+                    IsEmailVerified = true,
+                    FailedLoginCount = 0,
+                    CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc),
+                    UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
+                }
+            );
+
+            // Seed Genres
+            var now = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc);
+            modelBuilder.Entity<Genre>().HasData(
+                new Genre { Id = 1, Name = "Fiction", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 2, Name = "Non-Fiction", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 3, Name = "Mystery", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 4, Name = "Fantasy", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 5, Name = "Science Fiction", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 6, Name = "Biography", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 7, Name = "History", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 8, Name = "Romance", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 9, Name = "Horror", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 10, Name = "Thriller", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 11, Name = "Self-Help", CreatedAt = now, UpdatedAt = now },
+                new Genre { Id = 12, Name = "Poetry", CreatedAt = now, UpdatedAt = now }
             );
         }
     }

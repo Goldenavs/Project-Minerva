@@ -1,0 +1,46 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<a class="navbar-brand" href="/Admin/Dashboard">
+    <img src="~/img/Minerva Plain Word Long.png" alt="Project Minerva" height="35" style="object-fit: contain;" />
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar" aria-controls="adminNavbar" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse rounded p-3 p-lg-0 mt-2 mt-lg-0" id="adminNavbar" style="background-color: rgba(28, 28, 46, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center" style="gap: 1rem;">
+        <li class="nav-item">
+            <a href="/Admin/Dashboard" class="admin-nav-link nav-link @(controller == "Admin" && action == "Dashboard" ? "active" : "")">Dashboard</a>
+        </li>
+        <li class="nav-item">
+            <a href="/AdminBook/Index" class="admin-nav-link nav-link @(controller == "AdminBook" ? "active" : "")">Books</a>
+        </li>
+        <li class="nav-item">
+            <a href="/AdminMember/Index" class="admin-nav-link nav-link @(controller == "AdminMember" ? "active" : "")">Members</a>
+        </li>
+        <li class="nav-item">
+            <a href="@Url.Action("Index", "AdminReports")" class="admin-nav-link nav-link @(controller == "AdminReports" && action == "Index" ? "active" : "")">Reports</a>
+        </li>
+        <li class="nav-item">
+            <a href="/Admin/AuditTrail" class="admin-nav-link nav-link @(controller == "Admin" && action == "AuditTrail" ? "active" : "")">Audit Trail</a>
+        </li>
+        <li class="nav-item me-lg-3">
+            <a href="/Admin/Settings" class="admin-nav-link nav-link @(controller == "Admin" && action == "Settings" ? "active" : "")">Settings</a>
+        </li>
+        <li class="nav-item d-none d-lg-block">
+            @{
+                ViewData["ProfileUrl"] = "/Admin/Profile";
+            }
+            @await Html.PartialAsync("_AvatarDropdown", ViewData)
+        </li>
+        
+        <!-- Mobile Profile & Auth Links -->
+        <li class="nav-item d-lg-none w-100 mt-2 pt-2 border-top text-center" style="border-color: rgba(255,255,255,0.1) !important;">
+            <a href="/Admin/Profile" class="admin-nav-link nav-link @(controller == "Admin" && action == "Profile" ? "active" : "")">My Profile</a>
+        </li>
+        <li class="nav-item d-lg-none w-100 text-center pb-2">
+            <a href="/Account/SignOutUser" class="admin-nav-link nav-link text-danger">Sign Out</a>
+        </li>
+    </ul>
+</div>

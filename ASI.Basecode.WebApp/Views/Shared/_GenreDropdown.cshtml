@@ -1,0 +1,27 @@
+@model ASI.Basecode.WebApp.Models.MemberCatalogViewModel
+
+@if (Model?.Genres?.Any() == true)
+{
+    <div class="genre-dropdown-container mb-4">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <label for="genreFilter" class="text-minerva-muted" style="font-size: 14px; font-weight: 500;">Filter by Genre:</label>
+
+            <div class="genre-filter-wrapper">
+                <select id="genreFilter"
+                        name="genreId"
+                        class="form-select form-select-sm"
+                        style="background-color: var(--minerva-surface);
+                    border: 1px solid rgba(255,255,255,0.1);
+                    color: var(--minerva-main);
+                    min-width: 200px;"
+                        onchange="window.location.href = '/Catalog?genreId=' + this.value + '&search=' + new URLSearchParams(window.location.search).get('search')">
+                    <option value="">All Genres</option>
+                    @foreach (var genre in Model.Genres)
+                    {
+                        <option value="@genre.Id">@genre.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+}

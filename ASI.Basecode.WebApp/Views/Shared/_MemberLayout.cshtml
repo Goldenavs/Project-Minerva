@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Member - Project Minerva</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/minerva.css" />
+    <link rel="stylesheet" href="~/css/member.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-minerva-bg text-minerva-main">
+    <header style="position: relative; z-index: 1050;">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-minerva-bg border-bottom border-minerva member-navbar">
+            <div class="container-fluid px-0">
+                @await Html.PartialAsync("_MemberNav")
+            </div>
+        </nav>
+    </header>
+
+    @{
+        bool hideSidebar = ViewData["HideSidebar"] as bool? ?? false;
+    }
+
+    <div class="d-flex member-layout-wrapper @(hideSidebar ? "full-width-canvas" : "")">
+
+        @if (!hideSidebar)
+        {
+            <aside class="border-end border-minerva d-none d-lg-block" style="min-width: 260px; max-width: 260px;">
+                @await Html.PartialAsync("_GenreSidebar")
+            </aside>
+        }
+
+        <main class="flex-grow-1 p-4 bg-minerva-bg w-100">
+            <div class="container-fluid px-md-4">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

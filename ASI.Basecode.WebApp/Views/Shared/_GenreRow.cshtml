@@ -1,0 +1,30 @@
+@model ASI.Basecode.Services.ServiceModels.GenreViewModel
+
+<div id="genre-row-@Model.Id" class="d-flex align-items-center gap-3 px-4 py-3 rounded-4 mb-2" 
+     style="background-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); transition: background-color 0.2s;"
+     onmouseover="this.style.backgroundColor='rgba(255,255,255,0.05)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.03)'">
+    <div class="flex-grow-1" style="min-width: 0;">
+        <div class="text-white small" style="opacity: 0.8;">@Model.Name</div>
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <div class="text-white-50 text-truncate mt-1" style="font-size: 0.75rem; opacity: 0.6;">@Model.Description</div>
+        }
+    </div>
+    <div class="d-flex gap-1 flex-shrink-0">
+        <button type="button" class="btn btn-sm d-flex align-items-center justify-content-center p-2 rounded-3 text-white-50 edit-genre-btn" 
+                style="background-color: rgba(255,255,255,0.05); transition: all 0.2s;"
+                onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'; this.style.color='white'" 
+                onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'; this.style.color='rgba(255,255,255,0.5)'"
+                data-bs-toggle="modal" data-bs-target="#genreModal" 
+                data-id="@Model.Id" data-name="@Model.Name" data-description="@Model.Description">
+            <i data-lucide="pencil" style="width: 14px; height: 14px;"></i>
+        </button>
+        <button type="button" class="btn btn-sm d-flex align-items-center justify-content-center p-2 rounded-3 text-white-50 delete-genre-btn" 
+                style="background-color: rgba(255,255,255,0.05); transition: all 0.2s;"
+                onmouseover="this.style.backgroundColor='rgba(239, 68, 68, 0.2)'; this.style.color='#f87171'" 
+                onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'; this.style.color='rgba(255,255,255,0.5)'"
+                data-bs-toggle="modal" data-bs-target="#deleteConfirmModal" data-id="@Model.Id">
+            <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+        </button>
+    </div>
+</div>

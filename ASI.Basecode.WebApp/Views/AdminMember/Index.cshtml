@@ -1,0 +1,108 @@
+@model ASI.Basecode.WebApp.Models.AdminMember.MemberListViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Member Management";
+    
+    // Default to "all" if status filter is empty
+    var currentFilter = Context.Request.Query["StatusFilter"].ToString().ToLower();
+    if (string.IsNullOrEmpty(currentFilter))
+    {
+        currentFilter = Model?.StatusFilter?.ToLower() ?? "all";
+    }
+    
+    var suspendedCount = Model?.Members?.Count(m => !m.IsActive) ?? 0;
+    var totalCount = Model?.Members?.Count ?? 0;
+}
+
+<div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
+    <!-- Header -->
+    <div class="mb-5">
+        <h1 class="fw-black text-white mb-1" style="font-size: 1.875rem; letter-spacing: -0.025em;">Member Management</h1>
+        <p class="text-white-50 small mb-0">
+            @totalCount registered members · @suspendedCount suspended
+        </p>
+    </div>
+
+    <!-- Search + Filter Form -->
+    <form method="get" asp-action="Index" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-3 mb-4">
+        <!-- Search Bar -->
+        <div class="flex-grow-1 d-flex align-items-center gap-2 px-3 py-2 rounded" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">
+            <i data-lucide="search" class="text-white-50" style="width: 16px; height: 16px;"></i>
+            <input type="text" name="SearchQuery" value="@Model?.SearchQuery" placeholder="Search by name or email..." 
+                   class="form-control-plaintext text-white p-0 shadow-none" 
+                   style="font-size: 0.875rem;" />
+            @if (!string.IsNullOrEmpty(Model?.SearchQuery))
+            {
+                <span class="text-white-50 small">@totalCount result@(totalCount != 1 ? "s" : "")</span>
+            }
+        </div>
+
+        <!-- Status filter pills with sliding animation -->
+        <div class="d-flex align-items-center rounded p-1 position-relative" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px;">
+            <input type="hidden" name="StatusFilter" value="@currentFilter" id="statusFilterInput" />
+            
+            @{
+                var filters = new[] { "all", "active", "suspended" };
+                var activeIndex = Array.IndexOf(filters, currentFilter);
+                if (activeIndex == -1) activeIndex = 0;
+            }
+
+            <!-- Sliding Background Pill -->
+            <div id="slidingPill" class="position-absolute rounded" 
+                 style="background-color: var(--minerva-accent); width: 100px; height: calc(100% - 8px); top: 4px; left: 4px; transform: translateX(calc(@activeIndex * 104px)); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0;">
+            </div>
+            
+            @for (var i = 0; i < filters.Length; i++)
+            {
+                var f = filters[i];
+                var isActiveFilter = i == activeIndex;
+                <button type="button" onclick="document.getElementById('slidingPill').style.transform = 'translateX(' + (@i * 104) + 'px)'; setTimeout(() => { document.getElementById('statusFilterInput').value='@f'; this.form.submit(); }, 150);"
+                        class="btn rounded fw-bold text-capitalize p-0 position-relative"
+                        style="width: 100px; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: @(isActiveFilter ? "white" : "rgba(255,255,255,0.5)");"
+                        onmouseover="if(!@isActiveFilter.ToString().ToLower()){this.style.color='white';}"
+                        onmouseout="if(!@isActiveFilter.ToString().ToLower()){this.style.color='rgba(255,255,255,0.5)';}">
+                    @f
+                </button>
+            }
+        </div>
+        
+        <!-- Hidden submit button in case they hit enter -->
+        <button type="submit" class="d-none"></button>
+    </form>
+
+    <!-- Column headers -->
+    <div class="sticky-top z-3 py-3 px-3 mb-2 border-bottom d-none d-lg-block" style="background-color: rgba(28, 28, 46, 0.9); backdrop-filter: blur(16px); border-color: rgba(255,255,255,0.05) !important;">
+        <div class="row align-items-center text-white-50 small fw-bold m-0" style="letter-spacing: 0.05em;">
+            <div class="col-3">MEMBER</div>
+            <div class="col-3">EMAIL</div>
+            <div class="col-2">MEMBER SINCE</div>
+            <div class="col-1 text-center">LOANS</div>
+            <div class="col-1 text-center">FINES</div>
+            <div class="col-2 text-center">STATUS</div>
+        </div>
+    </div>
+
+    <!-- Member rows -->
+    <div class="d-flex flex-column gap-1 mb-4">
+        @if (Model?.Members != null && Model.Members.Any())
+        {
+            var delay = 0.1;
+            foreach (var member in Model.Members)
+            {
+                <div class="animate-list-item" style="animation-delay: @(delay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))s;">
+                    <partial name="_MemberRow" model="member" />
+                </div>
+                delay += 0.05;
+            }
+        }
+        else
+        {
+            <partial name="_EmptyState" model="@("No members match your search.")" />
+        }
+    </div>
+
+    @if (Model?.Pagination != null)
+    {
+        <partial name="_PaginationBar" model="Model.Pagination" />
+    }
+</div>

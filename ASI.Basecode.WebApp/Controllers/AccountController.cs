@@ -1,9 +1,11 @@
 using ASI.Basecode.Data.Models;
+using ASI.Basecode.Services.Helpers;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.Manager;
 using ASI.Basecode.Services.ServiceModels;
 using ASI.Basecode.WebApp.Authentication;
 using ASI.Basecode.WebApp.Models;
+using ASI.Basecode.WebApp.Models.Account;
 using ASI.Basecode.WebApp.Mvc;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
@@ -26,6 +28,7 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly TokenProviderOptionsFactory _tokenProviderOptionsFactory;
         private readonly IConfiguration _appConfiguration;
         private readonly IUserService _userService;
+        private readonly IEmailService _emailService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AccountController"/> class.
@@ -39,6 +42,7 @@ namespace ASI.Basecode.WebApp.Controllers
         /// <param name="mapper">The mapper.</param>
         /// <param name="tokenValidationParametersFactory">The token validation parameters factory.</param>
         /// <param name="tokenProviderOptionsFactory">The token provider options factory.</param>
+        /// <param name="emailService">The email service.</param>
         public AccountController(
                             SignInManager signInManager,
                             IHttpContextAccessor httpContextAccessor,
@@ -47,7 +51,8 @@ namespace ASI.Basecode.WebApp.Controllers
                             IMapper mapper,
                             IUserService userService,
                             TokenValidationParametersFactory tokenValidationParametersFactory,
-                            TokenProviderOptionsFactory tokenProviderOptionsFactory) : base(httpContextAccessor, loggerFactory, configuration, mapper)
+                            TokenProviderOptionsFactory tokenProviderOptionsFactory,
+                            IEmailService emailService) : base(httpContextAccessor, loggerFactory, configuration, mapper)
         {
             this._sessionManager = new SessionManager(this._session);
             this._signInManager = signInManager;
@@ -55,12 +60,9 @@ namespace ASI.Basecode.WebApp.Controllers
             this._tokenValidationParametersFactory = tokenValidationParametersFactory;
             this._appConfiguration = configuration;
             this._userService = userService;
+            this._emailService = emailService;
         }
 
-        /// <summary>
-        /// Login Method
-        /// </summary>
-        /// <returns>Created response view</returns>
         [HttpGet]
         [AllowAnonymous]
         public ActionResult Login()
@@ -71,58 +73,72 @@ namespace ASI.Basecode.WebApp.Controllers
             return this.View();
         }
 
-        /// <summary>
-        /// Authenticate user and signs the user in when successful.
-        /// </summary>
-        /// <param name="model">The model.</param>
-        /// <param name="returnUrl">The return URL.</param>
-        /// <returns> Created response view </returns>
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> Login(LoginViewModel model, string returnUrl)
         {
             this._session.SetString("HasSession", "Exist");
 
-            //User user = null;
+            User user = new User();
+            var loginResult = _userService.AuthenticateUser(model.Email, model.Password, ref user);
 
-            User user = new() { Id = Guid.Empty, FirstName = "Name", LastName = "User", Email = "user@test.com", PasswordHash = "Password" };
-            
-            await this._signInManager.SignInAsync(user);
-            this._session.SetString("UserName", model.Email);
-
-            return RedirectToAction("Index", "Home");
-
-            /*var loginResult = _userService.AuthenticateUser(model.UserId, model.Password, ref user);
             if (loginResult == LoginResult.Success)
             {
-                // 認証OK
                 await this._signInManager.SignInAsync(user);
-                this._session.SetString("UserName", user.Name);
+                this._session.SetString("UserName", $"{user.FirstName} {user.LastName}");
+                
+                if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                {
+                    return Redirect(returnUrl);
+                }
+                
                 return RedirectToAction("Index", "Home");
+            }
+            else if (loginResult == LoginResult.EmailNotVerified)
+            {
+                TempData["ErrorMessage"] = "Please verify your email address. If you need a new link, click 'Resend Verification Email' below.";
+                return View(model);
+            }
+            else if (loginResult == LoginResult.LockedOut)
+            {
+                TempData["ErrorMessage"] = "Your account has been locked due to too many failed attempts. Please use Forgot Password to reset it.";
+                return View(model);
             }
             else
             {
-                // 認証NG
-                TempData["ErrorMessage"] = "Incorrect UserId or Password";
-                return View();
+                TempData["ErrorMessage"] = "Incorrect Email or Password";
+                return View(model);
             }
-            return View();*/
         }
 
         [HttpGet]
         [AllowAnonymous]
-        public IActionResult Register()
+        public IActionResult Signup()
         {
             return View();
         }
 
         [HttpPost]
         [AllowAnonymous]
-        public IActionResult Register(UserViewModel model)
+        public async Task<IActionResult> Signup(SignupViewModel model)
         {
             try
             {
-                _userService.AddUser(model);
+                var user = new User();
+                _mapper.Map(model, user);
+                var token = _userService.AddUser(user, model.Password);
+                
+                var verifyLink = Url.Action("VerifyEmail", "Account", new { email = model.Email, token = token }, Request.Scheme);
+                var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                    "Verify Your Email", 
+                    "Welcome to Project Minerva! Please verify your email address to activate your account and begin your journey.", 
+                    verifyLink, 
+                    "Verify Email"
+                );
+                
+                await _emailService.SendEmailAsync(model.Email, "Verify Your Email - Project Minerva", emailBody);
+                
+                TempData["SuccessMessage"] = "Account created successfully. Please check your email to verify your account.";
                 return RedirectToAction("Login", "Account");
             }
             catch(InvalidDataException ex)
@@ -136,15 +152,128 @@ namespace ASI.Basecode.WebApp.Controllers
             return View();
         }
 
-        /// <summary>
-        /// Sign Out current account and return login view.
-        /// </summary>
-        /// <returns>Created response view</returns>
         [AllowAnonymous]
         public async Task<IActionResult> SignOutUser()
         {
             await this._signInManager.SignOutAsync();
             return RedirectToAction("Login", "Account");
         }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var plainToken = _userService.GeneratePasswordResetToken(model.Email);
+                if (!string.IsNullOrEmpty(plainToken))
+                {
+                    var resetLink = Url.Action("ResetPassword", "Account", new { email = model.Email, token = plainToken }, Request.Scheme);
+                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                        "Reset Your Password", 
+                        "We received a request to reset the password for your Project Minerva account. Click the button below to securely choose a new one.", 
+                        resetLink, 
+                        "Reset Password"
+                    );
+                    
+                    await _emailService.SendEmailAsync(model.Email, "Reset Your Password - Project Minerva", emailBody);
+                }
+                
+                model.EmailSent = true;
+            }
+            return View(model);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult ResetPassword(string token, string email)
+        {
+            if (token == null || email == null)
+            {
+                ModelState.AddModelError("", "Invalid password reset token");
+            }
+            return View(new ResetPasswordViewModel { Token = token, Email = email });
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        public IActionResult ResetPassword(ResetPasswordViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var success = _userService.ResetPassword(model.Email, model.Token, model.NewPassword);
+                if (success)
+                {
+                    TempData["SuccessMessage"] = "Your password has been reset successfully. Please log in.";
+                    return RedirectToAction("Login", "Account");
+                }
+                else
+                {
+                    ModelState.AddModelError("", "Invalid or expired token. Please try requesting a new password reset.");
+                }
+            }
+            return View(model);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult VerifyEmail(string token, string email)
+        {
+            if (string.IsNullOrEmpty(token) || string.IsNullOrEmpty(email))
+            {
+                TempData["ErrorMessage"] = "Invalid verification link.";
+                return RedirectToAction("Login", "Account");
+            }
+
+            var success = _userService.VerifyEmail(email, token);
+            if (success)
+            {
+                TempData["SuccessMessage"] = "Your email has been successfully verified! You can now log in.";
+                return RedirectToAction("Login", "Account");
+            }
+            
+            return View();
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult ResendVerification()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> ResendVerification(ResendVerificationViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var token = _userService.GenerateEmailVerificationToken(model.Email);
+                if (!string.IsNullOrEmpty(token))
+                {
+                    var verifyLink = Url.Action("VerifyEmail", "Account", new { email = model.Email, token = token }, Request.Scheme);
+                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                        "Verify Your Email", 
+                        "We received a request to resend your verification link. Please verify your email address to activate your account and begin your journey.", 
+                        verifyLink, 
+                        "Verify Email"
+                    );
+                    
+                    await _emailService.SendEmailAsync(model.Email, "Verify Your Email - Project Minerva", emailBody);
+                }
+                
+                // Always set EmailSent = true to prevent email enumeration
+                model.EmailSent = true;
+            }
+            return View(model);
+        }
+
     }
 }

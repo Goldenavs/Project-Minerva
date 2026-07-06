@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Admin Layout Styles
+   ========================================================================== */
+
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+.admin-layout-wrapper {
+    min-height: calc(100vh - 60px);
+}
+
+.admin-navbar {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    min-height: 60px;
+}
+
+.admin-nav-link {
+    color: var(--minerva-text-main);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.admin-nav-link:hover {
+    color: var(--minerva-accent);
+}
+
+.admin-nav-link.active {
+    background-color: rgba(232, 97, 26, 0.15); /* Tint of accent */
+    color: var(--minerva-accent);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes listFadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(16px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.animate-list-item {
+    opacity: 0;
+    animation: listFadeInUp 0.4s ease-out forwards;
+}
+
+/* Mobile Navbar Overlay */
+@media (max-width: 991.98px) {
+    #adminNavbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        margin-top: 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+}

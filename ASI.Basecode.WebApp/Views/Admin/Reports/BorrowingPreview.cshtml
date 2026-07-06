@@ -1,0 +1,219 @@
+@model ASI.Basecode.Services.ServiceModels.BorrowingReportViewModel
+@using ASI.Basecode.WebApp.Models.Admin
+@{
+    ViewData["Title"] = "Borrowing Report Preview";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    @@media (max-width: 850px) {
+        .report-paper {
+            width: 100% !important;
+            height: auto !important;
+            min-height: auto !important;
+            overflow: visible !important;
+        }
+        .report-paper .row {
+            flex-direction: column;
+        }
+        .report-paper .col-lg-3,
+        .report-paper .col-lg-4,
+        .report-paper .col-lg-5,
+        .report-paper .col-lg-7,
+        .report-paper .col-lg-8,
+        .report-paper .col-sm-6 {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+        }
+        .report-paper h1 {
+            font-size: 1rem !important;
+        }
+        .report-paper .d-flex.align-items-start {
+            flex-direction: column !important;
+            gap: 0.5rem;
+        }
+        .report-paper .text-end {
+            text-align: start !important;
+        }
+    }
+</style>
+
+<div class="animate-fade-in-up py-4">
+    <!-- ── Action bar ── -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <a href="@Url.Action("Index", "AdminReports")" class="btn text-white-50 d-flex align-items-center gap-2 px-0 text-decoration-none" onmouseover="this.classList.add('text-white')" onmouseout="this.classList.remove('text-white')">
+            <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
+            Back to Reports
+        </a>
+        <a href="@Url.Action("ExportBorrowing", "AdminReports", new { startDate = Model?.StartDate, endDate = Model?.EndDate })" class="btn d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none" style="background-color: #E8611A; padding: 0.5rem 1.25rem; font-size: 0.875rem;">
+            <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
+            Download PDF
+        </a>
+    </div>
+
+    <!-- ── Paper (Strict A4 Size) ── -->
+    <div class="mx-auto bg-white position-relative report-paper" style="width: 794px; height: 1123px; box-shadow: 0 8px 48px rgba(0,0,0,0.22); border-radius: 2px; overflow: hidden;">
+        
+        <div class="d-flex flex-column h-100" style="padding: 1.5rem 2.5rem;">
+
+            <!-- ── 1. Report Header ── -->
+            <div class="d-flex align-items-start justify-content-between mb-1">
+                <div>
+                    <p class="fw-bold mb-1 text-uppercase" style="font-size: 0.5rem; letter-spacing: 0.2em; color: #94a3b8;">
+                        Project Minerva Library System
+                    </p>
+                    <h1 class="fw-black mb-0 tracking-tight" style="color: #0f172a; font-size: 1.25rem; font-weight: 900;">
+                        Borrowing Activity Report
+                    </h1>
+                </div>
+                <div class="text-end">
+                    <p class="mb-1 text-uppercase fw-bold" style="font-size: 0.5rem; letter-spacing: 0.1em; color: #94a3b8;">Report Period</p>
+                    <p class="fw-bold mb-0" style="font-size: 0.75rem; color: #334155;">
+                        @Model?.StartDate.ToString("MMM dd, yyyy") – @Model?.EndDate.ToString("MMM dd, yyyy")
+                    </p>
+                    <p class="mt-1 mb-0" style="font-size: 0.65rem; color: #94a3b8;">
+                        Generated: @DateTime.Now.ToString("MMMM dd, yyyy")
+                    </p>
+                </div>
+            </div>
+            
+            <div class="my-2" style="border-bottom: 2px solid #e2e8f0;"></div>
+
+            <!-- ── 2. Executive Summary ── -->
+            <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">
+                Executive Summary
+            </p>
+            <div class="row g-2 mb-3">
+                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Total Loans", Value = Model?.TotalLoans.ToString() ?? "0" }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "trending-up" }, { "Color", "#E8611A" }, { "SubText", "in selected period" } }' />
+                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Return Rate", Value = (Model?.OnTimeReturnRate ?? 0).ToString("0.0") + "%" }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "check-circle-2" }, { "Color", "#16a34a" }, { "SubText", "returned on time" } }' />
+                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Overdue Rate", Value = (Model?.OverdueRate ?? 0).ToString("0.0") + "%" }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "alert-circle" }, { "Color", "#dc2626" }, { "SubText", "overdue loans" } }' />
+                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Fines Collected", Value = "₱" + (Model?.FinesCollected ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "dollar-sign" }, { "Color", "#ea580c" }, { "SubText", "total period fines" } }' />
+            </div>
+
+            <!-- ── 3. Data Visualizations ── -->
+            <div>
+                <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">
+                    Data Visualizations
+                </p>
+                <div class="row g-3 mb-3">
+                <div class="col-lg-4">
+                    <div class="h-100 rounded p-2" style="border: 1px solid #e2e8f0; display: flex; flex-direction: column; height: 240px;">
+                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "loanStatusChart", ChartType = "doughnut", Title = "Loan Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Returned", "Active", "Overdue", "Lost" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.LoanStatusDistribution?.Returned ?? 0, Model?.LoanStatusDistribution?.Active ?? 0, Model?.LoanStatusDistribution?.Overdue ?? 0, Model?.LoanStatusDistribution?.Lost ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", (Model?.TotalLoans ?? 0) + " total loans" } }' />
+                        <div class="mt-2 pt-2" style="border-top: 1px dashed #e2e8f0;">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle" style="width: 0.35rem; height: 0.35rem; background-color: #2563eb;"></div><span style="font-size: 0.55rem; color: #475569;">Returned</span></div>
+                                <div class="fw-bold" style="font-size: 0.55rem; color: #334155;">@(Model?.LoanStatusDistribution?.Returned ?? 0)</div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle" style="width: 0.35rem; height: 0.35rem; background-color: #16a34a;"></div><span style="font-size: 0.55rem; color: #475569;">Active</span></div>
+                                <div class="fw-bold" style="font-size: 0.55rem; color: #334155;">@(Model?.LoanStatusDistribution?.Active ?? 0)</div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle" style="width: 0.35rem; height: 0.35rem; background-color: #dc2626;"></div><span style="font-size: 0.55rem; color: #475569;">Overdue</span></div>
+                                <div class="fw-bold" style="font-size: 0.55rem; color: #334155;">@(Model?.LoanStatusDistribution?.Overdue ?? 0)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="h-100 rounded p-2" style="border: 1px solid #e2e8f0; height: 240px;">
+                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "genreChart", ChartType = "bar", Title = "Top 10 Most Borrowed", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.Title) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.BorrowCount) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "By loan count in selected period" }, { "IndexAxis", "y" } }' />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-12">
+                    <div class="rounded p-2" style="border: 1px solid #e2e8f0; height: 180px;">
+                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "monthlyTrendChart", ChartType = "line", Title = "Monthly Borrowing Trend", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Label) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Count) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Total loans per month" } }' />
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Tables Side-by-Side ── -->
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <div class="pt-2" style="border-top: 1px solid #e2e8f0;">
+                        <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">Top Borrowed — Detail</p>
+                        <table class="w-100" style="font-size: 0.6rem;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8; width: 10%;">#</th>
+                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8; width: 60%;">Title</th>
+                                    <th class="pb-1 text-center fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8; width: 15%;">Loans</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model?.TopBorrowedBooks != null && Model.TopBorrowedBooks.Any())
+                                {
+                                    int rank = 1;
+                                    foreach (var book in Model.TopBorrowedBooks.Take(5))
+                                    {
+                                        <tr>
+                                            <td class="py-1 pe-2" style="color: #94a3b8;">@rank.ToString("D2")</td>
+                                            <td class="py-1 fw-bold pe-2 text-truncate" style="color: #334155; max-width: 150px;">@book.Title</td>
+                                            <td class="py-1 text-center fw-bold" style="color: #e8611a;">@book.BorrowCount</td>
+                                        </tr>
+                                        rank++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="3" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No borrowing data available.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="pt-2" style="border-top: 1px solid #e2e8f0;">
+                        <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">Recent Overdue Loans</p>
+                        <table class="w-100" style="font-size: 0.6rem;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Borrower</th>
+                                    <th class="pb-1 text-end fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Days</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model?.RecentOverdueLoans != null && Model.RecentOverdueLoans.Any())
+                                {
+                                    foreach (var loan in Model.RecentOverdueLoans.Take(4))
+                                    {
+                                        <tr>
+                                            <td class="py-1 text-truncate" style="color: #475569; max-width: 120px;" title="@loan.Title">@loan.BorrowerName</td>
+                                            <td class="py-1 text-end fw-bold" style="color: #dc2626;">@loan.DaysOverdue</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="2" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No overdue loans found.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paper footer pushes to bottom -->
+            <div class="mt-auto pt-2 border-top" style="border-color: #f1f5f9 !important;">
+                <div class="d-flex align-items-center justify-content-between">
+                    <p class="mb-0" style="font-size: 0.5rem; color: #cbd5e1;">Project Minerva Library System — Confidential</p>
+                    <p class="mb-0" style="font-size: 0.5rem; color: #cbd5e1;">Page 1 of 1</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+}

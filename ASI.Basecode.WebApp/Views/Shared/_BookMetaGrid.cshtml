@@ -1,0 +1,77 @@
+@model ASI.Basecode.Services.ServiceModels.BookViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+
+<div class="row g-3">
+    <!-- ISBN -->
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                <i data-lucide="hash" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+            </div>
+            <div>
+                <div class="text-white-50" style="font-size: 0.75rem;">ISBN</div>
+                <div class="text-white small fw-bold">@(Model?.ISBN ?? "N/A")</div>
+            </div>
+        </div>
+    </div>
+    <!-- Edition -->
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                <i data-lucide="book-open" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+            </div>
+            <div>
+                <div class="text-white-50" style="font-size: 0.75rem;">Edition</div>
+                <div class="text-white small fw-bold">@(Model?.Edition ?? "1st Edition")</div>
+            </div>
+        </div>
+    </div>
+    <!-- Publisher -->
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                <i data-lucide="building-2" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+            </div>
+            <div>
+                <div class="text-white-50" style="font-size: 0.75rem;">Publisher</div>
+                <div class="text-white small fw-bold">@(Model?.Publisher ?? "N/A")</div>
+            </div>
+        </div>
+    </div>
+    <!-- Publication Year -->
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                <i data-lucide="calendar-days" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+            </div>
+            <div>
+                <div class="text-white-50" style="font-size: 0.75rem;">Publication Year</div>
+                <div class="text-white small fw-bold">@(Model?.PublicationYear?.ToString() ?? "N/A")</div>
+            </div>
+        </div>
+    </div>
+    <!-- Replacement Price -->
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                <i data-lucide="philippine-peso" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+            </div>
+            <div>
+                <div class="text-white-50" style="font-size: 0.75rem;">Replacement Price</div>
+                <div class="text-white small fw-bold">@Configuration["AppSettings:CurrencySymbol"]@(Model?.Price.ToString("0.00") ?? "29.99")</div>
+            </div>
+        </div>
+    </div>
+    <!-- Total Copies -->
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3 p-3 rounded-4" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);">
+            <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px; background-color: rgba(232,97,26,0.1);">
+                <i data-lucide="layers" style="width: 16px; height: 16px; color: var(--minerva-accent);"></i>
+            </div>
+            <div>
+                <div class="text-white-50" style="font-size: 0.75rem;">Total Copies</div>
+                <div class="text-white small fw-bold">@(Model?.AvailableCopies ?? 0) of @(Model?.Quantity ?? 0) available</div>
+            </div>
+        </div>
+    </div>
+</div>

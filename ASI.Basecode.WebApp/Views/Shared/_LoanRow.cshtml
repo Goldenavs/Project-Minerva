@@ -1,0 +1,86 @@
+@model ASI.Basecode.Services.ServiceModels.LoanViewModel
+@using ASI.Basecode.Resources.Constants
+
+@{
+    var isCurrentLoan = Model.Status == Enums.LoanStatus.Active || Model.Status == Enums.LoanStatus.Overdue;
+    var daysLeft = (Model.DueDate - DateTime.Today).Days;
+    var daysClass = daysLeft > 7 ? "ok" : (daysLeft > 0 ? "warning" : "danger");
+    var isOverdue = Model.Status == Enums.LoanStatus.Overdue;
+}
+
+<div class="loan-card">
+    <div class="loan-card-info">
+        <div class="loan-card-title-row">
+            <span class="loan-card-title">@Model.BookTitle</span>
+            @if (isCurrentLoan)
+            {
+                if (isOverdue)
+                {
+                    <span class="loan-status-badge overdue"><i data-lucide="alert-circle" style="width: 12px; height: 12px;"></i> Overdue</span>
+                }
+                else
+                {
+                    <span class="loan-status-badge active"><i data-lucide="circle" style="width: 6px; height: 6px; fill: currentColor;"></i> Active</span>
+                }
+            }
+            else
+            {
+                if (Model.Status == Enums.LoanStatus.Lost)
+                {
+                    <span class="loan-status-badge overdue"><i data-lucide="x-circle" style="width: 12px; height: 12px;"></i> Lost</span>
+                }
+                else
+                {
+                    <span class="loan-status-badge returned"><i data-lucide="check" style="width: 12px; height: 12px;"></i> Returned</span>
+                }
+            }
+        </div>
+        <div class="loan-card-author">@Model.BookAuthor</div>
+        <div class="loan-card-meta">
+            @if (isCurrentLoan)
+            {
+                <span class="loan-meta-item">
+                    <i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Due: @Model.DueDate.ToString("yyyy-MM-dd")
+                </span>
+                <span class="loan-meta-item">
+                    <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
+                    <span class="days-left @daysClass">
+                        @if (daysLeft < 0)
+                        {
+                            @:@Math.Abs(daysLeft) days overdue
+                        }
+                        else
+                        {
+                            @:@daysLeft days left
+                        }
+                    </span>
+                </span>
+            }
+            else
+            {
+                <span class="loan-meta-item">
+                    <i data-lucide="calendar-check" style="width: 14px; height: 14px;"></i> Borrowed: @Model.BorrowDate.ToString("yyyy-MM-dd")
+                </span>
+                <span class="loan-meta-item">
+                    <i data-lucide="calendar-x" style="width: 14px; height: 14px;"></i> Returned: @(Model.ReturnDate?.ToString("yyyy-MM-dd") ?? "—")
+                </span>
+            }
+            <span class="loan-meta-item">
+                <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i> Renewed @(Model.RenewalCount)x
+            </span>
+            <span class="loan-meta-item">
+                <i data-lucide="hash" style="width: 14px; height: 14px;"></i> @Model.AccessionNumber
+            </span>
+        </div>
+    </div>
+    @if (isCurrentLoan)
+    {
+        <div class="loan-card-actions">
+            <form asp-action="Renew" asp-controller="Loan" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="loanId" value="@Model.Id" />
+                <button type="submit" class="btn-renew">Renew</button>
+            </form>
+        </div>
+    }
+</div>

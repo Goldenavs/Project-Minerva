@@ -1,0 +1,28 @@
+<div class="modal fade" id="bulkImportModal" tabindex="-1" aria-labelledby="bulkImportModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form asp-controller="AdminBook" asp-action="BulkImport" method="post" enctype="multipart/form-data">
+            <div class="modal-content bg-minerva-surface text-minerva-main border-minerva" style="border-width: 1px;">
+                <div class="modal-header border-bottom border-minerva" style="background-color: var(--minerva-bg);">
+                    <h5 class="modal-title fw-bold" id="bulkImportModalLabel">Bulk Import Books</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label for="csvFile" class="form-label text-minerva-main fw-semibold">Upload CSV File</label>
+                        <input class="form-control form-control-minerva" type="file" id="csvFile" name="file" accept=".csv" required>
+                        <div class="form-text text-minerva-muted mt-2" style="font-size: 0.85rem; opacity: 0.9;">
+                            <strong>Expected columns:</strong> Title, Author, ISBN, Edition, Publisher, PublicationYear, Description, ReplacementPrice, GenreName, InitialCopyCount, CoverImageURL
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-minerva" style="background-color: var(--minerva-bg);">
+                    <button type="button" class="btn btn-outline-minerva" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-minerva d-flex align-items-center gap-2">
+                        <i data-lucide="upload" style="width: 16px; height: 16px;"></i>
+                        Import
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

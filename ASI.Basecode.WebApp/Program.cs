@@ -1,6 +1,7 @@
-﻿using System.IO;
+using System.IO;
 using ASI.Basecode.Data;
 using ASI.Basecode.WebApp;
+using ASI.Basecode.WebApp.Data;
 using ASI.Basecode.WebApp.Extensions.Configuration;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -32,9 +33,12 @@ configurer.ConfigureApp(app, app.Environment);
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Account}/{action=Login}");
+    pattern: "{controller=Home}/{action=Index}");
 app.MapControllers();
 app.MapRazorPages();
+
+// Seed data
+DataSeeder.SeedData(app.Services, app.Configuration);
 
 // Run application
 app.Run();

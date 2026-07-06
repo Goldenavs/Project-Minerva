@@ -1,69 +1,62 @@
 @model LoginViewModel
 @using static ASI.Basecode.Resources.Views.Screen
-@section styles {
-    <link rel="stylesheet" href="~/css/login.css" />
-}
 @{
-    ViewBag.LoginView = true;
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
     ViewData["Title"] = "Login Page";
 }
-<div>
-    @Html.AntiForgeryToken()
-</div>
-<div class="container py-5" style="display:flex; align-content:center;height:calc(100vh - 64px)">
-    <div class="row d-flex justify-content-center align-items-center h-100">
-        <div class="col-xl-10">
-            <div class="card rounded-3 card-minerva">
-                <div class="row g-0 w-1000px">
-                    <div class="col-lg-6">
-                        <div class="card-body p-md-5 mx-md-4">
-                            <div class="text-center">
-                                <img src="~/img/asi-logo-invert.svg"
-                                     style="width: 185px;" alt="logo">
-                            </div>
-                            <form method="post" action="/Account/Login" id="loginForm">
-                                <div class="form-outline mb-4">
-                                    <label class="form-label" for="form2Example11">@UserId</label>
-                                    <input type="text" id="form2Example11" class="form-control form-control-minerva"
-                                           asp-for="Email" placeholder="Enter email" />
-                                    <span asp-validation-for="Email" class="text-minerva-danger"></span>
-                                </div>
-                                <div class="form-outline mb-4">
-                                    <label class="form-label" for="form2Example22">@Password</label>
-                                    <input type="password" id="form2Example22" class="form-control form-control-minerva"
-                                           asp-for="Password" placeholder="Enter password" />
-                                    <span asp-validation-for="Password" class="text-minerva-danger"></span>
-                                </div>
-                                <div class="text-center pt-1 mb-5 pb-1 d-flex flex-column align-items-center">
-                                    <button class="btn btn-minerva btn-block login-btn mb-3" type="submit">
-                                        @Login
-                                    </button>
-                                    <div>
-                                        <a class="text-minerva-muted" href="#!">@ForgotPass</a>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center justify-content-center pb-4">
-                                    <p class="mb-0 me-2 mr-1 text-minerva-muted">@DontHaveAcc</p>
-                                    <a asp-controller="Account" asp-action="Register" class="btn btn-outline-minerva">@CreateNew</a>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 d-flex">
-                        <img style="width:400px"src="~/img/LiveIT.png" />
-                    </div>
-                </div>
+    <div>
+        @Html.AntiForgeryToken()
+    </div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <!-- Brand -->
+            <div class="auth-brand">
+                <img src="~/img/Minerva Plain Word Long.png" alt="Minerva Logo" style="max-height: 45px; width: auto;" />
             </div>
+
+            <!-- Heading -->
+            <h1 class="auth-heading">Welcome Back</h1>
+            <p class="auth-subheading">Sign in to continue your journey</p>
+
+            <!-- Login Form -->
+            <form method="post" action="/Account/Login" id="loginForm">
+                <div class="auth-field">
+                    <label class="auth-label" for="loginEmail">Email Address</label>
+                    <div class="auth-input-wrapper">
+                        <lucide-icon name="mail" size="18" class="auth-input-icon"></lucide-icon>
+                        <input type="text" id="loginEmail" class="auth-input"
+                               asp-for="Email" placeholder="you@example.com" />
+                    </div>
+                    <span asp-validation-for="Email" class="auth-validation-error"></span>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="loginPassword">@Password</label>
+                    <div class="auth-input-wrapper">
+                        <lucide-icon name="lock" size="18" class="auth-input-icon"></lucide-icon>
+                        <input type="password" id="loginPassword" class="auth-input"
+                               asp-for="Password" placeholder="••••••••" style="padding-right: 2.75rem;" />
+                        <button type="button" class="auth-password-toggle" tabindex="-1">
+                            <lucide-icon name="eye" size="18"></lucide-icon>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="auth-validation-error"></span>
+                </div>
+
+                <div class="auth-forgot-row">
+                    <a asp-controller="Account" asp-action="ResendVerification" class="auth-forgot-link" style="color: #b3b3b3;">Resend Verification</a>
+                    <a asp-controller="Account" asp-action="ForgotPassword" class="auth-forgot-link" id="forgot-password-link">@ForgotPass</a>
+                </div>
+
+                <button class="auth-submit-btn" type="submit" id="login-submit-btn">
+                    <span>Log In</span>
+                </button>
+
+                <div class="auth-bottom-row">
+                    <span>Don't have an account?</span>
+                    <a asp-controller="Account" asp-action="Signup" class="auth-bottom-link" id="create-account-link">Create Account</a>
+                </div>
+            </form>
         </div>
     </div>
-</div>
-
-@section scripts {
-    <script>
-        // Check for error message and display Toastr notification
-        var errorMessage = '@TempData["ErrorMessage"]';
-        if (errorMessage) {
-            toastr.error(errorMessage);
-        }
-    </script>
-}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Project Minerva</title>
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Toastr CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+    <!-- Minerva Design System -->
+    <link rel="stylesheet" href="~/css/minerva.css" />
+    <link rel="stylesheet" href="~/css/auth.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-page">
+    <a href="/" class="btn-return-home">
+        <lucide-icon name="arrow-left" size="18"></lucide-icon>
+        <span>Return to Landing Page</span>
+    </a>
+    @RenderBody()
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Configure Toastr options
+        toastr.options = {
+            positionClass: "toast-top-center",
+            timeOut: 3000,
+            closeButton: true,
+            progressBar: true
+        };
+
+        // Check for error message and display Toastr notification
+        var errorMessage = '@TempData["ErrorMessage"]';
+        if (errorMessage) {
+            toastr.error(errorMessage);
+        }
+
+        var successMessage = '@TempData["SuccessMessage"]';
+        if (successMessage) {
+            toastr.success(successMessage);
+        }
+
+        // Password Visibility Toggle Logic
+        document.querySelectorAll('.auth-password-toggle').forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                const iconElement = this.querySelector('lucide-icon');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    iconElement.setAttribute('name', 'eye-off');
+                } else {
+                    input.type = 'password';
+                    iconElement.setAttribute('name', 'eye');
+                }
+                
+                // Re-initialize this specific icon
+                lucide.createIcons({ nameAttr: 'name' });
+            });
+        });
+
+        // Password Match Indicator Logic
+        const passInputs = document.querySelectorAll('input[type="password"]');
+        let mainPassInput = null;
+        let confirmPassInput = null;
+
+        passInputs.forEach(input => {
+            const id = input.id.toLowerCase();
+            if (id.includes('confirm')) {
+                confirmPassInput = input;
+            } else if (id.includes('password') && !id.includes('confirm')) {
+                mainPassInput = input;
+            }
+        });
+
+        if (mainPassInput && confirmPassInput) {
+            // Adjust padding to make room for the match indicator
+            confirmPassInput.style.paddingRight = '2.75rem';
+            
+            // Inject indicator container
+            const indicatorHtml = `
+                <div class="auth-match-indicator">
+                    <lucide-icon name="check-circle-2" class="match-success" size="18"></lucide-icon>
+                    <lucide-icon name="x-circle" class="match-error" size="18"></lucide-icon>
+                </div>
+            `;
+            confirmPassInput.insertAdjacentHTML('afterend', indicatorHtml);
+            
+            lucide.createIcons();
+            
+            const indicator = confirmPassInput.nextElementSibling;
+            
+            function checkPasswordMatch() {
+                const val = confirmPassInput.value;
+                const matchVal = mainPassInput.value;
+                
+                if (!val) {
+                    indicator.className = 'auth-match-indicator';
+                    confirmPassInput.style.borderColor = '';
+                    confirmPassInput.style.boxShadow = '';
+                } else if (val === matchVal) {
+                    indicator.className = 'auth-match-indicator is-match';
+                    confirmPassInput.style.borderColor = '#4ade80';
+                    confirmPassInput.style.boxShadow = '0 0 0 3px rgba(74, 222, 128, 0.1)';
+                } else {
+                    indicator.className = 'auth-match-indicator is-error';
+                    confirmPassInput.style.borderColor = '#f87171';
+                    confirmPassInput.style.boxShadow = '0 0 0 3px rgba(248, 113, 113, 0.1)';
+                }
+            }
+            
+            mainPassInput.addEventListener('input', checkPasswordMatch);
+            confirmPassInput.addEventListener('input', checkPasswordMatch);
+        }
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,92 @@
+@model dynamic
+@{
+    // Handle null gracefully
+    if (Model == null)
+    {
+        return;
+    }
+
+    // Check if the model is a boolean (like IsActive)
+    if (Model is bool isActive)
+    {
+        if (isActive)
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-success" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                Active
+            </span>
+        }
+        else
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-danger" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                Suspended
+            </span>
+        }
+    }
+    // Fallback if we pass an enum or string later (like LoanStatus or FineStatus)
+    else
+    {
+        var val = Model.ToString();
+        var valLower = val.ToLower();
+        
+        // Exact matches for Audit Trail actions
+        string bg = "", text = "", border = "";
+        bool isCustomBadge = true;
+
+        switch (val)
+        {
+            case "BookCreated":
+            case "GenreCreated": 
+            case "CopiesAdded": bg = "rgba(34, 197, 94, 0.15)"; text = "#4ade80"; border = "rgba(34, 197, 94, 0.3)"; break;
+            case "BookUpdated":
+            case "GenreUpdated":
+            case "SystemSettingsUpdated": bg = "rgba(59, 130, 246, 0.15)"; text = "#60a5fa"; border = "rgba(59, 130, 246, 0.3)"; break;
+            case "BookDeleted":
+            case "GenreDeleted": bg = "rgba(239, 68, 68, 0.15)"; text = "#f87171"; border = "rgba(239, 68, 68, 0.3)"; break;
+            case "BookStatusChanged": bg = "rgba(249, 115, 22, 0.15)"; text = "#fb923c"; border = "rgba(249, 115, 22, 0.3)"; break;
+            case "MemberFinesCleared": bg = "rgba(168, 85, 247, 0.15)"; text = "#c084fc"; border = "rgba(168, 85, 247, 0.3)"; break;
+            case "BulkBooksImported":
+            case "CatalogExported": bg = "rgba(6, 182, 212, 0.15)"; text = "#22d3ee"; border = "rgba(6, 182, 212, 0.3)"; break;
+            case "LoanMarkedReturned": bg = "rgba(20, 184, 166, 0.15)"; text = "#2dd4bf"; border = "rgba(20, 184, 166, 0.3)"; break;
+            case "LoanMarkedLost": bg = "rgba(239, 68, 68, 0.15)"; text = "#f87171"; border = "rgba(239, 68, 68, 0.3)"; break;
+            default: isCustomBadge = false; break;
+        }
+
+        if (isCustomBadge)
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: @bg; color: @text; border: 1px solid @border;">
+                @val
+            </span>
+        }
+        else if (valLower == "paid" || valLower == "available")
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-success" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                @val
+            </span>
+        }
+        else if (valLower == "borrowed" || valLower == "unpaid" || valLower == "lost")
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-danger" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                @val
+            </span>
+        }
+        else if (valLower == "overdue")
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-warning" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em;">
+                @val
+            </span>
+        }
+        else
+        {
+            <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
+                  style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: var(--minerva-surface); border: 1px solid var(--minerva-border); color: var(--minerva-text-muted);">
+                @val
+            </span>
+        }
+    }
+}

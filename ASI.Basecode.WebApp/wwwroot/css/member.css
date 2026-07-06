@@ -1,0 +1,932 @@
+/* ==========================================================================
+   Member Layout Styles
+   ========================================================================== */
+
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Layout Structure */
+.member-layout-wrapper {
+    min-height: calc(100vh - 60px); /* Adjust based on navbar height */
+}
+
+/* Navbar specific */
+.member-navbar {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    min-height: 60px;
+}
+
+.member-nav-link {
+    color: var(--minerva-text-main);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.member-nav-link:hover {
+    color: var(--minerva-accent);
+}
+
+.member-nav-link.active {
+    background-color: rgba(232, 97, 26, 0.15); /* Tint of accent */
+    color: var(--minerva-accent);
+}
+
+/* Sidebar specific */
+.genre-sidebar {
+    width: 250px;
+    background-color: var(--minerva-bg);
+    min-height: 100%;
+}
+
+.genre-sidebar-header {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--minerva-text-muted);
+    text-transform: uppercase;
+}
+
+.genre-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    color: var(--minerva-text-muted);
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.genre-link:hover {
+    color: var(--minerva-text-main);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.genre-link.active {
+    background-color: var(--minerva-accent);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(232, 97, 26, 0.3);
+}
+
+.genre-link lucide-icon {
+    margin-right: 1rem;
+}
+
+/* Avatar Circle */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(232, 97, 26, 0.2); /* Tint of accent */
+    border: 2px solid rgba(232, 97, 26, 0.5); /* Accent border */
+    color: var(--minerva-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.avatar-circle:hover {
+    background-color: rgba(232, 97, 26, 0.3);
+    border-color: var(--minerva-accent);
+}
+
+/* Custom Dropdown Menu for Avatar */
+.avatar-dropdown-menu {
+    background-color: var(--minerva-surface);
+    border: 1px solid var(--minerva-border);
+    border-radius: 12px;
+    padding: 0.5rem 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    min-width: 180px;
+    margin-top: 0.5rem;
+}
+
+.avatar-dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 1.25rem;
+    color: var(--minerva-text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.avatar-dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--minerva-text-main);
+}
+
+.avatar-dropdown-item lucide-icon {
+    margin-right: 0.75rem;
+}
+
+.avatar-dropdown-divider {
+    border-top: 1px solid var(--minerva-border);
+    margin: 0.5rem 0;
+}
+
+/* Catalog Details styles moved to catalog-details.css */
+/* ==========================================================================
+   Catalog Index Styles
+   ========================================================================== */
+
+.minerva-search-input::placeholder {
+    color: var(--minerva-text-muted);
+    opacity: 0.8;
+}
+
+.minerva-search-input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.book-cover-container {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-card-link:hover .book-cover-container {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
+}
+
+.book-cover-img {
+    transition: transform 0.4s ease;
+}
+
+.book-card-link:hover .book-cover-img {
+    transform: scale(1.05);
+}
+
+.border-dashed {
+    border-style: dashed !important;
+}
+
+/* ==========================================================================
+   Animations (shared across member pages)
+   ========================================================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+
+/* Mobile Navbar Overlay */
+@media (max-width: 991.98px) {
+    #memberNavbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        margin-top: 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+}
+
+/* ==========================================================================
+   Member Profile Styles
+   ========================================================================== */
+
+.member-profile-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Profile Card (left sidebar) */
+.profile-avatar-card {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.profile-avatar-circle {
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 9999px;
+    background-color: rgba(232, 97, 26, 0.15);
+    margin: 0 auto 1rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(232, 97, 26, 0.3);
+}
+
+.profile-name {
+    color: var(--minerva-text-main);
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 0.25rem;
+}
+
+.profile-member-since {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.profile-stat-row {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-stat-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.875rem;
+}
+
+.profile-stat-value {
+    color: var(--minerva-text-main);
+    font-weight: 700;
+}
+
+.profile-signout-section {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-signout {
+    width: 100%;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-signout:hover {
+    background-color: rgba(239, 68, 68, 0.2);
+}
+
+/* Profile Detail Section (right) */
+.profile-section-card {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    margin-bottom: 1.5rem;
+}
+
+.profile-section-title {
+    color: var(--minerva-text-main);
+    font-weight: 700;
+    font-size: 1.125rem;
+    margin: 0 0 1.25rem 0;
+}
+
+/* Profile Info Display Row */
+.profile-info-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.profile-info-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background-color: rgba(232, 97, 26, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-info-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.125rem;
+}
+
+.profile-info-value {
+    color: var(--minerva-text-main);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Profile Form Styles */
+.profile-form-label {
+    display: block;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.375rem;
+}
+
+.profile-form-input {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    color: var(--minerva-text-main);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.profile-form-input:focus {
+    border-color: var(--minerva-accent);
+}
+
+.profile-form-input:disabled {
+    background-color: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+}
+
+.profile-form-input-password {
+    width: 100%;
+    padding: 0.625rem 2.5rem 0.625rem 1rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    color: var(--minerva-text-main);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.profile-form-input-password:focus {
+    border-color: var(--minerva-accent);
+}
+
+.btn-profile-save {
+    flex: 1;
+    padding: 0.625rem;
+    background-color: var(--minerva-accent);
+    color: var(--minerva-text-main);
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-profile-save:hover {
+    background-color: var(--minerva-accent-hover);
+}
+
+.btn-profile-cancel {
+    flex: 1;
+    padding: 0.625rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--minerva-text-main);
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-profile-cancel:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-profile-edit {
+    width: 100%;
+    padding: 0.625rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--minerva-text-main);
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-profile-edit:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-change-password {
+    padding: 0.5rem 1rem;
+    background-color: var(--minerva-accent);
+    color: var(--minerva-text-main);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-change-password:hover {
+    background-color: var(--minerva-accent-hover);
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-form-container {
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-validation-error {
+    color: var(--minerva-danger);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.profile-success-alert {
+    background-color: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    color: var(--minerva-success);
+    padding: 1rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Security Row */
+.security-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.security-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.security-label {
+    color: var(--minerva-text-main);
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.security-hint {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   Suspension Banner
+   ========================================================================== */
+.suspension-banner {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: var(--minerva-danger);
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.suspension-banner-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.suspension-banner-title {
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.suspension-banner-text {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   Fine Row & Panel
+   ========================================================================== */
+.fine-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 0.75rem;
+}
+
+.fine-row-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.fine-row-title {
+    color: var(--minerva-text-main);
+    font-weight: 600;
+}
+
+.fine-row-meta {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+}
+
+.fine-row-amount {
+    text-align: right;
+}
+
+.fine-row-price {
+    color: var(--minerva-text-main);
+    font-weight: 700;
+}
+
+.fine-row-status {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.fine-row-status.unpaid {
+    color: var(--minerva-danger);
+}
+
+.fine-row-status.paid {
+    color: var(--minerva-success);
+}
+
+.fine-breakdown-panel {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    margin-top: 1.5rem;
+}
+
+.fine-panel-title {
+    color: var(--minerva-text-main);
+    font-weight: 700;
+    font-size: 1.125rem;
+    margin-bottom: 1.25rem;
+}
+
+.fine-panel-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 0.5rem;
+}
+
+.fine-total-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 700;
+}
+
+.fine-total-amount {
+    color: var(--minerva-danger);
+    font-weight: 800;
+}
+
+.fine-panel-empty {
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    margin: 0;
+}
+
+/* Fine Tabs */
+.fine-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.fine-tab {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.fine-tab.active {
+    background: var(--minerva-accent);
+    color: var(--minerva-text-main);
+}
+
+.fine-tab.inactive {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fine-tab.inactive:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.fine-tab-content {
+    display: none;
+}
+
+.fine-tab-content.active {
+    display: block;
+}
+
+.fine-panel-scrollable {
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* Custom Scrollbar for panel */
+.fine-panel-scrollable::-webkit-scrollbar {
+    width: 6px;
+}
+.fine-panel-scrollable::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+}
+.fine-panel-scrollable::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+.fine-panel-scrollable::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   Loan Page Styles
+   ========================================================================== */
+.loans-page {
+    padding: 32px 0;
+}
+
+.loans-page h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--minerva-text-main);
+    margin-bottom: 4px;
+}
+
+.loans-page .page-subtitle {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* Tabs */
+.loan-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.loan-tab {
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.loan-tab.active {
+    background: var(--minerva-accent);
+    color: var(--minerva-text-main);
+}
+
+.loan-tab.inactive {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.loan-tab.inactive:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Loan Cards */
+.loan-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.loan-card-info {
+    flex: 1;
+}
+
+.loan-card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.loan-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--minerva-text-main);
+}
+
+.loan-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.loan-status-badge.active {
+    background: rgba(74, 222, 128, 0.1);
+    color: var(--minerva-success);
+}
+
+.loan-status-badge.overdue {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.loan-status-badge.returned {
+    background: rgba(148, 163, 184, 0.1);
+    color: #94a3b8;
+}
+
+.loan-card-author {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 14px;
+}
+
+.loan-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.loan-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.days-left {
+    font-weight: 600;
+}
+
+.days-left.ok { color: var(--minerva-success); }
+.days-left.warning { color: #f59e0b; }
+.days-left.danger { color: #ef4444; }
+
+/* Action Buttons */
+.loan-card-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-left: 20px;
+}
+
+.btn-renew {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--minerva-text-main);
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-renew:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Toast Messages (shared across member pages) */
+.toast-message {
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast-message.success {
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    color: var(--minerva-success);
+}
+
+.toast-message.error {
+    background: rgba(232, 97, 26, 0.1);
+    border: 1px solid rgba(232, 97, 26, 0.3);
+    color: var(--minerva-accent);
+}
+
+/* Responsive Loan Cards */
+@media (max-width: 768px) {
+    .loan-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .loan-card-actions {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .loan-card-actions form,
+    .loan-card-actions button {
+        flex: 1;
+    }
+
+    .loan-card-meta {
+        gap: 12px;
+    }
+}

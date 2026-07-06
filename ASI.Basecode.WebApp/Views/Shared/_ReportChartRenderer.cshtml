@@ -1,0 +1,74 @@
+@model ASI.Basecode.WebApp.Models.Admin.ReportChartModel
+@{
+    var subtitle = ViewData["Subtitle"]?.ToString() ?? "";
+    var indexAxis = ViewData["IndexAxis"]?.ToString();
+}
+
+<div class="d-flex flex-column h-100">
+    <p class="fw-bold mb-1" style="font-size: 0.75rem; color: #334155;">@Model.Title</p>
+    <p class="mb-3" style="font-size: 0.625rem; color: #94a3b8;">@subtitle</p>
+    
+    <div class="position-relative flex-grow-1" style="min-height: 0;">
+        <canvas id="@Model.CanvasId"></canvas>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const ctx = document.getElementById('@Model.CanvasId').getContext('2d');
+        const labels = @Html.Raw(Model.LabelsJson ?? "[]");
+        const dataPoints = @Html.Raw(Model.DataJson ?? "[]");
+        
+        let customColors = [
+            '#2563eb', '#16a34a', '#dc2626', '#ea580c', '#eab308'
+        ];
+        
+        if ('@Model.ChartType' === 'bar') {
+            customColors = [
+                '#7C3410','#953D14','#B04817','#C8531A','#E8611A',
+                '#ED7732','#F18D4D','#F4A168','#F7B584','#FBCFA8'
+            ];
+        } else if ('@Model.ChartType' === 'line') {
+            const gradient = ctx.createLinearGradient(0, 0, 400, 0);
+            gradient.addColorStop(0, '#C8531A');
+            gradient.addColorStop(1, '#E8611A');
+            customColors = gradient;
+        }
+
+        new Chart(ctx, {
+            type: '@Model.ChartType',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: dataPoints,
+                    backgroundColor: '@Model.ChartType' === 'line' ? 'transparent' : customColors,
+                    borderColor: '@Model.ChartType' === 'line' ? customColors : 'transparent',
+                    borderWidth: '@Model.ChartType' === 'line' ? 3 : 0,
+                    pointBackgroundColor: '#E8611A',
+                    pointRadius: '@Model.ChartType' === 'line' ? 3 : 0,
+                    pointHoverRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: '@(indexAxis ?? "x")',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: ('@Model.ChartType' === 'doughnut' || '@Model.ChartType' === 'pie') ? {} : {
+                    x: {
+                        grid: { color: '#f1f5f9', borderDash: [3, 3] },
+                        ticks: { color: '#64748b', font: { size: 10 } }
+                    },
+                    y: {
+                        grid: { color: '#f1f5f9', borderDash: [3, 3] },
+                        ticks: { color: '#64748b', font: { size: 10 } }
+                    }
+                }
+            }
+        });
+    });
+</script>

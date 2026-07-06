@@ -1,0 +1,88 @@
+@model ASI.Basecode.Services.ServiceModels.MemberProfileViewModel
+@using ASI.Basecode.Resources.Constants
+
+@if (Model.Fines != null && Model.Fines.Any())
+{
+    var unpaidFines = Model.Fines.Where(f => f.Status == Enums.FineStatus.Unpaid).ToList();
+    var paidFines = Model.Fines.Where(f => f.Status == Enums.FineStatus.Paid).ToList();
+
+    <div class="fine-breakdown-panel">
+        <h3 class="fine-panel-title">Fines & Penalties</h3>
+        
+        <div class="fine-tabs">
+            <button class="fine-tab active" id="tabUnpaidFines" onclick="switchFineTab('unpaid')">
+                Unpaid (@unpaidFines.Count)
+            </button>
+            <button class="fine-tab inactive" id="tabPaidFines" onclick="switchFineTab('paid')">
+                Paid (@paidFines.Count)
+            </button>
+        </div>
+
+        <div class="fine-panel-list-container">
+            <div class="fine-tab-content active" id="contentUnpaidFines">
+                <div class="fine-panel-scrollable">
+                    @if (!unpaidFines.Any())
+                    {
+                        <p class="fine-panel-empty" style="padding-top: 10px;">No unpaid fines.</p>
+                    }
+                    else
+                    {
+                        @foreach (var fine in unpaidFines)
+                        {
+                            <partial name="_FineRow" model="fine" />
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="fine-tab-content" id="contentPaidFines">
+                <div class="fine-panel-scrollable">
+                    @if (!paidFines.Any())
+                    {
+                        <p class="fine-panel-empty" style="padding-top: 10px;">No paid fines.</p>
+                    }
+                    else
+                    {
+                        @foreach (var fine in paidFines)
+                        {
+                            <partial name="_FineRow" model="fine" />
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <div class="fine-panel-total">
+            <span class="fine-total-label">Total Unpaid</span>
+            <span class="fine-total-amount">₱@Model.TotalUnpaidFines.ToString("F2")</span>
+        </div>
+    </div>
+    
+    <script>
+        function switchFineTab(tab) {
+            var tabUnpaid = document.getElementById('tabUnpaidFines');
+            var tabPaid = document.getElementById('tabPaidFines');
+            var contentUnpaid = document.getElementById('contentUnpaidFines');
+            var contentPaid = document.getElementById('contentPaidFines');
+
+            if (tab === 'unpaid') {
+                tabUnpaid.className = 'fine-tab active';
+                tabPaid.className = 'fine-tab inactive';
+                contentUnpaid.className = 'fine-tab-content active';
+                contentPaid.className = 'fine-tab-content';
+            } else {
+                tabUnpaid.className = 'fine-tab inactive';
+                tabPaid.className = 'fine-tab active';
+                contentUnpaid.className = 'fine-tab-content';
+                contentPaid.className = 'fine-tab-content active';
+            }
+        }
+    </script>
+}
+else
+{
+    <div class="fine-breakdown-panel">
+        <h3 class="fine-panel-title">Fines & Penalties</h3>
+        <p class="fine-panel-empty">No fines or penalties recorded.</p>
+    </div>
+}

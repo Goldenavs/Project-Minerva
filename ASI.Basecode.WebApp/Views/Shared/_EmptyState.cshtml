@@ -1,0 +1,14 @@
+@model string
+@{
+    var message = Model ?? "No items found.";
+}
+
+<div class="d-flex flex-column align-items-center justify-content-center py-5 text-center" 
+     style="min-height: 200px; background-color: var(--minerva-surface); border: 1px dashed rgba(255,255,255,0.1); border-radius: 1rem;">
+    <div class="mb-3 rounded-circle d-flex align-items-center justify-content-center" 
+         style="width: 64px; height: 64px; background-color: rgba(255,255,255,0.05);">
+        <i data-lucide="inbox" style="width: 32px; height: 32px; color: rgba(255,255,255,0.2);"></i>
+    </div>
+    <h5 class="fw-bold text-white mb-2">Nothing to see here</h5>
+    <p class="text-white-50 mb-0" style="font-size: 0.875rem;">@message</p>
+</div>
