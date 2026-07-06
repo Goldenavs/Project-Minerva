@@ -14,16 +14,6 @@
             if (timeDiff.TotalMinutes < 1) timeString = "just now";
 
             <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.75rem;">
-                <div style="width: 1.5rem; height: 1.5rem; border-radius: 9999px; background-color: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: #E8611A; overflow: hidden;">
-                    @if (string.IsNullOrEmpty(activity.IconClass))
-                    {
-                        <i class="bi bi-person-fill"></i>
-                    }
-                    else
-                    {
-                        <i class="bi @activity.IconClass"></i>
-                    }
-                </div>
                 <span style="color: white; font-weight: 500;">@activity.Description</span>
                 <!-- Since user name isn't explicitly split in our model, it's combined in description -->
                 <span style="color: rgba(255,255,255,0.3); margin-left: auto;">@timeString</span>
