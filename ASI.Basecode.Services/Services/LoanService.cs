@@ -169,6 +169,13 @@ namespace ASI.Basecode.Services.Services
             _loanRepository.UpdateLoan(loan);
         }
 
+        public DateTime? GetEarliestReturnDateByBookId(int bookId)
+        {
+            return _loanRepository.GetLoans()
+                .Where(l => l.PhysicalBook.BookId == bookId && (l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue))
+                .Min(l => (DateTime?)l.DueDate);
+        }
+
         // --- DASHBOARD ---
         public int GetActiveLoansCount()
         {
