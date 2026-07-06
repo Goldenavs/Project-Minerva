@@ -76,11 +76,32 @@
     @if (isCurrentLoan)
     {
         <div class="loan-card-actions">
-            <form asp-action="Renew" asp-controller="Loan" method="post" style="display:inline;">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="loanId" value="@Model.Id" />
-                <button type="submit" class="btn-renew">Renew</button>
-            </form>
+            <!-- Trigger Button -->
+            <button type="button" class="btn-renew" data-bs-toggle="modal" data-bs-target="#renewModal-@Model.Id">Renew</button>
+
+            <!-- Confirmation Modal -->
+            <div class="modal fade" id="renewModal-@Model.Id" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: var(--minerva-text-main);">
+                        <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <h5 class="modal-title fw-bold">Confirm Renewal</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body text-start">
+                            <p style="margin-bottom: 0.5rem;">Are you sure you want to renew your loan for <strong>@Model.BookTitle</strong>?</p>
+                            <p class="mb-0" style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">This will extend the due date by the standard loan duration.</p>
+                        </div>
+                        <div class="modal-footer" style="border-top: 1px solid rgba(255,255,255,0.1); gap: 0.5rem;">
+                            <button type="button" class="btn-profile-cancel px-4" style="flex: none; margin: 0;" data-bs-dismiss="modal">Cancel</button>
+                            <form asp-action="Renew" asp-controller="Loan" method="post" style="margin: 0;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="loanId" value="@Model.Id" />
+                                <button type="submit" class="btn-profile-save px-4" style="flex: none; margin: 0;">Confirm Renew</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     }
 </div>
