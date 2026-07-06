@@ -317,22 +317,22 @@ html {
 
 @media (min-width: 992px) {
     .bento-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(6, 1fr);
         grid-auto-rows: minmax(240px, auto);
     }
     .bento-large {
-        grid-column: span 2;
+        grid-column: span 4;
         grid-row: span 2;
     }
     .bento-tall {
-        grid-column: span 1;
+        grid-column: span 2;
         grid-row: span 2;
     }
     .bento-medium {
-        grid-column: span 2;
+        grid-column: span 3;
     }
     .bento-wide {
-        grid-column: span 3;
+        grid-column: span 6;
     }
 }
 
@@ -386,8 +386,8 @@ html {
 .book-cover-carousel {
     position: relative;
     width: 100%;
-    max-width: 320px;
-    height: 420px;
+    max-width: 250px;
+    height: 360px;
     transform-style: preserve-3d;
 }
 
