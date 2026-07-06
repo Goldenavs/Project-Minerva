@@ -175,7 +175,7 @@
         </div>
 
         <!-- Secure & Private -->
-        <div class="feature-card bento-item bento-medium feature-card-small">
+        <div class="feature-card bento-item feature-card-small">
             <div class="scanning-laser"></div>
             <div class="feature-icon-wrapper icon-green-bright">
                 <lucide-icon name="shield-check" size="22"></lucide-icon>
@@ -192,23 +192,43 @@
         </div>
 
         <!-- Reader Community -->
-        <div class="feature-card bento-item bento-medium feature-card-small d-flex flex-column flex-md-row align-items-md-center justify-content-between">
-            <div class="mb-3 mb-md-0">
-                <div class="feature-icon-wrapper icon-teal mb-3">
-                    <lucide-icon name="users" size="22"></lucide-icon>
+        <div class="feature-card bento-item bento-medium feature-card-small d-flex flex-column justify-content-center overflow-hidden">
+            <div class="d-flex align-items-center mb-2 px-md-3">
+                <div class="feature-icon-wrapper icon-teal me-3 mb-0">
+                    <lucide-icon name="users" size="28"></lucide-icon>
                 </div>
-                <h4 class="feature-small-title">Reader Community</h4>
-                <p class="feature-text-sm d-flex align-items-center mb-0">
-                    <span class="live-pulse"></span> Join @Model.TotalActiveMembers.ToString("N0") active members
-                </p>
+                <div>
+                    <h4 class="feature-small-title mb-1" style="font-size: 1.25rem;">Reader Community</h4>
+                    <p class="feature-text-sm d-flex align-items-center mb-0">
+                        <span class="live-pulse"></span> Join @Model.TotalActiveMembers.ToString("N0") active members
+                    </p>
+                </div>
             </div>
-            <div class="community-avatars">
-                <span class="avatar avatar-red">BD</span>
-                <span class="avatar avatar-green">SM</span>
-                <span class="avatar avatar-blue">RC</span>
-                <span class="avatar avatar-purple">PN</span>
-                <span class="avatar avatar-orange">MC</span>
-                <span class="avatar-more">+@(Math.Max(0, Model.TotalActiveMembers - 5).ToString("N0"))</span>
+
+            <!-- Sushi-style marquee to fill the dead space -->
+            <div class="avatar-marquee-container">
+                <div class="avatar-marquee-track">
+                    <div class="avatar-marquee-content">
+                        <span class="marquee-avatar avatar-red">BD</span>
+                        <span class="marquee-avatar avatar-green">SM</span>
+                        <span class="marquee-avatar avatar-blue">RC</span>
+                        <span class="marquee-avatar avatar-purple">PN</span>
+                        <span class="marquee-avatar avatar-orange">MC</span>
+                        <span class="marquee-avatar avatar-red">AJ</span>
+                        <span class="marquee-avatar avatar-green">MK</span>
+                        <span class="marquee-avatar avatar-blue">JL</span>
+                    </div>
+                    <div class="avatar-marquee-content">
+                        <span class="marquee-avatar avatar-red">BD</span>
+                        <span class="marquee-avatar avatar-green">SM</span>
+                        <span class="marquee-avatar avatar-blue">RC</span>
+                        <span class="marquee-avatar avatar-purple">PN</span>
+                        <span class="marquee-avatar avatar-orange">MC</span>
+                        <span class="marquee-avatar avatar-red">AJ</span>
+                        <span class="marquee-avatar avatar-green">MK</span>
+                        <span class="marquee-avatar avatar-blue">JL</span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -678,7 +698,7 @@
             });
 
                     // --- Featured Books Carousel ---
-            // The carousel is now powered entirely by pure CSS animations (carousel-swipe @keyframes).
+            // The carousel is now powered entirely by pure CSS animations (carousel-swipe keyframes).
             // No Javascript interval needed!
             });
     </script>

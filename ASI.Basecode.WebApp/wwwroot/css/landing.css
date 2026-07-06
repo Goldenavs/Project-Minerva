@@ -259,6 +259,11 @@ html {
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
 }
 
+@keyframes float-up-down {
+    0%, 100% { transform: translateY(0) scale(var(--avatar-scale, 1)); }
+    50% { transform: translateY(-10px) scale(var(--avatar-scale, 1)); }
+}
+
 /* Scroll Reveal Base State */
 .bento-item,
 .reveal-item {
@@ -317,22 +322,22 @@ html {
 
 @media (min-width: 992px) {
     .bento-grid {
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         grid-auto-rows: minmax(240px, auto);
     }
     .bento-large {
-        grid-column: span 4;
-        grid-row: span 2;
-    }
-    .bento-tall {
         grid-column: span 2;
         grid-row: span 2;
     }
+    .bento-tall {
+        grid-column: span 1;
+        grid-row: span 2;
+    }
     .bento-medium {
-        grid-column: span 3;
+        grid-column: span 2;
     }
     .bento-wide {
-        grid-column: span 6;
+        grid-column: span 3;
     }
 }
 
@@ -638,6 +643,50 @@ html {
 
 .track-right {
     animation: marquee-right 25s linear infinite;
+}
+
+/* Avatar Marquee */
+.avatar-marquee-container {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.avatar-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 20s linear infinite;
+}
+
+.avatar-marquee-track:hover {
+    animation-play-state: paused;
+}
+
+.avatar-marquee-content {
+    display: flex;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.marquee-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    border: 3px solid #1a1b26;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 .genre-marquee-track:hover {
