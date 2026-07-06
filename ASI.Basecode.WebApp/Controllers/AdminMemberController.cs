@@ -98,7 +98,7 @@ namespace ASI.Basecode.WebApp.Controllers
             var loan = _loanService.GetLoanDetails(id);
             if (loan != null)
             {
-                var wasOverdue = loan.DueDate < DateTime.UtcNow;
+                var wasOverdue = loan.DueDate.Date < DateTime.UtcNow.Date;
 
                 loan.Status = LoanStatus.Returned;
                 loan.ReturnDate = DateTime.UtcNow;
