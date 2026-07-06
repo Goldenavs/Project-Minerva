@@ -157,43 +157,52 @@ namespace ASI.Basecode.Services.Services
 
         public (IEnumerable<MemberSummaryItem> Data, int TotalPages, int TotalCount) GetMembers(string search, string statusFilter, int page, int pageSize = 10)
         {
-            var query = _repository.GetUsers().Where(u => u.Role == UserRole.Member).Include(u => u.LoanHistory).Include(u => u.Fines).AsQueryable();
+            var query = _repository.GetUsers()
+                .AsNoTracking()
+                .Where(u => u.Role == UserRole.Member);
 
+            // Search — no .ToLower() needed, SQL Server collation is case-insensitive
             if (!string.IsNullOrEmpty(search))
             {
-                search = search.ToLower();
-                query = query.Where(u => (u.FirstName + " " + u.LastName).ToLower().Contains(search) || u.Email.ToLower().Contains(search));
+                query = query.Where(u =>
+                    (u.FirstName + " " + u.LastName).Contains(search)
+                    || u.Email.Contains(search));
             }
 
+            // Status filter
             if (!string.IsNullOrEmpty(statusFilter))
             {
                 if (statusFilter.Equals("Active", StringComparison.OrdinalIgnoreCase))
-                {
                     query = query.Where(u => u.IsActive);
-                }
-                else if (statusFilter.Equals("Inactive", StringComparison.OrdinalIgnoreCase) || statusFilter.Equals("Suspended", StringComparison.OrdinalIgnoreCase))
-                {
+                else if (statusFilter.Equals("Inactive", StringComparison.OrdinalIgnoreCase)
+                      || statusFilter.Equals("Suspended", StringComparison.OrdinalIgnoreCase))
                     query = query.Where(u => !u.IsActive);
-                }
             }
 
+            // Count on the lightweight query — no JOINs
             var totalCount = query.Count();
             var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
 
-            var users = query.OrderByDescending(u => u.CreatedAt).Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-            var memberSummaries = users.Select(u => new MemberSummaryItem
-            {
-                UserId = u.Id,
-                Name = $"{u.FirstName} {u.LastName}",
-                Email = u.Email,
-                PhoneNumber = u.PhoneNumber,
-                ActiveLoansCount = u.LoanHistory.Count(l => l.Status == LoanStatus.Active),
-                TotalUnpaidFines = u.Fines.Where(f => f.Status == FineStatus.Unpaid).Sum(f => f.Amount),
-                IsActive = u.IsActive,
-                IsEmailVerified = u.IsEmailVerified,
-                CreatedTime = u.CreatedAt
-            }).ToList();
+            // Project directly into DTO — aggregation becomes SQL subqueries
+            var memberSummaries = query
+                .OrderByDescending(u => u.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(u => new MemberSummaryItem
+                {
+                    UserId = u.Id,
+                    Name = u.FirstName + " " + u.LastName,
+                    Email = u.Email,
+                    PhoneNumber = u.PhoneNumber,
+                    ActiveLoansCount = u.LoanHistory.Count(l => l.Status == LoanStatus.Active),
+                    TotalUnpaidFines = u.Fines
+                        .Where(f => f.Status == FineStatus.Unpaid)
+                        .Sum(f => f.Amount),
+                    IsActive = u.IsActive,
+                    IsEmailVerified = u.IsEmailVerified,
+                    CreatedTime = u.CreatedAt
+                })
+                .ToList();
 
             return (memberSummaries, totalPages, totalCount);
         }
