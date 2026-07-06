@@ -6,9 +6,10 @@
     ViewData["Title"] = "Catalog";
     ViewData["HideSidebar"] = true;
 
-    var userFirstName = User.FindFirst(ClaimTypes.GivenName)?.Value
+    var fullName = User.FindFirst(ClaimTypes.GivenName)?.Value
                         ?? User.Identity?.Name
                         ?? "Reader";
+    var userFirstName = fullName.Split(' ').FirstOrDefault() ?? "Reader";
 
     int currentHour = DateTime.Now.Hour;
     string timeBasedGreeting = (currentHour < 12) ? "Good Morning" : (currentHour < 17) ? "Good Afternoon" : "Good Evening";
