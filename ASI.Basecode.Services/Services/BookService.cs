@@ -491,7 +491,7 @@ namespace ASI.Basecode.Services.Services
                     Title = b.Title,
                     Author = b.Author,
                     CoverImageURL = b.CoverImageURL,
-                    Rating = 0 // replace later with actual review average if needed
+                    Rating = b.Reviews.Any() ? Math.Round(b.Reviews.Average(r => r.Rating), 1) : 0
                 })
                 .ToList();
         }

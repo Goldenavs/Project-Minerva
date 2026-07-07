@@ -46,7 +46,7 @@
             <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
             Back to Reports
         </a>
-        <a href="@Url.Action("ExportInventory", "AdminReports")" class="btn d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none" style="background-color: #d97706; padding: 0.5rem 1.25rem; font-size: 0.875rem;">
+        <a href="@Url.Action("ExportInventory", "AdminReports")" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none" style="padding: 0.5rem 1.25rem; font-size: 0.875rem;">
             <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
             Download PDF
         </a>
@@ -87,7 +87,7 @@
                 <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Unique Titles", Value = (Model?.UniqueTitles ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "book" }, { "Color", "#475569" }, { "SubText", "books in catalog" } }' />
                 <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Total Copies", Value = (Model?.PhysicalCopies ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "layers" }, { "Color", "#2563eb" }, { "SubText", "physical items tracked" } }' />
                 <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Available", Value = (Model?.StatusDistribution?.Available ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "check-circle" }, { "Color", "#16a34a" }, { "SubText", "on shelves right now" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Avg Price", Value = "₱" + (Model?.AverageReplacementPrice ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "dollar-sign" }, { "Color", "#d97706" }, { "SubText", "average replacement price" } }' />
+                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Avg Price", Value = "₱" + (Model?.AverageReplacementPrice ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "philippine-peso" }, { "Color", "#d97706" }, { "SubText", "average replacement price" } }' />
             </div>
 
             <!-- ── Data Visualizations ── -->

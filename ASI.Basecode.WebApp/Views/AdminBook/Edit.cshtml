@@ -13,27 +13,27 @@
     ViewData["Title"] = isEditing ? "Edit Book" : "Add New Book";
 
     // Common styling classes for inputs
-    var inputClass = "form-control shadow-none text-white";
-    var inputStyle = "background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; padding: 0.75rem 1rem; transition: all 0.2s; backdrop-filter: blur(12px);";
+    var inputClass = "form-control shadow-none text-minerva-main bg-minerva-surface border-minerva";
+    var inputStyle = "border-radius: 0.5rem; padding: 0.75rem 1rem; transition: all 0.2s;";
 }
 
 <div class="max-w-4xl mx-auto animate-list-item" style="animation-delay: 0s;">
     <!-- Back -->
-    <a asp-action="Index" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none mb-4" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
+    <a asp-action="Index" class="d-inline-flex align-items-center gap-2 text-minerva-muted text-decoration-none mb-4" onmouseover="this.classList.replace('text-minerva-muted', 'text-minerva-main')" onmouseout="this.classList.replace('text-minerva-main', 'text-minerva-muted')">
         <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
         <span class="small fw-bold">Back to Book Management</span>
     </a>
 
     <!-- Header -->
     <div class="mb-5">
-        <h1 class="display-6 fw-bold text-white mb-2" style="letter-spacing: -0.02em;">@(isEditing ? "Edit Book" : "Add New Book")</h1>
-        <p class="text-white-50 fs-6">
+        <h1 class="display-6 fw-bold text-minerva-main mb-2" style="letter-spacing: -0.02em;">@(isEditing ? "Edit Book" : "Add New Book")</h1>
+        <p class="text-minerva-muted fs-6">
             @(isEditing ? "Update book information and inventory" : "Enter details for the new book")
         </p>
     </div>
 
     <!-- Form Container -->
-    <div class="rounded-4 p-4 p-md-5 mb-5" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(24px); box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.1);">
+    <div class="rounded-4 p-4 p-md-5 mb-5 bg-minerva-surface border-minerva" style="box-shadow: 0 8px 24px rgba(0,0,0,0.05);">
         <form asp-action="Edit" method="post" enctype="multipart/form-data" class="d-flex flex-column gap-4">
             
             @if (isEditing)
@@ -45,15 +45,15 @@
 
             <!-- Book Cover -->
             <div>
-                <label class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Book Cover</label>
+                <label class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Book Cover</label>
                 
                 <!-- Toggle Tabs -->
-                <div class="d-flex gap-1 mb-3 rounded-3 p-1 w-auto d-inline-flex" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
-                    <button type="button" id="coverUploadBtn" onclick="setCoverMode('upload')" class="btn text-white fw-bold d-flex align-items-center gap-2 px-4 py-2" style="background-color: var(--minerva-accent); box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 0.5rem; font-size: 0.875rem; border: none; transition: all 0.2s;">
+                <div class="d-flex gap-1 mb-3 rounded-3 p-1 w-auto d-inline-flex bg-minerva-bg border-minerva">
+                    <button type="button" id="coverUploadBtn" onclick="setCoverMode('upload')" class="btn btn-minerva fw-bold d-flex align-items-center gap-2 px-4 py-2" style="border-radius: 0.5rem; font-size: 0.875rem; transition: all 0.2s;">
                         <i data-lucide="upload" style="width: 16px; height: 16px;"></i>
                         Upload File
                     </button>
-                    <button type="button" id="coverUrlBtn" onclick="setCoverMode('url')" class="btn text-white-50 fw-bold d-flex align-items-center gap-2 px-4 py-2" style="background-color: transparent; border-radius: 0.5rem; font-size: 0.875rem; border: none; transition: all 0.2s;" onmouseover="if(this.classList.contains('text-white-50')) this.style.color='white'" onmouseout="if(this.classList.contains('text-white-50')) this.style.color=''">
+                    <button type="button" id="coverUrlBtn" onclick="setCoverMode('url')" class="btn text-minerva-muted fw-bold d-flex align-items-center gap-2 px-4 py-2" style="background-color: transparent; border-radius: 0.5rem; font-size: 0.875rem; border: none; transition: all 0.2s;" onmouseover="if(this.classList.contains('text-minerva-muted')) this.classList.replace('text-minerva-muted', 'text-minerva-main')" onmouseout="if(this.classList.contains('text-minerva-main')) this.classList.replace('text-minerva-main', 'text-minerva-muted')">
                         <i data-lucide="link-2" style="width: 16px; height: 16px;"></i>
                         Paste URL
                     </button>
@@ -61,52 +61,52 @@
 
                 <!-- Upload Area -->
                 <div id="coverUploadArea">
-                    <label class="d-block w-100 rounded-4 p-5 text-center text-white-50" style="border: 2px dashed rgba(255,255,255,0.2); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.borderColor='rgba(232,97,26,0.5)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)'">
+                    <label class="d-block w-100 rounded-4 p-5 text-center text-minerva-muted bg-minerva-surface" style="border: 2px dashed var(--minerva-border); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--minerva-accent)'" onmouseout="this.style.borderColor='var(--minerva-border)'">
                         <input type="file" name="CoverImageFile" accept="image/*" class="d-none" onchange="updateFileName(this)" />
                         <i data-lucide="upload" style="width: 40px; height: 40px; opacity: 0.4; margin-bottom: 0.5rem;"></i>
-                        <p id="fileNameDisplay" class="mb-1 small" style="opacity: 0.6; transition: all 0.2s;">Click to upload or drag and drop</p>
-                        <p class="mb-0" style="font-size: 0.75rem; opacity: 0.3;">PNG, JPG up to 5MB</p>
+                        <p id="fileNameDisplay" class="mb-1 small" style="transition: all 0.2s;">Click to upload or drag and drop</p>
+                        <p class="mb-0 text-minerva-muted" style="font-size: 0.75rem;">PNG, JPG up to 5MB</p>
                     </label>
                 </div>
 
                 <!-- URL Area -->
                 <div id="coverUrlArea" class="d-none">
-                    <input type="url" asp-for="CoverImageURL" placeholder="https://example.com/book-cover.jpg" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'" />
+                    <input type="url" asp-for="CoverImageURL" placeholder="https://example.com/book-cover.jpg" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                     <span asp-validation-for="CoverImageURL" class="text-danger small mt-1"></span>
                 </div>
             </div>
 
             <!-- Title -->
             <div>
-                <label asp-for="Title" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Title *</label>
-                <input type="text" asp-for="Title" placeholder="Enter book title" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'" />
+                <label for="Title" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Title <span class="text-danger">*</span></label>
+                <input type="text" asp-for="Title" placeholder="Enter book title" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                 <span asp-validation-for="Title" class="text-danger small mt-1"></span>
             </div>
 
             <!-- Author -->
             <div>
-                <label asp-for="Author" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Author *</label>
-                <input type="text" asp-for="Author" placeholder="Enter author name" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'" />
+                <label for="Author" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Author <span class="text-danger">*</span></label>
+                <input type="text" asp-for="Author" placeholder="Enter author name" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                 <span asp-validation-for="Author" class="text-danger small mt-1"></span>
             </div>
 
             <!-- ISBN -->
             <div>
-                <label asp-for="ISBN" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">ISBN *</label>
-                <input type="text" asp-for="ISBN" placeholder="978-1234567890" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'" />
+                <label for="ISBN" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">ISBN <span class="text-danger">*</span></label>
+                <input type="text" asp-for="ISBN" placeholder="978-1234567890" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                 <span asp-validation-for="ISBN" class="text-danger small mt-1"></span>
             </div>
 
             <!-- Publisher + Published Date -->
             <div class="row g-3">
                 <div class="col-12 col-md-6">
-                    <label asp-for="Publisher" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Publisher *</label>
-                    <input type="text" asp-for="Publisher" placeholder="Publisher name" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'" />
+                    <label for="Publisher" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Publisher <span class="text-danger">*</span></label>
+                    <input type="text" asp-for="Publisher" placeholder="Publisher name" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                     <span asp-validation-for="Publisher" class="text-danger small mt-1"></span>
                 </div>
                 <div class="col-12 col-md-6">
-                    <label asp-for="PublicationYear" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Publication Year *</label>
-                    <input type="number" asp-for="PublicationYear" class="@inputClass" style="@inputStyle" min="1000" max="9999" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'" />
+                    <label for="PublicationYear" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Publication Year <span class="text-danger">*</span></label>
+                    <input type="number" asp-for="PublicationYear" placeholder="2000" class="@inputClass" style="@inputStyle" min="1000" max="9999" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                     <span asp-validation-for="PublicationYear" class="text-danger small mt-1"></span>
                 </div>
             </div>
@@ -114,20 +114,20 @@
             <!-- Edition + Genre -->
             <div class="row g-3">
                 <div class="col-12 col-md-6">
-                    <label asp-for="Edition" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Edition</label>
-                    <input type="text" asp-for="Edition" placeholder="e.g. 2nd Edition" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'" />
+                    <label asp-for="Edition" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Edition</label>
+                    <input type="text" asp-for="Edition" placeholder="e.g. 2nd Edition" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                     <span asp-validation-for="Edition" class="text-danger small mt-1"></span>
                 </div>
                 <div class="col-12 col-md-6">
-                    <label asp-for="GenreId" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Genre *</label>
-                    <select asp-for="GenreId" asp-items="@(new SelectList(Model?.GenreOptions ?? new List<ASI.Basecode.WebApp.Models.SelectListItem>(), "Value", "Label"))" class="form-select text-white shadow-none" style="@inputStyle; cursor: pointer; -webkit-appearance: none; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><polyline points=\'6 9 12 15 18 9\'></polyline></svg>'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'">
-                        <option value="" style="background-color: var(--minerva-bg); color: white;">Select a genre</option>
+                    <label for="GenreId" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Genre <span class="text-danger">*</span></label>
+                    <select asp-for="GenreId" asp-items="@(new SelectList(Model?.GenreOptions ?? new List<ASI.Basecode.WebApp.Models.SelectListItem>(), "Value", "Label"))" class="form-select text-minerva-main shadow-none bg-minerva-surface border-minerva" style="@inputStyle; cursor: pointer; -webkit-appearance: none; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><polyline points=\'6 9 12 15 18 9\'></polyline></svg>'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'">
+                        <option value="" style="background-color: var(--minerva-surface); color: var(--minerva-text-main);">Select a genre</option>
                         <!-- Fallback options if model is null or empty -->
                         @if (Model == null || Model.GenreOptions == null || !Model.GenreOptions.Any())
                         {
-                            <option value="1" style="background-color: var(--minerva-bg); color: white;">Fiction</option>
-                            <option value="2" style="background-color: var(--minerva-bg); color: white;">Science</option>
-                            <option value="3" style="background-color: var(--minerva-bg); color: white;">History</option>
+                            <option value="1" style="background-color: var(--minerva-surface); color: var(--minerva-text-main);">Fiction</option>
+                            <option value="2" style="background-color: var(--minerva-surface); color: var(--minerva-text-main);">Science</option>
+                            <option value="3" style="background-color: var(--minerva-surface); color: var(--minerva-text-main);">History</option>
                         }
                     </select>
                     <span asp-validation-for="GenreId" class="text-danger small mt-1"></span>
@@ -137,28 +137,34 @@
             <!-- Initial Copies + Replacement Price -->
             <div class="row g-3">
                 <div class="col-12 col-md-6">
-                    <label asp-for="InitialCopyCount" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">@(isEditing ? "Add Copies" : "Initial Copies *")</label>
-                    <input type="number" asp-for="InitialCopyCount" placeholder="@(isEditing ? "0" : "5")" min="0" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'" />
-                    <p class="text-white-50 small mt-1" style="font-size: 0.75rem;">
+                    <label for="InitialCopyCount" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">
+                        @if (isEditing) {
+                            <text>Add Copies</text>
+                        } else {
+                            <text>Initial Copies <span class="text-danger">*</span></text>
+                        }
+                    </label>
+                    <input type="number" asp-for="InitialCopyCount" placeholder="@(isEditing ? "0" : "5")" min="0" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
+                    <p class="text-minerva-muted small mt-1" style="font-size: 0.75rem;">
                         @(isEditing ? "New physical copies to register" : "System will auto-generate accession numbers")
                     </p>
                     <span asp-validation-for="InitialCopyCount" class="text-danger small mt-1"></span>
                 </div>
                 <div class="col-12 col-md-6">
-                    <label asp-for="Price" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Replacement Price *</label>
+                    <label for="Price" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Replacement Price <span class="text-danger">*</span></label>
                     <div class="position-relative">
-                        <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-white-50 small">@Configuration["AppSettings:CurrencySymbol"]</span>
-                        <input type="number" asp-for="Price" placeholder="0.00" step="0.01" min="0" class="@inputClass" style="@inputStyle; padding-left: 2rem;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'" />
+                        <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-minerva-muted small">@Configuration["AppSettings:CurrencySymbol"]</span>
+                        <input type="number" asp-for="Price" placeholder="19.99" step="0.01" min="0" class="@inputClass" style="@inputStyle; padding-left: 2rem;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                     </div>
-                    <p class="text-white-50 small mt-1" style="font-size: 0.75rem;">Cost charged if a copy is lost</p>
+                    <p class="text-minerva-muted small mt-1" style="font-size: 0.75rem;">Cost charged if a copy is lost</p>
                     <span asp-validation-for="Price" class="text-danger small mt-1"></span>
                 </div>
             </div>
 
             <!-- Description -->
             <div>
-                <label asp-for="Description" class="form-label text-white fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Description</label>
-                <textarea asp-for="Description" rows="4" placeholder="Enter book description..." class="@inputClass" style="@inputStyle; resize: none;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.boxShadow='none'"></textarea>
+                <label asp-for="Description" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Description</label>
+                <textarea asp-for="Description" rows="4" placeholder="Enter book description..." class="@inputClass" style="@inputStyle; resize: none;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'"></textarea>
                 <span asp-validation-for="Description" class="text-danger small mt-1"></span>
             </div>
 
@@ -167,7 +173,7 @@
                 <button type="submit" class="btn text-white fw-bold flex-grow-1 py-3" style="background: linear-gradient(to right, var(--minerva-accent), #ff7a2e); border: none; border-radius: 0.5rem; box-shadow: 0 0 40px rgba(232,97,26,0.6), inset 0 1px 2px rgba(255,255,255,0.3); transition: all 0.3s;" onmouseover="this.style.boxShadow='0 0 40px rgba(232,97,26,0.8), inset 0 1px 2px rgba(255,255,255,0.3)'" onmouseout="this.style.boxShadow='0 0 40px rgba(232,97,26,0.6), inset 0 1px 2px rgba(255,255,255,0.3)'">
                     @(isEditing ? "Update Book" : "Add Book")
                 </button>
-                <a asp-action="Index" class="btn text-white fw-bold flex-grow-1 py-3 text-decoration-none text-center" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; backdrop-filter: blur(12px); transition: all 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.2)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.1)'">
+                <a asp-action="Index" class="btn btn-outline-minerva flex-grow-1 py-3 text-decoration-none text-center fw-bold" style="border-radius: 0.5rem; transition: all 0.2s;">
                     Cancel
                 </a>
             </div>
@@ -224,18 +230,13 @@
     // Custom CSS for standardizing the date picker icon in dark mode
     const style = document.createElement('style');
     style.textContent = `
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: invert(1);
-            opacity: 0.5;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        input[type="date"]::-webkit-calendar-picker-indicator:hover {
-            opacity: 1;
+        ::placeholder {
+            color: var(--minerva-text-muted) !important;
+            opacity: 0.5 !important;
         }
         select option {
-            background-color: #1c1c2e;
-            color: white;
+            background-color: var(--minerva-surface);
+            color: var(--minerva-text-main);
         }
     `;
     document.head.appendChild(style);
