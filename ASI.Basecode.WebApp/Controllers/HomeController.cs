@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.WebApp.Models;
 using ASI.Basecode.WebApp.Mvc;
@@ -7,7 +9,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using System.Linq;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
@@ -74,6 +75,8 @@ namespace ASI.Basecode.WebApp.Controllers
                 // Assign the featured books here (assuming GetFeaturedBooks returns List<BookViewModel>)
                 FeaturedBooks = _bookService.GetFeaturedBooks(3)
             };
+
+            Console.WriteLine("DEBUG: FeaturedBooks Count = " + (viewModel.FeaturedBooks?.Count ?? 0));
 
             return View(viewModel);
         }
