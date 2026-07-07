@@ -334,6 +334,17 @@ namespace ASI.Basecode.Services.Services
             }
         }
 
+        public void UpdateBookCopyRemarks(Guid copyId, string conditionRemarks)
+        {
+            var copy = _bookRepository.GetBookCopyById(copyId);
+            if (copy != null)
+            {
+                copy.ConditionRemarks = conditionRemarks;
+                copy.UpdatedAt = DateTime.UtcNow;
+                _bookRepository.UpdateBookCopy(copy);
+            }
+        }
+
         public void BulkImportBooks(Stream csvStream)
         {
             var config = new CsvConfiguration(CultureInfo.InvariantCulture)

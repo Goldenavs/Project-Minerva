@@ -234,6 +234,13 @@ namespace ASI.Basecode.WebApp.Controllers
         }
 
         [HttpPost]
+        public IActionResult UpdateConditionRemarks(Guid copyId, int bookId, string conditionRemarks)
+        {
+            _bookService.UpdateBookCopyRemarks(copyId, conditionRemarks);
+            return RedirectToAction("Details", new { id = bookId });
+        }
+
+        [HttpPost]
         public IActionResult BulkImport(Microsoft.AspNetCore.Http.IFormFile file)
         {
             if (file != null && file.Length > 0)
