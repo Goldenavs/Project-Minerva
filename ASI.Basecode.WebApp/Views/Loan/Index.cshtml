@@ -34,14 +34,28 @@
         }
         else
         {
-            <!-- Tabs -->
-            <div class="loan-tabs">
-                <button class="loan-tab @(isCurrentTab ? "active" : "inactive")" id="tabCurrent" onclick="switchTab('current')">
-                    Current Loans (@Model.CurrentLoans.Count)
-                </button>
-                <button class="loan-tab @(!isCurrentTab ? "active" : "inactive")" id="tabHistory" onclick="switchTab('history')">
-                    History (@Model.LoanHistory.Count)
-                </button>
+            <!-- Header Controls -->
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                <!-- Tabs -->
+                <div class="loan-tabs mb-0">
+                    <button class="loan-tab @(isCurrentTab ? "active" : "inactive")" id="tabCurrent" onclick="switchTab('current')">
+                        Current Loans (@Model.CurrentLoans.Count)
+                    </button>
+                    <button class="loan-tab @(!isCurrentTab ? "active" : "inactive")" id="tabHistory" onclick="switchTab('history')">
+                        History (@Model.LoanHistory.Count)
+                    </button>
+                </div>
+                
+                <!-- Filter -->
+                <div class="loan-filter" style="min-width: 180px;">
+                    <select id="statusFilter" class="form-select bg-minerva-surface text-white border-0 shadow-sm" style="border-radius: 8px; cursor: pointer;" onchange="applyFilter()">
+                        <option value="All">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Overdue">Overdue</option>
+                        <option value="Returned">Returned</option>
+                        <option value="Lost">Lost</option>
+                    </select>
+                </div>
             </div>
 
             <!-- Current Loans Tab -->
@@ -96,6 +110,48 @@
                 contentCurrent.className = 'tab-content';
                 contentHistory.className = 'tab-content active';
             }
+            
+            // Reapply filter to the newly active tab
+            applyFilter();
         }
+
+        function applyFilter() {
+            var filterValue = document.getElementById('statusFilter').value;
+            
+            // Apply filter to the currently active tab only
+            var activeTabContent = document.querySelector('.tab-content.active');
+            if (!activeTabContent) return;
+            
+            var cards = activeTabContent.querySelectorAll('.loan-card');
+            var visibleCount = 0;
+            
+            cards.forEach(function(card) {
+                if (filterValue === 'All' || card.getAttribute('data-status') === filterValue) {
+                    card.style.display = ''; // Revert to CSS default
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Handle empty state if no cards match the filter
+            var existingEmptyState = activeTabContent.querySelector('.empty-state-filtered');
+            if (visibleCount === 0 && cards.length > 0) {
+                if (!existingEmptyState) {
+                    var emptyState = document.createElement('div');
+                    emptyState.className = 'empty-state-filtered text-center p-5 text-minerva-muted';
+                    emptyState.innerHTML = '<i data-lucide="filter" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i><p>No loans match the selected filter in this tab.</p>';
+                    activeTabContent.appendChild(emptyState);
+                    if(window.lucide) { lucide.createIcons(); }
+                }
+            } else if (existingEmptyState) {
+                existingEmptyState.remove();
+            }
+        }
+        
+        // Initialize filter on load
+        document.addEventListener('DOMContentLoaded', function() {
+            applyFilter();
+        });
     </script>
 }

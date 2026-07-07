@@ -91,6 +91,10 @@ namespace ASI.Basecode.Services.Services
                 {
                     vm.AvailableCopies = bookEntity.Copies.Count(c => c.Status == BookStatus.Available && !c.IsDeleted);
                     vm.Quantity = bookEntity.Copies.Count(c => !c.IsDeleted);
+                    if (vm.AvailableCopies == 0)
+                    {
+                        vm.EarliestReturnDate = _loanService.GetEarliestReturnDateByBookId(vm.Id);
+                    }
                 }
             }
 

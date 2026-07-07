@@ -24,8 +24,9 @@ namespace ASI.Basecode.Services.Services
             _repository = repository;
         }
 
-        public LoginResult AuthenticateUser(string email, string password, ref User user)
+        public LoginResult AuthenticateUser(string email, string password, ref User user, out int remainingAttempts)
         {
+            remainingAttempts = 0;
             user = new User();
             var foundUser = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
 
@@ -46,7 +47,7 @@ namespace ASI.Basecode.Services.Services
                     foundUser.FailedLoginCount = 0;
                     foundUser.LastLoginAt = DateTime.UtcNow;
                     _repository.UpdateUser(foundUser);
-                    
+
                     user = foundUser;
                     return LoginResult.Success;
                 }
@@ -56,11 +57,14 @@ namespace ASI.Basecode.Services.Services
                     if (foundUser.FailedLoginCount >= 5)
                     {
                         foundUser.IsActive = false;
+                        _repository.UpdateUser(foundUser);
+                        return LoginResult.LockedOut;
                     }
+                    remainingAttempts = 5 - foundUser.FailedLoginCount;
                     _repository.UpdateUser(foundUser);
                 }
             }
-            
+
             return LoginResult.Failed;
         }
 
@@ -71,16 +75,16 @@ namespace ASI.Basecode.Services.Services
                 user.PasswordHash = PasswordManager.HashPassword(password);
                 user.IsActive = true;
                 user.IsEmailVerified = false;
-                
+
                 var plainToken = TokenManager.GenerateSecureToken();
                 user.EmailVerificationToken = TokenManager.HashTokenWithSHA256(plainToken);
                 user.EmailTokenExpiry = DateTime.UtcNow.AddHours(24);
-                
+
                 user.CreatedAt = DateTime.UtcNow;
                 user.UpdatedAt = DateTime.UtcNow;
 
                 _repository.AddUser(user);
-                
+
                 return plainToken;
             }
             else
@@ -89,14 +93,29 @@ namespace ASI.Basecode.Services.Services
             }
         }
 
+        private static readonly TimeSpan PasswordResetTokenLifetime = TimeSpan.FromHours(1);
+        private static readonly TimeSpan PasswordResetCooldown = TimeSpan.FromMinutes(2);
+
         public string GeneratePasswordResetToken(string email)
         {
             var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
             if (user != null)
             {
+                // Infer when the last token was issued: expiry - lifetime.
+                // Block re-requests within the cooldown window (no new DB column needed).
+                if (user.PasswordTokenExpiry.HasValue)
+                {
+                    var issuedAt = user.PasswordTokenExpiry.Value - PasswordResetTokenLifetime;
+                    if (DateTime.UtcNow - issuedAt < PasswordResetCooldown)
+                    {
+                        var secondsLeft = (int)(PasswordResetCooldown - (DateTime.UtcNow - issuedAt)).TotalSeconds;
+                        throw new InvalidOperationException($"COOLDOWN:{secondsLeft}");
+                    }
+                }
+
                 var plainToken = TokenManager.GenerateSecureToken();
                 user.PasswordResetToken = TokenManager.HashTokenWithSHA256(plainToken);
-                user.PasswordTokenExpiry = DateTime.UtcNow.AddHours(1);
+                user.PasswordTokenExpiry = DateTime.UtcNow.Add(PasswordResetTokenLifetime);
                 _repository.UpdateUser(user);
                 return plainToken;
             }
@@ -129,7 +148,7 @@ namespace ASI.Basecode.Services.Services
                     user.PasswordResetToken = null;
                     user.PasswordTokenExpiry = null;
                     user.FailedLoginCount = 0;
-                    user.IsActive = true; 
+                    user.IsActive = true;
                     _repository.UpdateUser(user);
                     return true;
                 }
@@ -238,7 +257,7 @@ namespace ASI.Basecode.Services.Services
                 user.PhoneNumber = model.PhoneNumber;
                 user.Address = model.Address;
                 user.UpdatedAt = DateTime.UtcNow;
-                
+
                 _repository.UpdateUser(user);
                 return true;
             }

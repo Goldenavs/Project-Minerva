@@ -5,9 +5,11 @@ namespace ASI.Basecode.WebApp.Models.Account
     public class SignupViewModel
     {
         [Required(ErrorMessage = "First Name is required.")]
+        [MaxLength(50, ErrorMessage = "First Name cannot exceed 50 characters.")]
         public string FirstName { get; set; }
 
         [Required(ErrorMessage = "Last Name is required.")]
+        [MaxLength(50, ErrorMessage = "Last Name cannot exceed 50 characters.")]
         public string LastName { get; set; }
 
         [Required(ErrorMessage = "Email is required.")]

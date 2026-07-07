@@ -18,5 +18,8 @@ namespace ASI.Basecode.WebApp.Models
 
         // Pagination tracking
         public PaginationMeta Pagination { get; set; }
+
+        // User loan tracking
+        public int? LoansAvailable { get; set; }
     }
 }
