@@ -391,9 +391,18 @@ html {
 .book-cover-carousel {
     position: relative;
     width: 100%;
-    max-width: 250px;
-    height: 360px;
+    max-width: 220px;
+    height: 320px;
     transform-style: preserve-3d;
+    margin-right: 1.5rem; /* Moves it slightly left */
+}
+
+@media (max-width: 768px) {
+    .book-cover-carousel {
+        max-width: 160px;
+        height: 230px;
+        margin-right: 0;
+    }
 }
 
 .carousel-book {
@@ -406,12 +415,6 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;
-    text-align: center;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: white;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     background-size: cover;
     background-position: center;
 }
