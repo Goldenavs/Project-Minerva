@@ -16,6 +16,7 @@ namespace ASI.Basecode.Services.Interfaces
         void DeleteBook(int bookId);
         void AddBookCopies(int bookId, int numberOfCopies);
         void UpdateBookCopyStatus(Guid copyId, BookStatus status);
+        void UpdateBookCopyRemarks(Guid copyId, string conditionRemarks);
         void BulkImportBooks(System.IO.Stream csvStream);
         byte[] ExportBooksCsv(string search, int? genreId, BookAvailabilityStatus? status);
 

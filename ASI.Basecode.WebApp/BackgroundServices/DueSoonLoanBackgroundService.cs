@@ -35,6 +35,9 @@ namespace ASI.Basecode.WebApp.BackgroundServices
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
+            // Delay initial check to avoid immediate emails on every app restart
+            await Task.Delay(TimeSpan.FromSeconds(30), stoppingToken);
+
             while (!stoppingToken.IsCancellationRequested)
             {
                 try
@@ -69,6 +72,7 @@ namespace ASI.Basecode.WebApp.BackgroundServices
                 .Include(l => l.Student)
                 .Where(l => l.Status == LoanStatus.Active && 
                             l.ReminderStatus == ReminderStatus.None && 
+                            l.DueDate.Date >= today &&
                             l.DueDate.Date <= tomorrow)
                 .ToListAsync(stoppingToken);
 

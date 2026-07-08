@@ -46,7 +46,7 @@
             <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
             Back to Reports
         </a>
-        <a href="@Url.Action("ExportBorrowing", "AdminReports", new { startDate = Model?.StartDate, endDate = Model?.EndDate })" class="btn d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none" style="background-color: #E8611A; padding: 0.5rem 1.25rem; font-size: 0.875rem;">
+        <a href="@Url.Action("ExportBorrowing", "AdminReports", new { startDate = Model?.StartDate, endDate = Model?.EndDate })" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none" style="padding: 0.5rem 1.25rem; font-size: 0.875rem;">
             <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
             Download PDF
         </a>
@@ -88,7 +88,7 @@
                 <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Total Loans", Value = Model?.TotalLoans.ToString() ?? "0" }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "trending-up" }, { "Color", "#E8611A" }, { "SubText", "in selected period" } }' />
                 <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Return Rate", Value = (Model?.OnTimeReturnRate ?? 0).ToString("0.0") + "%" }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "check-circle-2" }, { "Color", "#16a34a" }, { "SubText", "returned on time" } }' />
                 <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Overdue Rate", Value = (Model?.OverdueRate ?? 0).ToString("0.0") + "%" }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "alert-circle" }, { "Color", "#dc2626" }, { "SubText", "overdue loans" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Fines Collected", Value = "₱" + (Model?.FinesCollected ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "dollar-sign" }, { "Color", "#ea580c" }, { "SubText", "total period fines" } }' />
+                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Fines Collected", Value = "₱" + (Model?.FinesCollected ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "philippine-peso" }, { "Color", "#ea580c" }, { "SubText", "total period fines" } }' />
             </div>
 
             <!-- ── 3. Data Visualizations ── -->

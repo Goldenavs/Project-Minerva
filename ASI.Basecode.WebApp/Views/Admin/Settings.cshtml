@@ -4,35 +4,21 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Settings";
 
-    /* 
-     * BACKEND DEV NOTE:
-     * UI extraction and styling is complete. The view is wired to expect the `AdminSettingsViewModel` 
-     * exactly as defined in your guide. Please ensure the GET action passes a populated model 
-     * (SystemSettings + Genres list) to avoid null references.
-     * Modals for Add/Edit Genre and Delete Genre map to POST actions `SaveGenre` and `DeleteGenre`.
-     * The Policy form maps to POST `UpdateSettings`.
-     */
-
     var displaySettings = Model?.SystemSettings ?? new ASI.Basecode.Services.ServiceModels.SystemSettingsViewModel();
     var displayGenres = Model?.Genres ?? new List<ASI.Basecode.Services.ServiceModels.GenreViewModel>();
 }
 
 <div class="max-w-5xl mx-auto animate-list-item" style="animation-delay: 0s;">
-    <!-- Page Header -->
     <partial name="_PageHeader" model='new { Title = "Settings", Subtitle = "Manage library configuration and policies" }' />
 
-
-    <!-- Main Content Container -->
     <div class="max-w-3xl d-flex flex-column gap-4">
-        
-        <form method="post" asp-action="UpdateSettings">
+
+        <form method="post" asp-action="UpdateSettings" id="settingsForm">
             <div class="row g-4 mb-4">
-                <!-- FINE POLICY SECTION -->
                 <div class="col-md-6">
                     <section class="p-4 rounded-4 h-100" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
                         <h2 class="text-white fw-bold mb-1" style="font-size: 1.125rem;">Fine Policy</h2>
                         <p class="text-white-50 small mb-4">Configure overdue fine rates applied to late returns</p>
-
                         <div class="d-flex flex-column">
                             <partial name="_SettingField" model='new { Label = "Base Fine", Description = "Flat fee charged when a loan becomes overdue", Prefix = Configuration["AppSettings:CurrencySymbol"], Suffix = "", Step = "0.01", PropertyName = "SystemSettings.BaseFineAmount", Value = displaySettings.BaseFineAmount }' />
                             <partial name="_SettingField" model='new { Label = "Daily Overdue Rate", Description = "Additional fee charged per day after the due date", Prefix = Configuration["AppSettings:CurrencySymbol"], Suffix = "", Step = "0.01", PropertyName = "SystemSettings.DailyOverdueRate", Value = displaySettings.DailyOverdueRate }' />
@@ -40,12 +26,10 @@
                     </section>
                 </div>
 
-                <!-- LOAN POLICY SECTION -->
                 <div class="col-md-6">
                     <section class="p-4 rounded-4 h-100" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
                         <h2 class="text-white fw-bold mb-1" style="font-size: 1.125rem;">Loan Policy</h2>
                         <p class="text-white-50 small mb-4">Set borrowing limits for library members</p>
-
                         <div class="d-flex flex-column">
                             <partial name="_SettingField" model='new { Label = "Max Loan Limit", Description = "Maximum number of books a member can borrow at one time", Prefix = "", Suffix = "books", Step = "1", PropertyName = "SystemSettings.MaxLoanLimit", Value = displaySettings.MaxLoanLimit }' />
                             <partial name="_SettingField" model='new { Label = "Standard Loan Days", Description = "Number of days a book can be borrowed before it is due", Prefix = "", Suffix = "days", Step = "1", PropertyName = "SystemSettings.StandardLoanDays", Value = displaySettings.StandardLoanDays }' />
@@ -55,9 +39,8 @@
                 </div>
             </div>
 
-            <!-- Save Button -->
             <div class="d-flex justify-content-end mt-2 mb-4">
-                <button type="submit" class="btn text-white fw-bold px-5 py-2 rounded-3 d-flex align-items-center gap-2" 
+                <button type="button" onclick="document.getElementById('settingsConfirmModal').classList.remove('d-none'); document.getElementById('settingsConfirmModal').classList.add('d-flex');" class="btn text-white fw-bold px-5 py-2 rounded-3 d-flex align-items-center gap-2"
                         style="background-color: var(--minerva-accent); border: 1px solid rgba(255,255,255,0.05); font-size: 0.875rem; transition: background-color 0.2s;"
                         onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
                     Save Changes
@@ -65,7 +48,6 @@
             </div>
         </form>
 
-        <!-- GENRES SECTION -->
         <section class="p-4 mb-5 rounded-4" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
             <div class="d-flex align-items-center justify-content-between mb-4">
                 <div>
@@ -73,7 +55,7 @@
                     <p class="text-white-50 small m-0">Add or edit book genres available in the catalog</p>
                 </div>
                 <div>
-                    <button type="button" class="btn text-white fw-bold px-3 py-2 rounded-3 d-flex align-items-center gap-2" 
+                    <button type="button" class="btn text-white fw-bold px-3 py-2 rounded-3 d-flex align-items-center gap-2"
                             style="background-color: var(--minerva-accent); border: none; font-size: 0.875rem; transition: background-color 0.2s;"
                             onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'"
                             data-bs-toggle="modal" data-bs-target="#genreModal" id="addGenreBtn">
@@ -103,7 +85,6 @@
                 }
             </div>
         </section>
-
     </div>
 </div>
 
@@ -118,12 +99,10 @@
             <form method="post" asp-action="SaveGenre">
                 <div class="modal-body p-4">
                     <input type="hidden" name="Id" id="genreId" />
-                    
                     <div class="mb-4">
                         <label for="genreName" class="form-label text-white-50 small fw-bold mb-2">Genre Name</label>
                         <input type="text" name="Name" id="genreName" class="form-control form-control-minerva" placeholder="e.g. Science Fiction" required autocomplete="off" />
                     </div>
-
                     <div class="mb-2">
                         <label for="genreDescription" class="form-label text-white-50 small fw-bold mb-2">Description <span class="fw-normal opacity-50">(Optional)</span></label>
                         <textarea name="Description" id="genreDescription" class="form-control form-control-minerva" rows="3" placeholder="Brief description of the genre..." autocomplete="off"></textarea>
@@ -144,119 +123,85 @@
 <!-- Delete Genre Confirm Modal -->
 <partial name="_ConfirmModal" model='new { Id = "deleteConfirmModal", Title = "Delete Genre", Body = "Are you sure you want to <span class=\"text-danger fw-bold\">delete</span> this genre? This action cannot be undone and may affect books currently categorized under it.", ConfirmText = "Delete Genre", ActionUrl = Url.Action("DeleteGenre") }' />
 
+<!-- ENH-023: Settings Confirmation Modal -->
+<div id="settingsConfirmModal" class="d-none position-fixed top-0 start-0 w-100 h-100 z-3 align-items-center justify-content-center px-3" style="z-index: 1050 !important;">
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px);" onclick="document.getElementById('settingsConfirmModal').classList.remove('d-flex'); document.getElementById('settingsConfirmModal').classList.add('d-none');"></div>
+    <div class="position-relative rounded-4 p-4" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 80px rgba(0,0,0,0.7); width: 100%; max-width: 420px;">
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <i data-lucide="alert-triangle" style="width: 1.25rem; height: 1.25rem; color: #f59e0b;"></i>
+            <h3 class="text-white fw-bold mb-0 fs-5">Confirm Settings Update</h3>
+        </div>
+        <p class="text-white-50 small mb-4">You are about to update <span class="text-warning fw-bold">system-wide settings</span>. This will affect all library operations including fines, loan limits, and borrowing policies. Are you sure you want to proceed?</p>
+        <div class="d-flex gap-2">
+            <button type="button" onclick="document.getElementById('settingsForm').submit();" class="btn flex-grow-1 text-white fw-bold" style="background-color: var(--minerva-accent); transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
+                Confirm & Save
+            </button>
+            <button type="button" onclick="document.getElementById('settingsConfirmModal').classList.remove('d-flex'); document.getElementById('settingsConfirmModal').classList.add('d-none');" class="btn flex-grow-1 text-white fw-bold" style="background-color: transparent; border: 1px solid rgba(255,255,255,0.1); transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='transparent'">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Handle Edit/Add Genre Modal population
-        const genreModal = document.getElementById('genreModal');
-        if (genreModal) {
-            genreModal.addEventListener('show.bs.modal', function (event) {
-                const button = event.relatedTarget;
-                const id = button.getAttribute('data-id') || '';
-                const name = button.getAttribute('data-name') || '';
-                const desc = button.getAttribute('data-description') || '';
-
-                const modalTitle = genreModal.querySelector('.modal-title');
-                const idInput = genreModal.querySelector('#genreId');
-                const nameInput = genreModal.querySelector('#genreName');
-                const descInput = genreModal.querySelector('#genreDescription');
-
-                idInput.value = id;
-                nameInput.value = name;
-                descInput.value = desc;
-
-                modalTitle.textContent = id ? 'Edit Genre' : 'Add Genre';
-            });
-        }
-
-        // Handle Delete Confirm Modal population and AJAX Submission
-        const deleteModal = document.getElementById('deleteConfirmModal');
-        if (deleteModal) {
-            const deleteForm = deleteModal.querySelector('form');
-
-            deleteModal.addEventListener('show.bs.modal', function (event) {
-                const button = event.relatedTarget;
-                const id = button.getAttribute('data-id');
-                const idInput = deleteModal.querySelector('#deleteConfirmModal_itemId');
-                if (idInput) idInput.value = id;
-            });
-
-            if (deleteForm) {
-                deleteForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    
-                    const idInput = deleteForm.querySelector('#deleteConfirmModal_itemId');
-                    if (!idInput || !idInput.value) return;
-
-                    const id = idInput.value;
-                    const actionUrl = deleteForm.action;
-                    const formData = new FormData(deleteForm);
-                    
-                    fetch(actionUrl, {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            // Hide modal
-                            const modalInstance = bootstrap.Modal.getInstance(deleteModal);
-                            if (modalInstance) {
-                                modalInstance.hide();
-                            } else {
-                                // Fallback if bootstrap object is not fully initialized in this context
-                                deleteModal.classList.remove('show');
-                                deleteModal.style.display = 'none';
-                                document.body.classList.remove('modal-open');
-                                const backdrop = document.querySelector('.modal-backdrop');
-                                if (backdrop) backdrop.remove();
-                            }
-                            
-                            // Remove row smoothly
-                            const row = document.getElementById('genre-row-' + id);
-                            if (row) {
-                                row.style.transition = 'opacity 0.3s ease';
-                                row.style.opacity = '0';
-                                setTimeout(() => row.remove(), 300);
-                            }
-                        } else {
-                            // Hide modal
-                            const modalInstance = bootstrap.Modal.getInstance(deleteModal);
-                            if (modalInstance) {
-                                modalInstance.hide();
-                            } else {
-                                deleteModal.classList.remove('show');
-                                deleteModal.style.display = 'none';
-                                document.body.classList.remove('modal-open');
-                                const backdrop = document.querySelector('.modal-backdrop');
-                                if (backdrop) backdrop.remove();
-                            }
-                            
-                            document.getElementById('genreErrorMessage').textContent = data.message || 'Error deleting genre.';
-                            document.getElementById('genreErrorAlert').classList.remove('d-none');
-                            if (window.lucide) lucide.createIcons();
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        const modalInstance = bootstrap.Modal.getInstance(deleteModal);
-                        if (modalInstance) {
-                            modalInstance.hide();
-                        } else {
-                            deleteModal.classList.remove('show');
-                            deleteModal.style.display = 'none';
-                            document.body.classList.remove('modal-open');
-                            const backdrop = document.querySelector('.modal-backdrop');
-                            if (backdrop) backdrop.remove();
-                        }
-                        
-                        document.getElementById('genreErrorMessage').textContent = 'An error occurred while deleting the genre.';
-                        document.getElementById('genreErrorAlert').classList.remove('d-none');
-                        if (window.lucide) lucide.createIcons();
-                    });
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var genreModal = document.getElementById('genreModal');
+            if (genreModal) {
+                genreModal.addEventListener('show.bs.modal', function (event) {
+                    var button = event.relatedTarget;
+                    var id = button.getAttribute('data-id') || '';
+                    var name = button.getAttribute('data-name') || '';
+                    var desc = button.getAttribute('data-description') || '';
+                    genreModal.querySelector('#genreId').value = id;
+                    genreModal.querySelector('#genreName').value = name;
+                    genreModal.querySelector('#genreDescription').value = desc;
+                    genreModal.querySelector('.modal-title').textContent = id ? 'Edit Genre' : 'Add Genre';
                 });
             }
-        }
-    });
-</script>
+
+            var deleteModal = document.getElementById('deleteConfirmModal');
+            if (deleteModal) {
+                var deleteForm = deleteModal.querySelector('form');
+                deleteModal.addEventListener('show.bs.modal', function (event) {
+                    var button = event.relatedTarget;
+                    var id = button.getAttribute('data-id');
+                    var idInput = deleteModal.querySelector('#deleteConfirmModal_itemId');
+                    if (idInput) idInput.value = id;
+                });
+
+                if (deleteForm) {
+                    deleteForm.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        var idInput = deleteForm.querySelector('#deleteConfirmModal_itemId');
+                        if (!idInput || !idInput.value) return;
+                        var formData = new FormData(deleteForm);
+                        fetch(deleteForm.action, { method: 'POST', body: formData })
+                        .then(function(response) { return response.json(); })
+                        .then(function(data) {
+                            var modalInstance = bootstrap.Modal.getInstance(deleteModal);
+                            if (modalInstance) modalInstance.hide();
+                            else { deleteModal.classList.remove('show'); deleteModal.style.display = 'none'; document.body.classList.remove('modal-open'); var backdrop = document.querySelector('.modal-backdrop'); if (backdrop) backdrop.remove(); }
+                            if (data.success) {
+                                var row = document.getElementById('genre-row-' + idInput.value);
+                                if (row) { row.style.transition = 'opacity 0.3s ease'; row.style.opacity = '0'; setTimeout(function() { row.remove(); }, 300); }
+                            } else {
+                                document.getElementById('genreErrorMessage').textContent = data.message || 'Error deleting genre.';
+                                document.getElementById('genreErrorAlert').classList.remove('d-none');
+                                if (window.lucide) lucide.createIcons();
+                            }
+                        })
+                        .catch(function(error) {
+                            var modalInstance = bootstrap.Modal.getInstance(deleteModal);
+                            if (modalInstance) modalInstance.hide();
+                            else { deleteModal.classList.remove('show'); deleteModal.style.display = 'none'; document.body.classList.remove('modal-open'); var backdrop = document.querySelector('.modal-backdrop'); if (backdrop) backdrop.remove(); }
+                            document.getElementById('genreErrorMessage').textContent = 'An error occurred while deleting the genre.';
+                            document.getElementById('genreErrorAlert').classList.remove('d-none');
+                            if (window.lucide) lucide.createIcons();
+                        });
+                    });
+                }
+            }
+        });
+    </script>
 }

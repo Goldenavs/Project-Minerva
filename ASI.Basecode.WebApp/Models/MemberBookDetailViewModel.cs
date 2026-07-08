@@ -1,3 +1,4 @@
+using System;
 using ASI.Basecode.Services.ServiceModels;
 using System.Collections.Generic;
 
@@ -23,5 +24,8 @@ namespace ASI.Basecode.WebApp.Models
 
         // The review left by the current logged-in user, if any
         public ReviewViewModel UserReview { get; set; }
+
+        public DateTime? EarliestReturnDate { get; set; }
+        public int? LoansAvailable { get; set; }
     }
 }

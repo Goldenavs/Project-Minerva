@@ -6,46 +6,52 @@
     ViewData["Title"] = "Catalog";
     ViewData["HideSidebar"] = true;
 
-    var userFirstName = User.FindFirst(ClaimTypes.GivenName)?.Value
+    var fullName = User.FindFirst(ClaimTypes.GivenName)?.Value
                         ?? User.Identity?.Name
                         ?? "Reader";
+    var userFirstName = fullName.Split(' ').FirstOrDefault() ?? "Reader";
 
     int currentHour = DateTime.Now.Hour;
     string timeBasedGreeting = (currentHour < 12) ? "Good Morning" : (currentHour < 17) ? "Good Afternoon" : "Good Evening";
 }
 
-<div class="container-fluid min-vh-100 bg-minerva-bg text-minerva-main p-4 p-md-5">
+<!-- ENH-030: Reduced mobile padding from p-4 to p-2 -->
+<div class="container-fluid min-vh-100 bg-minerva-bg text-minerva-main p-2 p-md-5">
     <div class="mx-auto" style="max-width: 1400px;">
 
-        <!-- Header -->
         <div class="mb-5">
             <h1 class="fw-bold mb-1" style="font-size: 2.5rem; letter-spacing: -0.02em;">
                 @timeBasedGreeting, <span class="text-minerva-accent">@userFirstName</span>
             </h1>
             <p class="text-minerva-muted" style="font-size: 1.05rem;">Discover your next great read</p>
+            @if (Model.LoansAvailable.HasValue)
+            {
+                <span class="badge rounded-pill bg-minerva-accent text-white px-3 py-2 mt-2 shadow-sm" style="font-size: 0.9rem;">
+                    <i data-lucide="book" style="width: 14px; height: 14px; margin-right: 4px;"></i>
+                    @Model.LoansAvailable.Value loan@(Model.LoansAvailable.Value == 1 ? "" : "s") available
+                </span>
+            }
         </div>
 
-        <!-- Search and Filter Form -->
+        <!-- ENH-025: Search bar style consistency (rounded-3 + border to match admin) -->
         <div class="mb-5">
             <form asp-controller="Catalog" asp-action="Index" method="get" class="d-flex flex-column flex-md-row gap-3 align-items-stretch">
-                <!-- Search Input -->
-                <div class="flex-grow-1 d-flex align-items-center rounded-pill px-4 py-2 bg-minerva-surface">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-minerva-muted me-2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <div class="flex-grow-1 d-flex align-items-center rounded-3 px-3 py-2" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
+                    <i data-lucide="search" style="width: 18px; height: 18px; color: rgba(255,255,255,0.4); margin-right: 0.75rem; flex-shrink: 0;"></i>
                     <input type="text" name="search" value="@Model.SearchQuery"
-                           class="form-control bg-transparent border-0 text-white shadow-none p-0 minerva-search-input"
+                           class="form-control form-control-minerva bg-transparent border-0 text-white shadow-none p-0"
                            placeholder="Search by title or author..." />
                 </div>
 
-                <!-- Genre Select -->
                 <div class="dropdown" style="min-width: 150px;">
                     <input type="hidden" name="genreId" id="genreIdInput" value="@Model.ActiveGenreId" />
                     @{
                         var selectedGenre = Model.Genres.FirstOrDefault(g => g.Id == Model.ActiveGenreId)?.Name ?? "Genre";
                     }
-                    <button class="btn dropdown-toggle w-100 d-flex align-items-center justify-content-between rounded-pill px-4 py-2 text-white border-0 bg-minerva-surface" 
-                            type="button" 
-                            id="genreDropdown" 
-                            data-bs-toggle="dropdown" 
+                    <button class="btn dropdown-toggle w-100 d-flex align-items-center justify-content-between rounded-3 px-3 py-2 text-white" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);"
+                            type="button"
+                            id="genreDropdown"
+                            data-bs-toggle="dropdown"
                             aria-expanded="false">
                         @selectedGenre
                     </button>
@@ -54,10 +60,10 @@
                         @foreach (var genre in Model.Genres)
                         {
                             <li>
-                                <a class="dropdown-item py-2 @(Model.ActiveGenreId == genre.Id ? "active" : "")" 
-                                   href="#" 
+                                <a class="dropdown-item py-2 @(Model.ActiveGenreId == genre.Id ? "active" : "")"
+                                   href="#"
                                    onclick="selectGenre('@genre.Id', this)">
-                                   @genre.Name
+                                    @genre.Name
                                 </a>
                             </li>
                         }
@@ -66,10 +72,10 @@
             </form>
         </div>
 
-        <!-- Book Grid -->
+        <!-- ENH-030: Manga-reader grid (2 cols on mobile, tighter gap) -->
         @if (Model.Books != null && Model.Books.Any())
         {
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4 mb-5">
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-2 g-md-4 mb-5">
                 @foreach (var book in Model.Books)
                 {
                     <div class="col">
@@ -86,17 +92,23 @@
                                         <small>No Cover</small>
                                     </div>
                                 }
-                                
-                                <!-- Availability Badge Inside Image -->
+
                                 <div class="position-absolute top-0 start-0 m-2">
                                     <span class="badge rounded-pill d-flex align-items-center gap-1" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); padding: 0.4rem 0.6rem; font-size: 0.75rem; font-weight: 500;">
-                                        @if(book.AvailableCopies > 0)
+                                        @if (book.AvailableCopies > 0)
                                         {
                                             <span class="text-minerva-success">@book.AvailableCopies/@book.TotalCopies Available</span>
                                         }
                                         else
                                         {
-                                            <span class="text-minerva-muted" style="opacity: 0.9;">0/@book.TotalCopies Available</span>
+                                            @if (book.EarliestReturnDate.HasValue)
+                                            {
+                                                <span class="text-warning" style="opacity: 0.9;">Expected back: @book.EarliestReturnDate.Value.ToString("MMM dd")</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-minerva-muted" style="opacity: 0.9;">0/@book.TotalCopies Available</span>
+                                            }
                                         }
                                     </span>
                                 </div>
@@ -110,8 +122,8 @@
                     </div>
                 }
             </div>
-            
-            @if(Model.Pagination != null && Model.Pagination.TotalPages > 1)
+
+            @if (Model.Pagination != null && Model.Pagination.TotalPages > 1)
             {
                 <partial name="_PaginationBar" model="Model.Pagination" />
             }

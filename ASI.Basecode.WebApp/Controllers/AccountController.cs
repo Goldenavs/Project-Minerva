@@ -80,11 +80,11 @@ namespace ASI.Basecode.WebApp.Controllers
             this._session.SetString("HasSession", "Exist");
 
             User user = new User();
-            var loginResult = _userService.AuthenticateUser(model.Email, model.Password, ref user);
+            var loginResult = _userService.AuthenticateUser(model.Email, model.Password, ref user, out int remainingAttempts);
 
             if (loginResult == LoginResult.Success)
             {
-                await this._signInManager.SignInAsync(user);
+                await this._signInManager.SignInAsync(user, true); // Always persistent
                 this._session.SetString("UserName", $"{user.FirstName} {user.LastName}");
                 
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
@@ -106,7 +106,9 @@ namespace ASI.Basecode.WebApp.Controllers
             }
             else
             {
-                TempData["ErrorMessage"] = "Incorrect Email or Password";
+                TempData["ErrorMessage"] = remainingAttempts > 0
+     ? $"Incorrect Email or Password. {remainingAttempts} attempt{(remainingAttempts == 1 ? "" : "s")} remaining before your account is locked."
+     : "Incorrect Email or Password.";
                 return View(model);
             }
         }
@@ -172,21 +174,27 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                var plainToken = _userService.GeneratePasswordResetToken(model.Email);
-                if (!string.IsNullOrEmpty(plainToken))
+                try
                 {
-                    var resetLink = Url.Action("ResetPassword", "Account", new { email = model.Email, token = plainToken }, Request.Scheme);
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Reset Your Password", 
-                        "We received a request to reset the password for your Project Minerva account. Click the button below to securely choose a new one.", 
-                        resetLink, 
-                        "Reset Password"
-                    );
-                    
-                    await _emailService.SendEmailAsync(model.Email, "Reset Your Password - Project Minerva", emailBody);
+                    var plainToken = _userService.GeneratePasswordResetToken(model.Email);
+                    if (!string.IsNullOrEmpty(plainToken))
+                    {
+                        var resetLink = Url.Action("ResetPassword", "Account", new { email = model.Email, token = plainToken }, Request.Scheme);
+                        var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                            "Reset Your Password",
+                            "We received a request to reset the password for your Project Minerva account. Click the button below to securely choose a new one.",
+                            resetLink,
+                            "Reset Password"
+                        );
+                        await _emailService.SendEmailAsync(model.Email, "Reset Your Password - Project Minerva", emailBody);
+                    }
+                    model.EmailSent = true;
                 }
-                
-                model.EmailSent = true;
+                catch (InvalidOperationException ex) when (ex.Message.StartsWith("COOLDOWN:"))
+                {
+                    var secondsLeft = int.Parse(ex.Message.Split(':')[1]);
+                    model.CooldownSecondsRemaining = secondsLeft;
+                }
             }
             return View(model);
         }

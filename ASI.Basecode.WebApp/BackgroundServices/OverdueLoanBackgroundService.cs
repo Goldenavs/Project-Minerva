@@ -31,6 +31,9 @@ namespace ASI.Basecode.WebApp.BackgroundServices
         {
             _logger.LogInformation("OverdueLoanBackgroundService is starting.");
 
+            // Delay initial check to avoid immediate emails on every app restart
+            await Task.Delay(TimeSpan.FromSeconds(30), stoppingToken);
+
             while (!stoppingToken.IsCancellationRequested)
             {
                 int intervalMinutes = 24 * 60;
@@ -95,9 +98,16 @@ namespace ASI.Basecode.WebApp.BackgroundServices
             foreach (var loan in overdueLoans)
             {
                 var wasActive = loan.Status == LoanStatus.Active;
+                var wasNotYetNotifiedOverdue = loan.ReminderStatus != ReminderStatus.Overdue;
                 if (wasActive)
                 {
                     loan.Status = LoanStatus.Overdue;
+                    loan.UpdatedAt = currentDate;
+                }
+
+                // Update ReminderStatus for loans not yet marked as Overdue
+                if (wasNotYetNotifiedOverdue)
+                {
                     loan.ReminderStatus = ReminderStatus.Overdue;
                     loan.UpdatedAt = currentDate;
                 }
@@ -148,7 +158,7 @@ namespace ASI.Basecode.WebApp.BackgroundServices
                     hitCap = true;
                 }
 
-                if (wasActive || hitCap)
+                if (wasNotYetNotifiedOverdue || hitCap)
                 {
                     if (!usersNeedingEmail.ContainsKey(loan.UserId))
                     {

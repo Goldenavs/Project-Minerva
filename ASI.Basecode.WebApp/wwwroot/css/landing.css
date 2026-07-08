@@ -7,6 +7,10 @@
     min-height: 100vh;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 /* --- Hero Section --- */
 .hero-fullscreen {
     min-height: 100vh;
@@ -247,30 +251,17 @@
     overflow: hidden;
 }
 
-/* Glassmorphism Glow Effect */
-.feature-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 50%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
-    transform: skewX(-20deg);
-}
-
-@keyframes shine-forward {
-    0% { left: -100%; }
-    100% { left: 200%; }
-}
-
-.feature-card:hover::before {
-    animation: shine-forward 0.8s ease forwards;
-}
-
+/* Professional Hover Effect */
 .feature-card:hover {
-    background-color: rgba(46, 50, 80, 0.65);
-    border-color: rgba(232, 97, 26, 0.35);
-    transform: translateY(-6px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2), 0 0 20px rgba(232, 97, 26, 0.1);
+    background-color: rgba(46, 50, 80, 0.7);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes float-up-down {
+    0%, 100% { transform: translateY(0) scale(var(--avatar-scale, 1)); }
+    50% { transform: translateY(-10px) scale(var(--avatar-scale, 1)); }
 }
 
 /* Scroll Reveal Base State */
@@ -399,9 +390,19 @@
 /* Book Cover Carousel (3D Swipe) */
 .book-cover-carousel {
     position: relative;
-    width: 220px;
+    width: 100%;
+    max-width: 220px;
     height: 320px;
     transform-style: preserve-3d;
+    margin-right: 1.5rem; /* Moves it slightly left */
+}
+
+@media (max-width: 768px) {
+    .book-cover-carousel {
+        max-width: 160px;
+        height: 230px;
+        margin-right: 0;
+    }
 }
 
 .carousel-book {
@@ -414,34 +415,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;
-    text-align: center;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: white;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     background-size: cover;
     background-position: center;
 }
 
-.carousel-book.cover-1 {
-    animation-delay: 0s;
-    background: url('../images/book-covers/placeholder.png');
-    background-size: cover;
-    background-position: center;
+.carousel-book img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
 }
-.carousel-book.cover-2 {
-    animation-delay: 3s;
-    background: url('../images/book-covers/placeholder.png');
-    background-size: cover;
-    background-position: center;
-}
-.carousel-book.cover-3 {
-    animation-delay: 6s;
-    background: url('../images/book-covers/placeholder.png');
-    background-size: cover;
-    background-position: center;
-}
+
+.carousel-book:nth-child(1) { animation-delay: 0s; }
+.carousel-book:nth-child(2) { animation-delay: 3s; }
+.carousel-book:nth-child(3) { animation-delay: 6s; }
 
 @keyframes carousel-swipe {
     0%, 20% {
@@ -450,12 +437,12 @@
         z-index: 3;
     }
     25%, 53% {
-        transform: translateX(-120px) translateZ(-100px) rotateY(-15deg);
+        transform: translateX(-55%) translateZ(-100px) rotateY(-15deg);
         opacity: 0.6;
         z-index: 2;
     }
     58%, 86% {
-        transform: translateX(120px) translateZ(-100px) rotateY(15deg);
+        transform: translateX(55%) translateZ(-100px) rotateY(15deg);
         opacity: 0.6;
         z-index: 1;
     }
@@ -661,6 +648,50 @@
     animation: marquee-right 25s linear infinite;
 }
 
+/* Avatar Marquee */
+.avatar-marquee-container {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.avatar-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 20s linear infinite;
+}
+
+.avatar-marquee-track:hover {
+    animation-play-state: paused;
+}
+
+.avatar-marquee-content {
+    display: flex;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.marquee-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    border: 3px solid #1a1b26;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
 .genre-marquee-track:hover {
     animation-play-state: paused;
 }
@@ -785,17 +816,7 @@
 }
 
 .scanning-laser {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #22c55e, transparent);
-    box-shadow: 0 0 10px #22c55e;
-    opacity: 0;
-    animation: scan-laser 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-    pointer-events: none;
-    z-index: 10;
+    display: none;
 }
 
 @keyframes scan-laser {

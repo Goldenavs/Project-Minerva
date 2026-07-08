@@ -91,6 +91,10 @@ namespace ASI.Basecode.Services.Services
                 {
                     vm.AvailableCopies = bookEntity.Copies.Count(c => c.Status == BookStatus.Available && !c.IsDeleted);
                     vm.Quantity = bookEntity.Copies.Count(c => !c.IsDeleted);
+                    if (vm.AvailableCopies == 0)
+                    {
+                        vm.EarliestReturnDate = _loanService.GetEarliestReturnDateByBookId(vm.Id);
+                    }
                 }
             }
 
@@ -330,6 +334,17 @@ namespace ASI.Basecode.Services.Services
             }
         }
 
+        public void UpdateBookCopyRemarks(Guid copyId, string conditionRemarks)
+        {
+            var copy = _bookRepository.GetBookCopyById(copyId);
+            if (copy != null)
+            {
+                copy.ConditionRemarks = conditionRemarks;
+                copy.UpdatedAt = DateTime.UtcNow;
+                _bookRepository.UpdateBookCopy(copy);
+            }
+        }
+
         public void BulkImportBooks(Stream csvStream)
         {
             var config = new CsvConfiguration(CultureInfo.InvariantCulture)
@@ -487,7 +502,7 @@ namespace ASI.Basecode.Services.Services
                     Title = b.Title,
                     Author = b.Author,
                     CoverImageURL = b.CoverImageURL,
-                    Rating = 0 // replace later with actual review average if needed
+                    Rating = b.Reviews.Any() ? Math.Round(b.Reviews.Average(r => r.Rating), 1) : 0
                 })
                 .ToList();
         }
