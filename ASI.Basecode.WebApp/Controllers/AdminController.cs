@@ -67,6 +67,12 @@ namespace ASI.Basecode.WebApp.Controllers
 
         public IActionResult AuditTrail(string searchQuery, string actionFilter, DateTime? startDate, DateTime? endDate, int page = 1)
         {
+            if (!Request.Query.ContainsKey("startDate") && !Request.Query.ContainsKey("endDate"))
+            {
+                startDate = DateTime.Today.AddDays(-7);
+                endDate = DateTime.Today;
+            }
+
             int pageSize = _configuration.GetValue<int>("AppSettings:PageSize", 10);
 
             var result = _adminLogService.GetAuditLogs(searchQuery, actionFilter, startDate, endDate, page, pageSize);
