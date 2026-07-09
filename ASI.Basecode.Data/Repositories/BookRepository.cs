@@ -106,7 +106,7 @@ namespace ASI.Basecode.Data.Repositories
         {
             var copies = this.GetDbSet<BookCopy>().Where(x => !x.IsDeleted);
             var available = copies.Count(x => x.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Available);
-            var borrowed = copies.Count(x => x.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Unavailable);
+            var borrowed = copies.Count(x => x.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Borrowed);
             
             return (available, borrowed);
         }

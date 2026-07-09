@@ -29,9 +29,6 @@
                 </div>
                 <h2 class="profile-name">@Model?.FullName</h2>
                 <div class="profile-member-since">Member since @(Model?.User?.CreatedTime.ToString("MMMM yyyy") ?? "N/A")</div>
-                <div style="margin-bottom: 1.5rem;">
-                    <partial name="_StatusBadge" model='Model.User.IsActive ? "Active" : "InActive"' />
-                </div>
                 <div class="profile-stat-row">
                     <div class="profile-stat-label">
                         <i data-lucide="book" style="width: 1rem; height: 1rem;"></i>

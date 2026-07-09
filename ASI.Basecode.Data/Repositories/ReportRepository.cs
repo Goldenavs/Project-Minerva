@@ -48,7 +48,11 @@ namespace ASI.Basecode.Data.Repositories
             var topBookIds = _dbContext.Loans
                 .AsNoTracking()
                 .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate)
-                .GroupBy(l => l.PhysicalBook.BookId)
+                .Join(_dbContext.BookCopies,
+                    loan => loan.BookCopyId,
+                    copy => copy.Id,
+                    (loan, copy) => copy.BookId)
+                .GroupBy(bookId => bookId)
                 .Select(g => new
                 {
                     BookId = g.Key,
@@ -137,8 +141,10 @@ namespace ASI.Basecode.Data.Repositories
             foreach (var s in statuses)
             {
                 if (s.Status == Enums.BookStatus.Available) dist.Available += s.Count;
-                else if (s.Status == Enums.BookStatus.Unavailable) dist.Loaned += s.Count; // Assuming Unavailable means loaned or maintenance
-                else if (s.Status == Enums.BookStatus.Discontinued) dist.Lost += s.Count; // Assuming Discontinued means lost/withdrawn
+                else if (s.Status == Enums.BookStatus.Borrowed) dist.Loaned += s.Count;
+                else if (s.Status == Enums.BookStatus.Discontinued) dist.Lost += s.Count; // Existing DB mapping
+                else if (s.Status == Enums.BookStatus.Maintenance) dist.Maintenance += s.Count;
+                else if (s.Status == Enums.BookStatus.Lost) dist.Lost += s.Count;
             }
             return dist;
         }
@@ -202,18 +208,30 @@ namespace ASI.Basecode.Data.Repositories
 
         public List<TopMemberData> GetTopBorrowers(DateTime startDate, DateTime endDate, int topN)
         {
-            return _dbContext.Loans
+            var topMemberIds = _dbContext.Loans
                 .AsNoTracking()
                 .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate)
-                .GroupBy(l => l.Student)
-                .Select(g => new TopMemberData
+                .GroupBy(l => l.UserId)
+                .Select(g => new
                 {
-                    FullName = g.Key.FirstName + " " + g.Key.LastName,
+                    UserId = g.Key,
                     BorrowCount = g.Count()
                 })
                 .OrderByDescending(x => x.BorrowCount)
                 .Take(topN)
                 .ToList();
+
+            var userIds = topMemberIds.Select(t => t.UserId).ToList();
+            var users = _dbContext.Users
+                .AsNoTracking()
+                .Where(u => userIds.Contains(u.Id))
+                .ToDictionary(u => u.Id);
+
+            return topMemberIds.Select(t => new TopMemberData
+            {
+                FullName = users.ContainsKey(t.UserId) ? users[t.UserId].FirstName + " " + users[t.UserId].LastName : "Unknown",
+                BorrowCount = t.BorrowCount
+            }).ToList();
         }
 
         public List<TimeTrendData> GetRegistrationTrend(DateTime startDate, DateTime endDate, string timeBinning)

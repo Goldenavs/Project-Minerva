@@ -1,4 +1,5 @@
 @model decimal
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @* Pass in TotalUnpaidFines as the model *@
 
 @if (Model > 0)
@@ -7,7 +8,7 @@
         <i data-lucide="alert-triangle" style="width: 20px; height: 20px;"></i>
         <div class="suspension-banner-content">
             <span class="suspension-banner-title">Borrowing Restricted</span>
-            <span class="suspension-banner-text">You have unpaid fines totaling $@Model.ToString("F2"). Borrowing and renewal privileges are suspended until fines are cleared.</span>
+            <span class="suspension-banner-text">You have unpaid fines totaling @Configuration["AppSettings:CurrencySymbol"]@Model.ToString("F2"). Borrowing and renewal privileges are suspended until fines are cleared.</span>
         </div>
     </div>
 }

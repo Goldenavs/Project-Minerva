@@ -62,7 +62,7 @@ namespace ASI.Basecode.Services.Services
                 PhysicalCopies = _reportRepository.GetPhysicalCopiesCount(),
                 AvailabilityRate = CalculateAvailabilityRate(dataDist),
                 AverageReplacementPrice = _reportRepository.GetAverageReplacementPrice(),
-                StatusDistribution = new CopyStatusDistribution { Available = dataDist.Available, AllBorrowed = dataDist.Loaned, Discontinued = dataDist.Lost },
+                StatusDistribution = new CopyStatusDistribution { Available = dataDist.Available, Borrowed = dataDist.Loaned, Maintenance = dataDist.Maintenance, Discontinued = 0, Lost = dataDist.Lost },
                 BooksPerGenre = _reportRepository.GetBooksPerGenre()
                     .Select(x => new GenreCountData { Genre = x.GenreName, TitleCount = x.BookCount }).ToList(),
                 DiscontinuedCopies = _reportRepository.GetDiscontinuedCopies()
@@ -145,10 +145,10 @@ namespace ASI.Basecode.Services.Services
             var data = GetInventoryReportData();
 
             var copyStatusChart = ChartGenerator.GenerateDoughnutChart(
-                new[] { "Available", "Borrowed", "Discontinued" },
-                new[] { (double)data.StatusDistribution.Available, data.StatusDistribution.AllBorrowed, data.StatusDistribution.Discontinued },
+                new[] { "Available", "Borrowed", "Maintenance", "Discontinued", "Lost" },
+                new[] { (double)data.StatusDistribution.Available, data.StatusDistribution.Borrowed, data.StatusDistribution.Maintenance, data.StatusDistribution.Discontinued, data.StatusDistribution.Lost },
                 "Copy Status",
-                new[] { "#16a34a", "#2563eb", "#ea580c" }
+                new[] { "#16a34a", "#eab308", "#0ea5e9", "#ef4444", "#64748b" }
             );
 
             var genreChart = ChartGenerator.GenerateBarChart(
