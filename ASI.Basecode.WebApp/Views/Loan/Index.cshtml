@@ -6,7 +6,7 @@
     ViewData["Title"] = "My Loans";
     ViewData["HideSidebar"] = true;
 
-    var isCurrentTab = Model?.ActiveTab != "History";
+    var isCurrentTab = Model?.ActiveTab?.Equals("History", StringComparison.OrdinalIgnoreCase) != true;
 }
 
 <div class="loans-page">
@@ -36,13 +36,12 @@
         {
             <!-- Header Controls -->
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
-                <!-- Tabs -->
                 <div class="loan-tabs mb-0">
-                    <button class="loan-tab @(isCurrentTab ? "active" : "inactive")" id="tabCurrent" onclick="switchTab('current')">
-                        Current Loans (@Model.CurrentLoans.Count)
+                    <button type="button" class="loan-tab @(isCurrentTab ? "active" : "inactive")" id="tabCurrent" onclick="switchTab('current')">
+                        Current Loans (@Model.TotalCurrentLoansCount)
                     </button>
-                    <button class="loan-tab @(!isCurrentTab ? "active" : "inactive")" id="tabHistory" onclick="switchTab('history')">
-                        History (@Model.LoanHistory.Count)
+                    <button type="button" class="loan-tab @(!isCurrentTab ? "active" : "inactive")" id="tabHistory" onclick="switchTab('history')">
+                        History (@Model.TotalHistoryLoansCount)
                     </button>
                 </div>
                 
@@ -99,6 +98,12 @@
                     }
                 }
             </div>
+
+            <!-- Shared Pagination Bar -->
+            @if (Model.Pagination != null)
+            {
+                <partial name="_PaginationBar" model="Model.Pagination" />
+            }
         }
     </div>
 </div>
@@ -106,94 +111,41 @@
 @section Scripts {
     <script>
         function switchTab(tab) {
-            var tabCurrent = document.getElementById('tabCurrent');
-            var tabHistory = document.getElementById('tabHistory');
-            var contentCurrent = document.getElementById('contentCurrent');
-            var contentHistory = document.getElementById('contentHistory');
-
-            var filterCurrent = document.getElementById('statusFilterCurrentContainer');
-            var filterHistory = document.getElementById('statusFilterHistoryContainer');
-
-            if (tab === 'current') {
-                tabCurrent.className = 'loan-tab active';
-                tabHistory.className = 'loan-tab inactive';
-                contentCurrent.className = 'tab-content active';
-                contentHistory.className = 'tab-content';
-                filterCurrent.classList.remove('d-none');
-                filterHistory.classList.add('d-none');
-            } else {
-                tabCurrent.className = 'loan-tab inactive';
-                tabHistory.className = 'loan-tab active';
-                contentCurrent.className = 'tab-content';
-                contentHistory.className = 'tab-content active';
-                filterCurrent.classList.add('d-none');
-                filterHistory.classList.remove('d-none');
-            }
-            
-            // Reapply filter to the newly active tab
-            applyFilter();
+            window.location.href = '/Loan?tab=' + tab;
         }
 
         function setFilter(tab, value, index) {
-            var isCurrent = tab === 'current';
-            var containerId = isCurrent ? 'statusFilterCurrent' : 'statusFilterHistory';
-            var pillId = isCurrent ? 'slidingPillCurrent' : 'slidingPillHistory';
-            var btnClass = isCurrent ? '.filter-btn-current' : '.filter-btn-history';
-            
-            document.getElementById(containerId).value = value;
-            document.getElementById(pillId).style.transform = 'translateX(' + (index * 89) + 'px)'; // 85px + 4px gap
-            
-            var btns = document.querySelectorAll(btnClass);
-            btns.forEach((btn, i) => {
-                if (i === index) {
-                    btn.style.color = 'white';
-                } else {
-                    btn.style.color = 'rgba(255,255,255,0.5)';
-                }
-            });
-            
-            applyFilter();
-        }
-
-        function applyFilter() {
-            var activeTabContent = document.querySelector('.tab-content.active');
-            if (!activeTabContent) return;
-            
-            var isCurrentTab = activeTabContent.id === 'contentCurrent';
-            var filterValue = isCurrentTab 
-                ? document.getElementById('statusFilterCurrent').value 
-                : document.getElementById('statusFilterHistory').value;
-            
-            var cards = activeTabContent.querySelectorAll('.loan-card');
-            var visibleCount = 0;
-            
-            cards.forEach(function(card) {
-                if (filterValue === 'All' || card.getAttribute('data-status') === filterValue) {
-                    card.style.display = ''; // Revert to CSS default
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-            
-            // Handle empty state if no cards match the filter
-            var existingEmptyState = activeTabContent.querySelector('.empty-state-filtered');
-            if (visibleCount === 0 && cards.length > 0) {
-                if (!existingEmptyState) {
-                    var emptyState = document.createElement('div');
-                    emptyState.className = 'empty-state-filtered text-center p-5 text-minerva-muted';
-                    emptyState.innerHTML = '<i data-lucide="filter" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i><p>No loans match the selected filter in this tab.</p>';
-                    activeTabContent.appendChild(emptyState);
-                    if(window.lucide) { lucide.createIcons(); }
-                }
-            } else if (existingEmptyState) {
-                existingEmptyState.remove();
-            }
+            window.location.href = '/Loan?tab=' + tab + '&filter=' + value;
         }
         
-        // Initialize filter on load
+        // Initialize filter pill positions on load
         document.addEventListener('DOMContentLoaded', function() {
-            applyFilter();
+            var activeTab = '@Model.ActiveTab'.toLowerCase();
+            var activeFilter = '@Model.ActiveFilter';
+            
+            var index = 0;
+            if (activeFilter === 'Active' || activeFilter === 'Returned') index = 1;
+            if (activeFilter === 'Overdue' || activeFilter === 'Lost') index = 2;
+            
+            var containerId = activeTab === 'current' ? 'statusFilterCurrent' : 'statusFilterHistory';
+            var pillId = activeTab === 'current' ? 'slidingPillCurrent' : 'slidingPillHistory';
+            var btnClass = activeTab === 'current' ? '.filter-btn-current' : '.filter-btn-history';
+            
+            var container = document.getElementById(containerId);
+            var pill = document.getElementById(pillId);
+            if (container && pill) {
+                container.value = activeFilter;
+                pill.style.transform = 'translateX(' + (index * 89) + 'px)';
+                
+                var btns = document.querySelectorAll(btnClass);
+                btns.forEach((btn, i) => {
+                    if (i === index) {
+                        btn.style.color = 'white';
+                    } else {
+                        btn.style.color = 'rgba(255,255,255,0.5)';
+                    }
+                });
+            }
         });
     </script>
 }
