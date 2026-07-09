@@ -54,6 +54,7 @@ namespace ASI.Basecode.WebApp.Controllers
             var catalogData = _bookService.GetBookList(search, genreId, null, page, pageSize);
 
             int? loansAvailable = null;
+            string borrowRestrictionReason = null;
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (!string.IsNullOrEmpty(userIdClaim) && Guid.TryParse(userIdClaim, out Guid loggedInUserId))
             {
@@ -62,8 +63,19 @@ namespace ASI.Basecode.WebApp.Controllers
                 var overdueLoans = _loanService.GetLoansByUserId(loggedInUserId, LoanStatus.Overdue);
                 var unpaidFines = _fineService.GetFinesByUserId(loggedInUserId, FineStatus.Unpaid);
 
-                if (unpaidFines.Any() || overdueLoans.Any())
+                if (unpaidFines.Any())
                 {
+                    borrowRestrictionReason = "You have unpaid fines.";
+                    loansAvailable = 0;
+                }
+                else if (overdueLoans.Any())
+                {
+                    borrowRestrictionReason = "You have overdue loans.";
+                    loansAvailable = 0;
+                }
+                else if (activeLoans.Count >= systemSettings.MaxLoanLimit)
+                {
+                    borrowRestrictionReason = "You have reached your maximum active loan limit.";
                     loansAvailable = 0;
                 }
                 else
@@ -95,7 +107,8 @@ namespace ASI.Basecode.WebApp.Controllers
                     TotalItems = catalogData.TotalCount,
                     ItemsPerPage = catalogData.PageSize
                 },
-                LoansAvailable = loansAvailable
+                LoansAvailable = loansAvailable,
+                BorrowRestrictionReason = borrowRestrictionReason
             };
 
             return View(viewModel);
@@ -158,6 +171,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 }
 
                 memberDetailModel.UserReview = _bookService.GetReviewByUserAndBook(loggedInUserId, id);
+                memberDetailModel.HasBorrowedBook = _loanService.HasUserBorrowedBook(loggedInUserId, id);
             }
 
             return View(memberDetailModel);
@@ -175,6 +189,12 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             model.UserId = loggedInUserId;
+
+            if (!_loanService.HasUserBorrowedBook(loggedInUserId, model.BookId))
+            {
+                TempData["ErrorMessage"] = "You can only review books you have borrowed.";
+                return RedirectToAction(nameof(Details), new { id = model.BookId });
+            }
 
             if (!ModelState.IsValid)
             {

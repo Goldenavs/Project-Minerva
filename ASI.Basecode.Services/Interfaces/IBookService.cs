@@ -13,9 +13,10 @@ namespace ASI.Basecode.Services.Interfaces
         List<FeaturedBookViewModel> GetFeaturedBooks(int count);
         void CreateBook(EditBookViewModel model);
         void UpdateBook(EditBookViewModel model);
-        void DeleteBook(int bookId);
+        (bool Success, string ErrorMessage) DeleteBook(int bookId);
+        (bool Success, string ErrorMessage) DiscontinueBook(int bookId);
         void AddBookCopies(int bookId, int numberOfCopies);
-        void UpdateBookCopyStatus(Guid copyId, BookStatus status);
+        (bool Success, string ErrorMessage) UpdateBookCopyStatus(Guid copyId, BookStatus status);
         void UpdateBookCopyRemarks(Guid copyId, string conditionRemarks);
         void BulkImportBooks(System.IO.Stream csvStream);
         byte[] ExportBooksCsv(string search, int? genreId, BookAvailabilityStatus? status);

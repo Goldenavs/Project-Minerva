@@ -39,6 +39,12 @@ namespace ASI.Basecode.Data
                 .Property(s => s.DailyOverdueRate).HasColumnType("decimal(18,2)");
 
             modelBuilder.Entity<Loan>()
+                .HasOne(l => l.PhysicalBook)
+                .WithMany(bc => bc.LoanHistory)
+                .HasForeignKey(l => l.BookCopyId)
+                .IsRequired(false);
+
+            modelBuilder.Entity<Loan>()
                 .HasOne(l => l.Student)
                 .WithMany(u => u.LoanHistory)
                 .HasForeignKey(l => l.UserId)

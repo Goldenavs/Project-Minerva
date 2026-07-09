@@ -30,6 +30,13 @@
                     <i data-lucide="book" style="width: 14px; height: 14px; margin-right: 4px;"></i>
                     @Model.LoansAvailable.Value loan@(Model.LoansAvailable.Value == 1 ? "" : "s") available
                 </span>
+                @if (!string.IsNullOrEmpty(Model.BorrowRestrictionReason))
+                {
+                    <span class="badge rounded-pill bg-danger text-white px-3 py-2 mt-2 ms-2 shadow-sm" style="font-size: 0.9rem;">
+                        <i data-lucide="alert-circle" style="width: 14px; height: 14px; margin-right: 4px;"></i>
+                        @Model.BorrowRestrictionReason
+                    </span>
+                }
             }
         </div>
 
