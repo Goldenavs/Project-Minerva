@@ -8,6 +8,8 @@
 
     var val = Model?.ToString() ?? "";
     var valLower = val.ToLower();
+    // Add spaces to CamelCase strings for better readability
+    var displayVal = System.Text.RegularExpressions.Regex.Replace(val, "([a-z])([A-Z])", "$1 $2");
     
     // Exact matches for Audit Trail actions
     string bg = "", text = "", border = "";
@@ -36,35 +38,35 @@
     {
         <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
               style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: @bg; color: @text; border: 1px solid @border;">
-            @val
+            @displayVal
         </span>
     }
     else if (valLower == "paid" || valLower == "available" || valLower == "active")
     {
         <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-success" 
               style="font-size: 0.65rem; letter-spacing: 0.05em;">
-            @val
+            @displayVal
         </span>
     }
     else if (valLower == "borrowed" || valLower == "unpaid" || valLower == "lost" || valLower == "suspended")
     {
         <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-danger" 
               style="font-size: 0.65rem; letter-spacing: 0.05em;">
-            @val
+            @displayVal
         </span>
     }
     else if (valLower == "overdue" || valLower == "unverified")
     {
         <span class="rounded-pill px-3 py-1 fw-bold text-uppercase badge-minerva-warning" 
               style="font-size: 0.65rem; letter-spacing: 0.05em;">
-            @val
+            @displayVal
         </span>
     }
     else
     {
         <span class="rounded-pill px-3 py-1 fw-bold text-uppercase" 
               style="font-size: 0.65rem; letter-spacing: 0.05em; background-color: var(--minerva-surface); border: 1px solid var(--minerva-border); color: var(--minerva-text-muted);">
-            @val
+            @displayVal
         </span>
     }
 }
