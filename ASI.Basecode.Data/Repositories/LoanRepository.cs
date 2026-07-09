@@ -43,6 +43,20 @@ namespace ASI.Basecode.Data.Repositories
             this.UnitOfWork.SaveChanges();
         }
 
+        public bool HasActiveLoansForBook(int bookId)
+        {
+            return this.GetDbSet<Loan>().Any(l => l.PhysicalBook.BookId == bookId && 
+                                             (l.Status == Resources.Constants.Enums.LoanStatus.Active || 
+                                              l.Status == Resources.Constants.Enums.LoanStatus.Overdue));
+        }
+
+        public bool HasActiveLoanForCopy(Guid copyId)
+        {
+            return this.GetDbSet<Loan>().Any(l => l.BookCopyId == copyId && 
+                                             (l.Status == Resources.Constants.Enums.LoanStatus.Active || 
+                                              l.Status == Resources.Constants.Enums.LoanStatus.Overdue));
+        }
+
         public void UpdateLoan(Loan loan) 
         {
             this.GetDbSet<Loan>().Update(loan);
@@ -102,12 +116,13 @@ namespace ASI.Basecode.Data.Repositories
         public List<(int BookId, string Title, int BorrowCount)> GetTopBorrowedBooks(int topN)
         {
             return this.GetDbSet<Loan>()
-                .GroupBy(l => new { l.PhysicalBook.BookId, l.PhysicalBook.Book.Title })
-                .Select(g => new { g.Key.BookId, g.Key.Title, Count = g.Count() })
+                .GroupBy(l => new { BookId = (int?)l.PhysicalBook.BookId, Title = l.PhysicalBook.Book.Title })
+                .Select(g => new { BookId = g.Key.BookId, Title = g.Key.Title, Count = g.Count() })
                 .OrderByDescending(x => x.Count)
                 .Take(topN)
                 .AsEnumerable()
-                .Select(x => (x.BookId, x.Title, x.Count))
+                .Where(x => x.BookId.HasValue)
+                .Select(x => (x.BookId.Value, x.Title ?? "Unknown", x.Count))
                 .ToList();
         }
     }
