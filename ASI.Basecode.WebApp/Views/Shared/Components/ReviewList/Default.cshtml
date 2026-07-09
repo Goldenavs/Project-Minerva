@@ -12,7 +12,7 @@
     <div class="container">
         <div class="reviews-header">
             <i data-lucide="star" class="filled-star"></i>
-            <h3>Reader Reviews <span class="review-count">(@reviews.Count)</span></h3>
+            <h3>Reader Reviews <span class="review-count">(@Model.totalReviewCount)</span></h3>
         </div>
 
         @if (reviews.Count == 0)
@@ -25,36 +25,62 @@
         }
         else
         {
-            <div class="reviews-grid">
-                @{
-                    var avatarColors = new[] { "#E8611A", "#3B82F6", "#8B5CF6", "#10B981", "#F59E0B", "#EF4444" };
-                }
-                @foreach (var review in reviews)
-                {
-                    string fullName = review.UserFullName ?? "";
-                    var parts = fullName.Split(' ').Where(n => !string.IsNullOrEmpty(n)).ToList();
-                    string initials = parts.Count > 0 ? string.Join("", parts.Select(n => n[0])).ToUpper() : "U";
-                    var colorIndex = Math.Abs(fullName.GetHashCode()) % avatarColors.Length;
-
-                    <div class="review-card">
-                        <div class="review-card-header">
-                            <div class="reviewer-avatar" style="background-color: @avatarColors[colorIndex];">
-                                @initials
-                            </div>
-                            <div class="reviewer-info">
-                                <span class="reviewer-name">@fullName</span>
-                                <div class="reviewer-stars">
-                                    @for (int i = 1; i <= 5; i++)
-                                    {
-                                        <i data-lucide="star" class="@(i <= review.Rating ? "" : "empty")"></i>
-                                    }
-                                </div>
-                            </div>
-                        </div>
-                        <p class="review-comment">@review.Comment</p>
-                    </div>
-                }
+            <div class="reviews-grid" id="reviewsContainer">
+                <partial name="~/Views/Shared/Components/ReviewList/_ReviewCardsPartial.cshtml" model="reviews" />
             </div>
+
+            <!-- AJAX Load More Button -->
+            <div class="text-center mt-4" id="loadMoreContainer" style="display: none;">
+                <button type="button" class="btn btn-outline-minerva px-4 py-2 rounded-pill fw-bold" onclick="loadMoreReviews()" id="loadMoreBtn">
+                    Load More Reviews
+                </button>
+            </div>
+            
+            <script>
+                // Store state in JS
+                var currentLoadedReviews = @reviews.Count;
+                var totalReviewCount = @Model.totalReviewCount;
+                var bookIdForReviews = @bookId;
+                
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Check if we need to show the load more button initially
+                    if (totalReviewCount > currentLoadedReviews) {
+                        document.getElementById('loadMoreContainer').style.display = 'block';
+                    }
+                });
+
+                function loadMoreReviews() {
+                    var btn = document.getElementById('loadMoreBtn');
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Loading...';
+                    btn.disabled = true;
+
+                    fetch(`/Catalog/GetReviewsPartial?bookId=${bookIdForReviews}&skip=${currentLoadedReviews}&take=5`)
+                        .then(response => response.text())
+                        .then(html => {
+                            if (html.trim()) {
+                                document.getElementById('reviewsContainer').insertAdjacentHTML('beforeend', html);
+                                currentLoadedReviews += 5;
+                                
+                                // Re-initialize lucide icons for new elements
+                                if(window.lucide) { lucide.createIcons(); }
+
+                                if (currentLoadedReviews >= totalReviewCount) {
+                                    document.getElementById('loadMoreContainer').style.display = 'none';
+                                } else {
+                                    btn.innerHTML = 'Load More Reviews';
+                                    btn.disabled = false;
+                                }
+                            } else {
+                                document.getElementById('loadMoreContainer').style.display = 'none';
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error loading reviews:', err);
+                            btn.innerHTML = 'Load More Reviews';
+                            btn.disabled = false;
+                        });
+                }
+            </script>
         }
     </div>
 </div>

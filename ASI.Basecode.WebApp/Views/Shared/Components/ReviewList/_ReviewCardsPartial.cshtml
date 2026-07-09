@@ -1,0 +1,29 @@
+@model List<ASI.Basecode.Services.ServiceModels.ReviewViewModel>
+@{
+    var avatarColors = new[] { "#E8611A", "#3B82F6", "#8B5CF6", "#10B981", "#F59E0B", "#EF4444" };
+}
+@foreach (var review in Model)
+{
+    string fullName = review.UserFullName ?? "";
+    var parts = fullName.Split(' ').Where(n => !string.IsNullOrEmpty(n)).ToList();
+    string initials = parts.Count > 0 ? string.Join("", parts.Select(n => n[0])).ToUpper() : "U";
+    var colorIndex = Math.Abs(fullName.GetHashCode()) % avatarColors.Length;
+
+    <div class="review-card">
+        <div class="review-card-header">
+            <div class="reviewer-avatar" style="background-color: @avatarColors[colorIndex];">
+                @initials
+            </div>
+            <div class="reviewer-info">
+                <span class="reviewer-name">@fullName</span>
+                <div class="reviewer-stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <i data-lucide="star" class="@(i <= review.Rating ? "" : "empty")"></i>
+                    }
+                </div>
+            </div>
+        </div>
+        <p class="review-comment">@review.Comment</p>
+    </div>
+}

@@ -10,5 +10,7 @@ namespace ASI.Basecode.Services.ServiceModels
         public List<ReviewViewModel> Reviews { get; set; } = new();
         public int TotalCopies { get; set; }
         public int AvailableCopies { get; set; }
+        public int TotalReviewCount { get; set; }
+        public double AverageRating { get; set; }
     }
 }

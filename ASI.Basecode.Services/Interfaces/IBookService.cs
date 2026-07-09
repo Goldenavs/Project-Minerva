@@ -22,6 +22,7 @@ namespace ASI.Basecode.Services.Interfaces
         byte[] ExportBooksCsv(string search, int? genreId, BookAvailabilityStatus? status);
 
         // --- ADDED FOR THE REVIEWS BACKEND COMPONENT ---
+        List<ReviewViewModel> GetBookReviews(int bookId, int skip, int take);
         void AddBookReview(ReviewViewModel model);
         ReviewViewModel GetReviewByUserAndBook(Guid userId, int bookId);
         void UpdateReview(ReviewViewModel review);

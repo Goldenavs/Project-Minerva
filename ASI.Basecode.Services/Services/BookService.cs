@@ -120,34 +120,61 @@ namespace ASI.Basecode.Services.Services
             var book = _bookRepository.GetBooks()
                 .Include(b => b.Copies)
                 .Include(b => b.Genre)
-                .Include(b => b.Reviews)
-                    .ThenInclude(r => r.Student) // Ensure Student is loaded!
                 .FirstOrDefault(b => b.Id == bookId);
 
             if (book == null) return null;
 
-            // Map manually to ensure UserFullName is captured from the Student object
-            var reviewViewModels = book.Reviews?
+            // Compute aggregates directly from the database using IQueryable
+            var reviewsQuery = _bookRepository.GetBooks().SelectMany(b => b.Reviews).Where(r => r.BookId == bookId);
+            var totalReviewCount = reviewsQuery.Count();
+            var averageRating = totalReviewCount > 0 ? reviewsQuery.Average(r => (double)r.Rating) : 0;
+
+            // Load only the top 5 reviews
+            var topReviews = reviewsQuery
+                .Include(r => r.Student)
                 .OrderByDescending(r => r.CreatedAt)
+                .Take(5)
                 .Select(r => new ReviewViewModel
                 {
                     Id = r.Id,
                     BookId = r.BookId,
-                    // Grab the name from the linked Student entity
                     UserFullName = r.Student != null ? r.Student.FirstName : "Unknown",
                     Rating = r.Rating,
                     Comment = r.Comment,
                     CreatedAt = r.CreatedAt
-                }).ToList() ?? new List<ReviewViewModel>();
+                }).ToList();
 
             return new AdminBookDetailViewModel
             {
                 Book = _mapper.Map<BookViewModel>(book),
                 Copies = _mapper.Map<List<BookCopyViewModel>>(book.Copies),
-                Reviews = reviewViewModels, // Use our manually mapped list
+                Reviews = topReviews,
                 TotalCopies = book.Copies?.Count(c => !c.IsDeleted) ?? 0,
-                AvailableCopies = book.Copies?.Count(c => c.Status == BookStatus.Available && !c.IsDeleted) ?? 0
+                AvailableCopies = book.Copies?.Count(c => c.Status == BookStatus.Available && !c.IsDeleted) ?? 0,
+                TotalReviewCount = totalReviewCount,
+                AverageRating = averageRating
             };
+        }
+
+        public List<ReviewViewModel> GetBookReviews(int bookId, int skip, int take)
+        {
+            return _bookRepository.GetBooks()
+                .SelectMany(b => b.Reviews)
+                .Where(r => r.BookId == bookId)
+                .Include(r => r.Student)
+                .OrderByDescending(r => r.CreatedAt)
+                .Skip(skip)
+                .Take(take)
+                .Select(r => new ReviewViewModel
+                {
+                    Id = r.Id,
+                    BookId = r.BookId,
+                    UserFullName = r.Student != null ? r.Student.FirstName : "Unknown",
+                    Rating = r.Rating,
+                    Comment = r.Comment,
+                    CreatedAt = r.CreatedAt
+                })
+                .ToList();
         }
 
         public void AddBookReview(ReviewViewModel model)

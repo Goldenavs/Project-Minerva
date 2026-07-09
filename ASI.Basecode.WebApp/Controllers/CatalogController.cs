@@ -134,7 +134,9 @@ namespace ASI.Basecode.WebApp.Controllers
                 AvailableCopies = adminBookDetail.AvailableCopies,
                 TotalCopies = adminBookDetail.TotalCopies,
                 IsAvailable = isAvailable,
-                BorrowRestrictionReason = null
+                BorrowRestrictionReason = null,
+                TotalReviewCount = adminBookDetail.TotalReviewCount,
+                AverageRating = adminBookDetail.AverageRating
             };
 
             if (!isAvailable)
@@ -227,6 +229,13 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             return RedirectToAction(nameof(Details), new { id = model.BookId });
+        }
+
+        [HttpGet]
+        public IActionResult GetReviewsPartial(int bookId, int skip, int take = 5)
+        {
+            var reviews = _bookService.GetBookReviews(bookId, skip, take);
+            return PartialView("~/Views/Shared/Components/ReviewList/_ReviewCardsPartial.cshtml", reviews);
         }
 
         // POST: /Catalog/Borrow
