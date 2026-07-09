@@ -27,8 +27,9 @@ namespace ASI.Basecode.Services.Services
         private readonly ILoanService _loanService;
         private readonly ISystemSettingsService _systemSettingsService;
         private readonly IFineService _fineService;
+        private readonly IUserRepository _userRepository;
 
-        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService)
+        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService, IUserRepository userRepository)
         {
             _bookRepository = bookRepository;
             _genreRepository = genreRepository;
@@ -37,6 +38,7 @@ namespace ASI.Basecode.Services.Services
             _loanService = loanService;
             _systemSettingsService = systemSettingsService;
             _fineService = fineService;
+            _userRepository = userRepository;
         }
 
         public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null)
@@ -191,6 +193,20 @@ namespace ASI.Basecode.Services.Services
         public (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId)
         {
             var systemSettings = _systemSettingsService.GetSystemSettings();
+            
+            var user = _userRepository.GetUsers().FirstOrDefault(u => u.Id == userId);
+            if (user == null)
+            {
+                return (false, "User not found.");
+            }
+            if (!user.IsActive)
+            {
+                return (false, "You cannot borrow books because your account is suspended.");
+            }
+            if (!user.IsEmailVerified)
+            {
+                return (false, "You must verify your email address before you can borrow books.");
+            }
             
             // Check for unpaid fines
             var unpaidFines = _fineService.GetFinesByUserId(userId, FineStatus.Unpaid);
