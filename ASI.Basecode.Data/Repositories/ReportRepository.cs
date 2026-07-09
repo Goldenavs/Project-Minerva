@@ -137,8 +137,10 @@ namespace ASI.Basecode.Data.Repositories
             foreach (var s in statuses)
             {
                 if (s.Status == Enums.BookStatus.Available) dist.Available += s.Count;
-                else if (s.Status == Enums.BookStatus.Unavailable) dist.Loaned += s.Count; // Assuming Unavailable means loaned or maintenance
-                else if (s.Status == Enums.BookStatus.Discontinued) dist.Lost += s.Count; // Assuming Discontinued means lost/withdrawn
+                else if (s.Status == Enums.BookStatus.Borrowed) dist.Loaned += s.Count;
+                else if (s.Status == Enums.BookStatus.Discontinued) dist.Lost += s.Count; // Existing DB mapping
+                else if (s.Status == Enums.BookStatus.Maintenance) dist.Maintenance += s.Count;
+                else if (s.Status == Enums.BookStatus.Lost) dist.Lost += s.Count;
             }
             return dist;
         }

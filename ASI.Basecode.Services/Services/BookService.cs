@@ -62,12 +62,17 @@ namespace ASI.Basecode.Services.Services
                 else if (status.Value == BookAvailabilityStatus.AllBorrowed)
                 {
                     booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
+                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Borrowed));
+                }
+                else if (status.Value == BookAvailabilityStatus.Unavailable)
+                {
+                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
                                              b.Copies.Where(c => !c.IsDeleted).All(c => c.Status != BookStatus.Available));
                 }
                 else if (status.Value == BookAvailabilityStatus.Discontinued)
                 {
                     booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
-                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued));
+                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued || c.Status == BookStatus.Lost));
                 }
             }
 
@@ -221,7 +226,7 @@ namespace ASI.Basecode.Services.Services
             if (availableCopy == null)
                 return (false, "Sorry, this book is currently out of stock.");
 
-            availableCopy.Status = BookStatus.Unavailable;
+            availableCopy.Status = BookStatus.Borrowed;
             availableCopy.UpdatedAt = DateTime.UtcNow;
 
             _bookRepository.UpdateBookCopy(availableCopy);
@@ -296,13 +301,58 @@ namespace ASI.Basecode.Services.Services
             }
         }
 
-        public void DeleteBook(int bookId)
+        public (bool Success, string ErrorMessage) DeleteBook(int bookId)
         {
             var book = _bookRepository.GetBookById(bookId);
             if (book == null)
-                return;
+                return (false, "Book not found.");
 
+            if (_loanService.HasActiveLoansForBook(bookId))
+            {
+                return (false, "Cannot delete this book — one or more copies are currently borrowed or overdue.");
+            }
+
+            // Soft-delete the book and all its copies
             _bookRepository.DeleteBook(book);
+            
+            var copies = book.Copies?.Where(c => !c.IsDeleted).ToList();
+            if (copies != null && copies.Any())
+            {
+                foreach(var copy in copies)
+                {
+                    copy.IsDeleted = true;
+                    copy.DeletedAt = DateTime.UtcNow;
+                    copy.UpdatedAt = DateTime.UtcNow;
+                    _bookRepository.UpdateBookCopy(copy);
+                }
+            }
+
+            return (true, null);
+        }
+
+        public (bool Success, string ErrorMessage) DiscontinueBook(int bookId)
+        {
+            var book = _bookRepository.GetBookById(bookId);
+            if (book == null)
+                return (false, "Book not found.");
+
+            if (_loanService.HasActiveLoansForBook(bookId))
+            {
+                return (false, "Cannot discontinue this book — one or more copies are currently borrowed or overdue. Please wait for them to be returned.");
+            }
+
+            var copies = book.Copies?.Where(c => !c.IsDeleted && (c.Status == BookStatus.Available || c.Status == BookStatus.Maintenance)).ToList();
+            if (copies != null && copies.Any())
+            {
+                foreach (var copy in copies)
+                {
+                    copy.Status = BookStatus.Discontinued;
+                    copy.UpdatedAt = DateTime.UtcNow;
+                    _bookRepository.UpdateBookCopy(copy);
+                }
+            }
+
+            return (true, null);
         }
 
         public void AddBookCopies(int bookId, int numberOfCopies)
@@ -323,8 +373,13 @@ namespace ASI.Basecode.Services.Services
             _bookRepository.AddBookCopies(copies);
         }
 
-        public void UpdateBookCopyStatus(Guid copyId, BookStatus status)
+        public (bool Success, string ErrorMessage) UpdateBookCopyStatus(Guid copyId, BookStatus status)
         {
+            if (_loanService.HasActiveLoanForCopy(copyId))
+            {
+                return (false, "Cannot change status — this copy is currently borrowed or overdue.");
+            }
+
             var copy = _bookRepository.GetBookCopyById(copyId);
             if (copy != null)
             {
@@ -332,6 +387,7 @@ namespace ASI.Basecode.Services.Services
                 copy.UpdatedAt = DateTime.UtcNow;
                 _bookRepository.UpdateBookCopy(copy);
             }
+            return (true, null);
         }
 
         public void UpdateBookCopyRemarks(Guid copyId, string conditionRemarks)
@@ -442,12 +498,17 @@ namespace ASI.Basecode.Services.Services
                 else if (status.Value == BookAvailabilityStatus.AllBorrowed)
                 {
                     books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
+                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Borrowed));
+                }
+                else if (status.Value == BookAvailabilityStatus.Unavailable)
+                {
+                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
                                              b.Copies.Where(c => !c.IsDeleted).All(c => c.Status != BookStatus.Available));
                 }
                 else if (status.Value == BookAvailabilityStatus.Discontinued)
                 {
                     books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
-                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued));
+                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued || c.Status == BookStatus.Lost));
                 }
             }
 
