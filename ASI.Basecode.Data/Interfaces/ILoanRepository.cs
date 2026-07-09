@@ -16,6 +16,7 @@ namespace ASI.Basecode.Data.Interfaces
         void AddLoans(IEnumerable<Loan> loans);
         bool HasActiveLoansForBook(int bookId);
         bool HasActiveLoanForCopy(Guid copyId);
+        bool HasUserBorrowedBook(Guid userId, int bookId);
         void UpdateLoan(Loan loan);
         void UpdateLoans(IEnumerable<Loan> loans);
 

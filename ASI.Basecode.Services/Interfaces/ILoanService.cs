@@ -11,6 +11,7 @@ namespace ASI.Basecode.Services.Interfaces
         LoanViewModel GetLoanDetails(Guid loanId);
         bool HasActiveLoansForBook(int bookId);
         bool HasActiveLoanForCopy(Guid copyId);
+        bool HasUserBorrowedBook(Guid userId, int bookId);
         void CreateLoan(LoanViewModel model);
         void UpdateLoan(LoanViewModel model);
         DateTime? GetEarliestReturnDateByBookId(int bookId);

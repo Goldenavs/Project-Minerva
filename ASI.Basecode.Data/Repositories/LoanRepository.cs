@@ -57,6 +57,11 @@ namespace ASI.Basecode.Data.Repositories
                                               l.Status == Resources.Constants.Enums.LoanStatus.Overdue));
         }
 
+        public bool HasUserBorrowedBook(Guid userId, int bookId)
+        {
+            return this.GetDbSet<Loan>().Any(l => l.UserId == userId && l.PhysicalBook.BookId == bookId);
+        }
+
         public void UpdateLoan(Loan loan) 
         {
             this.GetDbSet<Loan>().Update(loan);

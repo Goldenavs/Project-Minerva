@@ -89,6 +89,11 @@ namespace ASI.Basecode.Services.Services
             return _loanRepository.HasActiveLoanForCopy(copyId);
         }
 
+        public bool HasUserBorrowedBook(Guid userId, int bookId)
+        {
+            return _loanRepository.HasUserBorrowedBook(userId, bookId);
+        }
+
         public void CreateLoan(LoanViewModel model)
         {
             var loan = new Loan
