@@ -167,16 +167,25 @@
                             Currently Unavailable
                         </button>
                     }
-                    @if (Model.UserReview != null)
+                    @if (Model.HasBorrowedBook)
                     {
-                        <button type="button" class="btn-leave-review" onclick="openReviewModal()">
-                            <i data-lucide="edit" style="width: 16px; height: 16px;"></i> Edit Review
-                        </button>
+                        @if (Model.UserReview != null)
+                        {
+                            <button type="button" class="btn-leave-review" onclick="openReviewModal()">
+                                <i data-lucide="edit" style="width: 16px; height: 16px;"></i> Edit Review
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn-leave-review" onclick="openReviewModal()">
+                                <i data-lucide="star" style="width: 16px; height: 16px;"></i> Leave a Review
+                            </button>
+                        }
                     }
                     else
                     {
-                        <button type="button" class="btn-leave-review" onclick="openReviewModal()">
-                            <i data-lucide="star" style="width: 16px; height: 16px;"></i> Leave a Review
+                        <button class="btn-leave-review" disabled title="You must borrow this book before you can leave a review.">
+                            <i data-lucide="star" style="width: 16px; height: 16px;"></i> Must Borrow to Review
                         </button>
                     }
                 </div>

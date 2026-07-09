@@ -171,6 +171,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 }
 
                 memberDetailModel.UserReview = _bookService.GetReviewByUserAndBook(loggedInUserId, id);
+                memberDetailModel.HasBorrowedBook = _loanService.HasUserBorrowedBook(loggedInUserId, id);
             }
 
             return View(memberDetailModel);
@@ -188,6 +189,12 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             model.UserId = loggedInUserId;
+
+            if (!_loanService.HasUserBorrowedBook(loggedInUserId, model.BookId))
+            {
+                TempData["ErrorMessage"] = "You can only review books you have borrowed.";
+                return RedirectToAction(nameof(Details), new { id = model.BookId });
+            }
 
             if (!ModelState.IsValid)
             {

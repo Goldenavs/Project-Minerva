@@ -27,5 +27,8 @@ namespace ASI.Basecode.WebApp.Models
 
         public DateTime? EarliestReturnDate { get; set; }
         public int? LoansAvailable { get; set; }
+        
+        // Indicates if the user has borrowed the book and can leave a review
+        public bool HasBorrowedBook { get; set; }
     }
 }
