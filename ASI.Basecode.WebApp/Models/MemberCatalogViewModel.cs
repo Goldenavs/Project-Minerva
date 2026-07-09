@@ -21,5 +21,6 @@ namespace ASI.Basecode.WebApp.Models
 
         // User loan tracking
         public int? LoansAvailable { get; set; }
+        public string BorrowRestrictionReason { get; set; }
     }
 }
