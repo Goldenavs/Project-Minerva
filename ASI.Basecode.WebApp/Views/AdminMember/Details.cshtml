@@ -106,8 +106,8 @@
                     <span class="text-white-50 fw-normal ms-1" style="font-size: 0.875rem;">(@(Model.LoanPagination?.TotalItems ?? displayLoans.Count) total)</span>
                 </h2>
 
-                <div class="flex-grow-1 position-relative" style="min-height: 250px;">
-                    <div class="position-absolute top-0 bottom-0 start-0 end-0 overflow-y-auto pe-2 custom-scrollbar">
+                <div class="flex-grow-1" style="min-height: 250px;">
+                    <div class="pe-2">
                         @if (displayLoans.Count == 0)
                         {
                             <p class="text-white-50 small m-0">No loan records.</p>
@@ -203,8 +203,8 @@
                 </p>
 
                 <!-- Fine breakdown -->
-                <div class="flex-grow-1 position-relative" style="min-height: 150px;">
-                    <div class="position-absolute top-0 bottom-0 start-0 end-0 overflow-y-auto pe-2 custom-scrollbar">
+                <div class="flex-grow-1" style="min-height: 150px;">
+                    <div class="pe-2">
                         @if (displayFines.Count > 0)
                         {
                             <div class="rounded-3 p-3 mb-4" style="background-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);">
