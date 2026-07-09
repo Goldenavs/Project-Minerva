@@ -10,7 +10,7 @@ namespace ASI.Basecode.Services.ServiceModels
 
     // For Donut Distributions
     public class LoanStatusDistribution { public int Returned { get; set; } public int Active { get; set; } public int Overdue { get; set; } public int Lost { get; set; } }
-    public class CopyStatusDistribution { public int Available { get; set; } public int AllBorrowed { get; set; } public int Discontinued { get; set; } }
+    public class CopyStatusDistribution { public int Available { get; set; } public int Borrowed { get; set; } public int Maintenance { get; set; } public int Discontinued { get; set; } public int Lost { get; set; } }
 
     // For Time/Line Charts
     public class TimeTrendData { public string Label { get; set; } public int Count { get; set; } }
