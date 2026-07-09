@@ -9,7 +9,7 @@ namespace ASI.Basecode.Services.Interfaces
     public interface IBookService
     {
         BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null);
-        AdminBookDetailViewModel GetBookDetails(int bookId);
+        AdminBookDetailViewModel GetBookDetails(int bookId, int page = 1, int pageSize = 10);
         List<FeaturedBookViewModel> GetFeaturedBooks(int count);
         void CreateBook(EditBookViewModel model);
         void UpdateBook(EditBookViewModel model);

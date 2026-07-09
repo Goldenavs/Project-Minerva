@@ -115,7 +115,7 @@ namespace ASI.Basecode.Services.Services
                 Genres = _mapper.Map<List<GenreViewModel>>(_genreRepository.GetGenres().ToList())
             };
         }
-        public AdminBookDetailViewModel GetBookDetails(int bookId)
+        public AdminBookDetailViewModel GetBookDetails(int bookId, int page = 1, int pageSize = 10)
         {
             var book = _bookRepository.GetBooks()
                 .Include(b => b.Copies)
@@ -144,13 +144,19 @@ namespace ASI.Basecode.Services.Services
                     CreatedAt = r.CreatedAt
                 }).ToList();
 
+            var activeCopies = book.Copies?.Where(c => !c.IsDeleted).ToList() ?? new List<BookCopy>();
+            var paginatedCopies = activeCopies
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
             return new AdminBookDetailViewModel
             {
                 Book = _mapper.Map<BookViewModel>(book),
-                Copies = _mapper.Map<List<BookCopyViewModel>>(book.Copies),
+                Copies = _mapper.Map<List<BookCopyViewModel>>(paginatedCopies),
                 Reviews = topReviews,
-                TotalCopies = book.Copies?.Count(c => !c.IsDeleted) ?? 0,
-                AvailableCopies = book.Copies?.Count(c => c.Status == BookStatus.Available && !c.IsDeleted) ?? 0,
+                TotalCopies = activeCopies.Count,
+                AvailableCopies = activeCopies.Count(c => c.Status == BookStatus.Available),
                 TotalReviewCount = totalReviewCount,
                 AverageRating = averageRating
             };

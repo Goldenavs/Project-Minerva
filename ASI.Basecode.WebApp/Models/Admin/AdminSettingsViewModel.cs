@@ -9,5 +9,6 @@ namespace ASI.Basecode.WebApp.Models.Admin
     {
         public SystemSettingsViewModel SystemSettings { get; set; }
         public List<GenreViewModel> Genres { get; set; }
+        public Shared.PaginationMeta Pagination { get; set; }
     }
 }
