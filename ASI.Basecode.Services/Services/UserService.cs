@@ -192,10 +192,12 @@ namespace ASI.Basecode.Services.Services
             if (!string.IsNullOrEmpty(statusFilter))
             {
                 if (statusFilter.Equals("Active", StringComparison.OrdinalIgnoreCase))
-                    query = query.Where(u => u.IsActive);
+                    query = query.Where(u => u.IsActive && u.IsEmailVerified);
                 else if (statusFilter.Equals("Inactive", StringComparison.OrdinalIgnoreCase)
                       || statusFilter.Equals("Suspended", StringComparison.OrdinalIgnoreCase))
                     query = query.Where(u => !u.IsActive);
+                else if (statusFilter.Equals("Unverified", StringComparison.OrdinalIgnoreCase))
+                    query = query.Where(u => u.IsActive && !u.IsEmailVerified);
             }
 
             // Count on the lightweight query — no JOINs

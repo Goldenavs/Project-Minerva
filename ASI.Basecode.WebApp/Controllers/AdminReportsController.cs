@@ -25,12 +25,12 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 BorrowingRequest = new ReportRequestModel 
                 { 
-                    StartDate = DateTime.Today.AddDays(-30), 
+                    StartDate = DateTime.Today.AddMonths(-1), 
                     EndDate = DateTime.Today 
                 },
                 MemberRequest = new ReportRequestModel 
                 { 
-                    StartDate = DateTime.Today.AddDays(-30), 
+                    StartDate = DateTime.Today.AddMonths(-1), 
                     EndDate = DateTime.Today 
                 }
             };

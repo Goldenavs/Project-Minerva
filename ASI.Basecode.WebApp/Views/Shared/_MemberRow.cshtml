@@ -71,7 +71,7 @@
 
         <!-- Status badge -->
         <div class="col-12 col-lg-2 d-flex justify-content-center mt-3 mt-lg-0">
-            <partial name="_StatusBadge" model="@Model.IsActive" />
+            <partial name="_StatusBadge" model='@(!Model.IsActive ? "Suspended" : (!Model.IsEmailVerified ? "Unverified" : "Active"))' />
         </div>
     </div>
 </a>

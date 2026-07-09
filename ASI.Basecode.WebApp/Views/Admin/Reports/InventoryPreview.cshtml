@@ -98,7 +98,7 @@
                 <div class="row g-2 mb-3">
                 <div class="col-lg-4">
                     <div class="rounded p-2" style="border: 1px solid #e2e8f0; display: flex; flex-direction: column; height: 240px;">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "copyStatusChart", ChartType = "doughnut", Title = "Copy Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Available", "Borrowed", "Discontinued" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.StatusDistribution?.Available ?? 0, Model?.StatusDistribution?.AllBorrowed ?? 0, Model?.StatusDistribution?.Discontinued ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Distribution" } }' />
+                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "copyStatusChart", ChartType = "doughnut", Title = "Copy Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Available", "Borrowed", "Maintenance", "Discontinued", "Lost" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.StatusDistribution?.Available ?? 0, Model?.StatusDistribution?.Borrowed ?? 0, Model?.StatusDistribution?.Maintenance ?? 0, Model?.StatusDistribution?.Discontinued ?? 0, Model?.StatusDistribution?.Lost ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Distribution" } }' />
                     </div>
                 </div>
                 <div class="col-lg-8">
