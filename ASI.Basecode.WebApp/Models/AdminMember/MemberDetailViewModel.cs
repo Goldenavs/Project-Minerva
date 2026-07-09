@@ -10,5 +10,7 @@ namespace ASI.Basecode.WebApp.Models.AdminMember
         public List<LoanViewModel> LoanHistory { get; set; }
         public List<FineViewModel> Fines { get; set; }
         public decimal TotalUnpaidFines { get; set; }
+        public Shared.PaginationMeta LoanPagination { get; set; }
+        public Shared.PaginationMeta FinePagination { get; set; }
     }
 }

@@ -103,7 +103,7 @@
                 <h2 class="text-white fw-bold mb-4 d-flex align-items-center gap-2 fs-5">
                     <i data-lucide="book-open" style="color: var(--minerva-accent); width: 18px; height: 18px;"></i>
                     Loans
-                    <span class="text-white-50 fw-normal ms-1" style="font-size: 0.875rem;">(@displayLoans.Count total)</span>
+                    <span class="text-white-50 fw-normal ms-1" style="font-size: 0.875rem;">(@(Model.LoanPagination?.TotalItems ?? displayLoans.Count) total)</span>
                 </h2>
 
                 <div class="flex-grow-1 position-relative" style="min-height: 250px;">
@@ -174,6 +174,11 @@
                         }
                     </div>
                 </div>
+                
+                @if (Model.LoanPagination != null)
+                {
+                    <partial name="_PaginationBar" model="Model.LoanPagination" />
+                }
             </section>
         </div>
 
@@ -191,7 +196,10 @@
                     @Configuration["AppSettings:CurrencySymbol"]@totalUnpaid.ToString("0.00")
                 </div>
                 <p class="text-white-50 small mb-4">
-                    @unpaidFines.Count unpaid charge@(unpaidFines.Count != 1 ? "s" : "")
+                    @{
+                        var totalUnpaidCount = Model.FinePagination?.TotalItems ?? unpaidFines.Count;
+                    }
+                    @totalUnpaidCount unpaid charge@(totalUnpaidCount != 1 ? "s" : "")
                 </p>
 
                 <!-- Fine breakdown -->
@@ -250,6 +258,11 @@
                         }
                     </div>
                 </div>
+
+                @if (Model.FinePagination != null)
+                {
+                    <partial name="_PaginationBar" model="Model.FinePagination" />
+                }
 
                 <!-- CTA -->
                 @if (finesCleared)

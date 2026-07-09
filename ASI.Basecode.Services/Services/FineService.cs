@@ -49,6 +49,34 @@ namespace ASI.Basecode.Services.Services
             return fineViewModels;
         }
 
+        public (List<FineViewModel> Fines, int TotalCount) GetFinesByUserIdPaginated(Guid userId, FineStatus status, int page, int pageSize)
+        {
+            var query = _fineRepository.GetFines()
+                .Include(f => f.Loan).ThenInclude(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .Where(f => f.UserId == userId && f.Status == status);
+
+            var totalCount = query.Count();
+
+            var fines = query
+                .OrderByDescending(f => f.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            var mappedFines = _mapper.Map<List<FineViewModel>>(fines);
+
+            foreach (var vm in mappedFines)
+            {
+                var fine = fines.First(f => f.Id == vm.Id);
+                if (fine.Loan?.PhysicalBook?.Book != null)
+                {
+                    vm.BookTitle = fine.Loan.PhysicalBook.Book.Title;
+                }
+            }
+
+            return (mappedFines, totalCount);
+        }
+
         public List<FineViewModel> GetFinesByLoanId(Guid loanId)
         {
             var fines = _fineRepository.GetFinesByLoanId(loanId)

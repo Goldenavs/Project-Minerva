@@ -12,8 +12,8 @@
         // Create a dictionary of current parameters
         var dict = query.ToDictionary(k => k.Key, v => v.Value.ToString());
 
-        // Update or add the page parameter
-        dict["page"] = pageNumber.ToString();
+        // Update or add the page parameter using the configured name
+        dict[Model.PageParameterName] = pageNumber.ToString();
 
         // Rebuild the query string correctly
         return QueryHelpers.AddQueryString(Context.Request.Path, dict);
