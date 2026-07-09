@@ -48,10 +48,16 @@
                 
                 <!-- Filter -->
                 <div class="loan-filter" style="min-width: 180px;">
-                    <select id="statusFilter" class="form-select bg-minerva-surface text-white border-0 shadow-sm" style="border-radius: 8px; cursor: pointer;" onchange="applyFilter()">
-                        <option value="All">All Statuses</option>
+                    <!-- Filter for Current Loans -->
+                    <select id="statusFilterCurrent" class="form-select bg-minerva-surface text-white border-0 shadow-sm @(!isCurrentTab ? "d-none" : "")" style="border-radius: 8px; cursor: pointer;" onchange="applyFilter()">
+                        <option value="All">All Current</option>
                         <option value="Active">Active</option>
                         <option value="Overdue">Overdue</option>
+                    </select>
+                    
+                    <!-- Filter for Loan History -->
+                    <select id="statusFilterHistory" class="form-select bg-minerva-surface text-white border-0 shadow-sm @(isCurrentTab ? "d-none" : "")" style="border-radius: 8px; cursor: pointer;" onchange="applyFilter()">
+                        <option value="All">All History</option>
                         <option value="Returned">Returned</option>
                         <option value="Lost">Lost</option>
                     </select>
@@ -99,16 +105,23 @@
             var contentCurrent = document.getElementById('contentCurrent');
             var contentHistory = document.getElementById('contentHistory');
 
+            var filterCurrent = document.getElementById('statusFilterCurrent');
+            var filterHistory = document.getElementById('statusFilterHistory');
+
             if (tab === 'current') {
                 tabCurrent.className = 'loan-tab active';
                 tabHistory.className = 'loan-tab inactive';
                 contentCurrent.className = 'tab-content active';
                 contentHistory.className = 'tab-content';
+                filterCurrent.classList.remove('d-none');
+                filterHistory.classList.add('d-none');
             } else {
                 tabCurrent.className = 'loan-tab inactive';
                 tabHistory.className = 'loan-tab active';
                 contentCurrent.className = 'tab-content';
                 contentHistory.className = 'tab-content active';
+                filterCurrent.classList.add('d-none');
+                filterHistory.classList.remove('d-none');
             }
             
             // Reapply filter to the newly active tab
@@ -116,11 +129,13 @@
         }
 
         function applyFilter() {
-            var filterValue = document.getElementById('statusFilter').value;
-            
-            // Apply filter to the currently active tab only
             var activeTabContent = document.querySelector('.tab-content.active');
             if (!activeTabContent) return;
+            
+            var isCurrentTab = activeTabContent.id === 'contentCurrent';
+            var filterValue = isCurrentTab 
+                ? document.getElementById('statusFilterCurrent').value 
+                : document.getElementById('statusFilterHistory').value;
             
             var cards = activeTabContent.querySelectorAll('.loan-card');
             var visibleCount = 0;
