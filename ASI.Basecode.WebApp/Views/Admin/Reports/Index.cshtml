@@ -53,11 +53,11 @@
                 <p class="text-uppercase fw-bold mb-3" style="font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.3);">Report Period</p>
                 <div class="mb-3">
                     <label class="form-label text-white-50 fw-medium mb-1" style="font-size: 0.75rem;">Start Date</label>
-                    <input type="date" name="startDate" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color-scheme: dark;" required />
+                    <input type="date" name="startDate" value="@Model.BorrowingRequest.StartDate.ToString("yyyy-MM-dd")" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color-scheme: dark;" required />
                 </div>
                 <div>
                     <label class="form-label text-white-50 fw-medium mb-1" style="font-size: 0.75rem;">End Date</label>
-                    <input type="date" name="endDate" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color-scheme: dark;" required />
+                    <input type="date" name="endDate" value="@Model.BorrowingRequest.EndDate.ToString("yyyy-MM-dd")" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color-scheme: dark;" required />
                 </div>
             </div>
 
@@ -91,11 +91,11 @@
                 <p class="text-uppercase fw-bold mb-3" style="font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.3);">Report Period</p>
                 <div class="mb-3">
                     <label class="form-label text-white-50 fw-medium mb-1" style="font-size: 0.75rem;">Start Date</label>
-                    <input type="date" name="startDate" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color-scheme: dark;" required />
+                    <input type="date" name="startDate" value="@Model.MemberRequest.StartDate.ToString("yyyy-MM-dd")" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color-scheme: dark;" required />
                 </div>
                 <div>
                     <label class="form-label text-white-50 fw-medium mb-1" style="font-size: 0.75rem;">End Date</label>
-                    <input type="date" name="endDate" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color-scheme: dark;" required />
+                    <input type="date" name="endDate" value="@Model.MemberRequest.EndDate.ToString("yyyy-MM-dd")" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color-scheme: dark;" required />
                 </div>
             </div>
 
