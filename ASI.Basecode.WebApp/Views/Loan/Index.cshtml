@@ -47,20 +47,26 @@
                 </div>
                 
                 <!-- Filter -->
-                <div class="loan-filter" style="min-width: 180px;">
+                <div class="loan-filter">
                     <!-- Filter for Current Loans -->
-                    <select id="statusFilterCurrent" class="form-select bg-minerva-surface text-white border-0 shadow-sm @(!isCurrentTab ? "d-none" : "")" style="border-radius: 8px; cursor: pointer;" onchange="applyFilter()">
-                        <option value="All">All Current</option>
-                        <option value="Active">Active</option>
-                        <option value="Overdue">Overdue</option>
-                    </select>
+                    <div id="statusFilterCurrentContainer" class="d-flex align-items-center rounded p-1 position-relative @(!isCurrentTab ? "d-none" : "")" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px;">
+                        <input type="hidden" id="statusFilterCurrent" value="All" />
+                        <div id="slidingPillCurrent" class="position-absolute rounded" style="background-color: var(--minerva-accent); width: 85px; height: calc(100% - 8px); top: 4px; left: 4px; transform: translateX(0); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0;"></div>
+                        
+                        <button type="button" onclick="setFilter('current', 'All', 0)" class="filter-btn-current btn rounded fw-bold p-0 position-relative text-white" style="width: 85px; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s;" onmouseover="if(document.getElementById('statusFilterCurrent').value !== 'All') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterCurrent').value !== 'All') this.style.color='rgba(255,255,255,0.5)'">All</button>
+                        <button type="button" onclick="setFilter('current', 'Active', 1)" class="filter-btn-current btn rounded fw-bold p-0 position-relative" style="width: 85px; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5);" onmouseover="if(document.getElementById('statusFilterCurrent').value !== 'Active') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterCurrent').value !== 'Active') this.style.color='rgba(255,255,255,0.5)'">Active</button>
+                        <button type="button" onclick="setFilter('current', 'Overdue', 2)" class="filter-btn-current btn rounded fw-bold p-0 position-relative" style="width: 85px; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5);" onmouseover="if(document.getElementById('statusFilterCurrent').value !== 'Overdue') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterCurrent').value !== 'Overdue') this.style.color='rgba(255,255,255,0.5)'">Overdue</button>
+                    </div>
                     
                     <!-- Filter for Loan History -->
-                    <select id="statusFilterHistory" class="form-select bg-minerva-surface text-white border-0 shadow-sm @(isCurrentTab ? "d-none" : "")" style="border-radius: 8px; cursor: pointer;" onchange="applyFilter()">
-                        <option value="All">All History</option>
-                        <option value="Returned">Returned</option>
-                        <option value="Lost">Lost</option>
-                    </select>
+                    <div id="statusFilterHistoryContainer" class="d-flex align-items-center rounded p-1 position-relative @(isCurrentTab ? "d-none" : "")" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px;">
+                        <input type="hidden" id="statusFilterHistory" value="All" />
+                        <div id="slidingPillHistory" class="position-absolute rounded" style="background-color: var(--minerva-accent); width: 85px; height: calc(100% - 8px); top: 4px; left: 4px; transform: translateX(0); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0;"></div>
+                        
+                        <button type="button" onclick="setFilter('history', 'All', 0)" class="filter-btn-history btn rounded fw-bold p-0 position-relative text-white" style="width: 85px; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s;" onmouseover="if(document.getElementById('statusFilterHistory').value !== 'All') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterHistory').value !== 'All') this.style.color='rgba(255,255,255,0.5)'">All</button>
+                        <button type="button" onclick="setFilter('history', 'Returned', 1)" class="filter-btn-history btn rounded fw-bold p-0 position-relative" style="width: 85px; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5);" onmouseover="if(document.getElementById('statusFilterHistory').value !== 'Returned') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterHistory').value !== 'Returned') this.style.color='rgba(255,255,255,0.5)'">Returned</button>
+                        <button type="button" onclick="setFilter('history', 'Lost', 2)" class="filter-btn-history btn rounded fw-bold p-0 position-relative" style="width: 85px; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5);" onmouseover="if(document.getElementById('statusFilterHistory').value !== 'Lost') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterHistory').value !== 'Lost') this.style.color='rgba(255,255,255,0.5)'">Lost</button>
+                    </div>
                 </div>
             </div>
 
@@ -105,8 +111,8 @@
             var contentCurrent = document.getElementById('contentCurrent');
             var contentHistory = document.getElementById('contentHistory');
 
-            var filterCurrent = document.getElementById('statusFilterCurrent');
-            var filterHistory = document.getElementById('statusFilterHistory');
+            var filterCurrent = document.getElementById('statusFilterCurrentContainer');
+            var filterHistory = document.getElementById('statusFilterHistoryContainer');
 
             if (tab === 'current') {
                 tabCurrent.className = 'loan-tab active';
@@ -125,6 +131,27 @@
             }
             
             // Reapply filter to the newly active tab
+            applyFilter();
+        }
+
+        function setFilter(tab, value, index) {
+            var isCurrent = tab === 'current';
+            var containerId = isCurrent ? 'statusFilterCurrent' : 'statusFilterHistory';
+            var pillId = isCurrent ? 'slidingPillCurrent' : 'slidingPillHistory';
+            var btnClass = isCurrent ? '.filter-btn-current' : '.filter-btn-history';
+            
+            document.getElementById(containerId).value = value;
+            document.getElementById(pillId).style.transform = 'translateX(' + (index * 89) + 'px)'; // 85px + 4px gap
+            
+            var btns = document.querySelectorAll(btnClass);
+            btns.forEach((btn, i) => {
+                if (i === index) {
+                    btn.style.color = 'white';
+                } else {
+                    btn.style.color = 'rgba(255,255,255,0.5)';
+                }
+            });
+            
             applyFilter();
         }
 
