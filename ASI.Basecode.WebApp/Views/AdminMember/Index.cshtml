@@ -11,6 +11,7 @@
     }
     
     var suspendedCount = Model?.Members?.Count(m => !m.IsActive) ?? 0;
+    var unverifiedCount = Model?.Members?.Count(m => m.IsActive && !m.IsEmailVerified) ?? 0;
     var totalCount = Model?.Members?.Count ?? 0;
 }
 
@@ -19,7 +20,7 @@
     <div class="mb-5">
         <h1 class="fw-black text-white mb-1" style="font-size: 1.875rem; letter-spacing: -0.025em;">Member Management</h1>
         <p class="text-white-50 small mb-0">
-            @totalCount registered members · @suspendedCount suspended
+            @totalCount registered members · @suspendedCount suspended · @unverifiedCount unverified
         </p>
     </div>
 
@@ -38,11 +39,11 @@
         </div>
 
         <!-- Status filter pills with sliding animation -->
-        <div class="d-flex align-items-center rounded p-1 position-relative" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px;">
+        <div class="d-flex align-items-center rounded p-1 position-relative overflow-auto" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px;">
             <input type="hidden" name="StatusFilter" value="@currentFilter" id="statusFilterInput" />
             
             @{
-                var filters = new[] { "all", "active", "suspended" };
+                var filters = new[] { "all", "active", "suspended", "unverified" };
                 var activeIndex = Array.IndexOf(filters, currentFilter);
                 if (activeIndex == -1) activeIndex = 0;
             }
