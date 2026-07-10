@@ -2,17 +2,10 @@
 @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 
 @{
-    // ==============================================================
-    // notes:
-    // 1. To trigger the "Edit" UI, simply pass an EditBookViewModel with an Id.
-    // 2. To trigger the "Add" UI, pass an empty EditBookViewModel without an Id.
-    // ==============================================================
-
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     var isEditing = Model != null && Model.Id.HasValue;
     ViewData["Title"] = isEditing ? "Edit Book" : "Add New Book";
 
-    // Common styling classes for inputs
     var inputClass = "form-control shadow-none text-minerva-main bg-minerva-surface border-minerva";
     var inputStyle = "border-radius: 0.5rem; padding: 0.75rem 1rem; transition: all 0.2s;";
 }
@@ -21,7 +14,7 @@
     <!-- Back -->
     <a asp-action="Index" class="d-inline-flex align-items-center gap-2 text-minerva-muted text-decoration-none mb-4" onmouseover="this.classList.replace('text-minerva-muted', 'text-minerva-main')" onmouseout="this.classList.replace('text-minerva-main', 'text-minerva-muted')">
         <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
-        <span class="small fw-bold">Back to Book Management</span>
+        <span class="small fw-bold">Back to Book Inventory</span>
     </a>
 
     <!-- Header -->
@@ -35,7 +28,7 @@
     <!-- Form Container -->
     <div class="rounded-4 p-4 p-md-5 mb-5 bg-minerva-surface border-minerva" style="box-shadow: 0 8px 24px rgba(0,0,0,0.05);">
         <form asp-action="Edit" method="post" enctype="multipart/form-data" class="d-flex flex-column gap-4">
-            
+
             @if (isEditing)
             {
                 <input type="hidden" asp-for="Id" />
@@ -46,8 +39,7 @@
             <!-- Book Cover -->
             <div>
                 <label class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Book Cover</label>
-                
-                <!-- Toggle Tabs -->
+
                 <div class="d-flex gap-1 mb-3 rounded-3 p-1 w-auto d-inline-flex bg-minerva-bg border-minerva">
                     <button type="button" id="coverUploadBtn" onclick="setCoverMode('upload')" class="btn btn-minerva fw-bold d-flex align-items-center gap-2 px-4 py-2" style="border-radius: 0.5rem; font-size: 0.875rem; transition: all 0.2s;">
                         <i data-lucide="upload" style="width: 16px; height: 16px;"></i>
@@ -59,7 +51,6 @@
                     </button>
                 </div>
 
-                <!-- Upload Area -->
                 <div id="coverUploadArea">
                     <label class="d-block w-100 rounded-4 p-5 text-center text-minerva-muted bg-minerva-surface" style="border: 2px dashed var(--minerva-border); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--minerva-accent)'" onmouseout="this.style.borderColor='var(--minerva-border)'">
                         <input type="file" name="CoverImageFile" accept="image/*" class="d-none" onchange="updateFileName(this)" />
@@ -69,7 +60,6 @@
                     </label>
                 </div>
 
-                <!-- URL Area -->
                 <div id="coverUrlArea" class="d-none">
                     <input type="url" asp-for="CoverImageURL" placeholder="https://example.com/book-cover.jpg" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                     <span asp-validation-for="CoverImageURL" class="text-danger small mt-1"></span>
@@ -122,7 +112,6 @@
                     <label for="GenreId" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">Genre <span class="text-danger">*</span></label>
                     <select asp-for="GenreId" asp-items="@(new SelectList(Model?.GenreOptions ?? new List<ASI.Basecode.WebApp.Models.SelectListItem>(), "Value", "Label"))" class="form-select text-minerva-main shadow-none bg-minerva-surface border-minerva" style="@inputStyle; cursor: pointer; -webkit-appearance: none; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><polyline points=\'6 9 12 15 18 9\'></polyline></svg>'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em;" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'">
                         <option value="" style="background-color: var(--minerva-surface); color: var(--minerva-text-main);">Select a genre</option>
-                        <!-- Fallback options if model is null or empty -->
                         @if (Model == null || Model.GenreOptions == null || !Model.GenreOptions.Any())
                         {
                             <option value="1" style="background-color: var(--minerva-surface); color: var(--minerva-text-main);">Fiction</option>
@@ -138,9 +127,12 @@
             <div class="row g-3">
                 <div class="col-12 col-md-6">
                     <label for="InitialCopyCount" class="form-label text-minerva-main fw-bold mb-2" style="opacity: 0.9; font-size: 0.875rem;">
-                        @if (isEditing) {
+                        @if (isEditing)
+                        {
                             <text>Add Copies</text>
-                        } else {
+                        }
+                        else
+                        {
                             <text>Initial Copies <span class="text-danger">*</span></text>
                         }
                     </label>
@@ -171,7 +163,7 @@
             <!-- Actions -->
             <div class="d-flex gap-3 pt-3">
                 <button type="submit" class="btn text-white fw-bold flex-grow-1 py-3" style="background: linear-gradient(to right, var(--minerva-accent), #ff7a2e); border: none; border-radius: 0.5rem; box-shadow: 0 0 40px rgba(232,97,26,0.6), inset 0 1px 2px rgba(255,255,255,0.3); transition: all 0.3s;" onmouseover="this.style.boxShadow='0 0 40px rgba(232,97,26,0.8), inset 0 1px 2px rgba(255,255,255,0.3)'" onmouseout="this.style.boxShadow='0 0 40px rgba(232,97,26,0.6), inset 0 1px 2px rgba(255,255,255,0.3)'">
-                    @(isEditing ? "Update Book" : "Add Book")
+                    @(isEditing ? "Save Changes" : "Add Book")
                 </button>
                 <a asp-action="Index" class="btn btn-outline-minerva flex-grow-1 py-3 text-decoration-none text-center fw-bold" style="border-radius: 0.5rem; transition: all 0.2s;">
                     Cancel
@@ -181,7 +173,6 @@
     </div>
 </div>
 
-<!-- Additional Scripts for UI interactions -->
 <script>
     function updateFileName(input) {
         var display = document.getElementById('fileNameDisplay');
@@ -206,28 +197,23 @@
             uploadBtn.style.backgroundColor = 'var(--minerva-accent)';
             uploadBtn.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
             uploadBtn.classList.replace('text-white-50', 'text-white');
-            
             urlBtn.style.backgroundColor = 'transparent';
             urlBtn.style.boxShadow = 'none';
             urlBtn.classList.replace('text-white', 'text-white-50');
-
             uploadArea.classList.remove('d-none');
             urlArea.classList.add('d-none');
         } else {
             urlBtn.style.backgroundColor = 'var(--minerva-accent)';
             urlBtn.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
             urlBtn.classList.replace('text-white-50', 'text-white');
-            
             uploadBtn.style.backgroundColor = 'transparent';
             uploadBtn.style.boxShadow = 'none';
             uploadBtn.classList.replace('text-white', 'text-white-50');
-
             urlArea.classList.remove('d-none');
             uploadArea.classList.add('d-none');
         }
     }
 
-    // Custom CSS for standardizing the date picker icon in dark mode
     const style = document.createElement('style');
     style.textContent = `
         ::placeholder {

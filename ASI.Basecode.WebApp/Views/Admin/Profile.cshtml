@@ -54,10 +54,7 @@
                     <lucide-icon name="user" style="width: 3.5rem; height: 3.5rem; color: #E8611A;"></lucide-icon>
                 </div>
                 <h2 style="color: white; font-size: 1.5rem; font-weight: 900; margin-bottom: 0.25rem;">@Model?.ProfileInfo?.FirstName @Model?.ProfileInfo?.LastName</h2>
-                <div style="color: rgba(255,255,255,0.6); font-size: 0.875rem; margin-bottom: 1rem;">@Model?.ProfileInfo?.Email</div>
-                <div style="margin-bottom: 2rem;">
-                    <partial name="_StatusBadge" model='(Model?.ProfileInfo == null ? "Administrator" : Model.ProfileInfo.Role.ToString())' />
-                </div>
+                <div style="color: rgba(255,255,255,0.6); font-size: 0.875rem; margin-bottom: 2rem;">@Model?.ProfileInfo?.Email</div>
                 <div style="padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
                     <button type="button" onclick="window.location.href='/Account/SignOutUser'" style="width: 100%; padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 0.75rem; border: 1px solid rgba(239, 68, 68, 0.3); background-color: rgba(239, 68, 68, 0.1); color: #ef4444; font-weight: 700; font-size: 0.875rem; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(239, 68, 68, 0.2)'" onmouseout="this.style.backgroundColor='rgba(239, 68, 68, 0.1)'">
                         <lucide-icon name="log-out" style="width: 1.25rem; height: 1.25rem;"></lucide-icon>
@@ -69,13 +66,11 @@
 
         <!-- Right — Details -->
         <div class="col-lg-8">
-            <!-- Contact Information -->
             <div class="animate-fade-in-up delay-200" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4); margin-bottom: 1.5rem;">
                 <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Personal & Contact Information</h3>
 
                 @if (Model?.IsEditMode ?? false)
                 {
-                    <!-- ENH-028: max-width for alignment -->
                     <form method="post" action="/Admin/UpdateProfile" style="display: flex; flex-direction: column; gap: 1rem; max-width: 600px;">
                         <div>
                             <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">First Name</label>
@@ -131,7 +126,6 @@
                 }
             </div>
 
-            <!-- Security — ENH-026: Password icons matching signup -->
             <div class="animate-fade-in-up delay-300" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
                 <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Security</h3>
                 <div style="display: flex; align-items: center; justify-content: space-between;">

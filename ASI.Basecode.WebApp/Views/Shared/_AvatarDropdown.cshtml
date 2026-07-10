@@ -1,6 +1,6 @@
 @{
-    var userName = User.Identity?.Name ?? "User Name";
-    var initials = "UN";
+    var userName = User.Identity?.Name ?? "Member";
+    var initials = "M";
     if (!string.IsNullOrEmpty(userName))
     {
         var parts = userName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
