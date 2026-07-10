@@ -304,7 +304,7 @@ namespace ASI.Basecode.WebApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult UpdateProfile(ASI.Basecode.Services.ServiceModels.UserViewModel model)
+        public IActionResult UpdateProfile(AdminProfileViewModel model)
         {
             var userIdString = User.FindFirst("UserId")?.Value;
             if (string.IsNullOrEmpty(userIdString) || !Guid.TryParse(userIdString, out var userId))
@@ -312,7 +312,21 @@ namespace ASI.Basecode.WebApp.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            var success = _userService.UpdateUserProfile(userId, model);
+            if (!ModelState.IsValid)
+            {
+                var user = _userService.GetUserById(userId);
+                if (user != null)
+                {
+                    model.ProfileInfo.Email = user.Email;
+                    model.ProfileInfo.Role = user.Role;
+                    model.ProfileInfo.IsActive = user.IsActive;
+                    model.ProfileInfo.CreatedTime = user.CreatedAt;
+                }
+                model.IsEditMode = true;
+                return View("Profile", model);
+            }
+
+            var success = _userService.UpdateUserProfile(userId, model.ProfileInfo);
             
             if (success)
             {

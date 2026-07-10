@@ -40,6 +40,14 @@ namespace ASI.Basecode.WebApp.Controllers
             if (string.IsNullOrEmpty(userId))
                 return RedirectToAction("Login", "Account");
 
+            if (!ModelState.IsValid)
+            {
+                var invalidProfile = _memberService.GetMemberProfile(userId);
+                invalidProfile.IsEditMode = true;
+                invalidProfile.User = model.User;
+                return View("Index", invalidProfile);
+            }
+
             var result = _memberService.UpdateProfile(userId, model.User);
 
             if (result.Success)
