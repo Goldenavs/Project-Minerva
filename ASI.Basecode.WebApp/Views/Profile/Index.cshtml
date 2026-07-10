@@ -47,13 +47,11 @@
 
         <!-- Right — Details -->
         <div class="col-lg-8">
-            <!-- Contact Information -->
             <div class="animate-fade-in-up delay-200 profile-section-card">
                 <h3 class="profile-section-title">Personal & Contact Information</h3>
 
                 @if (Model?.IsEditMode ?? false)
                 {
-                    <!-- ENH-029: max-width for alignment -->
                     <form method="post" action="/Profile/UpdateProfile" style="display: flex; flex-direction: column; gap: 1rem; max-width: 600px;">
                         @Html.AntiForgeryToken()
                         <div>
@@ -108,7 +106,6 @@
                 }
             </div>
 
-            <!-- Security — ENH-027: Password icons matching signup -->
             <div class="animate-fade-in-up delay-300 profile-section-card">
                 <h3 class="profile-section-title">Security</h3>
                 <div class="security-row">
@@ -170,7 +167,6 @@
                 </div>
             </div>
 
-            <!-- Fines & Penalties -->
             <div class="animate-fade-in-up delay-400">
                 <partial name="_FineBreakdownPanel" model="Model" />
             </div>
