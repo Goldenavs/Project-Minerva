@@ -25,7 +25,7 @@ namespace ASI.Basecode.WebApp.Controllers
             _fineService = fineService;
         }
 
-        public IActionResult Index(string tab = "Current")
+        public IActionResult Index(string tab = "Current", string filter = "All", int page = 1)
         {
             var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
@@ -34,14 +34,33 @@ namespace ASI.Basecode.WebApp.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            var allLoans = _loanService.GetLoansByUserId(userId) ?? new List<LoanViewModel>();
+            int pageSize = 10;
+            var (loans, totalCount) = _loanService.GetLoansByUserIdPaginated(userId, tab, filter, page, pageSize);
+            var (currentCount, historyCount) = _loanService.GetLoanCountsByUserId(userId);
 
             var viewModel = new MemberLoansViewModel
             {
-                CurrentLoans = allLoans.Where(l => l.Status == Enums.LoanStatus.Active || l.Status == Enums.LoanStatus.Overdue).ToList(),
-                LoanHistory = allLoans.Where(l => l.Status == Enums.LoanStatus.Returned || l.Status == Enums.LoanStatus.Lost).ToList(),
-                ActiveTab = tab
+                ActiveTab = tab,
+                ActiveFilter = filter,
+                TotalCurrentLoansCount = currentCount,
+                TotalHistoryLoansCount = historyCount,
+                Pagination = new Models.Shared.PaginationMeta
+                {
+                    CurrentPage = page,
+                    ItemsPerPage = pageSize,
+                    TotalItems = totalCount,
+                    TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize)
+                }
             };
+
+            if (tab.Equals("Current", StringComparison.OrdinalIgnoreCase))
+            {
+                viewModel.CurrentLoans = loans;
+            }
+            else
+            {
+                viewModel.LoanHistory = loans;
+            }
 
             return View(viewModel);
         }

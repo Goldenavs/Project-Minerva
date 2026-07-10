@@ -56,6 +56,78 @@ namespace ASI.Basecode.Services.Services
             return loanViewModels;
         }
 
+        public (int CurrentCount, int HistoryCount) GetLoanCountsByUserId(Guid userId)
+        {
+            var query = _loanRepository.GetLoans().Where(l => l.UserId == userId);
+            
+            int currentCount = query.Count(l => l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue);
+            int historyCount = query.Count(l => l.Status == LoanStatus.Returned || l.Status == LoanStatus.Lost);
+            
+            return (currentCount, historyCount);
+        }
+
+        public (List<LoanViewModel> Loans, int TotalCount) GetLoansByUserIdPaginated(Guid userId, string tab, string filter, int page, int pageSize)
+        {
+            var query = _loanRepository.GetLoans()
+                .Include(l => l.PhysicalBook)
+                .ThenInclude(pb => pb.Book)
+                .Where(l => l.UserId == userId);
+
+            // Filter by Tab
+            if (tab.Equals("Current", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(l => l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue);
+                // Sub-filter
+                if (!string.IsNullOrEmpty(filter) && filter != "All")
+                {
+                    if (Enum.TryParse<LoanStatus>(filter, true, out var statusEnum))
+                    {
+                        query = query.Where(l => l.Status == statusEnum);
+                    }
+                }
+            }
+            else // History
+            {
+                query = query.Where(l => l.Status == LoanStatus.Returned || l.Status == LoanStatus.Lost);
+                // Sub-filter
+                if (!string.IsNullOrEmpty(filter) && filter != "All")
+                {
+                    if (Enum.TryParse<LoanStatus>(filter, true, out var statusEnum))
+                    {
+                        query = query.Where(l => l.Status == statusEnum);
+                    }
+                }
+            }
+
+            var totalCount = query.Count();
+            
+            // Order by most recently created/borrowed
+            query = query.OrderByDescending(l => l.CreatedAt);
+
+            var loans = query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            var mappedLoans = _mapper.Map<List<LoanViewModel>>(loans);
+
+            foreach (var vm in mappedLoans)
+            {
+                var loan = loans.First(l => l.Id == vm.Id);
+                if (loan.PhysicalBook != null)
+                {
+                    vm.AccessionNumber = loan.PhysicalBook.AccessionNumber;
+                    if (loan.PhysicalBook.Book != null)
+                    {
+                        vm.BookTitle = loan.PhysicalBook.Book.Title;
+                        vm.BookAuthor = loan.PhysicalBook.Book.Author;
+                    }
+                }
+            }
+
+            return (mappedLoans, totalCount);
+        }
+
         public LoanViewModel GetLoanDetails(Guid loanId)
         {
             var loan = _loanRepository.GetLoans()

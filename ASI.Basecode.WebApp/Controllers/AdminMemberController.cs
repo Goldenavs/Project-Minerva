@@ -47,6 +47,10 @@ namespace ASI.Basecode.WebApp.Controllers
             int pageSize = _configuration.GetValue<int>("AppSettings:PageSize", 10);
             var result = _userService.GetMembers(searchQuery, statusFilter, page, pageSize);
             
+            var totalMembers = _dbContext.Users.Count(u => u.Role == UserRole.Member);
+            var totalSuspended = _dbContext.Users.Count(u => u.Role == UserRole.Member && !u.IsActive);
+            var totalUnverified = _dbContext.Users.Count(u => u.Role == UserRole.Member && u.IsActive && !u.IsEmailVerified);
+
             var memberListViewModel = new MemberListViewModel
             {
                 Members = result.Data.ToList(),
@@ -57,14 +61,18 @@ namespace ASI.Basecode.WebApp.Controllers
                     CurrentPage = page,
                     TotalPages = result.TotalPages,
                     TotalItems = result.TotalCount,
-                    ItemsPerPage = pageSize
-                }
+                    ItemsPerPage = pageSize,
+                    PageParameterName = "page"
+                },
+                TotalMembers = totalMembers,
+                TotalSuspended = totalSuspended,
+                TotalUnverified = totalUnverified
             };
 
             return View(memberListViewModel);
         }
 
-        public IActionResult Details(Guid id)
+        public IActionResult Details(Guid id, int loanPage = 1, int finePage = 1)
         {
             var member = _userService.GetUserById(id);
             if(member == null)
@@ -72,21 +80,42 @@ namespace ASI.Basecode.WebApp.Controllers
                 return NotFound();
             }
 
-            var loans = _loanService.GetLoansByUserId(id);
-            var fines = _fineService.GetFinesByUserId(id, FineStatus.Unpaid);
+            int pageSize = _configuration.GetValue<int>("AppSettings:PageSize", 10);
 
-            var activeLoans = loans.Where(l => l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue).ToList();
-            var loanHistory = loans.Where(l => l.Status == LoanStatus.Returned || l.Status == LoanStatus.Lost).ToList();
+            // Using "Current" tab for active loans (which gets Active + Overdue)
+            var (activeLoans, totalLoans) = _loanService.GetLoansByUserIdPaginated(id, "Current", "All", loanPage, pageSize);
+            
+            // Fines
+            var (fines, totalFines) = _fineService.GetFinesByUserIdPaginated(id, FineStatus.Unpaid, finePage, pageSize);
 
-            var totalUnpaidFines = fines.Where(f => f.Status == FineStatus.Unpaid).Sum(f => f.Amount);
+            // Note: TotalUnpaidFines requires calculating the sum. 
+            // We can fetch just the sum from the service or just get all unpaid fines to sum them. 
+            // For now, we will use a quick query or use the existing service.
+            var allUnpaidFines = _fineService.GetFinesByUserId(id, FineStatus.Unpaid);
+            var totalUnpaidFines = allUnpaidFines.Sum(f => f.Amount);
 
             var memberDetailViewModel = new MemberDetailViewModel
             {
                 MemberInfo = _mapper.Map<UserViewModel>(member),
                 ActiveLoans = activeLoans,
-                LoanHistory = loanHistory,
                 Fines = fines,
-                TotalUnpaidFines = totalUnpaidFines
+                TotalUnpaidFines = totalUnpaidFines,
+                LoanPagination = new PaginationMeta
+                {
+                    CurrentPage = loanPage,
+                    TotalPages = (int)Math.Ceiling(totalLoans / (double)pageSize),
+                    TotalItems = totalLoans,
+                    ItemsPerPage = pageSize,
+                    PageParameterName = "loanPage"
+                },
+                FinePagination = new PaginationMeta
+                {
+                    CurrentPage = finePage,
+                    TotalPages = (int)Math.Ceiling(totalFines / (double)pageSize),
+                    TotalItems = totalFines,
+                    ItemsPerPage = pageSize,
+                    PageParameterName = "finePage"
+                }
             };
 
             return View(memberDetailViewModel);

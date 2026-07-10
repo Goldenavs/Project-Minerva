@@ -15,7 +15,17 @@
 
     /* Password strength meter */
     .password-strength-wrapper {
+        margin-top: 0;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .password-strength-wrapper.visible {
         margin-top: 8px;
+        max-height: 50px;
+        opacity: 1;
     }
 
     .strength-bar-track {
@@ -58,24 +68,39 @@
         background-color: #f9a826;
     }
 
-    .strength-4 .strength-bar-segment {
-        background-color: #f9a826;
+    .strength-4 .strength-bar-segment:nth-child(1),
+    .strength-4 .strength-bar-segment:nth-child(2),
+    .strength-4 .strength-bar-segment:nth-child(3),
+    .strength-4 .strength-bar-segment:nth-child(4) {
+        background-color: #a3e635;
+    }
+
+    .strength-5 .strength-bar-segment {
+        background-color: #4ade80;
     }
 
     /* Password requirements checklist */
     .password-requirements {
-        margin-top: 8px;
-        padding: 10px 12px;
+        margin-top: 0;
+        padding: 0 12px;
         background: rgba(46, 50, 80, 0.7);
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 10px;
-        display: none;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-5px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         backdrop-filter: blur(8px);
     }
 
-        .password-requirements.visible {
-            display: block;
-        }
+    .password-requirements.visible {
+        margin-top: 8px;
+        padding: 10px 12px;
+        max-height: 200px;
+        opacity: 1;
+        transform: translateY(0);
+    }
 
     .req-item {
         display: flex;
@@ -175,8 +200,9 @@
                 <span asp-validation-for="Password" class="auth-validation-error"></span>
 
                 <!-- Strength meter (shown once user starts typing) -->
-                <div class="password-strength-wrapper" id="strengthWrapper" style="display:none;">
+                <div class="password-strength-wrapper" id="strengthWrapper">
                     <div class="strength-bar-track strength-0" id="strengthBar">
+                        <div class="strength-bar-segment"></div>
                         <div class="strength-bar-segment"></div>
                         <div class="strength-bar-segment"></div>
                         <div class="strength-bar-segment"></div>
@@ -247,8 +273,8 @@
                 { id: 'req-special', regex: /[^a-zA-Z\d\s]/ }
             ];
 
-            var strengthLabels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
-            var strengthColors = ['rgba(255,255,255,0.4)', '#f87171', '#e8611a', '#f9a826', '#f9a826'];
+            var strengthLabels = ['', 'Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+            var strengthColors = ['rgba(255,255,255,0.4)', '#f87171', '#e8611a', '#f9a826', '#a3e635', '#4ade80'];
 
             function evaluate(value) {
                 var score = 0;
@@ -264,11 +290,11 @@
             passwordInput.addEventListener('input', function () {
                 var value = this.value;
                 if (value.length === 0) {
-                    strengthWrapper.style.display = 'none';
+                    strengthWrapper.classList.remove('visible');
                     requirements.classList.remove('visible');
                     return;
                 }
-                strengthWrapper.style.display = 'block';
+                strengthWrapper.classList.add('visible');
                 requirements.classList.add('visible');
 
                 var score = evaluate(value);

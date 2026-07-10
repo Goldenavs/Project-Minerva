@@ -3,6 +3,7 @@ using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.WebApp.Models.Admin;
 using ASI.Basecode.WebApp.Models.Shared;
 using System;
+using System.Linq;
 using Microsoft.Extensions.Configuration;
 
 namespace ASI.Basecode.WebApp.Controllers
@@ -114,12 +115,24 @@ namespace ASI.Basecode.WebApp.Controllers
 
 
         [HttpGet]
-        public IActionResult Settings()
+        public IActionResult Settings(int page = 1)
         {
+            var allGenres = _genreService.GetGenres();
+            int pageSize = 10;
+            var paginatedGenres = allGenres.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
             var viewModel = new AdminSettingsViewModel
             {
                 SystemSettings = _systemSettingsService.GetSystemSettings(),
-                Genres = _genreService.GetGenres()
+                Genres = paginatedGenres,
+                Pagination = new PaginationMeta
+                {
+                    CurrentPage = page,
+                    TotalPages = (int)Math.Ceiling(allGenres.Count / (double)pageSize),
+                    TotalItems = allGenres.Count,
+                    ItemsPerPage = pageSize,
+                    PageParameterName = "page"
+                }
             };
 
             return View(viewModel);
