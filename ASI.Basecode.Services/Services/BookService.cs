@@ -169,6 +169,7 @@ namespace ASI.Basecode.Services.Services
                 .Where(r => r.BookId == bookId)
                 .Include(r => r.Student)
                 .OrderByDescending(r => r.CreatedAt)
+                .ThenByDescending(r => r.Id)
                 .Skip(skip)
                 .Take(take)
                 .Select(r => new ReviewViewModel

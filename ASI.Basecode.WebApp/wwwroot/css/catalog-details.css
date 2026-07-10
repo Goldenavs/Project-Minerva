@@ -240,6 +240,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    align-items: start;
 }
 .review-card {
     background: var(--minerva-surface);
@@ -264,7 +265,15 @@
 .reviewer-stars { display: flex; gap: 2px; }
 .reviewer-stars svg { width: 12px; height: 12px; color: var(--minerva-accent); fill: var(--minerva-accent); }
 .reviewer-stars svg.empty { fill: transparent; color: rgba(255,255,255,0.1); }
-.review-comment { color: var(--minerva-text-muted); font-size: 14px; line-height: 1.6; margin: 0; }
+.review-comment { 
+    color: var(--minerva-text-muted); 
+    font-size: 14px; 
+    line-height: 1.6; 
+    margin: 0; 
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
 
 /* Review Modal */
 .review-modal-overlay {
