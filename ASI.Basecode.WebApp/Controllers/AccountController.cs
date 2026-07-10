@@ -212,13 +212,22 @@ namespace ASI.Basecode.WebApp.Controllers
 
         [HttpPost]
         [AllowAnonymous]
-        public IActionResult ResetPassword(ResetPasswordViewModel model)
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
         {
             if (ModelState.IsValid)
             {
                 var success = _userService.ResetPassword(model.Email, model.Token, model.NewPassword);
                 if (success)
                 {
+                    var loginLink = Url.Action("Login", "Account", null, Request.Scheme);
+                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                        "Password Changed Successfully",
+                        "Your password has been changed successfully. If you did not make this change, please contact support immediately.",
+                        loginLink,
+                        "Log In"
+                    );
+                    await _emailService.SendEmailAsync(model.Email, "Password Changed Successfully - Project Minerva", emailBody);
+
                     TempData["SuccessMessage"] = "Your password has been reset successfully. Please log in.";
                     return RedirectToAction("Login", "Account");
                 }
