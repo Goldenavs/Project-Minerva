@@ -10,8 +10,9 @@
         currentFilter = Model?.StatusFilter?.ToLower() ?? "all";
     }
     
-    var suspendedCount = Model?.Members?.Count(m => !m.IsActive) ?? 0;
-    var totalCount = Model?.Members?.Count ?? 0;
+    var suspendedCount = Model?.TotalSuspended ?? 0;
+    var unverifiedCount = Model?.TotalUnverified ?? 0;
+    var totalCount = Model?.TotalMembers ?? 0;
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
@@ -19,7 +20,7 @@
     <div class="mb-5">
         <h1 class="fw-black text-white mb-1" style="font-size: 1.875rem; letter-spacing: -0.025em;">Member Management</h1>
         <p class="text-white-50 small mb-0">
-            @totalCount registered members · @suspendedCount suspended
+            @totalCount registered members · @suspendedCount suspended · @unverifiedCount unverified
         </p>
     </div>
 
@@ -38,32 +39,34 @@
         </div>
 
         <!-- Status filter pills with sliding animation -->
-        <div class="d-flex align-items-center rounded p-1 position-relative" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px;">
-            <input type="hidden" name="StatusFilter" value="@currentFilter" id="statusFilterInput" />
-            
-            @{
-                var filters = new[] { "all", "active", "suspended" };
-                var activeIndex = Array.IndexOf(filters, currentFilter);
-                if (activeIndex == -1) activeIndex = 0;
-            }
+        <div class="overflow-x-auto custom-scrollbar" style="max-width: 100%;">
+            <div class="d-inline-flex flex-nowrap align-items-center rounded p-1 position-relative" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px;">
+                <input type="hidden" name="StatusFilter" value="@currentFilter" id="statusFilterInput" />
+                
+                @{
+                    var filters = new[] { "all", "active", "suspended", "unverified" };
+                    var activeIndex = Array.IndexOf(filters, currentFilter);
+                    if (activeIndex == -1) activeIndex = 0;
+                }
 
-            <!-- Sliding Background Pill -->
-            <div id="slidingPill" class="position-absolute rounded" 
-                 style="background-color: var(--minerva-accent); width: 100px; height: calc(100% - 8px); top: 4px; left: 4px; transform: translateX(calc(@activeIndex * 104px)); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0;">
+                <!-- Sliding Background Pill -->
+                <div id="slidingPill" class="position-absolute rounded" 
+                     style="background-color: var(--minerva-accent); width: 100px; height: calc(100% - 8px); top: 4px; left: 4px; transform: translateX(calc(@activeIndex * 104px)); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0;">
+                </div>
+                
+                @for (var i = 0; i < filters.Length; i++)
+                {
+                    var f = filters[i];
+                    var isActiveFilter = i == activeIndex;
+                    <button type="button" onclick="document.getElementById('slidingPill').style.transform = 'translateX(' + (@i * 104) + 'px)'; setTimeout(() => { document.getElementById('statusFilterInput').value='@f'; this.form.submit(); }, 150);"
+                            class="btn rounded fw-bold text-capitalize p-0 position-relative text-nowrap"
+                            style="width: 100px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: @(isActiveFilter ? "white" : "rgba(255,255,255,0.5)");"
+                            onmouseover="if(!@isActiveFilter.ToString().ToLower()){this.style.color='white';}"
+                            onmouseout="if(!@isActiveFilter.ToString().ToLower()){this.style.color='rgba(255,255,255,0.5)';}">
+                        @f
+                    </button>
+                }
             </div>
-            
-            @for (var i = 0; i < filters.Length; i++)
-            {
-                var f = filters[i];
-                var isActiveFilter = i == activeIndex;
-                <button type="button" onclick="document.getElementById('slidingPill').style.transform = 'translateX(' + (@i * 104) + 'px)'; setTimeout(() => { document.getElementById('statusFilterInput').value='@f'; this.form.submit(); }, 150);"
-                        class="btn rounded fw-bold text-capitalize p-0 position-relative"
-                        style="width: 100px; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: @(isActiveFilter ? "white" : "rgba(255,255,255,0.5)");"
-                        onmouseover="if(!@isActiveFilter.ToString().ToLower()){this.style.color='white';}"
-                        onmouseout="if(!@isActiveFilter.ToString().ToLower()){this.style.color='rgba(255,255,255,0.5)';}">
-                    @f
-                </button>
-            }
         </div>
         
         <!-- Hidden submit button in case they hit enter -->

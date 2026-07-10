@@ -10,5 +10,9 @@ namespace ASI.Basecode.WebApp.Models.AdminMember
         public string SearchQuery { get; set; }
         public string StatusFilter { get; set; }
         public PaginationMeta Pagination { get; set; }
+        
+        public int TotalMembers { get; set; }
+        public int TotalSuspended { get; set; }
+        public int TotalUnverified { get; set; }
     }
 }

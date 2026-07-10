@@ -36,10 +36,11 @@
              style="width: 64px; height: 64px; background-color: rgba(232, 97, 26, 0.2); border: 1px solid rgba(232, 97, 26, 0.3); color: var(--minerva-accent); font-size: 1.25rem;">
             @initials
         </div>
-        <div>
-            <div class="d-flex align-items-center gap-3 mb-1">
-                <h1 class="fw-black text-white m-0 tracking-tight" style="font-size: 1.875rem;">@displayMember.FirstName @displayMember.LastName</h1>
-                <partial name="_StatusBadge" model="displayMember.IsActive" />
+        <div class="flex-grow-1" style="min-width: 0;">
+            <div class="d-flex align-items-center gap-3 mb-1" style="min-width: 0;">
+                <h1 class="fw-black text-white m-0 tracking-tight text-truncate" style="font-size: 1.875rem; cursor: pointer; word-break: break-word; overflow-wrap: break-word;"
+                    title="Click to expand/collapse"
+                    onclick="this.classList.toggle('text-truncate'); this.style.whiteSpace = this.classList.contains('text-truncate') ? 'nowrap' : 'normal';">@displayMember.FirstName @displayMember.LastName</h1>
             </div>
             <p class="text-white-50 small m-0">Member since @displayMember.CreatedTime.ToString("MMM yyyy")</p>
         </div>
@@ -61,7 +62,7 @@
                         <div class="rounded d-flex align-items-center justify-content-center flex-shrink-0 mt-1" style="width: 32px; height: 32px; background-color: rgba(255,255,255,0.05);">
                             <i data-lucide="mail" class="text-white-50" style="width: 16px; height: 16px;"></i>
                         </div>
-                        <div class="min-w-0">
+                        <div style="min-width: 0;">
                             <div class="text-white-50" style="font-size: 0.75rem;">Email</div>
                             <div class="text-white fw-medium text-truncate" style="font-size: 0.875rem;">@displayMember.Email</div>
                         </div>
@@ -71,7 +72,7 @@
                         <div class="rounded d-flex align-items-center justify-content-center flex-shrink-0 mt-1" style="width: 32px; height: 32px; background-color: rgba(255,255,255,0.05);">
                             <i data-lucide="phone" class="text-white-50" style="width: 16px; height: 16px;"></i>
                         </div>
-                        <div class="min-w-0">
+                        <div style="min-width: 0;">
                             <div class="text-white-50" style="font-size: 0.75rem;">Phone</div>
                             <div class="text-white fw-medium text-truncate" style="font-size: 0.875rem;">@(string.IsNullOrEmpty(displayMember.PhoneNumber) ? "No phone" : displayMember.PhoneNumber)</div>
                         </div>
@@ -81,7 +82,7 @@
                         <div class="rounded d-flex align-items-center justify-content-center flex-shrink-0 mt-1" style="width: 32px; height: 32px; background-color: rgba(255,255,255,0.05);">
                             <i data-lucide="map-pin" class="text-white-50" style="width: 16px; height: 16px;"></i>
                         </div>
-                        <div class="min-w-0">
+                        <div style="min-width: 0;">
                             <div class="text-white-50" style="font-size: 0.75rem;">Address</div>
                             <div class="text-white fw-medium text-truncate" style="font-size: 0.875rem;">@(string.IsNullOrEmpty(displayMember.Address) ? "No address" : displayMember.Address)</div>
                         </div>
@@ -104,11 +105,11 @@
                 <h2 class="text-white fw-bold mb-4 d-flex align-items-center gap-2 fs-5">
                     <i data-lucide="book-open" style="color: var(--minerva-accent); width: 18px; height: 18px;"></i>
                     Loans
-                    <span class="text-white-50 fw-normal ms-1" style="font-size: 0.875rem;">(@displayLoans.Count total)</span>
+                    <span class="text-white-50 fw-normal ms-1" style="font-size: 0.875rem;">(@(Model.LoanPagination?.TotalItems ?? displayLoans.Count) total)</span>
                 </h2>
 
-                <div class="flex-grow-1 position-relative" style="min-height: 250px;">
-                    <div class="position-absolute top-0 bottom-0 start-0 end-0 overflow-y-auto pe-2 custom-scrollbar">
+                <div class="flex-grow-1" style="min-height: 250px;">
+                    <div class="pe-2">
                         @if (displayLoans.Count == 0)
                         {
                             <p class="text-white-50 small m-0">No loan records.</p>
@@ -124,7 +125,7 @@
                                                       "text-white-50 bg-white bg-opacity-10 border-secondary";
 
                                     <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3 px-3 py-3 rounded-3 border animate-list-item" style="background-color: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.05) !important; animation-delay: @(loanDelay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))s;">
-                                        <div class="flex-grow-1 min-w-0 w-100">
+                                        <div class="flex-grow-1 w-100" style="min-width: 0;">
                                             <div class="text-white fw-bold small text-truncate">@loan.BookTitle</div>
                                             <div class="text-white-50 mt-1 font-monospace text-truncate" style="font-size: 0.7rem;">
                                                 @loan.AccessionNumber &middot; Borrowed @loan.BorrowDate.ToString("MMM dd") &middot; Due @loan.DueDate.ToString("MMM dd")
@@ -175,6 +176,11 @@
                         }
                     </div>
                 </div>
+                
+                @if (Model.LoanPagination != null)
+                {
+                    <partial name="_PaginationBar" model="Model.LoanPagination" />
+                }
             </section>
         </div>
 
@@ -192,12 +198,15 @@
                     @Configuration["AppSettings:CurrencySymbol"]@totalUnpaid.ToString("0.00")
                 </div>
                 <p class="text-white-50 small mb-4">
-                    @unpaidFines.Count unpaid charge@(unpaidFines.Count != 1 ? "s" : "")
+                    @{
+                        var totalUnpaidCount = Model.FinePagination?.TotalItems ?? unpaidFines.Count;
+                    }
+                    @totalUnpaidCount unpaid charge@(totalUnpaidCount != 1 ? "s" : "")
                 </p>
 
                 <!-- Fine breakdown -->
-                <div class="flex-grow-1 position-relative" style="min-height: 150px;">
-                    <div class="position-absolute top-0 bottom-0 start-0 end-0 overflow-y-auto pe-2 custom-scrollbar">
+                <div class="flex-grow-1" style="min-height: 150px;">
+                    <div class="pe-2">
                         @if (displayFines.Count > 0)
                         {
                             <div class="rounded-3 p-3 mb-4" style="background-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);">
@@ -212,7 +221,7 @@
                                         var fineTypeLabel = fine.FineType.ToString() == "Overdue" ? "Late Return" : "Lost Book";
                                         
                                         <div class="d-flex align-items-start justify-content-between gap-3 animate-list-item" style="animation-delay: @(fineDelay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))s;">
-                                            <div class="flex-grow-1 min-w-0">
+                                            <div class="flex-grow-1" style="min-width: 0;">
                                                 <div class="text-white-50 small text-truncate">@fine.BookTitle</div>
                                                 <div class="d-flex align-items-center gap-2 mt-1">
                                                     <span class="fw-bold @fineTypeColor" style="font-size: 0.7rem;">@fineTypeLabel</span>
@@ -251,6 +260,13 @@
                         }
                     </div>
                 </div>
+
+                @if (Model.FinePagination != null)
+                {
+                    <div class="mb-3">
+                        <partial name="_PaginationBar" model="Model.FinePagination" />
+                    </div>
+                }
 
                 <!-- CTA -->
                 @if (finesCleared)

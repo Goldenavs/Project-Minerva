@@ -11,9 +11,11 @@ namespace ASI.Basecode.Services.ServiceModels
     {
         public Guid Id { get; set; }
 
+        [Required(ErrorMessage = "First Name is required.")]
         [MaxLength(50, ErrorMessage = "First Name cannot exceed 50 characters.")]
         public string FirstName { get; set; }
 
+        [Required(ErrorMessage = "Last Name is required.")]
         [MaxLength(50, ErrorMessage = "Last Name cannot exceed 50 characters.")]
         public string LastName { get; set; }
         public string Email { get; set; }

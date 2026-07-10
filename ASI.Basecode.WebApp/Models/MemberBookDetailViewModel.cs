@@ -22,10 +22,16 @@ namespace ASI.Basecode.WebApp.Models
         // Loan constraint variables
         public string BorrowRestrictionReason { get; set; }
 
+        public int TotalReviewCount { get; set; }
+        public double AverageRating { get; set; }
+
         // The review left by the current logged-in user, if any
         public ReviewViewModel UserReview { get; set; }
 
         public DateTime? EarliestReturnDate { get; set; }
         public int? LoansAvailable { get; set; }
+        
+        // Indicates if the user has borrowed the book and can leave a review
+        public bool HasBorrowedBook { get; set; }
     }
 }

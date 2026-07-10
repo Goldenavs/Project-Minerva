@@ -66,7 +66,7 @@
 
                 <!-- Star Rating -->
                 @{
-                    var avgRating = Model.Reviews.Any() ? Model.Reviews.Average(r => r.Rating) : 0;
+                    var avgRating = Model.AverageRating;
                 }
                 <div class="book-rating">
                     <div class="stars">
@@ -167,16 +167,25 @@
                             Currently Unavailable
                         </button>
                     }
-                    @if (Model.UserReview != null)
+                    @if (Model.HasBorrowedBook)
                     {
-                        <button type="button" class="btn-leave-review" onclick="openReviewModal()">
-                            <i data-lucide="edit" style="width: 16px; height: 16px;"></i> Edit Review
-                        </button>
+                        @if (Model.UserReview != null)
+                        {
+                            <button type="button" class="btn-leave-review" onclick="openReviewModal()">
+                                <i data-lucide="edit" style="width: 16px; height: 16px;"></i> Edit Review
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn-leave-review" onclick="openReviewModal()">
+                                <i data-lucide="star" style="width: 16px; height: 16px;"></i> Leave a Review
+                            </button>
+                        }
                     }
                     else
                     {
-                        <button type="button" class="btn-leave-review" onclick="openReviewModal()">
-                            <i data-lucide="star" style="width: 16px; height: 16px;"></i> Leave a Review
+                        <button class="btn-leave-review" disabled title="You must borrow this book before you can leave a review.">
+                            <i data-lucide="star" style="width: 16px; height: 16px;"></i> Must Borrow to Review
                         </button>
                     }
                 </div>
@@ -186,13 +195,20 @@
                     <div class="mt-3" style="font-size: 0.95rem; color: rgba(255,255,255,0.7);">
                         <i data-lucide="book" style="width: 16px; height: 16px; vertical-align: text-bottom; margin-right: 4px;"></i>
                         You have <strong class="text-white">@Model.LoansAvailable</strong> loans available.
+                        @if (!string.IsNullOrEmpty(Model.BorrowRestrictionReason))
+                        {
+                            <div class="text-danger mt-1">
+                                <i data-lucide="alert-circle" style="width: 16px; height: 16px; vertical-align: text-bottom; margin-right: 4px;"></i>
+                                @Model.BorrowRestrictionReason
+                            </div>
+                        }
                     </div>
                 }
             </div>
         </div>
     </div>
 
-    @await Component.InvokeAsync("ReviewList", new { bookId = Model.BookDetails.Id, bookTitle = Model.BookDetails.Title, reviews = Model.Reviews, userReview = Model.UserReview })
+    @await Component.InvokeAsync("ReviewList", new { bookId = Model.BookDetails.Id, bookTitle = Model.BookDetails.Title, reviews = Model.Reviews, totalReviewCount = Model.TotalReviewCount, userReview = Model.UserReview })
 
 @section Scripts {
     <script>

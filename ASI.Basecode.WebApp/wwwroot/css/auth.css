@@ -402,6 +402,16 @@
     transition: all 0.3s ease;
     z-index: 100;
 }
+/* Hide browser password reveal button */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
 
 .btn-return-home:hover {
     color: #fff;

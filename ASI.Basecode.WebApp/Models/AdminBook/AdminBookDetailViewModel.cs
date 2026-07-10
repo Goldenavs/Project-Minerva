@@ -9,5 +9,6 @@ namespace ASI.Basecode.WebApp.Models.AdminBook
         public List<BookCopyViewModel> Copies { get; set; }
         public int AvailableCopies { get; set; }
         public int TotalCopies { get; set; }
+        public Shared.PaginationMeta Pagination { get; set; }
     }
 }

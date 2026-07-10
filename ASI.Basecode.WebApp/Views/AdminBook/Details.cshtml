@@ -33,6 +33,23 @@
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 border-0" role="alert" style="background-color: rgba(248, 113, 113, 0.1); color: #f87171; border-radius: 0.75rem;">
+            <i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i>
+            <div>@TempData["ErrorMessage"]</div>
+            <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0" role="alert" style="background-color: rgba(74, 222, 128, 0.1); color: #4ade80; border-radius: 0.75rem;">
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+            <div>@TempData["SuccessMessage"]</div>
+            <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
     <!-- Back -->
     <a asp-action="Index" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none mb-4" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
         <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
@@ -60,10 +77,16 @@
                         <h1 class="display-6 fw-bold text-white mb-2" style="letter-spacing: -0.02em;">@(book?.Title ?? "Unknown Title")</h1>
                         <p class="fs-5 text-white-50 fw-medium">by @(book?.Author ?? "Unknown Author")</p>
                     </div>
-                    <a asp-action="Edit" asp-route-id="@book?.Id" class="btn text-white fw-bold d-flex align-items-center gap-2 flex-shrink-0" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
-                        <i data-lucide="edit" style="width: 16px; height: 16px;"></i>
-                        Edit Book
-                    </a>
+                    <div class="d-flex align-items-center gap-2">
+                        <a asp-action="Edit" asp-route-id="@book?.Id" class="btn text-white fw-bold d-flex align-items-center gap-2 flex-shrink-0" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
+                            <i data-lucide="edit" style="width: 16px; height: 16px;"></i>
+                            Edit Book
+                        </a>
+                        <button type="button" class="btn fw-bold d-flex align-items-center gap-2 flex-shrink-0" style="background-color: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.2); transition: all 0.2s;" onmouseover="this.style.backgroundColor='rgba(251, 191, 36, 0.2)'" onmouseout="this.style.backgroundColor='rgba(251, 191, 36, 0.1)'" data-bs-toggle="modal" data-bs-target="#discontinueBookModal" data-id="@book?.Id">
+                            <i data-lucide="archive-x" style="width: 16px; height: 16px;"></i>
+                            Discontinue
+                        </button>
+                    </div>
                 </div>
 
                 <p class="text-white-50 mb-4" style="line-height: 1.6; max-width: 800px;">@(book?.Description ?? "No description available.")</p>
@@ -112,6 +135,13 @@
                 </div>
             }
         </div>
+
+        @if (Model.Pagination != null)
+        {
+            <div class="px-4 py-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <partial name="_PaginationBar" model="Model.Pagination" />
+            </div>
+        }
     </div>
 </div>
 
@@ -147,6 +177,9 @@
     </div>
 </div>
 
+<!-- Discontinue Book Confirm Modal -->
+<partial name="_ConfirmModal" model='new { Id = "discontinueBookModal", Title = "Discontinue Book", Body = "Are you sure you want to <span class=\"text-warning fw-bold\">discontinue</span> this book? All non-borrowed copies will be marked as discontinued and removed from circulation. This is the recommended action for retiring a book.", ConfirmText = "Discontinue Book", ConfirmButtonClass = "btn-warning", ActionUrl = Url.Action("Discontinue", "AdminBook") }' />
+
 <style>
     @@keyframes modalFadeIn {
         from {
@@ -159,3 +192,17 @@
         }
     }
 </style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const discontinueBookModal = document.getElementById('discontinueBookModal');
+        if (discontinueBookModal) {
+            discontinueBookModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const bookId = button.getAttribute('data-id');
+                const idInput = discontinueBookModal.querySelector('#discontinueBookModal_itemId');
+                if (idInput) idInput.value = bookId;
+            });
+        }
+    });
+</script>

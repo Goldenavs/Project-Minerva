@@ -59,9 +59,12 @@ namespace ASI.Basecode.WebApp.Controllers
             return View(viewModel);
         }
 
-        public IActionResult Details(int id)
+        public IActionResult Details(int id, int page = 1)
         {
-            var serviceModel = _bookService.GetBookDetails(id);
+            // Note: _configuration is not injected here directly? Wait, I saw _env in the constructor. Let's use a hardcoded 10 or try to get it.
+            // Ah, wait, in Index it used _bookService.GetBookList which handles PageSize. Here we can pass 10.
+            int pageSize = 10;
+            var serviceModel = _bookService.GetBookDetails(id, page, pageSize);
             if (serviceModel == null || serviceModel.Book == null)
             {
                 return NotFound();
@@ -72,7 +75,15 @@ namespace ASI.Basecode.WebApp.Controllers
                 BookDetails = serviceModel.Book,
                 Copies = serviceModel.Copies,
                 TotalCopies = serviceModel.TotalCopies,
-                AvailableCopies = serviceModel.AvailableCopies
+                AvailableCopies = serviceModel.AvailableCopies,
+                Pagination = new PaginationMeta
+                {
+                    CurrentPage = page,
+                    TotalPages = (int)Math.Ceiling(serviceModel.TotalCopies / (double)pageSize),
+                    TotalItems = serviceModel.TotalCopies,
+                    ItemsPerPage = pageSize,
+                    PageParameterName = "page"
+                }
             };
 
             return View(viewModel);
@@ -198,10 +209,40 @@ namespace ASI.Basecode.WebApp.Controllers
         public IActionResult Delete(int id)
         {
             var bookTitle = _bookService.GetBookDetails(id)?.Book?.Title ?? "Unknown Book";
-            _bookService.DeleteBook(id);
-            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+            var result = _bookService.DeleteBook(id);
+            
+            if (result.Success)
             {
-                _adminLogService.LogAction(adminId, Enums.AdminAction.BookDeleted, bookTitle, id.ToString());
+                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                {
+                    _adminLogService.LogAction(adminId, Enums.AdminAction.BookDeleted, bookTitle, id.ToString());
+                }
+                TempData["SuccessMessage"] = "Book deleted successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = result.ErrorMessage;
+            }
+            return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public IActionResult Discontinue(int id)
+        {
+            var bookTitle = _bookService.GetBookDetails(id)?.Book?.Title ?? "Unknown Book";
+            var result = _bookService.DiscontinueBook(id);
+
+            if (result.Success)
+            {
+                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                {
+                    _adminLogService.LogAction(adminId, Enums.AdminAction.BookStatusChanged, $"{bookTitle} (Discontinued)", id.ToString());
+                }
+                TempData["SuccessMessage"] = "Book copies successfully marked as Discontinued.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = result.ErrorMessage;
             }
             return RedirectToAction("Index");
         }
@@ -225,10 +266,19 @@ namespace ASI.Basecode.WebApp.Controllers
         public IActionResult ChangeCopyStatus(Guid copyId, int bookId, Enums.BookStatus status)
         {
             var bookTitle = _bookService.GetBookDetails(bookId)?.Book?.Title ?? "Unknown Book";
-            _bookService.UpdateBookCopyStatus(copyId, status);
-            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+            var result = _bookService.UpdateBookCopyStatus(copyId, status);
+            
+            if (result.Success)
             {
-                _adminLogService.LogAction(adminId, Enums.AdminAction.BookStatusChanged, bookTitle, copyId.ToString());
+                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+                {
+                    _adminLogService.LogAction(adminId, Enums.AdminAction.BookStatusChanged, bookTitle, copyId.ToString());
+                }
+                TempData["SuccessMessage"] = "Copy status updated successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = result.ErrorMessage;
             }
             return RedirectToAction("Details", new { id = bookId });
         }

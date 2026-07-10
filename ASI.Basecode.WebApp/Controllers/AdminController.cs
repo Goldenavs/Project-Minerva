@@ -3,8 +3,10 @@ using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.WebApp.Models.Admin;
 using ASI.Basecode.WebApp.Models.Shared;
 using System;
+using System.Linq;
 using Microsoft.Extensions.Configuration;
-
+using ASI.Basecode.Services.Helpers;
+using System.Threading.Tasks;
 namespace ASI.Basecode.WebApp.Controllers
 {
     public class AdminController : Controller
@@ -16,6 +18,7 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly IUserService _userService;
         private readonly IBookService _bookService;
         private readonly ILoanService _loanService;
+        private readonly IEmailService _emailService;
 
         public AdminController(
             IAdminLogService adminLogService, 
@@ -24,7 +27,8 @@ namespace ASI.Basecode.WebApp.Controllers
             IGenreService genreService,
             IUserService userService,
             IBookService bookService,
-            ILoanService loanService)
+            ILoanService loanService,
+            IEmailService emailService)
         {
             _adminLogService = adminLogService;
             _configuration = configuration;
@@ -33,6 +37,7 @@ namespace ASI.Basecode.WebApp.Controllers
             _userService = userService;
             _bookService = bookService;
             _loanService = loanService;
+            _emailService = emailService;
         }
 
         public IActionResult Dashboard(int topN = 5, int trendMonths = 6)
@@ -67,6 +72,12 @@ namespace ASI.Basecode.WebApp.Controllers
 
         public IActionResult AuditTrail(string searchQuery, string actionFilter, DateTime? startDate, DateTime? endDate, int page = 1)
         {
+            if (!Request.Query.ContainsKey("startDate") && !Request.Query.ContainsKey("endDate"))
+            {
+                startDate = DateTime.Today.AddDays(-7);
+                endDate = DateTime.Today;
+            }
+
             int pageSize = _configuration.GetValue<int>("AppSettings:PageSize", 10);
 
             var result = _adminLogService.GetAuditLogs(searchQuery, actionFilter, startDate, endDate, page, pageSize);
@@ -108,12 +119,24 @@ namespace ASI.Basecode.WebApp.Controllers
 
 
         [HttpGet]
-        public IActionResult Settings()
+        public IActionResult Settings(int page = 1)
         {
+            var allGenres = _genreService.GetGenres();
+            int pageSize = 10;
+            var paginatedGenres = allGenres.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
             var viewModel = new AdminSettingsViewModel
             {
                 SystemSettings = _systemSettingsService.GetSystemSettings(),
-                Genres = _genreService.GetGenres()
+                Genres = paginatedGenres,
+                Pagination = new PaginationMeta
+                {
+                    CurrentPage = page,
+                    TotalPages = (int)Math.Ceiling(allGenres.Count / (double)pageSize),
+                    TotalItems = allGenres.Count,
+                    ItemsPerPage = pageSize,
+                    PageParameterName = "page"
+                }
             };
 
             return View(viewModel);
@@ -240,7 +263,7 @@ namespace ASI.Basecode.WebApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult ChangePassword(AdminProfileViewModel model)
+        public async Task<IActionResult> ChangePassword(AdminProfileViewModel model)
         {
             var userIdString = User.FindFirst("UserId")?.Value;
             if (string.IsNullOrEmpty(userIdString) || !Guid.TryParse(userIdString, out var userId))
@@ -276,6 +299,19 @@ namespace ASI.Basecode.WebApp.Controllers
 
             if (success)
             {
+                var userForEmail = _userService.GetUserById(userId);
+                if (userForEmail != null)
+                {
+                    var loginLink = Url.Action("Login", "Account", null, Request.Scheme);
+                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                        "Password Changed Successfully",
+                        "Your password has been changed successfully. If you did not make this change, please contact an administrator immediately.",
+                        loginLink,
+                        "Log In"
+                    );
+                    await _emailService.SendEmailAsync(userForEmail.Email, "Password Changed Successfully - Project Minerva", emailBody);
+                }
+
                 TempData["SuccessMessage"] = "Password changed successfully.";
                 return RedirectToAction("Profile");
             }
@@ -285,7 +321,7 @@ namespace ASI.Basecode.WebApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult UpdateProfile(ASI.Basecode.Services.ServiceModels.UserViewModel model)
+        public IActionResult UpdateProfile(AdminProfileViewModel model)
         {
             var userIdString = User.FindFirst("UserId")?.Value;
             if (string.IsNullOrEmpty(userIdString) || !Guid.TryParse(userIdString, out var userId))
@@ -293,7 +329,21 @@ namespace ASI.Basecode.WebApp.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            var success = _userService.UpdateUserProfile(userId, model);
+            if (!ModelState.IsValid)
+            {
+                var user = _userService.GetUserById(userId);
+                if (user != null)
+                {
+                    model.ProfileInfo.Email = user.Email;
+                    model.ProfileInfo.Role = user.Role;
+                    model.ProfileInfo.IsActive = user.IsActive;
+                    model.ProfileInfo.CreatedTime = user.CreatedAt;
+                }
+                model.IsEditMode = true;
+                return View("Profile", model);
+            }
+
+            var success = _userService.UpdateUserProfile(userId, model.ProfileInfo);
             
             if (success)
             {
