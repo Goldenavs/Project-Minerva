@@ -107,7 +107,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 return RedirectToAction("Index");
             }
 
-            ModelState.AddModelError("ChangePasswordForm.CurrentPassword", result.Message);
+            ModelState.AddModelError("ChangePasswordForm.CurrentPassword", "Incorrect current password.");
 
             var errorModel = _memberService.GetMemberProfile(userId);
             errorModel.IsEditMode = false;
