@@ -47,6 +47,10 @@ namespace ASI.Basecode.WebApp.Controllers
             if (string.IsNullOrEmpty(userId))
                 return RedirectToAction("Login", "Account");
 
+            ModelState.Remove("ChangePasswordForm.CurrentPassword");
+            ModelState.Remove("ChangePasswordForm.NewPassword");
+            ModelState.Remove("ChangePasswordForm.ConfirmPassword");
+
             if (!ModelState.IsValid)
             {
                 var invalidProfile = _memberService.GetMemberProfile(userId);
@@ -107,7 +111,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 return RedirectToAction("Index");
             }
 
-            ModelState.AddModelError("", result.Message);
+            ModelState.AddModelError("ChangePasswordForm.CurrentPassword", "Incorrect current password.");
 
             var errorModel = _memberService.GetMemberProfile(userId);
             errorModel.IsEditMode = false;
