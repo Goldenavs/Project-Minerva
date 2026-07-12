@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Linq;
 using System.Security.Claims;
+using ASI.Basecode.Services.Helpers;
+using System.Threading.Tasks;
+using System;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
@@ -11,10 +14,14 @@ namespace ASI.Basecode.WebApp.Controllers
     public class ProfileController : Controller
     {
         private readonly IMemberService _memberService;
+        private readonly IUserService _userService;
+        private readonly IEmailService _emailService;
 
-        public ProfileController(IMemberService memberService)
+        public ProfileController(IMemberService memberService, IUserService userService, IEmailService emailService)
         {
             _memberService = memberService;
+            _userService = userService;
+            _emailService = emailService;
         }
 
         public IActionResult Index(bool edit = false)
@@ -40,6 +47,14 @@ namespace ASI.Basecode.WebApp.Controllers
             if (string.IsNullOrEmpty(userId))
                 return RedirectToAction("Login", "Account");
 
+            if (!ModelState.IsValid)
+            {
+                var invalidProfile = _memberService.GetMemberProfile(userId);
+                invalidProfile.IsEditMode = true;
+                invalidProfile.User = model.User;
+                return View("Index", invalidProfile);
+            }
+
             var result = _memberService.UpdateProfile(userId, model.User);
 
             if (result.Success)
@@ -57,7 +72,7 @@ namespace ASI.Basecode.WebApp.Controllers
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult ChangePassword(MemberProfileViewModel model)
+        public async Task<IActionResult> ChangePassword(MemberProfileViewModel model)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (string.IsNullOrEmpty(userId))
@@ -75,6 +90,19 @@ namespace ASI.Basecode.WebApp.Controllers
 
             if (result.Success)
             {
+                var userForEmail = _userService.GetUserById(Guid.Parse(userId));
+                if (userForEmail != null)
+                {
+                    var loginLink = Url.Action("Login", "Account", null, Request.Scheme);
+                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                        "Password Changed Successfully",
+                        "Your password has been changed successfully. If you did not make this change, please contact support immediately.",
+                        loginLink,
+                        "Log In"
+                    );
+                    await _emailService.SendEmailAsync(userForEmail.Email, "Password Changed Successfully - Project Minerva", emailBody);
+                }
+
                 TempData["SuccessMessage"] = "Password changed successfully!";
                 return RedirectToAction("Index");
             }

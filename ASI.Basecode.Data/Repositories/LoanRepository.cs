@@ -123,10 +123,10 @@ namespace ASI.Basecode.Data.Repositories
             return this.GetDbSet<Loan>()
                 .GroupBy(l => new { BookId = (int?)l.PhysicalBook.BookId, Title = l.PhysicalBook.Book.Title })
                 .Select(g => new { BookId = g.Key.BookId, Title = g.Key.Title, Count = g.Count() })
+                .Where(x => x.BookId.HasValue)
                 .OrderByDescending(x => x.Count)
                 .Take(topN)
                 .AsEnumerable()
-                .Where(x => x.BookId.HasValue)
                 .Select(x => (x.BookId.Value, x.Title ?? "Unknown", x.Count))
                 .ToList();
         }

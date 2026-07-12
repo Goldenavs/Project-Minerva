@@ -57,10 +57,12 @@
                         <div>
                             <label class="profile-form-label">First Name</label>
                             <input type="text" name="User.FirstName" value="@Model?.User?.FirstName" class="profile-form-input" maxlength="50" />
+                            <span asp-validation-for="User.FirstName" class="profile-validation-error"></span>
                         </div>
                         <div>
                             <label class="profile-form-label">Last Name</label>
                             <input type="text" name="User.LastName" value="@Model?.User?.LastName" class="profile-form-input" maxlength="50" />
+                            <span asp-validation-for="User.LastName" class="profile-validation-error"></span>
                         </div>
                         <div>
                             <label class="profile-form-label">Email</label>
@@ -76,7 +78,7 @@
                         </div>
                         <div style="display: flex; gap: 1rem; padding-top: 0.5rem;">
                             <button type="submit" class="btn-profile-save">Save Changes</button>
-                            <button type="button" onclick="window.location.href='?'" class="btn-profile-cancel">Cancel</button>
+                            <button type="button" onclick="window.location.href='/Profile'" class="btn-profile-cancel">Cancel</button>
                         </div>
                     </form>
                 }
@@ -132,7 +134,7 @@
                                 <i data-lucide="lock" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4); z-index: 1;"></i>
                                 <input id="CurrentPassword" asp-for="ChangePasswordForm.CurrentPassword" type="password" placeholder="••••••••" class="profile-form-input-password" style="padding-left: 2.5rem;" />
                                 <button type="button" onclick="toggleVisibility('CurrentPassword', 'eyeIconCurrent')" class="password-toggle-btn">
-                                    <i data-lucide="eye" id="eyeIconCurrent" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <i data-lucide="eye-off" id="eyeIconCurrent" style="width: 1.25rem; height: 1.25rem;"></i>
                                 </button>
                             </div>
                             <span asp-validation-for="ChangePasswordForm.CurrentPassword" class="profile-validation-error"></span>
@@ -143,7 +145,7 @@
                                 <i data-lucide="lock" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4); z-index: 1;"></i>
                                 <input id="NewPassword" asp-for="ChangePasswordForm.NewPassword" type="password" placeholder="••••••••" class="profile-form-input-password" style="padding-left: 2.5rem;" />
                                 <button type="button" onclick="toggleVisibility('NewPassword', 'eyeIconNew')" class="password-toggle-btn">
-                                    <i data-lucide="eye" id="eyeIconNew" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <i data-lucide="eye-off" id="eyeIconNew" style="width: 1.25rem; height: 1.25rem;"></i>
                                 </button>
                             </div>
                             <span asp-validation-for="ChangePasswordForm.NewPassword" class="profile-validation-error"></span>
@@ -154,7 +156,7 @@
                                 <i data-lucide="shield-check" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4); z-index: 1;"></i>
                                 <input id="ConfirmPassword" asp-for="ChangePasswordForm.ConfirmPassword" type="password" placeholder="••••••••" class="profile-form-input-password" style="padding-left: 2.5rem;" />
                                 <button type="button" onclick="toggleVisibility('ConfirmPassword', 'eyeIconConfirm')" class="password-toggle-btn">
-                                    <i data-lucide="eye" id="eyeIconConfirm" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <i data-lucide="eye-off" id="eyeIconConfirm" style="width: 1.25rem; height: 1.25rem;"></i>
                                 </button>
                             </div>
                             <span asp-validation-for="ChangePasswordForm.ConfirmPassword" class="profile-validation-error"></span>
@@ -182,8 +184,8 @@
     function toggleVisibility(inputId, iconId) {
         var input = document.getElementById(inputId);
         var icon = document.getElementById(iconId);
-        if (input.type === 'password') { input.type = 'text'; icon.setAttribute('data-lucide', 'eye-off'); }
-        else { input.type = 'password'; icon.setAttribute('data-lucide', 'eye'); }
+        if (input.type === 'password') { input.type = 'text'; icon.setAttribute('data-lucide', 'eye'); }
+        else { input.type = 'password'; icon.setAttribute('data-lucide', 'eye-off'); }
         lucide.createIcons();
     }
 </script>
