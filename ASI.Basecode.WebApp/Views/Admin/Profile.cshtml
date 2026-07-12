@@ -158,17 +158,34 @@
                             <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">New Password</label>
                             <div style="position: relative;">
                                 <lucide-icon name="lock" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4);"></lucide-icon>
-                                <input id="NewPassword" asp-for="ChangePasswordForm.NewPassword" type="password" placeholder="••••••••" style="width: 100%; padding: 0.625rem 2.5rem 0.625rem 2.5rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                                <input id="NewPassword" asp-for="ChangePasswordForm.NewPassword" type="password" placeholder="••••••••" style="width: 100%; padding: 0.625rem 2.5rem 0.625rem 2.5rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: border-color 0.3s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
                                 <button type="button" onclick="toggleVisibility('NewPassword', 'eyeIconNew')" style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer;"><lucide-icon id="eyeIconNew" name="eye-off" style="width: 1.25rem; height: 1.25rem;"></lucide-icon></button>
                             </div>
                             <span asp-validation-for="ChangePasswordForm.NewPassword" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
+
+                            <div class="password-strength-wrapper" id="strengthWrapper">
+                                <div class="strength-bar-track strength-0" id="strengthBar">
+                                    <div class="strength-bar-segment"></div>
+                                    <div class="strength-bar-segment"></div>
+                                    <div class="strength-bar-segment"></div>
+                                    <div class="strength-bar-segment"></div>
+                                    <div class="strength-bar-segment"></div>
+                                </div>
+                                <span class="strength-label" id="strengthLabel"></span>
+                            </div>
+                            <div class="password-requirements" id="passwordRequirements">
+                                <div class="req-item" id="req-length"><span class="req-icon"></span> At least 8 characters</div>
+                                <div class="req-item" id="req-upper"><span class="req-icon"></span> One uppercase letter (A&ndash;Z)</div>
+                                <div class="req-item" id="req-lower"><span class="req-icon"></span> One lowercase letter (a&ndash;z)</div>
+                                <div class="req-item" id="req-number"><span class="req-icon"></span> One number (0&ndash;9)</div>
+                                <div class="req-item" id="req-special"><span class="req-icon"></span> One special character (!@@#$%...)</div>
+                            </div>
                         </div>
                         <div>
                             <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Confirm New Password</label>
                             <div style="position: relative;">
                                 <lucide-icon name="shield-check" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4);"></lucide-icon>
-                                <input id="ConfirmPassword" asp-for="ChangePasswordForm.ConfirmPassword" type="password" placeholder="••••••••" style="width: 100%; padding: 0.625rem 2.5rem 0.625rem 2.5rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                                <button type="button" onclick="toggleVisibility('ConfirmPassword', 'eyeIconConfirm')" style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer;"><lucide-icon id="eyeIconConfirm" name="eye-off" style="width: 1.25rem; height: 1.25rem;"></lucide-icon></button>
+                                <input id="ConfirmPassword" asp-for="ChangePasswordForm.ConfirmPassword" type="password" placeholder="••••••••" style="width: 100%; padding: 0.625rem 1rem 0.625rem 2.5rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: border-color 0.3s;" />
                             </div>
                             <span asp-validation-for="ChangePasswordForm.ConfirmPassword" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
                         </div>
@@ -183,6 +200,27 @@
     </div>
 </div>
 
+<style>
+    .password-strength-wrapper { margin-top: 0; max-height: 0; opacity: 0; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .password-strength-wrapper.visible { margin-top: 8px; max-height: 50px; opacity: 1; }
+    .strength-bar-track { display: flex; gap: 4px; height: 4px; margin-bottom: 5px; }
+    .strength-bar-segment { flex: 1; border-radius: 2px; background-color: rgba(255, 255, 255, 0.1); transition: background-color 0.25s ease; }
+    .strength-label { font-size: 0.72rem; font-weight: 500; color: rgba(255, 255, 255, 0.4); transition: color 0.25s ease; }
+    .strength-0 .strength-bar-segment { background-color: rgba(255,255,255,0.1); }
+    .strength-1 .strength-bar-segment:nth-child(1) { background-color: #f87171; }
+    .strength-2 .strength-bar-segment:nth-child(1), .strength-2 .strength-bar-segment:nth-child(2) { background-color: #e8611a; }
+    .strength-3 .strength-bar-segment:nth-child(1), .strength-3 .strength-bar-segment:nth-child(2), .strength-3 .strength-bar-segment:nth-child(3) { background-color: #f9a826; }
+    .strength-4 .strength-bar-segment:nth-child(1), .strength-4 .strength-bar-segment:nth-child(2), .strength-4 .strength-bar-segment:nth-child(3), .strength-4 .strength-bar-segment:nth-child(4) { background-color: #a3e635; }
+    .strength-5 .strength-bar-segment { background-color: #4ade80; }
+    .password-requirements { margin-top: 0; padding: 0 12px; background: rgba(46, 50, 80, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-5px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); backdrop-filter: blur(8px); }
+    .password-requirements.visible { margin-top: 8px; padding: 10px 12px; max-height: 200px; opacity: 1; transform: translateY(0); }
+    .req-item { display: flex; align-items: center; gap: 7px; font-size: 0.73rem; color: rgba(249, 168, 38, 0.55); line-height: 1.7; transition: color 0.2s ease; }
+    .req-item.met { color: #f9a826; }
+    .req-item .req-icon { font-size: 0.6rem; width: 12px; flex-shrink: 0; text-align: center; }
+    .req-item .req-icon::before { content: "\2715"; }
+    .req-item.met .req-icon::before { content: "\2713"; }
+</style>
+
 <script>
     function togglePasswordForm() {
         var container = document.getElementById('password-form-container');
@@ -191,7 +229,94 @@
     function toggleVisibility(inputId, iconId) {
         var input = document.getElementById(inputId);
         var icon = document.getElementById(iconId);
-        if (input.type === 'password') { input.type = 'text'; icon.setAttribute('name', 'eye'); }
-        else { input.type = 'password'; icon.setAttribute('name', 'eye-off'); }
+        if (input.type === 'password') { 
+            input.type = 'text'; 
+            icon.setAttribute('name', 'eye');
+            icon.setAttribute('data-lucide', 'eye');
+        }
+        else { 
+            input.type = 'password'; 
+            icon.setAttribute('name', 'eye-off');
+            icon.setAttribute('data-lucide', 'eye-off');
+        }
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
     }
+
+    (function () {
+        var passwordInput = document.getElementById('NewPassword');
+        var confirmInput = document.getElementById('ConfirmPassword');
+        var strengthWrapper = document.getElementById('strengthWrapper');
+        var strengthBar = document.getElementById('strengthBar');
+        var strengthLabel = document.getElementById('strengthLabel');
+        var requirements = document.getElementById('passwordRequirements');
+
+        var rules = [
+            { id: 'req-length', regex: /.{8,}/ },
+            { id: 'req-upper', regex: /[A-Z]/ },
+            { id: 'req-lower', regex: /[a-z]/ },
+            { id: 'req-number', regex: /\d/ },
+            { id: 'req-special', regex: /[^a-zA-Z\d\s]/ }
+        ];
+
+        var strengthLabels = ['', 'Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+        var strengthColors = ['rgba(255,255,255,0.4)', '#f87171', '#e8611a', '#f9a826', '#a3e635', '#4ade80'];
+
+        function evaluate(value) {
+            var score = 0;
+            rules.forEach(function (rule) {
+                var el = document.getElementById(rule.id);
+                var met = rule.regex.test(value);
+                if (met) { score++; el.classList.add('met'); }
+                else { el.classList.remove('met'); }
+            });
+            return score;
+        }
+
+        passwordInput.addEventListener('input', function () {
+            var value = this.value;
+            if (value.length === 0) {
+                strengthWrapper.classList.remove('visible');
+                requirements.classList.remove('visible');
+                return;
+            }
+            strengthWrapper.classList.add('visible');
+            requirements.classList.add('visible');
+
+            var score = evaluate(value);
+            strengthBar.className = 'strength-bar-track strength-' + score;
+            strengthLabel.textContent = strengthLabels[score] || '';
+            strengthLabel.style.color = strengthColors[score];
+            validateMatch();
+        });
+
+        passwordInput.addEventListener('focus', function () {
+            if (this.value.length > 0) requirements.classList.add('visible');
+        });
+
+        passwordInput.addEventListener('blur', function () {
+            requirements.classList.remove('visible');
+        });
+
+        function validateMatch() {
+            var p1 = passwordInput.value;
+            var p2 = confirmInput.value;
+            if (p2.length === 0) {
+                confirmInput.style.borderColor = 'rgba(255,255,255,0.1)';
+            } else if (p1 === p2) {
+                confirmInput.style.borderColor = '#4ade80';
+            } else {
+                confirmInput.style.borderColor = '#f87171';
+            }
+        }
+        
+        confirmInput.addEventListener('input', validateMatch);
+        confirmInput.addEventListener('focus', validateMatch);
+        confirmInput.addEventListener('blur', function() {
+            if(confirmInput.value.length === 0) {
+                confirmInput.style.borderColor = 'rgba(255,255,255,0.1)';
+            }
+        });
+    })();
 </script>

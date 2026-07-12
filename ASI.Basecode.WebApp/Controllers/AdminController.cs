@@ -329,6 +329,10 @@ namespace ASI.Basecode.WebApp.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
+            ModelState.Remove("ChangePasswordForm.CurrentPassword");
+            ModelState.Remove("ChangePasswordForm.NewPassword");
+            ModelState.Remove("ChangePasswordForm.ConfirmPassword");
+
             if (!ModelState.IsValid)
             {
                 var user = _userService.GetUserById(userId);
