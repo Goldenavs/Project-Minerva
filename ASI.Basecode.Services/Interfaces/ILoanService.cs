@@ -21,6 +21,7 @@ namespace ASI.Basecode.Services.Interfaces
         Task<MarkReturnedResult> MarkAsReturned(Guid loanId);
         Task<MarkLostResult> MarkAsLost(Guid loanId);
         BorrowEligibilityResult GetBorrowEligibility(Guid userId);
+        RenewLoanResult RenewLoan(Guid loanId, Guid userId);
 
         // --- DASHBOARD ---
         int GetActiveLoansCount();

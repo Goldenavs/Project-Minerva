@@ -409,6 +409,60 @@ namespace ASI.Basecode.Services.Services
             return new BorrowEligibilityResult { LoansAvailable = systemSettings != null ? systemSettings.MaxLoanLimit - activeCount : 0 };
         }
 
+        public RenewLoanResult RenewLoan(Guid loanId, Guid userId)
+        {
+            var loan = _loanRepository.GetLoans()
+                .IgnoreQueryFilters()
+                .FirstOrDefault(l => l.Id == loanId);
+
+            if (loan == null)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = "Could not find the loan record." };
+            }
+
+            if (loan.UserId != userId)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = "Unauthorized to renew this loan." };
+            }
+
+            var hasUnpaidFines = _fineRepository.GetFines()
+                .Any(f => f.UserId == userId && f.Status == FineStatus.Unpaid);
+            
+            if (hasUnpaidFines)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = "You cannot renew loans while you have unpaid fines." };
+            }
+
+            if (loan.Status == LoanStatus.Overdue || loan.DueDate.Date < DateTime.UtcNow.Date)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = "You cannot renew an overdue loan. Please contact the librarian." };
+            }
+
+            if (loan.DueDate.Date != DateTime.UtcNow.Date)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = $"You can only renew on the last day of your loan ({loan.DueDate:MMMM dd, yyyy})." };
+            }
+
+            var systemSettings = _systemSettingsRepository.GetSystemSettings().FirstOrDefault();
+            if (systemSettings == null)
+            {
+                 return new RenewLoanResult { Success = false, ErrorMessage = "System settings not found." };
+            }
+
+            if (loan.RenewalCount >= systemSettings.MaxRenewals)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = $"Maximum renewal limit ({systemSettings.MaxRenewals}) reached for this loan." };
+            }
+
+            loan.RenewalCount += 1;
+            loan.DueDate = loan.DueDate.AddDays(systemSettings.StandardLoanDays);
+            loan.UpdatedAt = DateTime.UtcNow;
+
+            _loanRepository.UpdateLoan(loan);
+
+            return new RenewLoanResult { Success = true };
+        }
+
 
 
         public void CreateLoan(LoanViewModel model)
