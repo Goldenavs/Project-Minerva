@@ -261,3 +261,28 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
     opacity: 1;
 }
+
+/* ==========================================================================
+   Admin Reports Inline Extraction (SCR-14)
+   ========================================================================== */
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.admin-reports-title { font-size: 1.875rem; }
+.admin-reports-card { background-color: #2E3250; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+.admin-reports-card-border { border-color: rgba(255,255,255,0.05) !important; }
+.admin-reports-icon-box-orange { width: 2.5rem; height: 2.5rem; background-color: #E8611A; box-shadow: 0 4px 15px rgba(232,97,26,0.3) !important; }
+.admin-reports-icon-box-purple { width: 2.5rem; height: 2.5rem; background-color: #9333EA; box-shadow: 0 4px 15px rgba(147,51,234,0.3) !important; }
+.admin-reports-icon-box-blue { width: 2.5rem; height: 2.5rem; background-color: #2563EB; box-shadow: 0 4px 15px rgba(37,99,235,0.3) !important; }
+.admin-reports-icon-md { width: 1.25rem; height: 1.25rem; }
+.admin-reports-desc { line-height: 1.5; }
+.admin-reports-label { font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.3); }
+.admin-reports-input-label { font-size: 0.75rem; }
+.admin-reports-input { background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color-scheme: dark; }
+.admin-reports-btn-orange { background-color: #E8611A; box-shadow: 0 4px 20px rgba(232,97,26,0.35); padding: 0.75rem; }
+.admin-reports-btn-purple { background-color: #9333EA; box-shadow: 0 4px 20px rgba(147,51,234,0.35); padding: 0.75rem; }
+.admin-reports-btn-blue { background-color: #2563EB; box-shadow: 0 4px 20px rgba(37,99,235,0.35); padding: 0.75rem; }
+.admin-reports-icon-sm { width: 1rem; height: 1rem; }
+.admin-reports-notice-box { background-color: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.2) !important; }
+.admin-reports-notice-icon { color: #60A5FA; width: 0.875rem; height: 0.875rem; }
+.admin-reports-notice-title { color: #93C5FD; font-size: 0.75rem; }
+.admin-reports-notice-text { color: rgba(147,197,253,0.6); font-size: 0.75rem; line-height: 1.5; }
