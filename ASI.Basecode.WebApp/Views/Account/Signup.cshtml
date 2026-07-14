@@ -6,7 +6,6 @@
 }
 
 <style>
-    /* Required indicator */
     .auth-label .required-star {
         color: #e8611a;
         margin-left: 2px;
@@ -14,21 +13,17 @@
     }
 </style>
 
-<!-- Added Link to Unified Password Strength CSS -->
 <link rel="stylesheet" href="~/css/password-strength.css" />
 
 <div class="auth-wrapper">
     <div class="auth-card">
-        <!-- Brand -->
         <div class="auth-brand">
             <img src="~/img/Minerva Plain Word Long.png" alt="Minerva Logo" style="max-height: 45px; width: auto;" />
         </div>
 
-        <!-- Heading -->
         <h1 class="auth-heading">Create Account</h1>
         <p class="auth-subheading">Join the Minerva community today</p>
 
-        <!-- Signup Form -->
         <form method="post" action="/Account/Signup" id="signupForm">
             <div class="auth-field">
                 <label class="auth-label" for="signupEmail">
@@ -82,9 +77,7 @@
                     <button type="button" class="auth-password-toggle" tabindex="-1" aria-label="Toggle password visibility">
                     </button>
                 </div>
-                <span asp-validation-for="Password" class="auth-validation-error"></span>
 
-                <!-- Strength meter (shown once user starts typing) -->
                 <div class="password-strength-wrapper" id="strengthWrapper">
                     <div class="strength-bar-track strength-0" id="strengthBar">
                         <div class="strength-bar-segment"></div>
@@ -96,7 +89,6 @@
                     <span class="strength-label" id="strengthLabel"></span>
                 </div>
 
-                <!-- Requirements checklist -->
                 <div class="password-requirements" id="passwordRequirements">
                     <div class="req-item" id="req-length">
                         <span class="req-icon"></span> At least 8 characters

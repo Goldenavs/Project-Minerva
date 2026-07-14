@@ -14,16 +14,18 @@
             <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
-    @if (TempData["SuccessMessage"] != null)
+    @{
+        var successMsg = TempData["SuccessMessage"]?.ToString();
+    }
+    @if (!string.IsNullOrEmpty(successMsg) && !successMsg.Contains("genre", StringComparison.OrdinalIgnoreCase))
     {
         <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0" role="alert" style="background-color: rgba(74, 222, 128, 0.1); color: #4ade80; border-radius: 0.75rem;">
             <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
-            <div>@TempData["SuccessMessage"]</div>
+            <div>@successMsg</div>
             <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
 
-    <!-- Header -->
     <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4 gap-3 gap-md-0">
         <div>
             <h1 class="h3 fw-bold mb-1" style="letter-spacing: -0.02em;">Book Inventory</h1>
@@ -45,32 +47,26 @@
         </div>
     </div>
 
-    <!-- Filters -->
     <form method="get" asp-action="Index" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 mb-4">
         <div class="d-flex flex-grow-1 align-items-center gap-2 px-3 py-2" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 0.75rem;">
             <i data-lucide="search" class="text-white-50" style="width: 16px; height: 16px;"></i>
             <input type="text" asp-for="SearchQuery" placeholder="Search by title, author, ISBN..." class="form-control-plaintext text-white p-0 shadow-none" style="font-size: 0.875rem;" />
         </div>
-        
         <select asp-for="GenreFilterId" asp-items="@(new SelectList(Model?.GenreOptions ?? new List<ASI.Basecode.WebApp.Models.SelectListItem>(), "Value", "Label"))" class="form-select text-white border-0" style="background-color: var(--minerva-surface); width: auto; font-size: 0.875rem; cursor: pointer; border-radius: 0.75rem;">
             <option value="">All Genres</option>
-            <!-- Note: The controller will populate Model.GenreOptions -->
         </select>
-
         <select asp-for="StatusFilter" class="form-select text-white border-0" style="background-color: var(--minerva-surface); width: auto; font-size: 0.875rem; cursor: pointer; border-radius: 0.75rem;">
             <option value="">All Statuses</option>
             <option value="Available">Available</option>
             <option value="AllBorrowed">All Borrowed</option>
             <option value="Discontinued">Discontinued</option>
         </select>
-
         <button type="submit" class="btn btn-dark d-flex align-items-center gap-2" style="background-color: var(--minerva-accent); border-color: rgba(255,255,255,0.05); font-size: 0.875rem; font-weight: 500; border-radius: 0.75rem;">
             <i data-lucide="search" style="width: 16px; height: 16px;"></i>
             Search
         </button>
     </form>
 
-    <!-- Column Header -->
     <div class="sticky-top z-3 py-3 px-3 mb-2 border-bottom d-none d-lg-block" style="background-color: rgba(28, 28, 46, 0.9); backdrop-filter: blur(16px); border-color: rgba(255,255,255,0.05) !important;">
         <div class="row align-items-center text-white-50 small fw-bold m-0" style="letter-spacing: 0.05em;">
             <div class="col-4">TITLE / AUTHOR</div>
@@ -81,7 +77,6 @@
         </div>
     </div>
 
-    <!-- Book Rows -->
     <div class="d-flex flex-column gap-1">
         @if (Model?.Books != null && Model.Books.Any())
         {
@@ -94,19 +89,14 @@
 
                 <div onclick="window.location.href='@Url.Action("Details", "AdminBook", new { id = book.BookId })'" class="d-block p-3 animate-list-item mb-2" style="cursor: pointer; background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; transition: background-color 0.2s; animation-delay: @(delay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))s;" onmouseover="this.style.backgroundColor='rgba(46,50,80,0.8)'" onmouseout="this.style.backgroundColor='var(--minerva-surface)'">
                     <div class="row align-items-center m-0">
-                        <!-- Title / Author -->
                         <div class="col-12 col-lg-4 mb-3 mb-lg-0">
                             <div class="text-white fw-bold mb-1">@book.Title</div>
                             <div class="text-white-50 small">@book.Author</div>
                         </div>
-
-                        <!-- ISBN -->
                         <div class="col-6 col-lg-2 mb-2 mb-lg-0">
                             <div class="d-lg-none text-white-50 small fw-bold mb-1" style="font-size: 0.7rem;">ISBN</div>
                             <div class="text-white-50 font-monospace small">@book.ISBN</div>
                         </div>
-
-                        <!-- Genre -->
                         <div class="col-6 col-lg-2 mb-2 mb-lg-0">
                             <div class="d-lg-none text-white-50 small fw-bold mb-1" style="font-size: 0.7rem;">GENRE</div>
                             <span class="badge rounded-pill d-inline-flex align-items-center gap-1" style="background-color: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); font-weight: 500;">
@@ -114,8 +104,6 @@
                                 @book.Genre
                             </span>
                         </div>
-
-                        <!-- Availability -->
                         <div class="col-6 col-lg-2 mb-3 mb-lg-0 mt-2 mt-lg-0">
                             <div class="d-lg-none text-white-50 small fw-bold mb-1" style="font-size: 0.7rem;">AVAILABILITY</div>
                             <div class="d-flex align-items-center gap-2">
@@ -136,22 +124,20 @@
                                 }
                             </div>
                         </div>
-
-                        <!-- Actions -->
                         <div class="col-6 col-lg-2 d-flex align-items-center justify-content-start justify-content-lg-end gap-3 mt-2 mt-lg-0" onclick="event.stopPropagation();">
-                            <a asp-controller="AdminBook" asp-action="Edit" asp-route-id="@book.BookId" class="text-white-50 text-decoration-none" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')" title="Edit Book">
+                            <a asp-controller="AdminBook" asp-action="Edit" asp-route-id="@book.BookId" class="text-white-50 text-decoration-none" style="transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color=''" title="Edit Book">
                                 <i data-lucide="edit" style="width: 18px; height: 18px;"></i>
                             </a>
-                            <button type="button" class="btn btn-link text-white-50 p-0 border-0 text-decoration-none" onmouseover="this.style.color='#fbbf24'" onmouseout="this.style.color=''" data-bs-toggle="modal" data-bs-target="#discontinueBookModal" data-id="@book.BookId" title="Discontinue Book">
+                            <button type="button" class="btn p-0 border-0 text-white-50" style="transition: color 0.2s; line-height: 1;" onmouseover="this.style.color='#fbbf24'" onmouseout="this.style.color=''" data-bs-toggle="modal" data-bs-target="#discontinueBookModal" data-id="@book.BookId" title="Discontinue Book">
                                 <i data-lucide="archive-x" style="width: 18px; height: 18px;"></i>
                             </button>
-                            <button type="button" class="btn btn-link text-white-50 p-0 border-0 text-decoration-none" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color=''" data-bs-toggle="modal" data-bs-target="#deleteBookModal" data-id="@book.BookId" title="Delete Book">
+                            <button type="button" class="btn p-0 border-0 text-white-50" style="transition: color 0.2s; line-height: 1;" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color=''" data-bs-toggle="modal" data-bs-target="#deleteBookModal" data-id="@book.BookId" title="Delete Book">
                                 <i data-lucide="trash-2" style="width: 18px; height: 18px;"></i>
                             </button>
                         </div>
                     </div>
                 </div>
-                
+
                 delay += 0.05;
             }
         }
@@ -163,48 +149,37 @@
         }
     </div>
 
-    <!-- Pagination -->
     <partial name="_PaginationBar" model="Model?.Pagination" />
 </div>
 
 <partial name="_BulkImportModal" />
+<partial name="_ConfirmModal" model='new { Id = "discontinueBookModal", Title = "Discontinue Book", Body = "Are you sure you want to <span class=\"text-warning fw-bold\">discontinue</span> this book? All non-borrowed copies will be marked as discontinued and removed from circulation.", ConfirmText = "Discontinue Book", ConfirmButtonClass = "btn-warning", ActionUrl = Url.Action("Discontinue", "AdminBook") }' />
+<partial name="_ConfirmModal" model='new { Id = "deleteBookModal", Title = "Delete Book", Body = "Are you sure you want to <span class=\"text-danger fw-bold\">delete</span> this book? This will soft-delete the book and all copies. This action cannot be undone.", ConfirmText = "Delete Book", ActionUrl = Url.Action("Delete", "AdminBook") }' />
 
-<!-- Discontinue Book Confirm Modal -->
-<partial name="_ConfirmModal" model='new { Id = "discontinueBookModal", Title = "Discontinue Book", Body = "Are you sure you want to <span class=\"text-warning fw-bold\">discontinue</span> this book? All non-borrowed copies will be marked as discontinued and removed from circulation. This is the recommended action for retiring a book.", ConfirmText = "Discontinue Book", ConfirmButtonClass = "btn-warning", ActionUrl = Url.Action("Discontinue", "AdminBook") }' />
-
-<!-- Delete Book Confirm Modal -->
-<partial name="_ConfirmModal" model='new { Id = "deleteBookModal", Title = "Delete Book", Body = "Are you sure you want to <span class=\"text-danger fw-bold\">delete</span> this book? This will soft-delete the book and all copies. Use this only for data-entry errors. This action cannot be undone.", ConfirmText = "Delete Book", ActionUrl = Url.Action("Delete", "AdminBook") }' />
-
-<!-- Additional Scripts for UI interactions -->
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const deleteBookModal = document.getElementById('deleteBookModal');
+        var deleteBookModal = document.getElementById('deleteBookModal');
         if (deleteBookModal) {
             deleteBookModal.addEventListener('show.bs.modal', function (event) {
-                const button = event.relatedTarget;
-                const bookId = button.getAttribute('data-id');
-                const idInput = deleteBookModal.querySelector('#deleteBookModal_itemId');
+                var button = event.relatedTarget;
+                var bookId = button.getAttribute('data-id');
+                var idInput = deleteBookModal.querySelector('#deleteBookModal_itemId');
                 if (idInput) idInput.value = bookId;
             });
         }
 
-        const discontinueBookModal = document.getElementById('discontinueBookModal');
+        var discontinueBookModal = document.getElementById('discontinueBookModal');
         if (discontinueBookModal) {
             discontinueBookModal.addEventListener('show.bs.modal', function (event) {
-                const button = event.relatedTarget;
-                const bookId = button.getAttribute('data-id');
-                const idInput = discontinueBookModal.querySelector('#discontinueBookModal_itemId');
+                var button = event.relatedTarget;
+                var bookId = button.getAttribute('data-id');
+                var idInput = discontinueBookModal.querySelector('#discontinueBookModal_itemId');
                 if (idInput) idInput.value = bookId;
             });
         }
     });
 
-    const style = document.createElement('style');
-    style.textContent = `
-        select option {
-            background-color: #1c1c2e;
-            color: white;
-        }
-    `;
+    var style = document.createElement('style');
+    style.textContent = 'select option { background-color: #1c1c2e; color: white; }';
     document.head.appendChild(style);
 </script>
