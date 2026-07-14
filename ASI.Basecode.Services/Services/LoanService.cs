@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using static ASI.Basecode.Resources.Constants.Enums;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using AutoMapper;
 
 namespace ASI.Basecode.Services.Services
@@ -15,12 +16,18 @@ namespace ASI.Basecode.Services.Services
     {
         private readonly ILoanRepository _loanRepository;
         private readonly IFineRepository _fineRepository;
+        private readonly ISystemSettingsRepository _systemSettingsRepository;
+        private readonly IConfiguration _configuration;
+        private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
 
-        public LoanService(ILoanRepository loanRepository, IFineRepository fineRepository, IMapper mapper)
+        public LoanService(ILoanRepository loanRepository, IFineRepository fineRepository, ISystemSettingsRepository systemSettingsRepository, IConfiguration configuration, IUserRepository userRepository, IMapper mapper)
         {
             _loanRepository = loanRepository;
             _fineRepository = fineRepository;
+            _systemSettingsRepository = systemSettingsRepository;
+            _configuration = configuration;
+            _userRepository = userRepository;
             _mapper = mapper;
         }
 
@@ -149,6 +156,102 @@ namespace ASI.Basecode.Services.Services
                 }
             }
             return vm;
+        }
+
+        public MarkReturnedResult MarkAsReturned(Guid loanId)
+        {
+            var loan = _loanRepository.GetLoans()
+                .IgnoreQueryFilters()
+                .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .Include(l => l.Fines)
+                .Include(l => l.Student)
+                .FirstOrDefault(l => l.Id == loanId);
+
+            if (loan == null)
+            {
+                return new MarkReturnedResult { Success = false, ErrorMessage = "Loan not found." };
+            }
+
+            var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
+            var wasOverdue = loan.DueDate.Date < DateTime.UtcNow.Date;
+            decimal? fineAmount = null;
+
+            // 1. Mark the loan as returned
+            loan.Status = LoanStatus.Returned;
+            loan.ReturnDate = DateTime.UtcNow;
+            loan.UpdatedAt = DateTime.UtcNow;
+
+            // 2. Set the physical book copy back to Available
+            if (loan.PhysicalBook != null)
+            {
+                loan.PhysicalBook.Status = BookStatus.Available;
+                loan.PhysicalBook.UpdatedAt = DateTime.UtcNow;
+            }
+
+            // 3. If overdue, calculate and create/update the fine
+            if (wasOverdue)
+            {
+                var systemSettings = _systemSettingsRepository.GetSystemSettings().FirstOrDefault();
+                if (systemSettings != null)
+                {
+                    int daysOverdue = (DateTime.UtcNow.Date - loan.DueDate.Date).Days;
+                    if (daysOverdue < 0) daysOverdue = 0;
+
+                    decimal calculatedFine = systemSettings.BaseFineAmount + (daysOverdue * systemSettings.DailyOverdueRate);
+                    decimal replacementPrice = loan.PhysicalBook?.Book?.ReplacementPrice ?? 0;
+
+                    // Cap the fine at the book's replacement price
+                    if (replacementPrice > 0 && calculatedFine >= replacementPrice)
+                    {
+                        calculatedFine = replacementPrice;
+                    }
+
+                    var existingFine = loan.Fines?.FirstOrDefault(f => f.FineType == FineType.Overdue);
+                    if (existingFine == null)
+                    {
+                        var newFine = new Fine
+                        {
+                            Id = Guid.NewGuid(),
+                            UserId = loan.UserId,
+                            LoanId = loan.Id,
+                            Amount = calculatedFine,
+                            FineType = FineType.Overdue,
+                            Status = FineStatus.Unpaid,
+                            CreatedAt = DateTime.UtcNow,
+                            UpdatedAt = DateTime.UtcNow
+                        };
+                        _fineRepository.AddFine(newFine);
+                    }
+                    else
+                    {
+                        existingFine.Amount = calculatedFine;
+                        existingFine.UpdatedAt = DateTime.UtcNow;
+                        _fineRepository.UpdateFine(existingFine);
+                    }
+
+                    fineAmount = calculatedFine;
+                }
+            }
+
+            // 4. Save the loan updates
+            _loanRepository.UpdateLoan(loan);
+
+            // 5. Build and return the result
+            return new MarkReturnedResult
+            {
+                Success = true,
+                WasOverdue = wasOverdue,
+                UserId = loan.UserId,
+                UserEmail = loan.Student?.Email,
+                UserFullName = loan.Student != null 
+                    ? $"{loan.Student.FirstName} {loan.Student.LastName}" 
+                    : "Unknown User",
+                BookTitle = loan.PhysicalBook?.Book?.Title ?? "N/A",
+                DueDate = loan.DueDate,
+                ReturnDate = loan.ReturnDate ?? DateTime.UtcNow,
+                FineAmount = fineAmount,
+                CurrencySymbol = currencySymbol
+            };
         }
 
         public bool HasActiveLoansForBook(int bookId)

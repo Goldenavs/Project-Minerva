@@ -124,127 +124,66 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpPost]
         public async Task<IActionResult> MarkReturned(Guid id)
         {
-            var loan = _loanService.GetLoanDetails(id);
-            if (loan != null)
+            var result = _loanService.MarkAsReturned(id);
+            if (!result.Success)
             {
-                var wasOverdue = loan.DueDate.Date < DateTime.UtcNow.Date;
-
-                loan.Status = LoanStatus.Returned;
-                loan.ReturnDate = DateTime.UtcNow;
-                _loanService.UpdateLoan(loan);
-
-                // Send email notification
-                var user = _userService.GetUserById(loan.UserId);
-                if (user != null && !string.IsNullOrEmpty(user.Email))
-                {
-                    var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
-
-                    if (wasOverdue)
-                    {
-                        // Ensure the fine is up to date before sending email
-                        var systemSettings = _dbContext.SystemSettings.FirstOrDefault();
-                        if (systemSettings != null)
-                        {
-                            var dbLoan = _dbContext.Loans
-                                .Include(l => l.PhysicalBook)
-                                .ThenInclude(pb => pb.Book)
-                                .Include(l => l.Fines)
-                                .FirstOrDefault(l => l.Id == loan.Id);
-
-                            if (dbLoan != null)
-                            {
-                                int daysOverdue = (DateTime.UtcNow.Date - dbLoan.DueDate.Date).Days;
-                                if (daysOverdue < 0) daysOverdue = 0;
-                                
-                                decimal calculatedFine = systemSettings.BaseFineAmount + (daysOverdue * systemSettings.DailyOverdueRate);
-                                decimal replacementPrice = dbLoan.PhysicalBook?.Book?.ReplacementPrice ?? 0;
-                                
-                                if (calculatedFine >= replacementPrice && replacementPrice > 0)
-                                {
-                                    calculatedFine = replacementPrice;
-                                }
-
-                                var existingFine = dbLoan.Fines.FirstOrDefault(f => f.FineType == FineType.Overdue);
-                                if (existingFine == null)
-                                {
-                                    existingFine = new Fine
-                                    {
-                                        Id = Guid.NewGuid(),
-                                        UserId = dbLoan.UserId,
-                                        LoanId = dbLoan.Id,
-                                        Amount = calculatedFine,
-                                        FineType = FineType.Overdue,
-                                        Status = FineStatus.Unpaid,
-                                        CreatedAt = DateTime.UtcNow,
-                                        UpdatedAt = DateTime.UtcNow
-                                    };
-                                    _dbContext.Fines.Add(existingFine);
-                                }
-                                else
-                                {
-                                    existingFine.Amount = calculatedFine;
-                                    existingFine.UpdatedAt = DateTime.UtcNow;
-                                    _dbContext.Fines.Update(existingFine);
-                                }
-                                _dbContext.SaveChanges();
-                            }
-                        }
-
-                        // Get updated fine
-                        var loanFines = _fineService.GetFinesByLoanId(loan.Id);
-                        var unpaidFine = loanFines.FirstOrDefault(f => f.Status == FineStatus.Unpaid);
-                        var fineAmount = unpaidFine != null 
-                            ? $"{currencySymbol}{unpaidFine.Amount:N2}" 
-                            : "Pending calculation";
-
-                        var details = new Dictionary<string, string>
-                        {
-                            { "Book Title", loan.BookTitle ?? "N/A" },
-                            { "Due Date", loan.DueDate.ToString("MMMM dd, yyyy") },
-                            { "Return Date", DateTime.UtcNow.ToString("MMMM dd, yyyy") },
-                            { "Overdue Fine", fineAmount }
-                        };
-
-                        var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                            "Book Returned — Overdue Fine Incurred",
-                            $"Your borrowed book has been returned, but it was past the due date. An overdue fine has been applied to your account. Please settle the fine at the library to keep your borrowing privileges active.",
-                            details,
-                            "Please visit the librarian to pay your outstanding fine. Your borrowing privileges may be restricted until the fine is cleared."
-                        );
-
-                        await _emailService.SendEmailAsync(user.Email, "Book Returned — Overdue Fine Incurred — Project Minerva", emailBody);
-                    }
-                    else
-                    {
-                        var details = new Dictionary<string, string>
-                        {
-                            { "Book Title", loan.BookTitle ?? "N/A" },
-                            { "Return Date", DateTime.UtcNow.ToString("MMMM dd, yyyy") }
-                        };
-
-                        var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                            "Book Returned Successfully",
-                            "Your borrowed book has been returned on time. Thank you for being a responsible borrower!",
-                            details
-                        );
-
-                        await _emailService.SendEmailAsync(user.Email, "Book Returned Successfully — Project Minerva", emailBody);
-                    }
-                }
-
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(
-                        adminId, 
-                        AdminAction.LoanMarkedReturned, 
-                        user?.FirstName + " " + user?.LastName ?? "Unknown User", 
-                        loan.Id.ToString()
-                    );
-                }
-
-                return RedirectToAction("Details", new { id = loan.UserId });
+                return NotFound();
             }
-            return NotFound();
+
+            if (!string.IsNullOrEmpty(result.UserEmail))
+            {
+                if (result.WasOverdue)
+                {
+                    var fineAmount = result.FineAmount.HasValue 
+                        ? $"{result.CurrencySymbol}{result.FineAmount.Value:N2}" 
+                        : "Pending calculation";
+
+                    var details = new Dictionary<string, string>
+                    {
+                        { "Book Title", result.BookTitle },
+                        { "Due Date", result.DueDate.ToString("MMMM dd, yyyy") },
+                        { "Return Date", result.ReturnDate.ToString("MMMM dd, yyyy") },
+                        { "Overdue Fine", fineAmount }
+                    };
+
+                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                        "Book Returned — Overdue Fine Incurred",
+                        $"Your borrowed book has been returned, but it was past the due date. An overdue fine has been applied to your account. Please settle the fine at the library to keep your borrowing privileges active.",
+                        details,
+                        "Please visit the librarian to pay your outstanding fine. Your borrowing privileges may be restricted until the fine is cleared."
+                    );
+
+                    await _emailService.SendEmailAsync(result.UserEmail, "Book Returned — Overdue Fine Incurred — Project Minerva", emailBody);
+                }
+                else
+                {
+                    var details = new Dictionary<string, string>
+                    {
+                        { "Book Title", result.BookTitle },
+                        { "Return Date", result.ReturnDate.ToString("MMMM dd, yyyy") }
+                    };
+
+                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                        "Book Returned Successfully",
+                        "Your borrowed book has been returned on time. Thank you for being a responsible borrower!",
+                        details
+                    );
+
+                    await _emailService.SendEmailAsync(result.UserEmail, "Book Returned Successfully — Project Minerva", emailBody);
+                }
+            }
+
+            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+            {
+                _adminLogService.LogAction(
+                    adminId, 
+                    AdminAction.LoanMarkedReturned, 
+                    result.UserFullName, 
+                    id.ToString()
+                );
+            }
+
+            return RedirectToAction("Details", new { id = result.UserId });
         }
 
         [HttpPost]
