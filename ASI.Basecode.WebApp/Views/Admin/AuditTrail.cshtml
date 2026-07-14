@@ -4,13 +4,7 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Audit Trail";
 
-    // BACKEND DEV NOTE:
-    // - The UI binds to SearchQuery, ActionFilter, StartDate, and EndDate in the filter form.
-    // - The ActionFilter dropdown automatically populates from Html.GetEnumSelectList<Enums.AdminAction>().
-    // - Logs are iterated from Model.Logs. Please ensure the Action string exactly matches the enum names 
-    //   so that the _StatusBadge.cshtml partial can style them correctly.
-    // - Pagination relies on Model.Pagination being populated.
-    
+
     var displayLogs = Model?.Logs ?? new List<ASI.Basecode.Services.ServiceModels.AuditLogItem>();
 }
 
