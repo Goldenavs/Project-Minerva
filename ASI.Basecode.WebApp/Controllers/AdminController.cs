@@ -16,9 +16,8 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly ISystemSettingsService _systemSettingsService;
         private readonly IGenreService _genreService;
         private readonly IUserService _userService;
-        private readonly IBookService _bookService;
-        private readonly ILoanService _loanService;
         private readonly IEmailService _emailService;
+        private readonly IDashboardService _dashboardService;
 
         public AdminController(
             IAdminLogService adminLogService, 
@@ -26,64 +25,36 @@ namespace ASI.Basecode.WebApp.Controllers
             ISystemSettingsService systemSettingsService,
             IGenreService genreService,
             IUserService userService,
-            IBookService bookService,
-            ILoanService loanService,
-            IEmailService emailService)
+            IEmailService emailService,
+            IDashboardService dashboardService)
         {
             _adminLogService = adminLogService;
             _configuration = configuration;
             _systemSettingsService = systemSettingsService;
             _genreService = genreService;
             _userService = userService;
-            _bookService = bookService;
-            _loanService = loanService;
             _emailService = emailService;
+            _dashboardService = dashboardService;
         }
 
         public IActionResult Dashboard(int topN = 5, int trendMonths = 6)
         {
-            var inventoryOverview = _bookService.GetInventoryStatusOverview();
-            
-            var end = DateTime.UtcNow;
-            var start = end.AddMonths(-trendMonths);
-            var currentTrend = _loanService.GetBorrowingTrends(start, end, "Monthly");
-            var currentTotal = currentTrend.Sum(t => t.BorrowCount);
-
-            var previousStart = start.AddMonths(-trendMonths);
-            var previousEnd = start;
-            var previousTrend = _loanService.GetBorrowingTrends(previousStart, previousEnd, "Monthly");
-            var previousTotal = previousTrend.Sum(t => t.BorrowCount);
-
-            double percentageChange = 0;
-            if (previousTotal > 0)
-            {
-                percentageChange = ((double)(currentTotal - previousTotal) / previousTotal) * 100;
-            }
-            else if (currentTotal > 0)
-            {
-                percentageChange = 100;
-            }
+            var data = _dashboardService.GetDashboardData(topN, trendMonths);
 
             var viewModel = new AdminDashboardViewModel
             {
-                TotalUniqueTitles = _bookService.GetTotalUniqueTitles(),
-                TotalPhysicalCopies = _bookService.GetTotalPhysicalCopies(),
-                ActiveLoans = _loanService.GetActiveLoansCount(),
-                OverdueItems = _loanService.GetOverdueItemsCount(),
-                
-                InventoryStatus = new ASI.Basecode.Services.ServiceModels.InventoryStatusStat
-                {
-                    AvailableCount = inventoryOverview.Available,
-                    BorrowedCount = inventoryOverview.Borrowed
-                },
-                BorrowingTrend = currentTrend,
-                BorrowingTrendPercentageChange = percentageChange,
-                BorrowingTrendIsPositive = percentageChange >= 0,
-                TopBorrowedBooks = _loanService.GetTopBorrowedBooks(topN),
-                RecentActivity = _adminLogService.GetRecentActivity(5),
-                
-                SelectedTopN = topN,
-                SelectedTrendMonths = trendMonths
+                TotalUniqueTitles = data.TotalUniqueTitles,
+                TotalPhysicalCopies = data.TotalPhysicalCopies,
+                ActiveLoans = data.ActiveLoans,
+                OverdueItems = data.OverdueItems,
+                InventoryStatus = data.InventoryStatus,
+                BorrowingTrend = data.BorrowingTrend,
+                BorrowingTrendPercentageChange = data.BorrowingTrendPercentageChange,
+                BorrowingTrendIsPositive = data.BorrowingTrendIsPositive,
+                TopBorrowedBooks = data.TopBorrowedBooks,
+                RecentActivity = data.RecentActivity,
+                SelectedTopN = data.SelectedTopN,
+                SelectedTrendMonths = data.SelectedTrendMonths
             };
 
             return View(viewModel);
