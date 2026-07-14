@@ -388,6 +388,29 @@ namespace ASI.Basecode.Services.Services
             return _loanRepository.HasUserBorrowedBook(userId, bookId);
         }
 
+        public BorrowEligibilityResult GetBorrowEligibility(Guid userId)
+        {
+            var systemSettings = _systemSettingsRepository.GetSystemSettings().FirstOrDefault();
+
+            var activeCount = _loanRepository.GetLoans()
+                .Count(l => l.UserId == userId && l.Status == LoanStatus.Active);
+            var hasOverdue = _loanRepository.GetLoans()
+                .Any(l => l.UserId == userId && l.Status == LoanStatus.Overdue);
+            var hasUnpaidFines = _fineRepository.GetFines()
+                .Any(f => f.UserId == userId && f.Status == FineStatus.Unpaid);
+
+            if (hasUnpaidFines)
+                return new BorrowEligibilityResult { LoansAvailable = 0, RestrictionReason = "You have unpaid fines." };
+            if (hasOverdue)
+                return new BorrowEligibilityResult { LoansAvailable = 0, RestrictionReason = "You have overdue loans." };
+            if (systemSettings != null && activeCount >= systemSettings.MaxLoanLimit)
+                return new BorrowEligibilityResult { LoansAvailable = 0, RestrictionReason = "You have reached your maximum active loan limit." };
+
+            return new BorrowEligibilityResult { LoansAvailable = systemSettings != null ? systemSettings.MaxLoanLimit - activeCount : 0 };
+        }
+
+
+
         public void CreateLoan(LoanViewModel model)
         {
             var loan = new Loan

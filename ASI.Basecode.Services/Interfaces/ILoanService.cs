@@ -20,6 +20,7 @@ namespace ASI.Basecode.Services.Interfaces
         DateTime? GetEarliestReturnDateByBookId(int bookId);
         Task<MarkReturnedResult> MarkAsReturned(Guid loanId);
         Task<MarkLostResult> MarkAsLost(Guid loanId);
+        BorrowEligibilityResult GetBorrowEligibility(Guid userId);
 
         // --- DASHBOARD ---
         int GetActiveLoansCount();

@@ -58,30 +58,9 @@ namespace ASI.Basecode.WebApp.Controllers
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (!string.IsNullOrEmpty(userIdClaim) && Guid.TryParse(userIdClaim, out Guid loggedInUserId))
             {
-                var systemSettings = _systemSettingsService.GetSystemSettings();
-                var activeLoans = _loanService.GetLoansByUserId(loggedInUserId, LoanStatus.Active);
-                var overdueLoans = _loanService.GetLoansByUserId(loggedInUserId, LoanStatus.Overdue);
-                var unpaidFines = _fineService.GetFinesByUserId(loggedInUserId, FineStatus.Unpaid);
-
-                if (unpaidFines.Any())
-                {
-                    borrowRestrictionReason = "You have unpaid fines.";
-                    loansAvailable = 0;
-                }
-                else if (overdueLoans.Any())
-                {
-                    borrowRestrictionReason = "You have overdue loans.";
-                    loansAvailable = 0;
-                }
-                else if (activeLoans.Count >= systemSettings.MaxLoanLimit)
-                {
-                    borrowRestrictionReason = "You have reached your maximum active loan limit.";
-                    loansAvailable = 0;
-                }
-                else
-                {
-                    loansAvailable = Math.Max(0, systemSettings.MaxLoanLimit - activeLoans.Count);
-                }
+                var eligibility = _loanService.GetBorrowEligibility(loggedInUserId);
+                loansAvailable = eligibility.LoansAvailable;
+                borrowRestrictionReason = eligibility.RestrictionReason;
             }
 
             var viewModel = new MemberCatalogViewModel
@@ -147,30 +126,9 @@ namespace ASI.Basecode.WebApp.Controllers
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (!string.IsNullOrEmpty(userIdClaim) && Guid.TryParse(userIdClaim, out Guid loggedInUserId))
             {
-                var systemSettings = _systemSettingsService.GetSystemSettings();
-                var activeLoans = _loanService.GetLoansByUserId(loggedInUserId, LoanStatus.Active);
-                var overdueLoans = _loanService.GetLoansByUserId(loggedInUserId, LoanStatus.Overdue);
-                var unpaidFines = _fineService.GetFinesByUserId(loggedInUserId, FineStatus.Unpaid);
-                
-                if (unpaidFines.Any())
-                {
-                    memberDetailModel.BorrowRestrictionReason = "You have unpaid fines.";
-                    memberDetailModel.LoansAvailable = 0;
-                }
-                else if (overdueLoans.Any())
-                {
-                    memberDetailModel.BorrowRestrictionReason = "You have overdue loans.";
-                    memberDetailModel.LoansAvailable = 0;
-                }
-                else if (activeLoans.Count >= systemSettings.MaxLoanLimit)
-                {
-                    memberDetailModel.BorrowRestrictionReason = "You have reached your maximum active loan limit.";
-                    memberDetailModel.LoansAvailable = 0;
-                }
-                else
-                {
-                    memberDetailModel.LoansAvailable = Math.Max(0, systemSettings.MaxLoanLimit - activeLoans.Count);
-                }
+                var eligibility = _loanService.GetBorrowEligibility(loggedInUserId);
+                memberDetailModel.BorrowRestrictionReason = eligibility.RestrictionReason;
+                memberDetailModel.LoansAvailable = eligibility.LoansAvailable;
 
                 memberDetailModel.UserReview = _bookService.GetReviewByUserAndBook(loggedInUserId, id);
                 memberDetailModel.HasBorrowedBook = _loanService.HasUserBorrowedBook(loggedInUserId, id);
