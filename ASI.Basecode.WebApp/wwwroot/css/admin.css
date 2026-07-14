@@ -202,5 +202,29 @@ body {
 .admin-book-action-icon { width: 18px; height: 18px; }
 .admin-book-empty { background-color: var(--minerva-surface); border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.05); }
 
-/* Extracted from JS Hack */
+/* Extracted from JS Hack (SCR-11) */
 select option { background-color: #1c1c2e; color: white; }
+
+/* ==========================================================================
+   Admin Book Edit Form Inline Extraction (SCR-12)
+   ========================================================================== */
+.admin-edit-input { border-radius: 0.5rem; padding: 0.75rem 1rem; transition: all 0.2s; }
+.admin-edit-icon-sm { width: 16px; height: 16px; }
+.admin-edit-title { letter-spacing: -0.02em; }
+.admin-edit-card { box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+.admin-edit-label { opacity: 0.9; font-size: 0.875rem; }
+.admin-edit-upload-btn { border-radius: 0.5rem; font-size: 0.875rem; transition: all 0.2s; }
+.admin-edit-url-btn { background-color: transparent; border-radius: 0.5rem; font-size: 0.875rem; border: none; transition: all 0.2s; }
+.admin-edit-dropzone { border: 2px dashed var(--minerva-border); cursor: pointer; transition: all 0.2s; }
+.admin-edit-upload-icon { width: 40px; height: 40px; opacity: 0.4; margin-bottom: 0.5rem; }
+.admin-edit-filename { transition: all 0.2s; }
+.admin-edit-hint { font-size: 0.75rem; }
+.admin-edit-select { cursor: pointer; -webkit-appearance: none; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><polyline points=\'6 9 12 15 18 9\'></polyline></svg>'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em; }
+.admin-edit-option { background-color: var(--minerva-surface); color: var(--minerva-text-main); }
+.admin-edit-price-input { padding-left: 2rem; }
+.admin-edit-textarea { resize: none; }
+.admin-edit-submit-btn { background: linear-gradient(to right, var(--minerva-accent), #ff7a2e); border: none; border-radius: 0.5rem; box-shadow: 0 0 40px rgba(232,97,26,0.6), inset 0 1px 2px rgba(255,255,255,0.3); transition: all 0.3s; }
+.admin-edit-cancel-btn { border-radius: 0.5rem; transition: all 0.2s; }
+
+/* Extracted from JS Hack (SCR-12) */
+::placeholder { color: var(--minerva-text-muted) !important; opacity: 0.5 !important; }
