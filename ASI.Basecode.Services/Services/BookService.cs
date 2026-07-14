@@ -42,42 +42,48 @@ namespace ASI.Basecode.Services.Services
             _userRepository = userRepository;
         }
 
-        public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null)
+        private IQueryable<Book> ApplyBookFilters(IQueryable<Book> query, string search, int? genreId, BookAvailabilityStatus? status)
         {
-            var booksQuery = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
-
             if (!string.IsNullOrEmpty(search))
             {
                 search = HttpUtility.UrlDecode(search).ToLower().Trim();
-                booksQuery = booksQuery.Where(b =>
+                query = query.Where(b =>
                     (b.Title != null && b.Title.ToLower().Contains(search)) ||
                     (b.Author != null && b.Author.ToLower().Contains(search)) ||
                     (b.ISBN != null && b.ISBN.ToLower().Contains(search))
                 );
             }
-            if (genreId.HasValue) { booksQuery = booksQuery.Where(b => b.GenreId == genreId); }
+            if (genreId.HasValue) { query = query.Where(b => b.GenreId == genreId); }
             if (status.HasValue)
             {
                 if (status.Value == BookAvailabilityStatus.Available)
                 {
-                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => c.Status == BookStatus.Available && !c.IsDeleted));
+                    query = query.Where(b => b.Copies.Any(c => c.Status == BookStatus.Available && !c.IsDeleted));
                 }
                 else if (status.Value == BookAvailabilityStatus.AllBorrowed)
                 {
-                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
+                    query = query.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
                                              b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Borrowed));
                 }
                 else if (status.Value == BookAvailabilityStatus.Unavailable)
                 {
-                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
+                    query = query.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
                                              b.Copies.Where(c => !c.IsDeleted).All(c => c.Status != BookStatus.Available));
                 }
                 else if (status.Value == BookAvailabilityStatus.Discontinued)
                 {
-                    booksQuery = booksQuery.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
+                    query = query.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
                                              b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued || c.Status == BookStatus.Lost));
                 }
             }
+            return query;
+        }
+
+        public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null)
+        {
+            var booksQuery = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
+
+            booksQuery = ApplyBookFilters(booksQuery, search, genreId, status);
 
             var totalCount = booksQuery.Count();
             var resolvedPageSize = pageSize ?? int.Parse(_configuration["AppSettings:PageSize"] ?? "10");
@@ -536,41 +542,7 @@ namespace ASI.Basecode.Services.Services
         {
             var books = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
 
-            if (!string.IsNullOrEmpty(search))
-            {
-                search = System.Web.HttpUtility.UrlDecode(search).ToLower();
-                books = books.Where(b => b.Title.ToLower().Contains(search) ||
-                                         b.Author.ToLower().Contains(search) ||
-                                         (b.ISBN != null && b.ISBN.Contains(search)));
-            }
-
-            if (genreId.HasValue)
-            {
-                books = books.Where(b => b.GenreId == genreId);
-            }
-
-            if (status.HasValue)
-            {
-                if (status.Value == BookAvailabilityStatus.Available)
-                {
-                    books = books.Where(b => b.Copies.Any(c => c.Status == BookStatus.Available && !c.IsDeleted));
-                }
-                else if (status.Value == BookAvailabilityStatus.AllBorrowed)
-                {
-                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
-                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Borrowed));
-                }
-                else if (status.Value == BookAvailabilityStatus.Unavailable)
-                {
-                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
-                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status != BookStatus.Available));
-                }
-                else if (status.Value == BookAvailabilityStatus.Discontinued)
-                {
-                    books = books.Where(b => b.Copies.Any(c => !c.IsDeleted) &&
-                                             b.Copies.Where(c => !c.IsDeleted).All(c => c.Status == BookStatus.Discontinued || c.Status == BookStatus.Lost));
-                }
-            }
+            books = ApplyBookFilters(books, search, genreId, status);
 
             var exportRecords = books.ToList().Select(b => new BookExportCsvRecord
             {
