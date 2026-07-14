@@ -4,23 +4,21 @@
     Layout = "~/Views/Shared/_AuthLayout.cshtml";
     ViewData["Title"] = "Login Page";
 }
-<div>
-    @Html.AntiForgeryToken()
-</div>
 
 <div class="auth-wrapper">
     <div class="auth-card">
-        <!-- Brand -->
+        <!-- Branding Header -->
         <div class="auth-brand">
             <img src="~/img/Minerva Plain Word Long.png" alt="Minerva Logo" style="max-height: 45px; width: auto;" />
         </div>
 
-        <!-- Heading -->
+        <!-- Welcome Text -->
         <h1 class="auth-heading">Welcome Back</h1>
         <p class="auth-subheading">Sign in to continue your journey</p>
 
-        <!-- Login Form -->
+        <!-- TRACING: Submits to [HttpPost] Login(LoginViewModel model) in AccountController -->
         <form method="post" action="/Account/Login" id="loginForm">
+            @Html.AntiForgeryToken()
             <div class="auth-field">
                 <label class="auth-label" for="loginEmail">Email Address</label>
                 <div class="auth-input-wrapper">
