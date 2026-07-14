@@ -5,7 +5,7 @@
 }
 
 
-<!-- ==================== HERO SECTION ==================== -->
+<!-- Hero Section: Landing Intro -->
 <section id="hero" class="hero-fullscreen position-relative d-flex align-items-center">
     <div class="hero-bg-overlay"></div>
     <div class="container position-relative z-1 pt-4">
@@ -82,10 +82,10 @@
 
 <div class="container">
 
-    <!-- ==================== BENTO BOX FEATURES ==================== -->
+    <!-- Feature Grid: System Statistics & Highlights -->
     <section class="bento-grid" id="features" style="scroll-margin-top: 90px;">
 
-        <!-- 50,000+ Premium Titles (Large Item) -->
+        <!-- TRACING: TotalCatalogTitles and FeaturedBooks populated via _bookService in HomeController -->
         <div class="feature-card bento-item bento-large bento-large-split">
             <div class="bento-large-left">
                 <div class="feature-icon-wrapper icon-orange">
@@ -152,7 +152,7 @@
                 </div>
             </div>
         </div>
-        <!-- 24/7 Access Card (Tall Item) -->
+        <!-- Feature Card: 24/7 Access -->
         <div class="feature-card bento-item bento-tall feature-card-access">
             <span class="badge-always-open">ALWAYS OPEN</span>
             <div class="feature-icon-wrapper icon-brown">
@@ -174,7 +174,7 @@
             </div>
         </div>
 
-        <!-- Secure & Private -->
+        <!-- Feature Card: Security Features -->
         <div class="feature-card bento-item feature-card-small">
             <div class="scanning-laser"></div>
             <div class="feature-icon-wrapper icon-green-bright">
@@ -191,7 +191,7 @@
             </div>
         </div>
 
-        <!-- Reader Community -->
+        <!-- TRACING: TotalActiveMembers is fetched via _userService.GetMembers() in HomeController -->
         <div class="feature-card bento-item bento-medium feature-card-small d-flex flex-column justify-content-center overflow-hidden">
             <div class="d-flex align-items-center mb-2 px-md-3">
                 <div class="feature-icon-wrapper icon-teal me-3 mb-0">
@@ -232,7 +232,7 @@
             </div>
         </div>
 
-        <!-- Browse by Genre (Wide Item) -->
+        <!-- Feature Card: Genre Marquee -->
         <div class="feature-card bento-item bento-wide feature-card-small" style="padding: 1.5rem 0;">
             <div style="padding: 0 1.5rem;">
                 <div class="feature-icon-wrapper icon-pink" style="margin-bottom: 0.5rem;">
@@ -330,7 +330,7 @@
         </div>
     </section>
 
-    <!-- ==================== HOW IT WORKS SECTION ==================== -->
+    <!-- Architecture Section: System Flowchart -->
     <section id="how-it-works" class="how-it-works-section py-5 position-relative border-t border-minerva-border" style="scroll-margin-top: 40px;">
         <!-- Background Glows -->
         <div class="flowchart-glow-left"></div>
@@ -491,7 +491,7 @@
         </div>
     </section>
 
-    <!-- ==================== ABOUT US SECTION ==================== -->
+    <!-- Team Section: About Sharp Mindz -->
     <section id="about-us" class="about-us-section py-5 position-relative border-t border-minerva-border" style="scroll-margin-top: 40px;">
         <div class="container position-relative z-1">
             <!-- Header -->
@@ -587,119 +587,5 @@
 </div>
 
 @section Scripts {
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const dynamicTextElement = document.getElementById("dynamic-hero-text");
-            if (!dynamicTextElement) return;
-
-            const words = ["Knowledge", "Stories", "Possibilities", "Adventures", "Worlds"];
-            let currentIndex = 0;
-
-            setInterval(() => {
-                // Fade out
-                dynamicTextElement.style.opacity = 0;
-
-                setTimeout(() => {
-                    // Change word while invisible
-                    currentIndex = (currentIndex + 1) % words.length;
-                    dynamicTextElement.innerHTML = `<em>${words[currentIndex]}</em>`;
-
-                    // Fade back in
-                    dynamicTextElement.style.opacity = 1;
-                }, 500); // Wait for the 0.5s CSS transition to finish fading out
-            }, 3000); // Change word every 3 seconds
-
-            // --- Stats Accordion Auto-Play ---
-            const statsCards = document.querySelectorAll('#hero-stats-accordion .stat-card');
-            if (statsCards.length === 0) return;
-
-            let currentAccordionIndex = 0;
-            let accordionInterval;
-
-            const activateCard = (index) => {
-                statsCards.forEach(c => c.classList.remove('active'));
-                statsCards[index].classList.add('active');
-            };
-
-            const startAccordionAutoPlay = () => {
-                if (window.innerWidth < 992) return;
-
-                // Clear any existing interval to prevent overlap
-                clearInterval(accordionInterval);
-                accordionInterval = setInterval(() => {
-                    currentAccordionIndex = (currentAccordionIndex + 1) % statsCards.length;
-                    activateCard(currentAccordionIndex);
-                }, 3500); // Change every 3.5 seconds
-            };
-
-            const stopAccordionAutoPlay = () => {
-                clearInterval(accordionInterval);
-            };
-
-            // Initialize auto-play
-            startAccordionAutoPlay();
-
-            // Hover interactions: Manage interval on the parent row to prevent flickering
-            const statsRow = document.getElementById('hero-stats-accordion');
-
-            if (statsRow) {
-                statsRow.addEventListener('mouseenter', () => {
-                    if (window.innerWidth < 992) return;
-                    stopAccordionAutoPlay();
-                });
-
-                statsRow.addEventListener('mouseleave', () => {
-                    if (window.innerWidth < 992) return;
-                    startAccordionAutoPlay();
-                });
-            }
-
-            statsCards.forEach((card, index) => {
-                card.addEventListener('mouseenter', () => {
-                    if (window.innerWidth < 992) return;
-                    // Idempotent activation: won't flicker if called repeatedly
-                    if (!card.classList.contains('active')) {
-                        currentAccordionIndex = index;
-                        activateCard(currentAccordionIndex);
-                    }
-                });
-            });
-
-            // Handle window resize gracefully
-            window.addEventListener('resize', () => {
-                if (window.innerWidth < 992) {
-                    stopAccordionAutoPlay();
-                } else {
-                    startAccordionAutoPlay();
-                }
-            });
-
-            // --- Scroll Reveal Animations & Micro-Interactions ---
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
-
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('reveal-visible');
-                        observer.unobserve(entry.target); // Only animate once
-                    }
-                });
-            }, observerOptions);
-
-            const revealItems = document.querySelectorAll('.bento-item, .reveal-item');
-            revealItems.forEach((item, idx) => {
-                // Add staggered transition delays via inline style so they load sequentially
-                item.style.transitionDelay = `${(idx % 4) * 0.15}s`;
-                revealObserver.observe(item);
-            });
-
-                    // --- Featured Books Carousel ---
-            // The carousel is now powered entirely by pure CSS animations (carousel-swipe keyframes).
-            // No Javascript interval needed!
-            });
-    </script>
+    <script src="~/js/landing.js"></script>
 }
