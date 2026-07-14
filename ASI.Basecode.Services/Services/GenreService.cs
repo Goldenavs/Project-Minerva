@@ -32,6 +32,23 @@ namespace ASI.Basecode.Services.Services
             }).ToList();
         }
 
+        public (List<GenreViewModel> Genres, int TotalCount) GetGenresPaginated(int page, int pageSize)
+        {
+            var query = _genreRepository.GetGenres();
+            var totalCount = query.Count();
+            var genres = query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(g => new GenreViewModel
+                {
+                    Id = g.Id,
+                    Name = g.Name,
+                    Description = g.Description
+                })
+                .ToList();
+            return (genres, totalCount);
+        }
+
         public void AddGenre(GenreViewModel model)
         {
             var genre = new Genre

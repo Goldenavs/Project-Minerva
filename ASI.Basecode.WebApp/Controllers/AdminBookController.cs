@@ -138,22 +138,9 @@ namespace ASI.Basecode.WebApp.Controllers
 
             if (model.CoverImageFile != null && model.CoverImageFile.Length > 0)
             {
-                var uploadsFolder = System.IO.Path.Combine(_env.WebRootPath, "images", "book-covers");
-                if (!System.IO.Directory.Exists(uploadsFolder))
-                {
-                    System.IO.Directory.CreateDirectory(uploadsFolder);
-                }
-
-                var uniqueFileName = Guid.NewGuid().ToString() + System.IO.Path.GetExtension(model.CoverImageFile.FileName);
-                var filePath = System.IO.Path.Combine(uploadsFolder, uniqueFileName);
-
-                using (var fileStream = new System.IO.FileStream(filePath, System.IO.FileMode.Create))
-                {
-                    model.CoverImageFile.CopyTo(fileStream);
-                }
-
-                model.CoverImageURL = "/images/book-covers/" + uniqueFileName;
+                model.CoverImageURL = _bookService.UploadCoverImage(model.CoverImageFile, _env.WebRootPath);
             }
+
 
             var serviceModel = new ASI.Basecode.Services.ServiceModels.EditBookViewModel
             {
@@ -176,18 +163,12 @@ namespace ASI.Basecode.WebApp.Controllers
                 if (model.Id.HasValue && model.Id.Value > 0)
                 {
                     _bookService.UpdateBook(serviceModel);
-                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                    {
-                        _adminLogService.LogAction(adminId, Enums.AdminAction.BookUpdated, model.Title, model.Id.Value.ToString());
-                    }
+                    _adminLogService.LogAction(Enums.AdminAction.BookUpdated, model.Title, model.Id.Value.ToString());
                 }
                 else
                 {
                     _bookService.CreateBook(serviceModel);
-                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                    {
-                        _adminLogService.LogAction(adminId, Enums.AdminAction.BookCreated, model.Title, "N/A");
-                    }
+                    _adminLogService.LogAction(Enums.AdminAction.BookCreated, model.Title, "N/A");
                 }
                 return RedirectToAction("Index");
             }
@@ -211,10 +192,7 @@ namespace ASI.Basecode.WebApp.Controllers
             
             if (result.Success)
             {
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.BookDeleted, bookTitle, id.ToString());
-                }
+                _adminLogService.LogAction(Enums.AdminAction.BookDeleted, bookTitle, id.ToString());
                 TempData["SuccessMessage"] = "Book deleted successfully.";
             }
             else
@@ -232,10 +210,7 @@ namespace ASI.Basecode.WebApp.Controllers
 
             if (result.Success)
             {
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.BookStatusChanged, $"{bookTitle} (Discontinued)", id.ToString());
-                }
+                _adminLogService.LogAction(Enums.AdminAction.BookStatusChanged, $"{bookTitle} (Discontinued)", id.ToString());
                 TempData["SuccessMessage"] = "Book copies successfully marked as Discontinued.";
             }
             else
@@ -252,10 +227,7 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 var bookTitle = _bookService.GetBookDetails(bookId)?.Book?.Title ?? "Unknown Book";
                 _bookService.AddBookCopies(bookId, addCopiesCount);
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.CopiesAdded, $"{bookTitle} ({addCopiesCount} copies)", bookId.ToString());
-                }
+                _adminLogService.LogAction(Enums.AdminAction.CopiesAdded, $"{bookTitle} ({addCopiesCount} copies)", bookId.ToString());
             }
             return RedirectToAction("Details", new { id = bookId });
         }
@@ -268,10 +240,7 @@ namespace ASI.Basecode.WebApp.Controllers
             
             if (result.Success)
             {
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.BookStatusChanged, bookTitle, copyId.ToString());
-                }
+                _adminLogService.LogAction(Enums.AdminAction.BookStatusChanged, bookTitle, copyId.ToString());
                 TempData["SuccessMessage"] = "Copy status updated successfully.";
             }
             else
@@ -299,10 +268,7 @@ namespace ASI.Basecode.WebApp.Controllers
                     {
                         _bookService.BulkImportBooks(stream);
                     }
-                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                    {
-                        _adminLogService.LogAction(adminId, Enums.AdminAction.BulkBooksImported, file.FileName, "N/A");
-                    }
+                    _adminLogService.LogAction(Enums.AdminAction.BulkBooksImported, file.FileName, "N/A");
                     TempData["SuccessMessage"] = "Books imported successfully.";
                 }
                 catch (Exception ex)
@@ -319,10 +285,7 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 var fileBytes = _bookService.ExportBooksCsv(searchQuery, genreFilterId, statusFilter);
                 var fileName = $"BookInventory_{DateTime.UtcNow:yyyyMMddHHmmss}.csv";
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.CatalogExported, fileName, "N/A");
-                }
+                _adminLogService.LogAction(Enums.AdminAction.CatalogExported, fileName, "N/A");
                 return File(fileBytes, "text/csv", fileName);
             }
             catch (Exception ex)

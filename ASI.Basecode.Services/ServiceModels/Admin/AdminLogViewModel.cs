@@ -2,10 +2,6 @@ using System;
 
 namespace ASI.Basecode.Services.ServiceModels
 {
-    /// <summary>
-    /// Flat DTO that maps closely to the AdminLog entity.
-    /// Used for service-layer operations and data transfer.
-    /// </summary>
     public class AdminLogViewModel
     {
         public long Id { get; set; }

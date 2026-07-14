@@ -33,7 +33,6 @@ namespace ASI.Basecode.Data.Models
         public DateTime UpdatedAt { get; set; }
         public DateTime? DeletedAt { get; set; }
 
-        // Navigation Properties
         public List<BookCopy> Copies { get; set; } = new();
         public List<Review> Reviews { get; set; } = new();
     }

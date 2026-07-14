@@ -101,8 +101,6 @@ namespace ASI.Basecode.Services.Services
             var user = _repository.GetUsers().FirstOrDefault(x => x.Email == email);
             if (user != null)
             {
-                // Infer when the last token was issued: expiry - lifetime.
-                // Block re-requests within the cooldown window (no new DB column needed).
                 if (user.PasswordTokenExpiry.HasValue)
                 {
                     var issuedAt = user.PasswordTokenExpiry.Value - PasswordResetTokenLifetime;
@@ -180,7 +178,6 @@ namespace ASI.Basecode.Services.Services
                 .AsNoTracking()
                 .Where(u => u.Role == UserRole.Member);
 
-            // Search — no .ToLower() needed, SQL Server collation is case-insensitive
             if (!string.IsNullOrEmpty(search))
             {
                 query = query.Where(u =>
@@ -188,7 +185,6 @@ namespace ASI.Basecode.Services.Services
                     || u.Email.Contains(search));
             }
 
-            // Status filter
             if (!string.IsNullOrEmpty(statusFilter))
             {
                 if (statusFilter.Equals("Active", StringComparison.OrdinalIgnoreCase))
@@ -200,11 +196,9 @@ namespace ASI.Basecode.Services.Services
                     query = query.Where(u => u.IsActive && !u.IsEmailVerified);
             }
 
-            // Count on the lightweight query — no JOINs
             var totalCount = query.Count();
             var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
 
-            // Project directly into DTO — aggregation becomes SQL subqueries
             var memberSummaries = query
                 .OrderByDescending(u => u.CreatedAt)
                 .Skip((page - 1) * pageSize)
@@ -227,6 +221,30 @@ namespace ASI.Basecode.Services.Services
 
             return (memberSummaries, totalPages, totalCount);
         }
+
+        public int GetActiveMemberCount()
+        {
+            return _repository.GetUsers().Count(u => u.Role == UserRole.Member && u.IsActive && u.IsEmailVerified);
+        }
+
+        public (int TotalMembers, int TotalSuspended, int TotalUnverified) GetMemberStatistics()
+        {
+            var stats = _repository.GetUsers()
+                .Where(u => u.Role == UserRole.Member)
+                .GroupBy(u => 1)
+                .Select(g => new
+                {
+                    TotalMembers = g.Count(),
+                    TotalSuspended = g.Count(u => !u.IsActive),
+                    TotalUnverified = g.Count(u => u.IsActive && !u.IsEmailVerified)
+                })
+                .FirstOrDefault();
+
+            return stats != null 
+                ? (stats.TotalMembers, stats.TotalSuspended, stats.TotalUnverified) 
+                : (0, 0, 0);
+        }
+
 
         public User GetUserById(Guid userId)
         {

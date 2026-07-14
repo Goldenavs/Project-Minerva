@@ -7,11 +7,10 @@ namespace ASI.Basecode.Services.Interfaces
 {
     public interface IAdminLogService
     {
-        void LogAction(Guid adminId, AdminAction action, string targetEntity, string targetId);
+        void LogAction(AdminAction action, string targetEntity, string targetId);
         (List<AuditLogItem> Data, int TotalCount, int TotalPages) GetAuditLogs(string searchQuery, string actionFilter, DateTime? startDate, DateTime? endDate, int page, int pageSize);
         byte[] ExportAuditLogsCsv(DateTime? startDate, DateTime? endDate);
 
-        // --- DASHBOARD ---
         List<RecentActivityItem> GetRecentActivity(int count = 5);
     }
 }

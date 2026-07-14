@@ -66,7 +66,17 @@ namespace ASI.Basecode.Data.Repositories
             UnitOfWork.SaveChanges();
         }
 
-        // --- REVIEWS ---
+        public void UpdateBookCopies(IEnumerable<BookCopy> copies)
+        {
+            this.GetDbSet<BookCopy>().UpdateRange(copies);
+            this.UnitOfWork.SaveChanges();
+        }
+
+        public IQueryable<Review> GetReviewsByBookId(int bookId)
+        {
+            return this.GetDbSet<Review>().Where(x => x.BookId == bookId);
+        }
+
         public void AddReview(Review review)
         {
             this.GetDbSet<Review>().Add(review);
@@ -84,14 +94,11 @@ namespace ASI.Basecode.Data.Repositories
             UnitOfWork.SaveChanges();
         }
 
-        // --- MY LOANS ---
         public IQueryable<Loan> GetLoans()
         {
-            // Returns the collection of loans from your DbContext
             return this.GetDbSet<Loan>();
         }
 
-        // --- DASHBOARD ---
         public int GetTotalUniqueTitles()
         {
             return this.GetDbSet<Book>().Count(x => !x.IsDeleted);

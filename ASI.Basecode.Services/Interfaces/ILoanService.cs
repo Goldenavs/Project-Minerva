@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using ASI.Basecode.Services.ServiceModels;
 using static ASI.Basecode.Resources.Constants.Enums;
 
@@ -17,8 +18,11 @@ namespace ASI.Basecode.Services.Interfaces
         void CreateLoan(LoanViewModel model);
         void UpdateLoan(LoanViewModel model);
         DateTime? GetEarliestReturnDateByBookId(int bookId);
+        Task<MarkReturnedResult> MarkAsReturned(Guid loanId);
+        Task<MarkLostResult> MarkAsLost(Guid loanId);
+        BorrowEligibilityResult GetBorrowEligibility(Guid userId);
+        RenewLoanResult RenewLoan(Guid loanId, Guid userId);
 
-        // --- DASHBOARD ---
         int GetActiveLoansCount();
         int GetOverdueItemsCount();
         List<BorrowingTrendPoint> GetBorrowingTrends(DateTime? startDate, DateTime? endDate, string grouping = "Monthly");
