@@ -86,11 +86,7 @@ namespace ASI.Basecode.WebApp.Controllers
             // Fines
             var (fines, totalFines) = _fineService.GetFinesByUserIdPaginated(id, FineStatus.Unpaid, finePage, pageSize);
 
-            // Note: TotalUnpaidFines requires calculating the sum. 
-            // We can fetch just the sum from the service or just get all unpaid fines to sum them. 
-            // For now, we will use a quick query or use the existing service.
-            var allUnpaidFines = _fineService.GetFinesByUserId(id, FineStatus.Unpaid);
-            var totalUnpaidFines = allUnpaidFines.Sum(f => f.Amount);
+            var totalUnpaidFines = _fineService.GetTotalUnpaidAmount(id);
 
             var memberDetailViewModel = new MemberDetailViewModel
             {

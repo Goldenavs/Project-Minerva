@@ -58,6 +58,13 @@ namespace ASI.Basecode.Services.Services
             return fineViewModels;
         }
 
+        public decimal GetTotalUnpaidAmount(Guid userId)
+        {
+            return _fineRepository.GetFines()
+                .Where(f => f.UserId == userId && f.Status == FineStatus.Unpaid)
+                .Sum(f => f.Amount);
+        }
+
         public (List<FineViewModel> Fines, int TotalCount) GetFinesByUserIdPaginated(Guid userId, FineStatus status, int page, int pageSize)
         {
             var query = _fineRepository.GetFines()
