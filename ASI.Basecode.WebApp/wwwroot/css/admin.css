@@ -430,3 +430,85 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .admin-profile-input-wrapper { position: relative; }
 .admin-profile-input-icon-left { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); }
 .admin-profile-input-icon-right { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; }
+
+/* ==========================================================================
+   Admin Reports Inline Extraction (SCR-20, SCR-21, SCR-22)
+   ========================================================================== */
+.admin-report-animate-fade-in { animation: adminProfileFadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.admin-report-btn-dl { padding: 0.5rem 1.25rem; font-size: 0.875rem; }
+
+.admin-report-paper { width: 794px; height: 1123px; box-shadow: 0 8px 48px rgba(0,0,0,0.22); border-radius: 2px; overflow: hidden; }
+.admin-report-paper-inner { padding: 1.5rem 2.5rem; }
+
+.admin-report-header-sub { font-size: 0.5rem; letter-spacing: 0.2em; color: #94a3b8; }
+.admin-report-header-title { color: #0f172a; font-size: 1.25rem; font-weight: 900; }
+.admin-report-header-meta-label { font-size: 0.5rem; letter-spacing: 0.1em; color: #94a3b8; }
+.admin-report-header-meta-val { font-size: 0.75rem; color: #334155; }
+.admin-report-header-meta-date { font-size: 0.65rem; color: #94a3b8; }
+.admin-report-divider-thick { border-bottom: 2px solid #e2e8f0; }
+.admin-report-divider-thin { border-top: 1px solid #e2e8f0; }
+.admin-report-divider-dashed { border-top: 1px dashed #e2e8f0; }
+
+.admin-report-section-title { font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8; }
+
+.admin-report-chart-card { border: 1px solid #e2e8f0; }
+.admin-report-chart-flex { display: flex; flex-direction: column; height: 240px; }
+.admin-report-chart-fixed { height: 240px; }
+.admin-report-chart-wide { height: 180px; }
+
+.admin-report-legend-dot { width: 0.35rem; height: 0.35rem; }
+.admin-report-legend-dot-blue { background-color: #2563eb; }
+.admin-report-legend-dot-green { background-color: #16a34a; }
+.admin-report-legend-dot-red { background-color: #dc2626; }
+.admin-report-legend-label { font-size: 0.55rem; color: #475569; }
+.admin-report-legend-val { font-size: 0.55rem; color: #334155; }
+
+.admin-report-table { font-size: 0.6rem; }
+.admin-report-table-tr { border-bottom: 1px solid #e2e8f0; }
+.admin-report-table-th { font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8; }
+.admin-report-table-w10 { width: 10%; }
+.admin-report-table-w15 { width: 15%; }
+.admin-report-table-w60 { width: 60%; }
+.admin-report-table-td-muted { color: #94a3b8; }
+.admin-report-table-td-dark { color: #334155; }
+.admin-report-table-td-accent { color: #e8611a; }
+.admin-report-table-td-danger { color: #dc2626; }
+.admin-report-table-td-slate { color: #475569; }
+.admin-report-table-max-w { max-width: 150px; }
+.admin-report-table-max-w-sm { max-width: 120px; }
+.admin-report-table-empty { font-size: 0.6rem; }
+
+.admin-report-footer-divider { border-color: #f1f5f9 !important; }
+.admin-report-footer-text { font-size: 0.5rem; color: #cbd5e1; }
+
+@media (max-width: 850px) {
+    .admin-report-paper {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+    }
+    .admin-report-paper .row {
+        flex-direction: column;
+    }
+    .admin-report-paper .col-lg-3,
+    .admin-report-paper .col-lg-4,
+    .admin-report-paper .col-lg-5,
+    .admin-report-paper .col-lg-7,
+    .admin-report-paper .col-lg-8,
+    .admin-report-paper .col-sm-6 {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+    .admin-report-paper h1 {
+        font-size: 1rem !important;
+    }
+    .admin-report-paper .d-flex.align-items-start {
+        flex-direction: column !important;
+        gap: 0.5rem;
+    }
+    .admin-report-paper .text-end {
+        text-align: start !important;
+    }
+}
