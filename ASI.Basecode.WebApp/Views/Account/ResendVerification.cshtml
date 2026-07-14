@@ -6,12 +6,12 @@
 
 <div class="auth-wrapper">
     <div class="auth-card">
-        <!-- Brand -->
+        <!-- Branding Header -->
         <div class="auth-brand">Project Minerva</div>
 
         @if (Model != null && Model.EmailSent)
         {
-            <!-- Success State -->
+            <!-- View State: Success (Email Sent) -->
             <div class="auth-success-icon">
                 <lucide-icon name="mail-check" size="28"></lucide-icon>
             </div>
@@ -35,9 +35,9 @@
         }
         else
         {
-            <!-- Form State -->
-            <div style="text-align:center; margin-bottom:1.5rem;">
-                <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg, rgba(249,168,38,0.15), rgba(232,97,26,0.08));border:1px solid rgba(249,168,38,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto;color:#f9a826;">
+            <!-- View State: Initial Form -->
+            <div class="auth-icon-container-outer">
+                <div class="auth-icon-container-inner">
                     <lucide-icon name="mail-warning" size="24"></lucide-icon>
                 </div>
             </div>
@@ -46,6 +46,7 @@
                 Enter your email address and we'll send you a new link to verify your account.
             </p>
 
+            <!-- TRACING: Submits to [HttpPost] ResendVerification(ResendVerificationViewModel model) in AccountController -->
             <form method="post" asp-controller="Account" asp-action="ResendVerification" id="resendVerificationForm">
                 <div class="auth-field">
                     <label class="auth-label" for="resendEmail">Email Address</label>
