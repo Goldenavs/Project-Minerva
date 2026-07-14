@@ -37,7 +37,7 @@
                 <div class="text-end">
                     <p class="mb-1 text-uppercase fw-bold admin-report-header-meta-label">Report Date</p>
                     <p class="fw-bold mb-0 admin-report-header-meta-val">
-                        @Model?.GeneratedAt.ToString("MMMM dd, yyyy")
+                        @Model?.StartDate.ToString("MMM dd, yyyy") - @Model?.EndDate.ToString("MMM dd, yyyy")
                     </p>
                     <p class="mt-1 mb-0 admin-report-header-meta-date">
                         Generated: @DateTime.Now.ToString("MMMM dd, yyyy")
@@ -65,19 +65,19 @@
                 <div class="row g-3 mb-3">
                 <div class="col-lg-4">
                     <div class="h-100 rounded p-2 admin-report-chart-card admin-report-chart-flex">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberStatusChart", ChartType = "doughnut", Title = "Member Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Active", "Inactive", "Suspended" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.StatusDistribution?.Active ?? 0, Model?.StatusDistribution?.Inactive ?? 0, Model?.StatusDistribution?.Suspended ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Current distribution" } }' />
+                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberStatusChart", ChartType = "doughnut", Title = "Member Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Active", "Inactive", "Suspended" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.ActiveMembers ?? 0, (Model?.TotalMembers ?? 0) - (Model?.ActiveMembers ?? 0) - (Model?.SuspendedMembers ?? 0), Model?.SuspendedMembers ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Current distribution" } }' />
                         <div class="mt-2 pt-2 admin-report-divider-dashed">
                             <div class="d-flex align-items-center justify-content-between mb-1">
                                 <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot admin-report-legend-dot-green"></div><span class="admin-report-legend-label">Active</span></div>
-                                <div class="fw-bold admin-report-legend-val">@(Model?.StatusDistribution?.Active ?? 0)</div>
+                                <div class="fw-bold admin-report-legend-val">@(Model?.ActiveMembers ?? 0)</div>
                             </div>
                             <div class="d-flex align-items-center justify-content-between mb-1">
                                 <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot" style="background-color: #94a3b8;"></div><span class="admin-report-legend-label">Inactive</span></div>
-                                <div class="fw-bold admin-report-legend-val">@(Model?.StatusDistribution?.Inactive ?? 0)</div>
+                                <div class="fw-bold admin-report-legend-val">@((Model?.TotalMembers ?? 0) - (Model?.ActiveMembers ?? 0) - (Model?.SuspendedMembers ?? 0))</div>
                             </div>
                             <div class="d-flex align-items-center justify-content-between mb-1">
                                 <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot admin-report-legend-dot-red"></div><span class="admin-report-legend-label">Suspended</span></div>
-                                <div class="fw-bold admin-report-legend-val">@(Model?.StatusDistribution?.Suspended ?? 0)</div>
+                                <div class="fw-bold admin-report-legend-val">@(Model?.SuspendedMembers ?? 0)</div>
                             </div>          
                         </div>
                     </div>
@@ -111,8 +111,8 @@
                                     {
                                         <tr>
                                             <td class="py-1 pe-2 admin-report-table-td-muted">@rank.ToString("D2")</td>
-                                            <td class="py-1 fw-bold pe-2 text-truncate admin-report-table-td-dark admin-report-table-max-w" title="@member.Name">@member.Name</td>
-                                            <td class="py-1 text-center fw-bold admin-report-table-td-accent">@member.LoanCount</td>
+                                            <td class="py-1 fw-bold pe-2 text-truncate admin-report-table-td-dark admin-report-table-max-w" title="@member.MemberName">@member.MemberName</td>
+                                            <td class="py-1 text-center fw-bold admin-report-table-td-accent">@member.TotalLoans</td>
                                         </tr>
                                         rank++;
                                     }
@@ -130,29 +130,29 @@
 
                 <div class="col-lg-5">
                     <div class="pt-2 admin-report-divider-thin">
-                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Newest Registrations</p>
+                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Recent Suspensions</p>
                         <table class="w-100 admin-report-table">
                             <thead>
                                 <tr class="admin-report-table-tr">
                                     <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th">Name</th>
-                                    <th class="pb-1 text-end fw-bold text-uppercase admin-report-table-th">Joined</th>
+                                    <th class="pb-1 text-end fw-bold text-uppercase admin-report-table-th">Reason</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @if (Model?.NewestMembers != null && Model.NewestMembers.Any())
+                                @if (Model?.RecentSuspensions != null && Model.RecentSuspensions.Any())
                                 {
-                                    foreach (var member in Model.NewestMembers.Take(6))
+                                    foreach (var member in Model.RecentSuspensions.Take(6))
                                     {
                                         <tr>
-                                            <td class="py-1 text-truncate admin-report-table-td-slate admin-report-table-max-w-sm" title="@member.Name">@member.Name</td>
-                                            <td class="py-1 text-end" style="color: #16a34a;">@member.DateJoined.ToString("MMM dd")</td>
+                                            <td class="py-1 text-truncate admin-report-table-td-slate admin-report-table-max-w-sm" title="@member.MemberName">@member.MemberName</td>
+                                            <td class="py-1 text-end" style="color: #dc2626;">@member.Reason</td>
                                         </tr>
                                     }
                                 }
                                 else
                                 {
                                     <tr>
-                                        <td colspan="2" class="py-2 text-center text-muted admin-report-table-empty">No recent registrations.</td>
+                                        <td colspan="2" class="py-2 text-center text-muted admin-report-table-empty">No recent suspensions.</td>
                                     </tr>
                                 }
                             </tbody>
