@@ -14,6 +14,7 @@ namespace ASI.Basecode.Data.Interfaces
         Fine GetFineById(Guid id);
         void AddFine(Fine fine);
         void AddFines(IEnumerable<Fine> fines);
+        void UpdateFines(IEnumerable<Fine> fines);
         void UpdateFine(Fine fine);
     }
 }

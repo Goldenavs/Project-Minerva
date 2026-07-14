@@ -44,6 +44,7 @@ namespace ASI.Basecode.WebApp
             this._services.AddScoped<IMemberService, MemberService>();
             this._services.AddScoped<ISystemSettingsService, SystemSettingsService>();
             this._services.AddScoped<IReportService, ReportService>();
+            this._services.AddScoped<IDashboardService, DashboardService>();
 
             // Repositories
             this._services.AddScoped<IUserRepository, UserRepository>();

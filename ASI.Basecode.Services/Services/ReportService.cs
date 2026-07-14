@@ -27,7 +27,6 @@ namespace ASI.Basecode.Services.Services
             double onTimeRate = kpis.TotalLoans > 0 ? (double)kpis.OnTimeReturns / kpis.TotalLoans * 100 : 0;
             double overdueRate = kpis.TotalLoans > 0 ? (double)kpis.LateReturns / kpis.TotalLoans * 100 : 0;
 
-            // Determine binning based on date range difference
             var daysDiff = (endDate - startDate).TotalDays;
             string binning = "Month";
             if (daysDiff <= 14) binning = "Day";

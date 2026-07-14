@@ -64,7 +64,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 }
             }
 
-            var (_, _, totalMembers) = _userService.GetMembers(null, "Active", 1, int.MaxValue);
+            var totalMembers = _userService.GetActiveMemberCount();
 
             var viewModel = new LandingPageViewModel
             {
@@ -72,12 +72,8 @@ namespace ASI.Basecode.WebApp.Controllers
                 TotalPhysicalCopies = _bookService.GetTotalPhysicalCopies(),
                 TotalActiveMembers = totalMembers,
                 TotalGenres = _genreService.GetGenres().Count,
-                // Assign the featured books here (assuming GetFeaturedBooks returns List<BookViewModel>)
                 FeaturedBooks = _bookService.GetFeaturedBooks(3)
             };
-
-            Console.WriteLine("DEBUG: FeaturedBooks Count = " + (viewModel.FeaturedBooks?.Count ?? 0));
-
             return View(viewModel);
         }
 

@@ -38,9 +38,33 @@
         </div>
         
         <!-- Action Filter -->
-        <select asp-for="ActionFilter" asp-items="Html.GetEnumSelectList<Enums.AdminAction>()" class="form-select text-white border-0 py-2 rounded admin-audit-filter-select">
-            <option value="">All Actions</option>
-        </select>
+        @{
+            var actionList = Html.GetEnumSelectList<Enums.AdminAction>();
+            var selectedText = "All Actions";
+            if (!string.IsNullOrEmpty(Model?.ActionFilter))
+            {
+                var selectedItem = actionList.FirstOrDefault(x => x.Value == Model.ActionFilter || x.Text.Replace(" ", "") == Model.ActionFilter);
+                if (selectedItem != null) selectedText = selectedItem.Text;
+            }
+        }
+        <div class="dropdown">
+            <button class="btn dropdown-toggle text-white border-0 py-2 rounded text-start d-flex align-items-center justify-content-between" 
+                    type="button" 
+                    id="actionFilterDropdownBtn" 
+                    data-bs-toggle="dropdown" 
+                    aria-expanded="false" 
+                    style="background-color: var(--minerva-surface); font-size: 0.875rem; width: 220px; box-shadow: none;">
+                <span id="actionFilterBtnText" class="text-truncate" style="max-width: 170px;">@selectedText</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark shadow" aria-labelledby="actionFilterDropdownBtn" style="max-height: 250px; overflow-y: auto; background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); font-size: 0.875rem;">
+                <li><a class="dropdown-item @(string.IsNullOrEmpty(Model?.ActionFilter) ? "active" : "")" href="#" data-value="">All Actions</a></li>
+                @foreach (var item in actionList)
+                {
+                    <li><a class="dropdown-item @(Model?.ActionFilter == item.Value || Model?.ActionFilter == item.Text.Replace(" ", "") ? "active" : "")" href="#" data-value="@item.Value">@item.Text</a></li>
+                }
+            </ul>
+            <input type="hidden" asp-for="ActionFilter" id="ActionFilterHidden" />
+        </div>
 
         <!-- Date Range Filter -->
         <div class="d-flex align-items-center gap-2 px-3 py-2 rounded admin-audit-filter-container">
@@ -146,5 +170,22 @@
         } catch (err) {
             console.error('Error checking logs:', err);
         }
+    });
+
+
+    // Handle custom dropdown selection
+    document.querySelectorAll('#actionFilterDropdownBtn + .dropdown-menu .dropdown-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            const value = this.getAttribute('data-value');
+            const text = this.textContent;
+            
+            document.getElementById('ActionFilterHidden').value = value;
+            document.getElementById('actionFilterBtnText').textContent = text;
+            
+            // Remove active class from all, add to clicked
+            this.closest('.dropdown-menu').querySelectorAll('.dropdown-item').forEach(el => el.classList.remove('active'));
+            this.classList.add('active');
+        });
     });
 </script>

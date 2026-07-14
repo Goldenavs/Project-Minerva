@@ -14,5 +14,6 @@ namespace ASI.Basecode.Data.Interfaces
         bool UserExistsByEmail(string email);
         void AddUser(User user);
         void UpdateUser(User user);
+        User GetUserById(Guid Id);
     }
 }

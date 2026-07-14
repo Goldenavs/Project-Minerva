@@ -20,6 +20,11 @@ namespace ASI.Basecode.Data.Repositories
             return this.GetDbSet<User>();
         }
 
+        public User GetUserById(Guid Id)
+        {
+            return this.GetDbSet<User>().FirstOrDefault(u => u.Id == Id);
+        }
+
         public bool UserExists(Guid Id)
         {
             return this.GetDbSet<User>().Any(x => x.Id == Id);

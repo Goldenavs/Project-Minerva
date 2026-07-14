@@ -5,8 +5,11 @@ using ASI.Basecode.Services.ServiceModels;
 using System.Linq;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using static ASI.Basecode.Resources.Constants.Enums;
+using ASI.Basecode.Services.Helpers;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using AutoMapper;
 
 namespace ASI.Basecode.Services.Services
@@ -15,12 +18,20 @@ namespace ASI.Basecode.Services.Services
     {
         private readonly ILoanRepository _loanRepository;
         private readonly IFineRepository _fineRepository;
+        private readonly ISystemSettingsRepository _systemSettingsRepository;
+        private readonly IConfiguration _configuration;
+        private readonly IUserRepository _userRepository;
+        private readonly IEmailService _emailService;
         private readonly IMapper _mapper;
 
-        public LoanService(ILoanRepository loanRepository, IFineRepository fineRepository, IMapper mapper)
+        public LoanService(ILoanRepository loanRepository, IFineRepository fineRepository, ISystemSettingsRepository systemSettingsRepository, IConfiguration configuration, IUserRepository userRepository, IEmailService emailService, IMapper mapper)
         {
             _loanRepository = loanRepository;
             _fineRepository = fineRepository;
+            _systemSettingsRepository = systemSettingsRepository;
+            _configuration = configuration;
+            _userRepository = userRepository;
+            _emailService = emailService;
             _mapper = mapper;
         }
 
@@ -69,15 +80,14 @@ namespace ASI.Basecode.Services.Services
         public (List<LoanViewModel> Loans, int TotalCount) GetLoansByUserIdPaginated(Guid userId, string tab, string filter, int page, int pageSize)
         {
             var query = _loanRepository.GetLoans()
+                .IgnoreQueryFilters()
                 .Include(l => l.PhysicalBook)
                 .ThenInclude(pb => pb.Book)
                 .Where(l => l.UserId == userId);
 
-            // Filter by Tab
             if (tab.Equals("Current", StringComparison.OrdinalIgnoreCase))
             {
                 query = query.Where(l => l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue);
-                // Sub-filter
                 if (!string.IsNullOrEmpty(filter) && filter != "All")
                 {
                     if (Enum.TryParse<LoanStatus>(filter, true, out var statusEnum))
@@ -86,10 +96,10 @@ namespace ASI.Basecode.Services.Services
                     }
                 }
             }
-            else // History
+            else 
             {
                 query = query.Where(l => l.Status == LoanStatus.Returned || l.Status == LoanStatus.Lost);
-                // Sub-filter
+
                 if (!string.IsNullOrEmpty(filter) && filter != "All")
                 {
                     if (Enum.TryParse<LoanStatus>(filter, true, out var statusEnum))
@@ -101,7 +111,6 @@ namespace ASI.Basecode.Services.Services
 
             var totalCount = query.Count();
             
-            // Order by most recently created/borrowed
             query = query.OrderByDescending(l => l.CreatedAt);
 
             var loans = query
@@ -151,6 +160,158 @@ namespace ASI.Basecode.Services.Services
             return vm;
         }
 
+        public async Task<MarkReturnedResult> MarkAsReturned(Guid loanId)
+        {
+            var loan = _loanRepository.GetLoans()
+                .IgnoreQueryFilters()
+                .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .Include(l => l.Fines)
+                .Include(l => l.Student)
+                .FirstOrDefault(l => l.Id == loanId);
+
+            if (loan == null)
+            {
+                return new MarkReturnedResult { Success = false, ErrorMessage = "Loan not found." };
+            }
+
+            var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
+            var wasOverdue = loan.DueDate.Date < DateTime.UtcNow.Date;
+            decimal? fineAmount = null;
+
+            loan.Status = LoanStatus.Returned;
+            loan.ReturnDate = DateTime.UtcNow;
+            loan.UpdatedAt = DateTime.UtcNow;
+
+            if (loan.PhysicalBook != null)
+            {
+                loan.PhysicalBook.Status = BookStatus.Available;
+                loan.PhysicalBook.UpdatedAt = DateTime.UtcNow;
+            }
+
+            if (wasOverdue)
+            {
+                var systemSettings = _systemSettingsRepository.GetSystemSettings().FirstOrDefault();
+                if (systemSettings != null)
+                {
+                    int daysOverdue = (DateTime.UtcNow.Date - loan.DueDate.Date).Days;
+                    if (daysOverdue < 0) daysOverdue = 0;
+
+                    decimal calculatedFine = systemSettings.BaseFineAmount + (daysOverdue * systemSettings.DailyOverdueRate);
+                    decimal replacementPrice = loan.PhysicalBook?.Book?.ReplacementPrice ?? 0;
+
+                    if (replacementPrice > 0 && calculatedFine >= replacementPrice)
+                    {
+                        calculatedFine = replacementPrice;
+                    }
+
+                    var existingFine = loan.Fines?.FirstOrDefault(f => f.FineType == FineType.Overdue);
+                    if (existingFine == null)
+                    {
+                        var newFine = new Fine
+                        {
+                            Id = Guid.NewGuid(),
+                            UserId = loan.UserId,
+                            LoanId = loan.Id,
+                            Amount = calculatedFine,
+                            FineType = FineType.Overdue,
+                            Status = FineStatus.Unpaid,
+                            CreatedAt = DateTime.UtcNow,
+                            UpdatedAt = DateTime.UtcNow
+                        };
+                        _fineRepository.AddFine(newFine);
+                    }
+                    else
+                    {
+                        existingFine.Amount = calculatedFine;
+                        existingFine.UpdatedAt = DateTime.UtcNow;
+                        _fineRepository.UpdateFine(existingFine);
+                    }
+
+                    fineAmount = calculatedFine;
+                }
+            }
+
+            _loanRepository.UpdateLoan(loan);
+
+            var bookTitle = loan.PhysicalBook?.Book?.Title ?? "N/A";
+            var userEmail = loan.Student?.Email;
+
+            if (!string.IsNullOrEmpty(userEmail))
+            {
+                if (wasOverdue)
+                {
+                    await _emailService.SendBookReturnedWithFineEmailAsync(userEmail, bookTitle, loan.DueDate, loan.ReturnDate ?? DateTime.UtcNow, fineAmount ?? 0m, currencySymbol);
+                }
+                else
+                {
+                    await _emailService.SendBookReturnedEmailAsync(userEmail, bookTitle, loan.ReturnDate ?? DateTime.UtcNow);
+                }
+            }
+
+            return new MarkReturnedResult
+            {
+                Success = true,
+                WasOverdue = wasOverdue,
+                UserId = loan.UserId,
+                UserEmail = userEmail,
+                UserFullName = loan.Student != null 
+                    ? $"{loan.Student.FirstName} {loan.Student.LastName}" 
+                    : "Unknown User",
+                BookTitle = bookTitle,
+                DueDate = loan.DueDate,
+                ReturnDate = loan.ReturnDate ?? DateTime.UtcNow,
+                FineAmount = fineAmount,
+                CurrencySymbol = currencySymbol
+            };
+        }
+
+        public async Task<MarkLostResult> MarkAsLost(Guid loanId)
+        {
+            var loan = _loanRepository.GetLoans()
+                .IgnoreQueryFilters()
+                .Include(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .Include(l => l.Student)
+                .FirstOrDefault(l => l.Id == loanId);
+
+            if (loan != null)
+            {
+                var loanVm = _mapper.Map<LoanViewModel>(loan);
+                loanVm.Status = LoanStatus.Lost;
+                UpdateLoan(loanVm);
+
+                var userEmail = loan.Student?.Email;
+                var bookTitle = loan.PhysicalBook?.Book?.Title ?? "N/A";
+                var userFullName = loan.Student != null ? $"{loan.Student.FirstName} {loan.Student.LastName}" : "Unknown User";
+                decimal? fineAmount = loan.PhysicalBook?.Book?.ReplacementPrice;
+
+                if (!string.IsNullOrEmpty(userEmail))
+                {
+                    var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
+                    await _emailService.SendBookLostEmailAsync(userEmail, bookTitle, fineAmount, currencySymbol);
+                }
+
+                return new MarkLostResult
+                {
+                    Success = true,
+                    ErrorMessage = "",
+                    UserId = loan.UserId,
+                    UserEmail = userEmail,
+                    UserFullName = userFullName,
+                    BookTitle = bookTitle,
+                    ReplacementPrice = fineAmount
+                };
+            }
+            else 
+            {
+                return new MarkLostResult
+                {
+                    Success = false,
+                    ErrorMessage = "Loan not found.",
+                    UserId = Guid.Empty
+                };
+            }
+        }
+
         public bool HasActiveLoansForBook(int bookId)
         {
             return _loanRepository.HasActiveLoansForBook(bookId);
@@ -165,6 +326,83 @@ namespace ASI.Basecode.Services.Services
         {
             return _loanRepository.HasUserBorrowedBook(userId, bookId);
         }
+
+        public BorrowEligibilityResult GetBorrowEligibility(Guid userId)
+        {
+            var systemSettings = _systemSettingsRepository.GetSystemSettings().FirstOrDefault();
+
+            var activeCount = _loanRepository.GetLoans()
+                .Count(l => l.UserId == userId && l.Status == LoanStatus.Active);
+            var hasOverdue = _loanRepository.GetLoans()
+                .Any(l => l.UserId == userId && l.Status == LoanStatus.Overdue);
+            var hasUnpaidFines = _fineRepository.GetFines()
+                .Any(f => f.UserId == userId && f.Status == FineStatus.Unpaid);
+
+            if (hasUnpaidFines)
+                return new BorrowEligibilityResult { LoansAvailable = 0, RestrictionReason = "You have unpaid fines." };
+            if (hasOverdue)
+                return new BorrowEligibilityResult { LoansAvailable = 0, RestrictionReason = "You have overdue loans." };
+            if (systemSettings != null && activeCount >= systemSettings.MaxLoanLimit)
+                return new BorrowEligibilityResult { LoansAvailable = 0, RestrictionReason = "You have reached your maximum active loan limit." };
+
+            return new BorrowEligibilityResult { LoansAvailable = systemSettings != null ? systemSettings.MaxLoanLimit - activeCount : 0 };
+        }
+
+        public RenewLoanResult RenewLoan(Guid loanId, Guid userId)
+        {
+            var loan = _loanRepository.GetLoans()
+                .IgnoreQueryFilters()
+                .FirstOrDefault(l => l.Id == loanId);
+
+            if (loan == null)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = "Could not find the loan record." };
+            }
+
+            if (loan.UserId != userId)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = "Unauthorized to renew this loan." };
+            }
+
+            var hasUnpaidFines = _fineRepository.GetFines()
+                .Any(f => f.UserId == userId && f.Status == FineStatus.Unpaid);
+            
+            if (hasUnpaidFines)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = "You cannot renew loans while you have unpaid fines." };
+            }
+
+            if (loan.Status == LoanStatus.Overdue || loan.DueDate.Date < DateTime.UtcNow.Date)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = "You cannot renew an overdue loan. Please contact the librarian." };
+            }
+
+            if (loan.DueDate.Date != DateTime.UtcNow.Date)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = $"You can only renew on the last day of your loan ({loan.DueDate:MMMM dd, yyyy})." };
+            }
+
+            var systemSettings = _systemSettingsRepository.GetSystemSettings().FirstOrDefault();
+            if (systemSettings == null)
+            {
+                 return new RenewLoanResult { Success = false, ErrorMessage = "System settings not found." };
+            }
+
+            if (loan.RenewalCount >= systemSettings.MaxRenewals)
+            {
+                return new RenewLoanResult { Success = false, ErrorMessage = $"Maximum renewal limit ({systemSettings.MaxRenewals}) reached for this loan." };
+            }
+
+            loan.RenewalCount += 1;
+            loan.DueDate = loan.DueDate.AddDays(systemSettings.StandardLoanDays);
+            loan.UpdatedAt = DateTime.UtcNow;
+
+            _loanRepository.UpdateLoan(loan);
+
+            return new RenewLoanResult { Success = true };
+        }
+
+
 
         public void CreateLoan(LoanViewModel model)
         {
@@ -267,7 +505,6 @@ namespace ASI.Basecode.Services.Services
                 .Min(l => (DateTime?)l.DueDate);
         }
 
-        // --- DASHBOARD ---
         public int GetActiveLoansCount()
         {
             return _loanRepository.GetActiveLoansCount();

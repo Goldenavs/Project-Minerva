@@ -294,3 +294,32 @@ input[type=number] {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(232, 97, 26, 0.4);
 }
+
+/* ---------- 10. Form & Dropdown Enhancements (Dark Theme) ---------- */
+select option {
+    background-color: #1c1c2e;
+    color: white;
+}
+
+/* Style date inputs to fit dark theme */
+input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Dropdown custom styling */
+.dropdown-menu-dark .dropdown-item:hover, .dropdown-menu-dark .dropdown-item:focus {
+    background-color: rgba(255,255,255,0.1);
+}
+.dropdown-menu-dark .dropdown-item.active, .dropdown-menu-dark .dropdown-item:active {
+    background-color: var(--minerva-accent);
+    color: white;
+}
