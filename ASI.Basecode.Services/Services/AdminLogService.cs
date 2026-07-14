@@ -151,6 +151,7 @@ namespace ASI.Basecode.Services.Services
                 AdminAction.GenreCreated => $"Created new genre: {targetEntity}",
                 AdminAction.GenreUpdated => $"Updated genre: {targetEntity}",
                 AdminAction.GenreDeleted => $"Deleted genre: {targetEntity}",
+                AdminAction.ProfileUpdated => $"Updated admin profile (User ID: {targetId})",
                 _ => $"{action} on {targetEntity} ({targetId})"
             };
         }
@@ -186,6 +187,7 @@ namespace ASI.Basecode.Services.Services
                 AdminAction.MemberFinesCleared => "bi bi-cash-coin text-success",
                 AdminAction.SystemSettingsUpdated => "bi bi-gear text-secondary",
                 AdminAction.GenreCreated or AdminAction.GenreUpdated or AdminAction.GenreDeleted => "bi bi-tags text-info",
+                AdminAction.ProfileUpdated => "bi bi-person-gear text-primary",
                 _ => "bi bi-info-circle"
             };
         }

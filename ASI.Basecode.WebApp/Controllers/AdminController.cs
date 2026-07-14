@@ -342,7 +342,7 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 if (Guid.TryParse(userIdString, out var adminId))
                 {
-                    _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.SystemSettingsUpdated, "Admin Profile", userIdString);
+                    _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.ProfileUpdated, "Admin Profile", userIdString);
                 }
 
                 TempData["SuccessMessage"] = "Profile updated successfully.";

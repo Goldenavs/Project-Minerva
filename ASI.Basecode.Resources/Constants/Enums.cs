@@ -42,6 +42,7 @@ namespace ASI.Basecode.Resources.Constants
             // Settings
             SystemSettingsUpdated = 30,
             GenreCreated = 31, GenreUpdated = 32, GenreDeleted = 33,
+            ProfileUpdated = 34,
         }
 
         //API Result Status
