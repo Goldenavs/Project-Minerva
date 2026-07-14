@@ -48,5 +48,11 @@ namespace ASI.Basecode.Data.Repositories
             this.GetDbSet<Fine>().Update(fine);
             this.UnitOfWork.SaveChanges();
         }
+
+        public void UpdateFines(IEnumerable<Fine> fines) 
+        {
+            this.GetDbSet<Fine>().UpdateRange(fines);
+            this.UnitOfWork.SaveChanges();
+        }
     }
 }

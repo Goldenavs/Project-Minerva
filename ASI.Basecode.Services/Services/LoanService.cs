@@ -5,7 +5,9 @@ using ASI.Basecode.Services.ServiceModels;
 using System.Linq;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using static ASI.Basecode.Resources.Constants.Enums;
+using ASI.Basecode.Services.Helpers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using AutoMapper;
@@ -19,15 +21,17 @@ namespace ASI.Basecode.Services.Services
         private readonly ISystemSettingsRepository _systemSettingsRepository;
         private readonly IConfiguration _configuration;
         private readonly IUserRepository _userRepository;
+        private readonly IEmailService _emailService;
         private readonly IMapper _mapper;
 
-        public LoanService(ILoanRepository loanRepository, IFineRepository fineRepository, ISystemSettingsRepository systemSettingsRepository, IConfiguration configuration, IUserRepository userRepository, IMapper mapper)
+        public LoanService(ILoanRepository loanRepository, IFineRepository fineRepository, ISystemSettingsRepository systemSettingsRepository, IConfiguration configuration, IUserRepository userRepository, IEmailService emailService, IMapper mapper)
         {
             _loanRepository = loanRepository;
             _fineRepository = fineRepository;
             _systemSettingsRepository = systemSettingsRepository;
             _configuration = configuration;
             _userRepository = userRepository;
+            _emailService = emailService;
             _mapper = mapper;
         }
 
@@ -158,7 +162,7 @@ namespace ASI.Basecode.Services.Services
             return vm;
         }
 
-        public MarkReturnedResult MarkAsReturned(Guid loanId)
+        public async Task<MarkReturnedResult> MarkAsReturned(Guid loanId)
         {
             var loan = _loanRepository.GetLoans()
                 .IgnoreQueryFilters()
@@ -236,17 +240,64 @@ namespace ASI.Basecode.Services.Services
             // 4. Save the loan updates
             _loanRepository.UpdateLoan(loan);
 
-            // 5. Build and return the result
+            var bookTitle = loan.PhysicalBook?.Book?.Title ?? "N/A";
+            var userEmail = loan.Student?.Email;
+
+            // 5. Send email notification
+            if (!string.IsNullOrEmpty(userEmail))
+            {
+                if (wasOverdue)
+                {
+                    var formattedFine = fineAmount.HasValue 
+                        ? $"{currencySymbol}{fineAmount.Value:N2}" 
+                        : "Pending calculation";
+
+                    var details = new Dictionary<string, string>
+                    {
+                        { "Book Title", bookTitle },
+                        { "Due Date", loan.DueDate.ToString("MMMM dd, yyyy") },
+                        { "Return Date", (loan.ReturnDate ?? DateTime.UtcNow).ToString("MMMM dd, yyyy") },
+                        { "Overdue Fine", formattedFine }
+                    };
+
+                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                        "Book Returned — Overdue Fine Incurred",
+                        $"Your borrowed book has been returned, but it was past the due date. An overdue fine has been applied to your account. Please settle the fine at the library to keep your borrowing privileges active.",
+                        details,
+                        "Please visit the librarian to pay your outstanding fine. Your borrowing privileges may be restricted until the fine is cleared."
+                    );
+
+                    await _emailService.SendEmailAsync(userEmail, "Book Returned — Overdue Fine Incurred — Project Minerva", emailBody);
+                }
+                else
+                {
+                    var details = new Dictionary<string, string>
+                    {
+                        { "Book Title", bookTitle },
+                        { "Return Date", (loan.ReturnDate ?? DateTime.UtcNow).ToString("MMMM dd, yyyy") }
+                    };
+
+                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                        "Book Returned Successfully",
+                        "Your borrowed book has been returned on time. Thank you for being a responsible borrower!",
+                        details
+                    );
+
+                    await _emailService.SendEmailAsync(userEmail, "Book Returned Successfully — Project Minerva", emailBody);
+                }
+            }
+
+            // 6. Build and return the result
             return new MarkReturnedResult
             {
                 Success = true,
                 WasOverdue = wasOverdue,
                 UserId = loan.UserId,
-                UserEmail = loan.Student?.Email,
+                UserEmail = userEmail,
                 UserFullName = loan.Student != null 
                     ? $"{loan.Student.FirstName} {loan.Student.LastName}" 
                     : "Unknown User",
-                BookTitle = loan.PhysicalBook?.Book?.Title ?? "N/A",
+                BookTitle = bookTitle,
                 DueDate = loan.DueDate,
                 ReturnDate = loan.ReturnDate ?? DateTime.UtcNow,
                 FineAmount = fineAmount,

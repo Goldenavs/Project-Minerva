@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using ASI.Basecode.Services.ServiceModels;
 using static ASI.Basecode.Resources.Constants.Enums;
 
@@ -17,7 +18,7 @@ namespace ASI.Basecode.Services.Interfaces
         void CreateLoan(LoanViewModel model);
         void UpdateLoan(LoanViewModel model);
         DateTime? GetEarliestReturnDateByBookId(int bookId);
-        MarkReturnedResult MarkAsReturned(Guid loanId);
+        Task<MarkReturnedResult> MarkAsReturned(Guid loanId);
 
         // --- DASHBOARD ---
         int GetActiveLoansCount();

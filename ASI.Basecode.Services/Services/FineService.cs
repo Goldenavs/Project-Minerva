@@ -2,23 +2,32 @@ using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.ServiceModels;
+using ASI.Basecode.Services.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using static ASI.Basecode.Resources.Constants.Enums;
 using Microsoft.EntityFrameworkCore;
 using AutoMapper;
+using Microsoft.Extensions.Configuration;
 
 namespace ASI.Basecode.Services.Services
 {
     public class FineService : IFineService
     {
         private readonly IFineRepository _fineRepository;
+        private readonly IUserRepository _userRepository;
+        private readonly IEmailService _emailService;
+        private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
 
-        public FineService(IFineRepository fineRepository, IMapper mapper)
+        public FineService(IFineRepository fineRepository, IUserRepository userRepository, IEmailService emailService, IConfiguration configuration, IMapper mapper)
         {
             _fineRepository = fineRepository;
+            _userRepository = userRepository;
+            _emailService = emailService;
+            _configuration = configuration;
             _mapper = mapper;
         }
 
@@ -151,6 +160,56 @@ namespace ASI.Basecode.Services.Services
             fine.UpdatedAt = DateTime.UtcNow;
 
             _fineRepository.UpdateFine(fine);
+        }
+
+        public async Task<ClearFinesResult> ClearFines(Guid userId)
+        {
+            var fines = _fineRepository.GetFines()
+                .Include(f => f.Loan).ThenInclude(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
+                .Where(f => f.UserId == userId && f.Status == FineStatus.Unpaid)
+                .ToList();
+
+            var totalAmount = fines.Sum(f => f.Amount);
+
+            foreach (var fine in fines)
+            {
+                fine.Status = FineStatus.Paid;
+                fine.PaidAt = DateTime.UtcNow;
+            }
+
+            if (fines.Any())
+            {
+                _fineRepository.UpdateFines(fines);
+            }
+
+            var user = _userRepository.GetUserById(userId);
+            if (user != null && !string.IsNullOrEmpty(user.Email))
+            {
+                var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
+
+                var details = new Dictionary<string, string>
+                {
+                    { "Total Amount Cleared", $"{currencySymbol}{totalAmount:N2}" },
+                    { "Number of Fines Settled", fines.Count.ToString() },
+                    { "Date Cleared", DateTime.UtcNow.ToString("MMMM dd, yyyy") },
+                    { "Account Status", "Active — Borrowing Restored" }
+                };
+
+                var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
+                    "Fines Cleared — Account Reactivated",
+                    "All your outstanding fines have been successfully settled. Your borrowing privileges have been fully restored — you can now borrow books again. This email serves as your receipt.",
+                    details
+                );
+
+                await _emailService.SendEmailAsync(user.Email, "Fines Cleared & Account Reactivated — Project Minerva", emailBody);
+            }
+
+            return new ClearFinesResult
+            {
+                Success = true,
+                UserId = user?.Id ?? userId,
+                UserFullName = user != null ? $"{user.FirstName} {user.LastName}" : "Unknown User"
+            };
         }
     }
 }

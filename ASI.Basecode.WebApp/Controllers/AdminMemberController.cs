@@ -124,53 +124,10 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpPost]
         public async Task<IActionResult> MarkReturned(Guid id)
         {
-            var result = _loanService.MarkAsReturned(id);
+            var result = await _loanService.MarkAsReturned(id);
             if (!result.Success)
             {
                 return NotFound();
-            }
-
-            if (!string.IsNullOrEmpty(result.UserEmail))
-            {
-                if (result.WasOverdue)
-                {
-                    var fineAmount = result.FineAmount.HasValue 
-                        ? $"{result.CurrencySymbol}{result.FineAmount.Value:N2}" 
-                        : "Pending calculation";
-
-                    var details = new Dictionary<string, string>
-                    {
-                        { "Book Title", result.BookTitle },
-                        { "Due Date", result.DueDate.ToString("MMMM dd, yyyy") },
-                        { "Return Date", result.ReturnDate.ToString("MMMM dd, yyyy") },
-                        { "Overdue Fine", fineAmount }
-                    };
-
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Book Returned — Overdue Fine Incurred",
-                        $"Your borrowed book has been returned, but it was past the due date. An overdue fine has been applied to your account. Please settle the fine at the library to keep your borrowing privileges active.",
-                        details,
-                        "Please visit the librarian to pay your outstanding fine. Your borrowing privileges may be restricted until the fine is cleared."
-                    );
-
-                    await _emailService.SendEmailAsync(result.UserEmail, "Book Returned — Overdue Fine Incurred — Project Minerva", emailBody);
-                }
-                else
-                {
-                    var details = new Dictionary<string, string>
-                    {
-                        { "Book Title", result.BookTitle },
-                        { "Return Date", result.ReturnDate.ToString("MMMM dd, yyyy") }
-                    };
-
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Book Returned Successfully",
-                        "Your borrowed book has been returned on time. Thank you for being a responsible borrower!",
-                        details
-                    );
-
-                    await _emailService.SendEmailAsync(result.UserEmail, "Book Returned Successfully — Project Minerva", emailBody);
-                }
             }
 
             if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
@@ -244,37 +201,10 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpPost]
         public async Task<IActionResult> ClearFines(Guid id)
         {
-            var unpaidFines = _fineService.GetFinesByUserId(id, FineStatus.Unpaid);
-            var totalAmount = unpaidFines.Sum(f => f.Amount);
-
-            foreach (var fine in unpaidFines)
+            var result = await _fineService.ClearFines(id);
+            if (!result.Success)
             {
-                fine.Status = FineStatus.Paid;
-                fine.PaidAt = DateTime.UtcNow;
-                _fineService.UpdateFine(fine);
-            }
-
-            // Send email notification
-            var user = _userService.GetUserById(id);
-            if (user != null && !string.IsNullOrEmpty(user.Email))
-            {
-                var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
-
-                var details = new Dictionary<string, string>
-                {
-                    { "Total Amount Cleared", $"{currencySymbol}{totalAmount:N2}" },
-                    { "Number of Fines Settled", unpaidFines.Count.ToString() },
-                    { "Date Cleared", DateTime.UtcNow.ToString("MMMM dd, yyyy") },
-                    { "Account Status", "Active — Borrowing Restored" }
-                };
-
-                var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                    "Fines Cleared — Account Reactivated",
-                    "All your outstanding fines have been successfully settled. Your borrowing privileges have been fully restored — you can now borrow books again. This email serves as your receipt.",
-                    details
-                );
-
-                await _emailService.SendEmailAsync(user.Email, "Fines Cleared & Account Reactivated — Project Minerva", emailBody);
+                return NotFound();
             }
 
             if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
@@ -282,7 +212,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 _adminLogService.LogAction(
                     adminId, 
                     AdminAction.MemberFinesCleared, 
-                    user?.FirstName + " " + user?.LastName ?? "Unknown User", 
+                    result.UserFullName, 
                     id.ToString()
                 );
             }
