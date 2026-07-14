@@ -84,7 +84,7 @@ namespace ASI.Basecode.WebApp.Controllers
 
             if (loginResult == LoginResult.Success)
             {
-                await this._signInManager.SignInAsync(user, true); // Always persistent
+                await this._signInManager.SignInAsync(user, true); 
                 this._session.SetString("UserName", $"{user.FirstName} {user.LastName}");
                 
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
