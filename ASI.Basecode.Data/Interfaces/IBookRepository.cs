@@ -22,9 +22,6 @@ namespace ASI.Basecode.Data.Interfaces
         void AddReview(Review review);
         Review GetReviewByUserAndBook(Guid userId, int bookId);
         void UpdateReview(Review review);
-
-        IQueryable<Loan> GetLoans();
-
         int GetTotalUniqueTitles();
         int GetTotalPhysicalCopies();
         (int Available, int Borrowed) GetInventoryStatusOverview();

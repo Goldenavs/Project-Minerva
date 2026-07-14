@@ -94,11 +94,6 @@ namespace ASI.Basecode.Data.Repositories
             UnitOfWork.SaveChanges();
         }
 
-        public IQueryable<Loan> GetLoans()
-        {
-            return this.GetDbSet<Loan>();
-        }
-
         public int GetTotalUniqueTitles()
         {
             return this.GetDbSet<Book>().Count(x => !x.IsDeleted);

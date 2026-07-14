@@ -118,6 +118,7 @@ namespace ASI.Basecode.Data.Repositories
                 .OrderBy(x => x.Item1)
                 .ToList();
         }
+        
         public List<(int BookId, string Title, int BorrowCount)> GetTopBorrowedBooks(int topN)
         {
             return this.GetDbSet<Loan>()
