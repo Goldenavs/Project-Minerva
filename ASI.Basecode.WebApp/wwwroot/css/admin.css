@@ -322,3 +322,31 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .admin-settings-confirm-dialog { background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 80px rgba(0,0,0,0.7); width: 100%; max-width: 420px; }
 .admin-settings-icon-md { width: 1.25rem; height: 1.25rem; color: #f59e0b; }
 .admin-settings-btn-outline { background-color: transparent; border: 1px solid rgba(255,255,255,0.1); transition: background-color 0.2s; }
+
+/* ==========================================================================
+   Admin Book Details Inline Extraction (SCR-17)
+   ========================================================================== */
+@keyframes adminBookDetailsModalFadeIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.admin-book-alert-error { background-color: rgba(248, 113, 113, 0.1); color: #f87171; border-radius: 0.75rem; }
+.admin-book-alert-success { background-color: rgba(74, 222, 128, 0.1); color: #4ade80; border-radius: 0.75rem; }
+.admin-book-icon-md { width: 20px; height: 20px; }
+.admin-book-icon-sm { width: 16px; height: 16px; }
+.admin-book-icon-xs { width: 12px; height: 12px; }
+.admin-book-cover-container { aspect-ratio: 5/7; box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06); }
+.admin-book-badge { background-color: rgba(232,97,26,0.15); border: 1px solid rgba(232,97,26,0.3); color: var(--minerva-accent); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.admin-book-title { letter-spacing: -0.02em; }
+.admin-book-btn-primary { background-color: var(--minerva-accent); transition: background-color 0.2s; }
+.admin-book-btn-warning { background-color: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.2); transition: all 0.2s; }
+.admin-book-desc { line-height: 1.6; max-width: 800px; }
+.admin-book-table-container { background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 20px 60px rgba(0,0,0,0.4); animation-delay: 0.1s; }
+.admin-book-border-subtle { border-color: rgba(255,255,255,0.05) !important; }
+.admin-book-table-header { background-color: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.05); letter-spacing: 0.1em; text-transform: uppercase; }
+.admin-book-modal-z { z-index: 1050 !important; }
+.admin-book-modal-backdrop { background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+.admin-book-modal-dialog { background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 80px rgba(0,0,0,0.7); width: 100%; max-width: 400px; animation: adminBookDetailsModalFadeIn 0.2s ease-out; }
+.admin-book-text-success { color: #4ade80; }
+.admin-book-input { background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+.admin-book-btn-outline { background-color: transparent; border: 1px solid rgba(255,255,255,0.1); transition: background-color 0.2s; }
