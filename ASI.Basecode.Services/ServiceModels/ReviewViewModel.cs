@@ -9,7 +9,6 @@ namespace ASI.Basecode.Services.ServiceModels
         public Guid UserId { get; set; }
         public int BookId { get; set; }
 
-        // This allows displaying the reviewer's name on the book detail page
         public string UserFullName { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Rating is required.")]

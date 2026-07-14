@@ -27,7 +27,7 @@ namespace ASI.Basecode.Data.Models
 
     public class TimeTrendData
     {
-        public string TimeLabel { get; set; } // e.g., "Jan 2026", "2026-06-01"
+        public string TimeLabel { get; set; }
         public int Count { get; set; }
     }
 

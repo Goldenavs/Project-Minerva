@@ -31,7 +31,6 @@ namespace ASI.Basecode.WebApp.BackgroundServices
         {
             _logger.LogInformation("OverdueLoanBackgroundService is starting.");
 
-            // Delay initial check to avoid immediate emails on every app restart
             await Task.Delay(TimeSpan.FromSeconds(30), stoppingToken);
 
             while (!stoppingToken.IsCancellationRequested)
@@ -105,7 +104,6 @@ namespace ASI.Basecode.WebApp.BackgroundServices
                     loan.UpdatedAt = currentDate;
                 }
 
-                // Update ReminderStatus for loans not yet marked as Overdue
                 if (wasNotYetNotifiedOverdue)
                 {
                     loan.ReminderStatus = ReminderStatus.Overdue;
@@ -169,7 +167,6 @@ namespace ASI.Basecode.WebApp.BackgroundServices
 
             await dbContext.SaveChangesAsync(stoppingToken);
 
-            // After successful save, send consolidated emails
             foreach (var userId in usersNeedingEmail.Keys)
             {
                 try

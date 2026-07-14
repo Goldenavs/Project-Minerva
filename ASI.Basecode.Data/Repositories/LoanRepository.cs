@@ -74,7 +74,6 @@ namespace ASI.Basecode.Data.Repositories
             this.UnitOfWork.SaveChanges();
         }
 
-        // --- DASHBOARD ---
         public int GetActiveLoansCount()
         {
             return this.GetDbSet<Loan>().Count(l => l.Status == ASI.Basecode.Resources.Constants.Enums.LoanStatus.Active);
@@ -92,7 +91,6 @@ namespace ASI.Basecode.Data.Repositories
 
             if (grouping.Equals("Monthly", StringComparison.OrdinalIgnoreCase))
             {
-                // Build complete month skeleton so zero-borrow months still appear on the chart
                 var actuals = baseQuery
                     .GroupBy(l => new { l.BorrowDate.Year, l.BorrowDate.Month })
                     .Select(g => new { Year = g.Key.Year, Month = g.Key.Month, Count = g.Count() })
@@ -112,7 +110,6 @@ namespace ASI.Basecode.Data.Repositories
                 return result;
             }
 
-            // Default to Daily
             return baseQuery
                 .GroupBy(l => l.BorrowDate.Date)
                 .Select(g => new { Date = g.Key, Count = g.Count() })

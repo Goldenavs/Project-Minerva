@@ -29,13 +29,12 @@ namespace ASI.Basecode.WebApp.BackgroundServices
             
             if (!int.TryParse(configuration["AppSettings:OverdueCheckIntervalMinutes"], out _checkIntervalMinutes))
             {
-                _checkIntervalMinutes = 1440; // Default to daily (24 hours)
+                _checkIntervalMinutes = 1440;
             }
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
-            // Delay initial check to avoid immediate emails on every app restart
             await Task.Delay(TimeSpan.FromSeconds(30), stoppingToken);
 
             while (!stoppingToken.IsCancellationRequested)
@@ -65,7 +64,6 @@ namespace ASI.Basecode.WebApp.BackgroundServices
             var tomorrow = DateTime.UtcNow.AddDays(1).Date;
             var today = DateTime.UtcNow.Date;
 
-            // Find loans that are Active, have not been reminded yet, and are due today or tomorrow
             var dueSoonLoans = await dbContext.Loans
                 .Include(l => l.PhysicalBook)
                 .ThenInclude(pb => pb.Book)
@@ -93,7 +91,6 @@ namespace ASI.Basecode.WebApp.BackgroundServices
 
             await dbContext.SaveChangesAsync(stoppingToken);
 
-            // After successful save, send consolidated emails
             foreach (var userId in usersNeedingEmail)
             {
                 try

@@ -72,7 +72,6 @@ namespace ASI.Basecode.WebApp.Controllers
                 TotalPhysicalCopies = _bookService.GetTotalPhysicalCopies(),
                 TotalActiveMembers = totalMembers,
                 TotalGenres = _genreService.GetGenres().Count,
-                // Assign the featured books here (assuming GetFeaturedBooks returns List<BookViewModel>)
                 FeaturedBooks = _bookService.GetFeaturedBooks(3)
             };
             return View(viewModel);

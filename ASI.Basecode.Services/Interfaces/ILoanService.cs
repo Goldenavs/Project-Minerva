@@ -23,7 +23,6 @@ namespace ASI.Basecode.Services.Interfaces
         BorrowEligibilityResult GetBorrowEligibility(Guid userId);
         RenewLoanResult RenewLoan(Guid loanId, Guid userId);
 
-        // --- DASHBOARD ---
         int GetActiveLoansCount();
         int GetOverdueItemsCount();
         List<BorrowingTrendPoint> GetBorrowingTrends(DateTime? startDate, DateTime? endDate, string grouping = "Monthly");

@@ -260,7 +260,6 @@ namespace ASI.Basecode.WebApp.Controllers
                     await _emailService.SendVerifyEmailAsync(model.Email, verifyLink);
                 }
                 
-                // Always set EmailSent = true to prevent email enumeration
                 model.EmailSent = true;
             }
             return View(model);

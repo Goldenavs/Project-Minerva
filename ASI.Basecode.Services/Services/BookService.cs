@@ -279,7 +279,6 @@ namespace ASI.Basecode.Services.Services
             
             _loanService.CreateLoan(loanModel);
 
-            // Send Email Notification
             if (!string.IsNullOrEmpty(user.Email))
             {
                 await _emailService.SendBookBorrowedEmailAsync(user.Email, book.Title, loanModel.BorrowDate, loanModel.DueDate);
@@ -569,7 +568,6 @@ namespace ASI.Basecode.Services.Services
             return memoryStream.ToArray();
         }
 
-        // --- DASHBOARD ---
         public int GetTotalUniqueTitles()
         {
             return _bookRepository.GetTotalUniqueTitles();

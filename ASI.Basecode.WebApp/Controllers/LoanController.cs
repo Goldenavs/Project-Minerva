@@ -84,8 +84,5 @@ namespace ASI.Basecode.WebApp.Controllers
 
             return RedirectToAction("Index");
         }
-
-        // NOTE: Return action intentionally removed.
-        // Only admins can mark books as returned (via AdminMemberController.MarkReturned).
     }
 }

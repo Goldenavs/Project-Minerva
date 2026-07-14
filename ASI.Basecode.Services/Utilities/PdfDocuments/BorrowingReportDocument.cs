@@ -70,7 +70,6 @@ namespace ASI.Basecode.Services.Utilities.PdfDocuments
             {
                 column.Spacing(15);
 
-                // Executive Summary
                 column.Item().Text("EXECUTIVE SUMMARY").FontSize(8).Bold().LetterSpacing(0.18f).FontColor("#94a3b8");
                 column.Item().Row(row =>
                 {
@@ -97,7 +96,6 @@ namespace ASI.Basecode.Services.Utilities.PdfDocuments
                     });
                 });
 
-                // Data Visualizations
                 column.Item().Text("DATA VISUALIZATIONS").FontSize(8).Bold().LetterSpacing(0.18f).FontColor("#94a3b8");
                 column.Item().Row(row =>
                 {
@@ -123,12 +121,10 @@ namespace ASI.Basecode.Services.Utilities.PdfDocuments
                         col.Item().Image(BorrowingTrendChart);
                 });
 
-                // Tables
                 column.Item().Row(row =>
                 {
                     row.Spacing(15);
                     
-                    // Table 1
                     row.RelativeItem(6).Column(col => {
                         col.Item().LineHorizontal(1).LineColor("#e2e8f0");
                         col.Item().PaddingTop(5).Text("TOP BORROWED — DETAIL").FontSize(8).Bold().LetterSpacing(0.18f).FontColor("#94a3b8");
@@ -153,7 +149,6 @@ namespace ASI.Basecode.Services.Utilities.PdfDocuments
                         });
                     });
                     
-                    // Table 2
                     row.RelativeItem(4).Column(col => {
                         col.Item().LineHorizontal(1).LineColor("#e2e8f0");
                         col.Item().PaddingTop(5).Text("RECENT OVERDUE LOANS").FontSize(8).Bold().LetterSpacing(0.18f).FontColor("#94a3b8");

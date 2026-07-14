@@ -37,7 +37,6 @@ namespace ASI.Basecode.WebApp.Data
                     IgnoreReferences = true
                 };
 
-                // 1. Users
                 if (context.Users.Count() <= 2 && File.Exists(Path.Combine(basePath, "users.csv")))
                 {
                     using var reader = new StreamReader(Path.Combine(basePath, "users.csv"));
@@ -50,7 +49,6 @@ namespace ASI.Basecode.WebApp.Data
 
                 var bookMap = new Dictionary<int, int>(); // OldId -> NewId
 
-                // 2. Books
                 if (!context.Books.Any() && File.Exists(Path.Combine(basePath, "books.csv")))
                 {
                     using var reader = new StreamReader(Path.Combine(basePath, "books.csv"));
@@ -75,7 +73,6 @@ namespace ASI.Basecode.WebApp.Data
                     logger.LogInformation($"Seeded {books.Count} books.");
                 }
 
-                // 3. BookCopies
                 if (!context.BookCopies.Any() && File.Exists(Path.Combine(basePath, "bookcopies.csv")))
                 {
                     using var reader = new StreamReader(Path.Combine(basePath, "bookcopies.csv"));
@@ -95,7 +92,6 @@ namespace ASI.Basecode.WebApp.Data
                     logger.LogInformation($"Seeded {copies.Count} book copies.");
                 }
 
-                // 4. Loans
                 if (!context.Loans.Any() && File.Exists(Path.Combine(basePath, "loans.csv")))
                 {
                     using var reader = new StreamReader(Path.Combine(basePath, "loans.csv"));
@@ -110,7 +106,6 @@ namespace ASI.Basecode.WebApp.Data
                     logger.LogInformation($"Seeded {loans.Count} loans.");
                 }
 
-                // 5. Fines
                 if (!context.Fines.Any() && File.Exists(Path.Combine(basePath, "fines.csv")))
                 {
                     using var reader = new StreamReader(Path.Combine(basePath, "fines.csv"));
@@ -121,7 +116,6 @@ namespace ASI.Basecode.WebApp.Data
                     logger.LogInformation($"Seeded {fines.Count} fines.");
                 }
 
-                // 6. Reviews
                 if (!context.Reviews.Any() && File.Exists(Path.Combine(basePath, "reviews.csv")))
                 {
                     using var reader = new StreamReader(Path.Combine(basePath, "reviews.csv"));

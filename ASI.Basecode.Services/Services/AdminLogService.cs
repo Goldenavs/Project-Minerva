@@ -163,7 +163,6 @@ namespace ASI.Basecode.Services.Services
             };
         }
 
-        // --- DASHBOARD ---
         public List<RecentActivityItem> GetRecentActivity(int count = 5)
         {
             var logs = _adminLogRepository.GetLogs()
@@ -182,7 +181,7 @@ namespace ASI.Basecode.Services.Services
         private string GetIconClassForAction(string actionString)
         {
             if (!Enum.TryParse<AdminAction>(actionString, out var action))
-                return "bi bi-info-circle"; // Default
+                return "bi bi-info-circle";
 
             return action switch
             {

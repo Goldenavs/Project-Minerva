@@ -34,7 +34,6 @@ namespace ASI.Basecode.WebApp.Controllers
 
             model.IsEditMode = edit;
 
-            // No extra steps needed here; Fines are already in the model!
             return View(model);
         }
 

@@ -85,11 +85,9 @@ namespace ASI.Basecode.Services.Services
                 .ThenInclude(pb => pb.Book)
                 .Where(l => l.UserId == userId);
 
-            // Filter by Tab
             if (tab.Equals("Current", StringComparison.OrdinalIgnoreCase))
             {
                 query = query.Where(l => l.Status == LoanStatus.Active || l.Status == LoanStatus.Overdue);
-                // Sub-filter
                 if (!string.IsNullOrEmpty(filter) && filter != "All")
                 {
                     if (Enum.TryParse<LoanStatus>(filter, true, out var statusEnum))
@@ -98,10 +96,10 @@ namespace ASI.Basecode.Services.Services
                     }
                 }
             }
-            else // History
+            else 
             {
                 query = query.Where(l => l.Status == LoanStatus.Returned || l.Status == LoanStatus.Lost);
-                // Sub-filter
+
                 if (!string.IsNullOrEmpty(filter) && filter != "All")
                 {
                     if (Enum.TryParse<LoanStatus>(filter, true, out var statusEnum))
@@ -113,7 +111,6 @@ namespace ASI.Basecode.Services.Services
 
             var totalCount = query.Count();
             
-            // Order by most recently created/borrowed
             query = query.OrderByDescending(l => l.CreatedAt);
 
             var loans = query
@@ -181,19 +178,16 @@ namespace ASI.Basecode.Services.Services
             var wasOverdue = loan.DueDate.Date < DateTime.UtcNow.Date;
             decimal? fineAmount = null;
 
-            // 1. Mark the loan as returned
             loan.Status = LoanStatus.Returned;
             loan.ReturnDate = DateTime.UtcNow;
             loan.UpdatedAt = DateTime.UtcNow;
 
-            // 2. Set the physical book copy back to Available
             if (loan.PhysicalBook != null)
             {
                 loan.PhysicalBook.Status = BookStatus.Available;
                 loan.PhysicalBook.UpdatedAt = DateTime.UtcNow;
             }
 
-            // 3. If overdue, calculate and create/update the fine
             if (wasOverdue)
             {
                 var systemSettings = _systemSettingsRepository.GetSystemSettings().FirstOrDefault();
@@ -205,7 +199,6 @@ namespace ASI.Basecode.Services.Services
                     decimal calculatedFine = systemSettings.BaseFineAmount + (daysOverdue * systemSettings.DailyOverdueRate);
                     decimal replacementPrice = loan.PhysicalBook?.Book?.ReplacementPrice ?? 0;
 
-                    // Cap the fine at the book's replacement price
                     if (replacementPrice > 0 && calculatedFine >= replacementPrice)
                     {
                         calculatedFine = replacementPrice;
@@ -238,13 +231,11 @@ namespace ASI.Basecode.Services.Services
                 }
             }
 
-            // 4. Save the loan updates
             _loanRepository.UpdateLoan(loan);
 
             var bookTitle = loan.PhysicalBook?.Book?.Title ?? "N/A";
             var userEmail = loan.Student?.Email;
 
-            // 5. Send email notification
             if (!string.IsNullOrEmpty(userEmail))
             {
                 if (wasOverdue)
@@ -257,7 +248,6 @@ namespace ASI.Basecode.Services.Services
                 }
             }
 
-            // 6. Build and return the result
             return new MarkReturnedResult
             {
                 Success = true,
@@ -294,7 +284,6 @@ namespace ASI.Basecode.Services.Services
                 var userFullName = loan.Student != null ? $"{loan.Student.FirstName} {loan.Student.LastName}" : "Unknown User";
                 decimal? fineAmount = loan.PhysicalBook?.Book?.ReplacementPrice;
 
-                // Send email notification
                 if (!string.IsNullOrEmpty(userEmail))
                 {
                     var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
@@ -516,7 +505,6 @@ namespace ASI.Basecode.Services.Services
                 .Min(l => (DateTime?)l.DueDate);
         }
 
-        // --- DASHBOARD ---
         public int GetActiveLoansCount()
         {
             return _loanRepository.GetActiveLoansCount();

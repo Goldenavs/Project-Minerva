@@ -30,7 +30,6 @@ namespace ASI.Basecode.Resources.Constants
         
         public enum AdminAction
         {
-            // Book Management
             [Display(Name = "Book Created")] BookCreated = 0,
             [Display(Name = "Book Updated")] BookUpdated = 1,
             [Display(Name = "Book Deleted")] BookDeleted = 2,
@@ -39,14 +38,11 @@ namespace ASI.Basecode.Resources.Constants
             [Display(Name = "Catalog Exported")] CatalogExported = 5,
             [Display(Name = "Copies Added")] CopiesAdded = 6,
 
-            // Loan Management
             [Display(Name = "Loan Marked Returned")] LoanMarkedReturned = 10,
             [Display(Name = "Loan Marked Lost")] LoanMarkedLost = 11,
 
-            // Member Management
             [Display(Name = "Member Fines Cleared")] MemberFinesCleared = 20,
 
-            // Settings
             [Display(Name = "System Settings Updated")] SystemSettingsUpdated = 30,
             [Display(Name = "Genre Created")] GenreCreated = 31,
             [Display(Name = "Genre Updated")] GenreUpdated = 32,
@@ -54,7 +50,6 @@ namespace ASI.Basecode.Resources.Constants
             [Display(Name = "Profile Updated")] ProfileUpdated = 34,
         }
 
-        //API Result Status
         public enum Status
         {
             Success,
@@ -62,7 +57,6 @@ namespace ASI.Basecode.Resources.Constants
             CustomErr,
         }
 
-        //Login Result
         public enum LoginResult
         {
             Success = 0,

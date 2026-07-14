@@ -12,7 +12,7 @@ namespace ASI.Basecode.Services.Services
         private readonly IUserRepository _userRepository;
         private readonly ILoanRepository _loanRepository;
         private readonly IFineRepository _fineRepository;
-        private readonly IUserService _userService; // Injected to handle password logic
+        private readonly IUserService _userService;
 
         public MemberService(IUserRepository userRepo, ILoanRepository loanRepo, IFineRepository fineRepo, IUserService userService)
         {

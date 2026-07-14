@@ -72,7 +72,6 @@ namespace ASI.Basecode.Data.Repositories
             this.UnitOfWork.SaveChanges();
         }
 
-        // --- REVIEWS ---
         public IQueryable<Review> GetReviewsByBookId(int bookId)
         {
             return this.GetDbSet<Review>().Where(x => x.BookId == bookId);
@@ -95,14 +94,11 @@ namespace ASI.Basecode.Data.Repositories
             UnitOfWork.SaveChanges();
         }
 
-        // --- MY LOANS ---
         public IQueryable<Loan> GetLoans()
         {
-            // Returns the collection of loans from your DbContext
             return this.GetDbSet<Loan>();
         }
 
-        // --- DASHBOARD ---
         public int GetTotalUniqueTitles()
         {
             return this.GetDbSet<Book>().Count(x => !x.IsDeleted);

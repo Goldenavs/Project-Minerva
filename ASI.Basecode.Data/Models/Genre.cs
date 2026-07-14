@@ -18,7 +18,6 @@ namespace ASI.Basecode.Data.Models
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
 
-        // Navigation Property
         public List<Book> Books { get; set; } = new();
     }
 }

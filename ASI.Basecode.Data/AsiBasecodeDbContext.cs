@@ -73,12 +73,7 @@ namespace ASI.Basecode.Data
                 }
             );
 
-            // Pre-hashed passwords (BCrypt, cost 11):
-            //   Admin123!   -> the hash below
-            //   Student123! -> the hash below
-            // Using static values to prevent EF Core model instability.
             modelBuilder.Entity<User>().HasData(
-                // 1. The Admin Account (Password is admin123)
                 new User
                 {
                     Id = Guid.Parse("11111111-1111-1111-1111-111111111111"), 
@@ -93,7 +88,6 @@ namespace ASI.Basecode.Data
                     CreatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc),
                     UpdatedAt = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc)
                 },
-                // 2. The Member Account (Password is member123)
                 new User
                 {
                     Id = Guid.Parse("22222222-2222-2222-2222-222222222222"), 
@@ -110,7 +104,6 @@ namespace ASI.Basecode.Data
                 }
             );
 
-            // Seed Genres
             var now = new DateTime(2026, 6, 19, 0, 0, 0, DateTimeKind.Utc);
             modelBuilder.Entity<Genre>().HasData(
                 new Genre { Id = 1, Name = "Fiction", CreatedAt = now, UpdatedAt = now },

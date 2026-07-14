@@ -77,7 +77,6 @@ namespace ASI.Basecode.Data.Repositories
 
         public List<TimeTrendData> GetBorrowingTrend(DateTime startDate, DateTime endDate, string timeBinning)
         {
-            // Fetch daily aggregates from the database
             var dailyCounts = _dbContext.Loans
                 .AsNoTracking()
                 .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate)
@@ -85,7 +84,6 @@ namespace ASI.Basecode.Data.Repositories
                 .Select(g => new { Date = g.Key, Count = g.Count() })
                 .ToList();
 
-            // Client-side grouping based on timeBinning
             if (timeBinning == "Day")
             {
                 return dailyCounts.Select(g => new TimeTrendData { TimeLabel = g.Date.ToString("yyyy-MM-dd"), Count = g.Count })
@@ -103,7 +101,7 @@ namespace ASI.Basecode.Data.Repositories
                                   .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
                                   .OrderBy(x => x.TimeLabel).ToList();
             }
-            else // Year
+            else
             {
                 return dailyCounts.GroupBy(d => d.Date.ToString("yyyy"))
                                   .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
