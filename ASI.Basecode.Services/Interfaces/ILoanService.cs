@@ -19,6 +19,7 @@ namespace ASI.Basecode.Services.Interfaces
         void UpdateLoan(LoanViewModel model);
         DateTime? GetEarliestReturnDateByBookId(int bookId);
         Task<MarkReturnedResult> MarkAsReturned(Guid loanId);
+        Task<MarkLostResult> MarkAsLost(Guid loanId);
 
         // --- DASHBOARD ---
         int GetActiveLoansCount();

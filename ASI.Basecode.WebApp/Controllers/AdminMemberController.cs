@@ -146,56 +146,22 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpPost]
         public async Task<IActionResult> MarkLost(Guid id)
         {
-            var loan = _loanService.GetLoanDetails(id);
-            if (loan != null)
+            var result = await _loanService.MarkAsLost(id);
+            if(!result.Success)
             {
-                loan.Status = LoanStatus.Lost;
-                _loanService.UpdateLoan(loan);
-
-                // Send email notification
-                var user = _userService.GetUserById(loan.UserId);
-                if (user != null && !string.IsNullOrEmpty(user.Email))
-                {
-                    var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
-
-                    // Look up the fine that was just created/updated by LoanService.UpdateLoan
-                    var loanFines = _fineService.GetFinesByLoanId(loan.Id);
-                    var lostBookFine = loanFines.FirstOrDefault(f => f.FineType == FineType.LostBook);
-                    var replacementPrice = lostBookFine != null
-                        ? $"{currencySymbol}{lostBookFine.Amount:N2}"
-                        : "To be determined";
-
-                    var details = new Dictionary<string, string>
-                    {
-                        { "Book Title", loan.BookTitle ?? "N/A" },
-                        { "Replacement Price", replacementPrice },
-                        { "Fine Amount", replacementPrice },
-                        { "Account Status", "Suspended" }
-                    };
-
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Book Marked as Lost",
-                        $"The book you borrowed has been marked as lost. Your fine has been updated to the book's replacement price, and your borrowing privileges have been suspended until the fine is settled.",
-                        details,
-                        $"Please approach the librarian to pay the fine of {replacementPrice} and get your account reactivated. You will not be able to borrow books until this is resolved."
-                    );
-
-                    await _emailService.SendEmailAsync(user.Email, "Book Marked as Lost — Project Minerva", emailBody);
-                }
-
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(
-                        adminId, 
-                        AdminAction.LoanMarkedLost, 
-                        user?.FirstName + " " + user?.LastName ?? "Unknown User", 
-                        loan.Id.ToString()
-                    );
-                }
-
-                return RedirectToAction("Details", new { id = loan.UserId });
+                return NotFound();
             }
-            return NotFound();
+
+            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
+            {
+                _adminLogService.LogAction(
+                    adminId, 
+                    AdminAction.LoanMarkedLost, 
+                    result.UserFullName ?? "Unknown User", 
+                    id.ToString()
+                );
+            }
+            return RedirectToAction("Details", new { id = result.UserId });
         }
 
         [HttpPost]

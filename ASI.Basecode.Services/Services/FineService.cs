@@ -61,6 +61,7 @@ namespace ASI.Basecode.Services.Services
         public (List<FineViewModel> Fines, int TotalCount) GetFinesByUserIdPaginated(Guid userId, FineStatus status, int page, int pageSize)
         {
             var query = _fineRepository.GetFines()
+                .IgnoreQueryFilters()
                 .Include(f => f.Loan).ThenInclude(l => l.PhysicalBook).ThenInclude(pb => pb.Book)
                 .Where(f => f.UserId == userId && f.Status == status);
 
