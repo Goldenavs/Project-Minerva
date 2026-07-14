@@ -5,15 +5,6 @@
     ViewData["Title"] = "Sign Up";
 }
 
-<style>
-    /* Required indicator */
-    .auth-label .required-star {
-        color: #e8611a;
-        margin-left: 2px;
-        font-size: 0.85em;
-    }
-</style>
-
 <!-- Added Link to Unified Password Strength CSS -->
 <link rel="stylesheet" href="~/css/password-strength.css" />
 
@@ -30,6 +21,7 @@
 
         <!-- TRACING: Submits to [HttpPost] Signup(SignupViewModel model) in AccountController -->
         <form method="post" action="/Account/Signup" id="signupForm">
+            @Html.AntiForgeryToken()
             <div class="auth-field">
                 <label class="auth-label" for="signupEmail">
                     Email Address<span class="required-star" aria-hidden="true">*</span>
