@@ -192,54 +192,7 @@ namespace ASI.Basecode.WebApp.BackgroundServices
 
         private async Task SendConsolidatedOverdueEmailAsync(IEmailService emailService, User user, List<Loan> userLoans, string currencySymbol)
         {
-            decimal totalFine = 0;
-            var sb = new System.Text.StringBuilder();
-
-            sb.Append(@"<table width=""100%"" cellpadding=""0"" cellspacing=""0"" border=""0"" style=""margin: 0 0 24px 0; background-color: rgba(255,255,255,0.03); border-radius: 10px; overflow: hidden;"">");
-            
-            sb.Append($@"
-                <tr>
-                    <th style=""padding: 12px 16px; color: #f9a826; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: left;"">Book Title</th>
-                    <th style=""padding: 12px 16px; color: #f9a826; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: left;"">Due Date</th>
-                    <th style=""padding: 12px 16px; color: #f9a826; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right;"">Fine</th>
-                </tr>");
-
-            foreach (var loan in userLoans)
-            {
-                var fine = loan.Fines.FirstOrDefault(f => f.FineType == FineType.Overdue);
-                decimal fineAmount = fine?.Amount ?? 0;
-                totalFine += fineAmount;
-
-                string title = loan.PhysicalBook?.Book?.Title ?? "N/A";
-                string dueDateStr = loan.DueDate.ToString("MMMM dd, yyyy");
-                string fineStr = $"{currencySymbol}{fineAmount:N2}";
-
-                sb.Append($@"
-                    <tr>
-                        <td style=""padding: 12px 16px; color: #ffffff; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: left;"">{title}</td>
-                        <td style=""padding: 12px 16px; color: #888888; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: left;"">{dueDateStr}</td>
-                        <td style=""padding: 12px 16px; color: #ffffff; font-size: 14px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right;"">{fineStr}</td>
-                    </tr>");
-            }
-
-            sb.Append($@"
-                <tr>
-                    <td colspan=""2"" style=""padding: 12px 16px; color: #888888; font-size: 14px; text-align: left;""><strong>Total Outstanding Fine:</strong></td>
-                    <td style=""padding: 12px 16px; color: #f9a826; font-size: 16px; font-weight: 700; text-align: right;"">{currencySymbol}{totalFine:N2}</td>
-                </tr>");
-
-            sb.Append("</table>");
-
-            string message = "You have books that have recently become overdue or reached their maximum replacement fine cap. Below is your complete account statement of all currently overdue and unpaid books.";
-
-            var emailBody = EmailTemplateHelper.GetStyledEmailTemplateWithRawContent(
-                "Overdue Account Summary",
-                message,
-                sb.ToString(),
-                "Please return the books as soon as possible and settle your outstanding fines with the librarian."
-            );
-
-            await emailService.SendEmailAsync(user.Email, "Overdue Account Summary — Project Minerva", emailBody);
+            await emailService.SendOverdueAccountSummaryEmailAsync(user.Email, userLoans, currencySymbol);
         }
     }
 }

@@ -248,42 +248,11 @@ namespace ASI.Basecode.Services.Services
             {
                 if (wasOverdue)
                 {
-                    var formattedFine = fineAmount.HasValue 
-                        ? $"{currencySymbol}{fineAmount.Value:N2}" 
-                        : "Pending calculation";
-
-                    var details = new Dictionary<string, string>
-                    {
-                        { "Book Title", bookTitle },
-                        { "Due Date", loan.DueDate.ToString("MMMM dd, yyyy") },
-                        { "Return Date", (loan.ReturnDate ?? DateTime.UtcNow).ToString("MMMM dd, yyyy") },
-                        { "Overdue Fine", formattedFine }
-                    };
-
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Book Returned — Overdue Fine Incurred",
-                        $"Your borrowed book has been returned, but it was past the due date. An overdue fine has been applied to your account. Please settle the fine at the library to keep your borrowing privileges active.",
-                        details,
-                        "Please visit the librarian to pay your outstanding fine. Your borrowing privileges may be restricted until the fine is cleared."
-                    );
-
-                    await _emailService.SendEmailAsync(userEmail, "Book Returned — Overdue Fine Incurred — Project Minerva", emailBody);
+                    await _emailService.SendBookReturnedWithFineEmailAsync(userEmail, bookTitle, loan.DueDate, loan.ReturnDate ?? DateTime.UtcNow, fineAmount ?? 0m, currencySymbol);
                 }
                 else
                 {
-                    var details = new Dictionary<string, string>
-                    {
-                        { "Book Title", bookTitle },
-                        { "Return Date", (loan.ReturnDate ?? DateTime.UtcNow).ToString("MMMM dd, yyyy") }
-                    };
-
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Book Returned Successfully",
-                        "Your borrowed book has been returned on time. Thank you for being a responsible borrower!",
-                        details
-                    );
-
-                    await _emailService.SendEmailAsync(userEmail, "Book Returned Successfully — Project Minerva", emailBody);
+                    await _emailService.SendBookReturnedEmailAsync(userEmail, bookTitle, loan.ReturnDate ?? DateTime.UtcNow);
                 }
             }
 
@@ -328,27 +297,7 @@ namespace ASI.Basecode.Services.Services
                 if (!string.IsNullOrEmpty(userEmail))
                 {
                     var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
-
-                    var replacementPrice = fineAmount.HasValue
-                        ? $"{currencySymbol}{fineAmount.Value:N2}"
-                        : "To be determined";
-
-                    var details = new Dictionary<string, string>
-                    {
-                        { "Book Title", bookTitle },
-                        { "Replacement Price", replacementPrice },
-                        { "Fine Amount", replacementPrice },
-                        { "Account Status", "Suspended" }
-                    };
-
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Book Marked as Lost",
-                        $"The book you borrowed has been marked as lost. Your fine has been updated to the book's replacement price, and your borrowing privileges have been suspended until the fine is settled.",
-                        details,
-                        $"Please approach the librarian to pay the fine of {replacementPrice} and get your account reactivated. You will not be able to borrow books until this is resolved."
-                    );
-
-                    await _emailService.SendEmailAsync(userEmail, "Book Marked as Lost — Project Minerva", emailBody);
+                    await _emailService.SendBookLostEmailAsync(userEmail, bookTitle, fineAmount, currencySymbol);
                 }
 
                 return new MarkLostResult

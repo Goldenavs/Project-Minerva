@@ -282,20 +282,7 @@ namespace ASI.Basecode.Services.Services
             // Send Email Notification
             if (!string.IsNullOrEmpty(user.Email))
             {
-                var details = new System.Collections.Generic.Dictionary<string, string>
-                {
-                    { "Book Title", book.Title },
-                    { "Borrow Date", loanModel.BorrowDate.ToString("MMMM dd, yyyy") },
-                    { "Due Date", loanModel.DueDate.ToString("MMMM dd, yyyy") }
-                };
-
-                var emailBody = ASI.Basecode.Services.Helpers.EmailTemplateHelper.GetStyledEmailTemplate(
-                    "Book Borrowed Successfully",
-                    "You have successfully borrowed a book. Please remember to return it on or before the due date to avoid fines.",
-                    details
-                );
-
-                await _emailService.SendEmailAsync(user.Email, "Book Borrowed Successfully — Project Minerva", emailBody);
+                await _emailService.SendBookBorrowedEmailAsync(user.Email, book.Title, loanModel.BorrowDate, loanModel.DueDate);
             }
 
             return new BorrowBookResult 

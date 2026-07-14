@@ -98,13 +98,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 if (userForEmail != null)
                 {
                     var loginLink = Url.Action("Login", "Account", null, Request.Scheme);
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Password Changed Successfully",
-                        "Your password has been changed successfully. If you did not make this change, please contact support immediately.",
-                        loginLink,
-                        "Log In"
-                    );
-                    await _emailService.SendEmailAsync(userForEmail.Email, "Password Changed Successfully - Project Minerva", emailBody);
+                    await _emailService.SendPasswordChangedEmailAsync(userForEmail.Email, loginLink);
                 }
 
                 TempData["SuccessMessage"] = "Password changed successfully!";

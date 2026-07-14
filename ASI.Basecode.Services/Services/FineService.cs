@@ -194,22 +194,7 @@ namespace ASI.Basecode.Services.Services
             if (user != null && !string.IsNullOrEmpty(user.Email))
             {
                 var currencySymbol = _configuration.GetValue<string>("AppSettings:CurrencySymbol", "₱");
-
-                var details = new Dictionary<string, string>
-                {
-                    { "Total Amount Cleared", $"{currencySymbol}{totalAmount:N2}" },
-                    { "Number of Fines Settled", fines.Count.ToString() },
-                    { "Date Cleared", DateTime.UtcNow.ToString("MMMM dd, yyyy") },
-                    { "Account Status", "Active — Borrowing Restored" }
-                };
-
-                var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                    "Fines Cleared — Account Reactivated",
-                    "All your outstanding fines have been successfully settled. Your borrowing privileges have been fully restored — you can now borrow books again. This email serves as your receipt.",
-                    details
-                );
-
-                await _emailService.SendEmailAsync(user.Email, "Fines Cleared & Account Reactivated — Project Minerva", emailBody);
+                await _emailService.SendFinesClearedEmailAsync(user.Email, totalAmount, currencySymbol);
             }
 
             return new ClearFinesResult
