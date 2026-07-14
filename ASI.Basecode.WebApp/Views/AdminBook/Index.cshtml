@@ -52,10 +52,36 @@
             <input type="text" asp-for="SearchQuery" placeholder="Search by title, author, ISBN..." class="form-control-plaintext text-white p-0 shadow-none admin-book-search-input" />
         </div>
         
-        <select asp-for="GenreFilterId" asp-items="@(new SelectList(Model?.GenreOptions ?? new List<ASI.Basecode.WebApp.Models.SelectListItem>(), "Value", "Label"))" class="form-select text-white border-0 admin-book-filter-select">
-            <option value="">All Genres</option>
-            <!-- Note: The controller will populate Model.GenreOptions -->
-        </select>
+        <div class="dropdown">
+            <input type="hidden" name="GenreFilterId" id="GenreFilterId" value="@Model?.GenreFilterId" />
+            @{
+                var selectedGenreLabel = Model?.GenreOptions?.FirstOrDefault(g => g.Value == Model?.GenreFilterId?.ToString())?.Label ?? "All Genres";
+            }
+            <button class="form-select text-white border-0 admin-book-filter-select text-start" 
+                    type="button" 
+                    id="adminGenreDropdown" 
+                    data-bs-toggle="dropdown" 
+                    aria-expanded="false" 
+                    style="min-width: 160px;">
+                <span id="adminGenreDropdownText" class="text-truncate d-inline-block align-middle" style="max-width: 90%;">@selectedGenreLabel</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark border-0 shadow mt-2 bg-minerva-surface catalog-dropdown-menu-custom" aria-labelledby="adminGenreDropdown">
+                <li><a class="dropdown-item py-2 @(!Model.GenreFilterId.HasValue ? "active" : "")" href="#" onclick="selectAdminGenre('', this, event)">All Genres</a></li>
+                @if (Model?.GenreOptions != null)
+                {
+                    @foreach (var genre in Model.GenreOptions)
+                    {
+                        <li>
+                            <a class="dropdown-item py-2 @(Model?.GenreFilterId?.ToString() == genre.Value ? "active" : "")"
+                               href="#"
+                               onclick="selectAdminGenre('@genre.Value', this, event)">
+                                @genre.Label
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
 
         <select asp-for="StatusFilter" class="form-select text-white border-0 admin-book-filter-select">
             <option value="">All Statuses</option>
@@ -198,4 +224,14 @@
             });
         }
     });
+
+    function selectAdminGenre(val, element, event) {
+        event.preventDefault();
+        document.getElementById('GenreFilterId').value = val;
+        document.getElementById('adminGenreDropdownText').textContent = element.textContent.trim();
+        
+        const items = element.closest('.dropdown-menu').querySelectorAll('.dropdown-item');
+        items.forEach(i => i.classList.remove('active'));
+        element.classList.add('active');
+    }
 </script>
