@@ -228,3 +228,36 @@ select option { background-color: #1c1c2e; color: white; }
 
 /* Extracted from JS Hack (SCR-12) */
 ::placeholder { color: var(--minerva-text-muted) !important; opacity: 0.5 !important; }
+
+/* ==========================================================================
+   System Audit Trail Inline Extraction (SCR-13)
+   ========================================================================== */
+.admin-audit-title { font-size: 2.25rem; }
+.admin-audit-export-btn { background-color: var(--minerva-accent); padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.2s; }
+.admin-audit-icon-md { width: 20px; height: 20px; }
+.admin-audit-icon-sm { width: 16px; height: 16px; }
+.admin-audit-filter-container { background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); }
+.admin-audit-filter-input { font-size: 0.875rem; }
+.admin-audit-filter-select { background-color: var(--minerva-surface); width: auto; font-size: 0.875rem; cursor: pointer; }
+.admin-audit-date-input { background-color: rgba(255,255,255,0.1); font-size: 0.875rem; width: 130px; outline: none; }
+.admin-audit-search-btn { background-color: var(--minerva-accent); border: 1px solid rgba(255,255,255,0.05); font-size: 0.875rem; font-weight: 500; transition: background-color 0.2s; }
+.admin-audit-table-header { background-color: rgba(28, 28, 46, 0.9); backdrop-filter: blur(16px); border-color: rgba(255,255,255,0.05) !important; }
+.admin-audit-table-header-text { letter-spacing: 0.05em; }
+.admin-audit-modal-content { background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; }
+.admin-audit-modal-alert { background-color: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+.admin-audit-modal-input { background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); font-size: 0.875rem; }
+.admin-audit-modal-submit { background-color: var(--minerva-accent); border-radius: 0.5rem; }
+
+/* Extracted from JS Hack (SCR-13) */
+input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
