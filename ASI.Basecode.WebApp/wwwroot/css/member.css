@@ -1027,6 +1027,14 @@ body {
     opacity: 0.9;
 }
 
-.catalog-book-title {
-    font-size: 1rem;
-}
+.catalog-book-title { font-size: 1rem; }
+
+/* ==========================================================================
+   Loans Dashboard Inline Extraction (SCR-08)
+   ========================================================================== */
+.loan-toast-icon { width: 20px; height: 20px; }
+.loan-filter-container { max-width: 100%; }
+.loan-status-container { background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px; }
+.loan-sliding-pill { background-color: var(--minerva-accent); width: 85px; height: calc(100% - 8px); top: 4px; left: 4px; transform: translateX(0); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0; }
+.loan-filter-btn-active { width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; }
+.loan-filter-btn-inactive { width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5); }
