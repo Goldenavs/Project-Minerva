@@ -11,13 +11,13 @@
 }
 
 <div class="max-w-4xl mx-auto animate-list-item" style="animation-delay: 0s;">
-    <!-- Back -->
+    <!-- TRACING: Back Navigation -->
     <a asp-action="Index" class="d-inline-flex align-items-center gap-2 text-minerva-muted text-decoration-none mb-4" onmouseover="this.classList.replace('text-minerva-muted', 'text-minerva-main')" onmouseout="this.classList.replace('text-minerva-main', 'text-minerva-muted')">
         <i data-lucide="arrow-left" class="admin-edit-icon-sm"></i>
         <span class="small fw-bold">Back to Book Inventory</span>
     </a>
 
-    <!-- Header -->
+    <!-- TRACING: Page Header Section -->
     <div class="mb-5">
         <h1 class="display-6 fw-bold text-minerva-main mb-2 admin-edit-title">@(isEditing ? "Edit Book" : "Add New Book")</h1>
         <p class="text-minerva-muted fs-6">
@@ -25,7 +25,7 @@
         </p>
     </div>
 
-    <!-- Form Container -->
+    <!-- TRACING: Main Form Container -->
     <div class="rounded-4 p-4 p-md-5 mb-5 bg-minerva-surface border-minerva admin-edit-card">
         <form asp-action="Edit" method="post" enctype="multipart/form-data" class="d-flex flex-column gap-4">
 
@@ -36,7 +36,7 @@
 
             <div asp-validation-summary="ModelOnly" class="text-danger small fw-bold"></div>
 
-            <!-- Book Cover -->
+            <!-- TRACING: Book Cover Upload Field -->
             <div>
                 <label class="form-label text-minerva-main fw-bold mb-2 admin-edit-label">Book Cover</label>
 
@@ -66,28 +66,28 @@
                 </div>
             </div>
 
-            <!-- Title -->
+            <!-- TRACING: Title Input -->
             <div>
                 <label for="Title" class="form-label text-minerva-main fw-bold mb-2 admin-edit-label">Title <span class="text-danger">*</span></label>
                 <input type="text" asp-for="Title" placeholder="Enter book title" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                 <span asp-validation-for="Title" class="text-danger small mt-1"></span>
             </div>
 
-            <!-- Author -->
+            <!-- TRACING: Author Input -->
             <div>
                 <label for="Author" class="form-label text-minerva-main fw-bold mb-2 admin-edit-label">Author <span class="text-danger">*</span></label>
                 <input type="text" asp-for="Author" placeholder="Enter author name" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                 <span asp-validation-for="Author" class="text-danger small mt-1"></span>
             </div>
 
-            <!-- ISBN -->
+            <!-- TRACING: ISBN Input -->
             <div>
                 <label for="ISBN" class="form-label text-minerva-main fw-bold mb-2 admin-edit-label">ISBN <span class="text-danger">*</span></label>
                 <input type="text" asp-for="ISBN" placeholder="978-1234567890" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                 <span asp-validation-for="ISBN" class="text-danger small mt-1"></span>
             </div>
 
-            <!-- Publisher + Published Date -->
+            <!-- TRACING: Publisher & Date Inputs -->
             <div class="row g-3">
                 <div class="col-12 col-md-6">
                     <label for="Publisher" class="form-label text-minerva-main fw-bold mb-2 admin-edit-label">Publisher <span class="text-danger">*</span></label>
@@ -101,7 +101,7 @@
                 </div>
             </div>
 
-            <!-- Edition + Genre -->
+            <!-- TRACING: Edition & Genre Inputs -->
             <div class="row g-3">
                 <div class="col-12 col-md-6">
                     <label asp-for="Edition" class="form-label text-minerva-main fw-bold mb-2 admin-edit-label">Edition</label>
@@ -123,7 +123,7 @@
                 </div>
             </div>
 
-            <!-- Initial Copies + Replacement Price -->
+            <!-- TRACING: Initial Copies & Price Inputs -->
             <div class="row g-3">
                 <div class="col-12 col-md-6">
                     <label for="InitialCopyCount" class="form-label text-minerva-main fw-bold mb-2 admin-edit-label">
@@ -153,14 +153,14 @@
                 </div>
             </div>
 
-            <!-- Description -->
+            <!-- TRACING: Description Textarea -->
             <div>
                 <label asp-for="Description" class="form-label text-minerva-main fw-bold mb-2 admin-edit-label">Description</label>
                 <textarea asp-for="Description" rows="4" placeholder="Enter book description..." class="@inputClass admin-edit-textarea" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'"></textarea>
                 <span asp-validation-for="Description" class="text-danger small mt-1"></span>
             </div>
 
-            <!-- Actions -->
+            <!-- TRACING: Form Actions (Save/Cancel) -->
             <div class="d-flex gap-3 pt-3">
                 <button type="submit" class="btn text-white fw-bold flex-grow-1 py-3 admin-edit-submit-btn" onmouseover="this.style.boxShadow='0 0 40px rgba(232,97,26,0.8), inset 0 1px 2px rgba(255,255,255,0.3)'" onmouseout="this.style.boxShadow='0 0 40px rgba(232,97,26,0.6), inset 0 1px 2px rgba(255,255,255,0.3)'">
                     @(isEditing ? "Save Changes" : "Add Book")

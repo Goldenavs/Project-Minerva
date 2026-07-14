@@ -15,7 +15,7 @@
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
-    <!-- Header -->
+    <!-- TRACING: Page Header -->
     <div class="d-flex align-items-center justify-content-between mb-5">
         <div>
             <h1 class="text-white fw-black mb-2 tracking-tight admin-audit-title">Audit Trail</h1>
@@ -29,7 +29,7 @@
         </button>
     </div>
 
-    <!-- Filters -->
+    <!-- TRACING: Filter Form -->
     <form method="get" asp-action="AuditTrail" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 mb-4">
         <!-- Search Bar -->
         <div class="d-flex flex-grow-1 align-items-center gap-2 px-3 py-2 rounded admin-audit-filter-container">
@@ -57,7 +57,7 @@
         </button>
     </form>
     
-    <!-- Column Header -->
+    <!-- TRACING: Data Table Header -->
     <div class="sticky-top z-3 py-3 px-3 mb-2 border-bottom d-none d-lg-block admin-audit-table-header">
         <div class="row align-items-center text-white-50 small fw-bold m-0 admin-audit-table-header-text">
             <div class="col-2">TIMESTAMP</div>
@@ -67,7 +67,7 @@
         </div>
     </div>
 
-    <!-- Audit Log Rows -->
+    <!-- TRACING: Data Table Rows -->
     <div class="d-flex flex-column gap-1 mb-4">
         @if (displayLogs.Any())
         {
@@ -85,11 +85,11 @@
         }
     </div>
 
-    <!-- Pagination -->
+    <!-- TRACING: Pagination Bar -->
     <partial name="_PaginationBar" model="Model?.Pagination" />
 </div>
 
-<!-- Export Logs Modal -->
+<!-- TRACING: Export Logs Modal -->
 <div class="modal fade" id="exportLogsModal" tabindex="-1" aria-labelledby="exportLogsModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content admin-audit-modal-content">
@@ -123,7 +123,7 @@
     </div>
 </div>
 
-<!-- Additional Scripts for UI interactions -->
+<!-- TRACING: Page Scripts -->
 <script>
     document.getElementById('exportLogsForm').addEventListener('submit', async function(e) {
         e.preventDefault();

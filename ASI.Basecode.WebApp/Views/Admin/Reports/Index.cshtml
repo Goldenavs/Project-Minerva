@@ -9,7 +9,7 @@
     // Also, please implement the actual PDF export endpoints (e.g., ExportBorrowingPdf) using QuestPDF and ScottPlot.
 }
 
-<!-- Page Header -->
+<!-- TRACING: Page Header -->
 <div class="mb-5 animate-fade-in-up">
     <h1 class="fw-bold text-white tracking-tight mb-1 admin-reports-title">Reports Center</h1>
     <p class="text-white-50 small">
@@ -17,14 +17,14 @@
     </p>
 </div>
 
-<!-- Three report cards -->
+<!-- TRACING: Reports Card Grid -->
 <div class="row g-4">
     
-    <!-- ── Borrowing Report ── -->
+    <!-- TRACING: Borrowing Report Card -->
     <div class="col-lg-4 animate-fade-in-up delay-100">
         <form method="get" action="@Url.Action("BorrowingPreview", "AdminReports")" class="card h-100 border-0 rounded-4 overflow-hidden d-flex flex-column admin-reports-card">
             
-            <!-- Card header -->
+            <!-- TRACING: Card Header -->
             <div class="card-body border-bottom px-4 pt-4 pb-3 admin-reports-card-border">
                 <div class="d-flex align-items-center justify-content-center rounded-3 mb-3 shadow admin-reports-icon-box-orange">
                     <i data-lucide="trending-up" class="text-white admin-reports-icon-md"></i>
@@ -35,7 +35,7 @@
                 </p>
             </div>
 
-            <!-- Date inputs -->
+            <!-- TRACING: Date Filter Inputs -->
             <div class="card-body border-bottom px-4 py-3 flex-grow-1 admin-reports-card-border">
                 <p class="text-uppercase fw-bold mb-3 admin-reports-label">Report Period</p>
                 <div class="mb-3">
@@ -48,7 +48,7 @@
                 </div>
             </div>
 
-            <!-- CTA -->
+            <!-- TRACING: Call to Action -->
             <div class="card-footer bg-transparent border-0 px-4 py-3 mt-auto">
                 <button type="submit" class="btn w-100 text-white fw-bold d-flex align-items-center justify-content-center gap-2 admin-reports-btn-orange" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">
                     Generate Preview
@@ -58,11 +58,11 @@
         </form>
     </div>
 
-    <!-- ── Member Report ── -->
+    <!-- TRACING: Member Report Card -->
     <div class="col-lg-4 animate-fade-in-up delay-200">
         <form method="get" action="@Url.Action("MemberPreview", "AdminReports")" class="card h-100 border-0 rounded-4 overflow-hidden d-flex flex-column admin-reports-card">
             
-            <!-- Card header -->
+            <!-- TRACING: Card Header -->
             <div class="card-body border-bottom px-4 pt-4 pb-3 admin-reports-card-border">
                 <div class="d-flex align-items-center justify-content-center rounded-3 mb-3 shadow admin-reports-icon-box-purple">
                     <i data-lucide="users" class="text-white admin-reports-icon-md"></i>
@@ -73,7 +73,7 @@
                 </p>
             </div>
 
-            <!-- Date inputs -->
+            <!-- TRACING: Date Filter Inputs -->
             <div class="card-body border-bottom px-4 py-3 flex-grow-1 admin-reports-card-border">
                 <p class="text-uppercase fw-bold mb-3 admin-reports-label">Report Period</p>
                 <div class="mb-3">
@@ -86,7 +86,7 @@
                 </div>
             </div>
 
-            <!-- CTA -->
+            <!-- TRACING: Call to Action -->
             <div class="card-footer bg-transparent border-0 px-4 py-3 mt-auto">
                 <button type="submit" class="btn w-100 text-white fw-bold d-flex align-items-center justify-content-center gap-2 admin-reports-btn-purple" onmouseover="this.style.backgroundColor='#7E22CE'" onmouseout="this.style.backgroundColor='#9333EA'">
                     Generate Preview
@@ -96,11 +96,11 @@
         </form>
     </div>
 
-    <!-- ── Inventory Report ── -->
+    <!-- TRACING: Inventory Report Card -->
     <div class="col-lg-4 animate-fade-in-up delay-300">
         <div class="card h-100 border-0 rounded-4 overflow-hidden d-flex flex-column admin-reports-card">
             
-            <!-- Card header -->
+            <!-- TRACING: Card Header -->
             <div class="card-body border-bottom px-4 pt-4 pb-3 admin-reports-card-border">
                 <div class="d-flex align-items-center justify-content-center rounded-3 mb-3 shadow admin-reports-icon-box-blue">
                     <i data-lucide="book-open" class="text-white admin-reports-icon-md"></i>
@@ -124,7 +124,7 @@
                 </div>
             </div>
 
-            <!-- CTA -->
+            <!-- TRACING: Call to Action -->
             <div class="card-footer bg-transparent border-0 px-4 py-3 mt-auto">
                 <a href="@Url.Action("InventoryPreview", "AdminReports")" class="btn w-100 text-white fw-bold d-flex align-items-center justify-content-center gap-2 text-decoration-none admin-reports-btn-blue" onmouseover="this.style.backgroundColor='#1D4ED8'" onmouseout="this.style.backgroundColor='#2563EB'">
                     Generate Current Snapshot

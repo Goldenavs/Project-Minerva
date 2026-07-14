@@ -16,7 +16,7 @@
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
-    <!-- Header -->
+    <!-- TRACING: Page Header -->
     <div class="mb-5">
         <h1 class="fw-black text-white mb-1 admin-member-title">Member Management</h1>
         <p class="text-white-50 small mb-0">
@@ -24,7 +24,7 @@
         </p>
     </div>
 
-    <!-- Search + Filter Form -->
+    <!-- TRACING: Search and Filter Form -->
     <form method="get" asp-action="Index" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-3 mb-4">
         <!-- Search Bar -->
         <div class="flex-grow-1 d-flex align-items-center gap-2 px-3 py-2 rounded admin-member-search-box">
@@ -37,7 +37,7 @@
             }
         </div>
 
-        <!-- Status filter pills with sliding animation -->
+        <!-- TRACING: Status Filter Slider -->
         <div class="overflow-x-auto custom-scrollbar admin-member-filter-wrap">
             <div class="d-inline-flex flex-nowrap align-items-center rounded p-1 position-relative admin-member-filter-container">
                 <input type="hidden" name="StatusFilter" value="@currentFilter" id="statusFilterInput" />
@@ -72,7 +72,7 @@
         <button type="submit" class="d-none"></button>
     </form>
 
-    <!-- Column headers -->
+    <!-- TRACING: Table Column Headers -->
     <div class="sticky-top z-3 py-3 px-3 mb-2 border-bottom d-none d-lg-block admin-member-table-header">
         <div class="row align-items-center text-white-50 small fw-bold m-0 admin-member-table-header-text">
             <div class="col-3">MEMBER</div>
@@ -84,7 +84,7 @@
         </div>
     </div>
 
-    <!-- Member rows -->
+    <!-- TRACING: Member Data Rows -->
     <div class="d-flex flex-column gap-1 mb-4">
         @if (Model?.Members != null && Model.Members.Any())
         {
