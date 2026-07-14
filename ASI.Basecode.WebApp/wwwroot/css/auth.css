@@ -455,3 +455,35 @@ input::-ms-clear {
     margin-left: 2px;
     font-size: 0.85em;
 }
+
+/* --- Forgot Password Elements --- */
+.auth-icon-container-outer {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.auth-icon-container-inner {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(249,168,38,0.15), rgba(232,97,26,0.08));
+    border: 1px solid rgba(249,168,38,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    color: #f9a826;
+}
+
+.auth-cooldown-banner {
+    background-color: rgba(249,168,38,0.1);
+    border: 1px solid rgba(249,168,38,0.3);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #f9a826;
+}
