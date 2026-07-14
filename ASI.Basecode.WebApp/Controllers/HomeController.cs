@@ -80,5 +80,21 @@ namespace ASI.Basecode.WebApp.Controllers
 
             return View(viewModel);
         }
+
+        /// <summary>
+        /// Handles HTTP Error Status Codes
+        /// </summary>
+        [AllowAnonymous]
+        public IActionResult Error(int statusCode)
+        {
+            if (statusCode == 404)
+            {
+                // If it's a 404, return the specific NotFound view
+                return View("NotFound");
+            }
+
+            return View("Error"); //other errors
+        }
+
     }
 }
