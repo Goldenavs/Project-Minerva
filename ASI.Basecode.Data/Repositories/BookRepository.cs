@@ -66,6 +66,12 @@ namespace ASI.Basecode.Data.Repositories
             UnitOfWork.SaveChanges();
         }
 
+        public void UpdateBookCopies(IEnumerable<BookCopy> copies)
+        {
+            this.GetDbSet<BookCopy>().UpdateRange(copies);
+            this.UnitOfWork.SaveChanges();
+        }
+
         // --- REVIEWS ---
         public IQueryable<Review> GetReviewsByBookId(int bookId)
         {

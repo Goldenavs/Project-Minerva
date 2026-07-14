@@ -365,8 +365,8 @@ namespace ASI.Basecode.Services.Services
                     copy.IsDeleted = true;
                     copy.DeletedAt = DateTime.UtcNow;
                     copy.UpdatedAt = DateTime.UtcNow;
-                    _bookRepository.UpdateBookCopy(copy);
                 }
+                _bookRepository.UpdateBookCopies(copies);
             }
 
             return (true, null);
@@ -390,8 +390,8 @@ namespace ASI.Basecode.Services.Services
                 {
                     copy.Status = BookStatus.Discontinued;
                     copy.UpdatedAt = DateTime.UtcNow;
-                    _bookRepository.UpdateBookCopy(copy);
                 }
+                _bookRepository.UpdateBookCopies(copies);
             }
 
             return (true, null);

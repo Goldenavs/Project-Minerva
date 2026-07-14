@@ -16,6 +16,7 @@ namespace ASI.Basecode.Data.Interfaces
         void AddBookCopies(IEnumerable<BookCopy> copies);
         BookCopy GetBookCopyById(Guid id);
         void UpdateBookCopy(BookCopy copy);
+        void UpdateBookCopies(IEnumerable<BookCopy> copies);
 
         // --- REVIEWS ---
         IQueryable<Review> GetReviewsByBookId(int bookId);
