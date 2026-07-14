@@ -14,6 +14,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Web;
+using Microsoft.AspNetCore.Http;
 using static ASI.Basecode.Resources.Constants.Enums;
 
 namespace ASI.Basecode.Services.Services
@@ -235,21 +236,18 @@ namespace ASI.Basecode.Services.Services
                 return (false, "You must verify your email address before you can borrow books.");
             }
             
-            // Check for unpaid fines
             var unpaidFines = _fineService.GetFinesByUserId(userId, FineStatus.Unpaid);
             if (unpaidFines.Any())
             {
                 return (false, "You cannot borrow books while you have unpaid fines.");
             }
 
-            // Check for overdue loans
             var overdueLoans = _loanService.GetLoansByUserId(userId, LoanStatus.Overdue);
             if (overdueLoans.Any())
             {
                 return (false, "You cannot borrow books while you have overdue loans.");
             }
 
-            // Check for active loan limit
             var activeLoans = _loanService.GetLoansByUserId(userId, LoanStatus.Active);
             if (activeLoans.Count >= systemSettings.MaxLoanLimit)
             {
@@ -274,7 +272,6 @@ namespace ASI.Basecode.Services.Services
 
             _bookRepository.UpdateBookCopy(availableCopy);
 
-            // Create the Loan record
             var loanModel = new LoanViewModel
             {
                 UserId = userId,
@@ -355,7 +352,6 @@ namespace ASI.Basecode.Services.Services
                 return (false, "Cannot delete this book — one or more copies are currently borrowed or overdue.");
             }
 
-            // Soft-delete the book and all its copies
             _bookRepository.DeleteBook(book);
             
             var copies = book.Copies?.Where(c => !c.IsDeleted).ToList();
@@ -443,6 +439,27 @@ namespace ASI.Basecode.Services.Services
                 _bookRepository.UpdateBookCopy(copy);
             }
         }
+
+        public string UploadCoverImage(IFormFile file, string webRootPath)
+        {
+            if (file == null || file.Length == 0) return null;
+
+            var uploadsFolder = Path.Combine(webRootPath, "images", "book-covers");
+            if (!Directory.Exists(uploadsFolder))
+                Directory.CreateDirectory(uploadsFolder);
+
+            var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+            var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            {
+                file.CopyTo(fileStream);
+            }
+
+            return "/images/book-covers/" + uniqueFileName;
+        }
+
+
 
         public void BulkImportBooks(Stream csvStream)
         {

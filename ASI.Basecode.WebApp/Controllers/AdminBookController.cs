@@ -138,22 +138,9 @@ namespace ASI.Basecode.WebApp.Controllers
 
             if (model.CoverImageFile != null && model.CoverImageFile.Length > 0)
             {
-                var uploadsFolder = System.IO.Path.Combine(_env.WebRootPath, "images", "book-covers");
-                if (!System.IO.Directory.Exists(uploadsFolder))
-                {
-                    System.IO.Directory.CreateDirectory(uploadsFolder);
-                }
-
-                var uniqueFileName = Guid.NewGuid().ToString() + System.IO.Path.GetExtension(model.CoverImageFile.FileName);
-                var filePath = System.IO.Path.Combine(uploadsFolder, uniqueFileName);
-
-                using (var fileStream = new System.IO.FileStream(filePath, System.IO.FileMode.Create))
-                {
-                    model.CoverImageFile.CopyTo(fileStream);
-                }
-
-                model.CoverImageURL = "/images/book-covers/" + uniqueFileName;
+                model.CoverImageURL = _bookService.UploadCoverImage(model.CoverImageFile, _env.WebRootPath);
             }
+
 
             var serviceModel = new ASI.Basecode.Services.ServiceModels.EditBookViewModel
             {
