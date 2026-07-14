@@ -61,8 +61,6 @@ namespace ASI.Basecode.WebApp.Controllers
 
         public IActionResult Details(int id, int page = 1)
         {
-            // Note: _configuration is not injected here directly? Wait, I saw _env in the constructor. Let's use a hardcoded 10 or try to get it.
-            // Ah, wait, in Index it used _bookService.GetBookList which handles PageSize. Here we can pass 10.
             int pageSize = 10;
             var serviceModel = _bookService.GetBookDetails(id, page, pageSize);
             if (serviceModel == null || serviceModel.Book == null)

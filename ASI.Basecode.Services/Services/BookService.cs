@@ -78,19 +78,15 @@ namespace ASI.Basecode.Services.Services
                 }
             }
 
-            // 2. Count total BEFORE pagination (to get accurate page numbers)
             var totalCount = booksQuery.Count();
             var resolvedPageSize = pageSize ?? int.Parse(_configuration["AppSettings:PageSize"] ?? "10");
             var totalPages = (int)Math.Ceiling(totalCount / (double)resolvedPageSize);
             var pageNumber = page < 1 ? 1 : (page > totalPages && totalPages > 0 ? totalPages : page);
 
-            // 3. Paginate the Queryable, THEN execute to list
             var pagedBooksList = booksQuery.Skip((pageNumber - 1) * resolvedPageSize).Take(resolvedPageSize).ToList();
 
-            // 4. Map to ViewModels
             var bookViewModels = _mapper.Map<List<BookViewModel>>(pagedBooksList);
 
-            // 5. Populate AvailableCopies (Logic remains, but now only runs on the small page set)
             foreach (var vm in bookViewModels)
             {
                 var bookEntity = pagedBooksList.FirstOrDefault(b => b.Id == vm.Id);
@@ -124,12 +120,11 @@ namespace ASI.Basecode.Services.Services
 
             if (book == null) return null;
 
-            // Compute aggregates directly from the database using IQueryable
+            //Can be optimized to utilize GetBookReviews method
             var reviewsQuery = _bookRepository.GetBooks().SelectMany(b => b.Reviews).Where(r => r.BookId == bookId);
             var totalReviewCount = reviewsQuery.Count();
             var averageRating = totalReviewCount > 0 ? reviewsQuery.Average(r => (double)r.Rating) : 0;
 
-            // Load only the top 5 reviews
             var topReviews = reviewsQuery
                 .Include(r => r.Student)
                 .OrderByDescending(r => r.CreatedAt)
@@ -222,8 +217,6 @@ namespace ASI.Basecode.Services.Services
             }
         }
 
-        // --- NEW IMPLEMENTATION: BORROW BOOK TRANSACTION ---
-        // --- NEW IMPLEMENTATION: BORROW BOOK TRANSACTION ---
         public (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId)
         {
             var systemSettings = _systemSettingsService.GetSystemSettings();

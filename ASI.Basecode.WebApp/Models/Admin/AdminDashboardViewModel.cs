@@ -17,5 +17,8 @@ namespace ASI.Basecode.WebApp.Models.Admin
 
         public int SelectedTopN { get; set; }
         public int SelectedTrendMonths { get; set; }
+
+        public double BorrowingTrendPercentageChange { get; set; }
+        public bool BorrowingTrendIsPositive { get; set; }
     }
 }

@@ -46,6 +46,23 @@ namespace ASI.Basecode.WebApp.Controllers
             
             var end = DateTime.UtcNow;
             var start = end.AddMonths(-trendMonths);
+            var currentTrend = _loanService.GetBorrowingTrends(start, end, "Monthly");
+            var currentTotal = currentTrend.Sum(t => t.BorrowCount);
+
+            var previousStart = start.AddMonths(-trendMonths);
+            var previousEnd = start;
+            var previousTrend = _loanService.GetBorrowingTrends(previousStart, previousEnd, "Monthly");
+            var previousTotal = previousTrend.Sum(t => t.BorrowCount);
+
+            double percentageChange = 0;
+            if (previousTotal > 0)
+            {
+                percentageChange = ((double)(currentTotal - previousTotal) / previousTotal) * 100;
+            }
+            else if (currentTotal > 0)
+            {
+                percentageChange = 100;
+            }
 
             var viewModel = new AdminDashboardViewModel
             {
@@ -59,7 +76,9 @@ namespace ASI.Basecode.WebApp.Controllers
                     AvailableCount = inventoryOverview.Available,
                     BorrowedCount = inventoryOverview.Borrowed
                 },
-                BorrowingTrend = _loanService.GetBorrowingTrends(start, end, "Monthly"),
+                BorrowingTrend = currentTrend,
+                BorrowingTrendPercentageChange = percentageChange,
+                BorrowingTrendIsPositive = percentageChange >= 0,
                 TopBorrowedBooks = _loanService.GetTopBorrowedBooks(topN),
                 RecentActivity = _adminLogService.GetRecentActivity(5),
                 
