@@ -111,19 +111,18 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpGet]
         public IActionResult Settings(int page = 1)
         {
-            var allGenres = _genreService.GetGenres();
             int pageSize = 10;
-            var paginatedGenres = allGenres.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+            var (genres, totalGenres) = _genreService.GetGenresPaginated(page, pageSize);
 
             var viewModel = new AdminSettingsViewModel
             {
                 SystemSettings = _systemSettingsService.GetSystemSettings(),
-                Genres = paginatedGenres,
+                Genres = genres,
                 Pagination = new PaginationMeta
                 {
                     CurrentPage = page,
-                    TotalPages = (int)Math.Ceiling(allGenres.Count / (double)pageSize),
-                    TotalItems = allGenres.Count,
+                    TotalPages = (int)Math.Ceiling(totalGenres / (double)pageSize),
+                    TotalItems = totalGenres,
                     ItemsPerPage = pageSize,
                     PageParameterName = "page"
                 }

@@ -13,5 +13,6 @@ namespace ASI.Basecode.Services.Interfaces
         void UpdateGenre(GenreViewModel model);
         void DeleteGenre(int genreId);
         GenreViewModel GetGenreById(int genreId);   
+        (List<GenreViewModel> Genres, int TotalCount) GetGenresPaginated(int page, int pageSize);
     }
 }
