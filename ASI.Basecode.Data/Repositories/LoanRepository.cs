@@ -87,16 +87,17 @@ namespace ASI.Basecode.Data.Repositories
 
         public List<(DateTime Date, int BorrowCount)> GetBorrowingTrends(DateTime startDate, DateTime endDate, string grouping)
         {
-            var loans = this.GetDbSet<Loan>()
-                .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate)
-                .ToList();
+            var baseQuery = this.GetDbSet<Loan>()
+                .Where(l => l.BorrowDate >= startDate && l.BorrowDate <= endDate);
 
             if (grouping.Equals("Monthly", StringComparison.OrdinalIgnoreCase))
             {
                 // Build complete month skeleton so zero-borrow months still appear on the chart
-                var actuals = loans
+                var actuals = baseQuery
                     .GroupBy(l => new { l.BorrowDate.Year, l.BorrowDate.Month })
-                    .ToDictionary(g => new DateTime(g.Key.Year, g.Key.Month, 1), g => g.Count());
+                    .Select(g => new { Year = g.Key.Year, Month = g.Key.Month, Count = g.Count() })
+                    .ToList()
+                    .ToDictionary(x => new DateTime(x.Year, x.Month, 1), x => x.Count);
 
                 var result = new List<(DateTime Date, int BorrowCount)>();
                 var cursor = new DateTime(startDate.Year, startDate.Month, 1);
@@ -112,9 +113,11 @@ namespace ASI.Basecode.Data.Repositories
             }
 
             // Default to Daily
-            return loans
+            return baseQuery
                 .GroupBy(l => l.BorrowDate.Date)
-                .Select(g => (g.Key, g.Count()))
+                .Select(g => new { Date = g.Key, Count = g.Count() })
+                .ToList()
+                .Select(x => (x.Date, x.Count))
                 .OrderBy(x => x.Item1)
                 .ToList();
         }
