@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace ASI.Basecode.Resources.Constants
 {
     public class Enums
@@ -29,20 +31,27 @@ namespace ASI.Basecode.Resources.Constants
         public enum AdminAction
         {
             // Book Management
-            BookCreated = 0, BookUpdated = 1, BookDeleted = 2,
-            BookStatusChanged = 3, BulkBooksImported = 4, CatalogExported = 5,
-            CopiesAdded = 6,
+            [Display(Name = "Book Created")] BookCreated = 0,
+            [Display(Name = "Book Updated")] BookUpdated = 1,
+            [Display(Name = "Book Deleted")] BookDeleted = 2,
+            [Display(Name = "Book Status Changed")] BookStatusChanged = 3,
+            [Display(Name = "Bulk Books Imported")] BulkBooksImported = 4,
+            [Display(Name = "Catalog Exported")] CatalogExported = 5,
+            [Display(Name = "Copies Added")] CopiesAdded = 6,
 
             // Loan Management
-            LoanMarkedReturned = 10, LoanMarkedLost = 11,
+            [Display(Name = "Loan Marked Returned")] LoanMarkedReturned = 10,
+            [Display(Name = "Loan Marked Lost")] LoanMarkedLost = 11,
 
             // Member Management
-            MemberFinesCleared = 20,
+            [Display(Name = "Member Fines Cleared")] MemberFinesCleared = 20,
 
             // Settings
-            SystemSettingsUpdated = 30,
-            GenreCreated = 31, GenreUpdated = 32, GenreDeleted = 33,
-            ProfileUpdated = 34,
+            [Display(Name = "System Settings Updated")] SystemSettingsUpdated = 30,
+            [Display(Name = "Genre Created")] GenreCreated = 31,
+            [Display(Name = "Genre Updated")] GenreUpdated = 32,
+            [Display(Name = "Genre Deleted")] GenreDeleted = 33,
+            [Display(Name = "Profile Updated")] ProfileUpdated = 34,
         }
 
         //API Result Status
