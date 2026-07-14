@@ -1,0 +1,17 @@
+@{
+    Layout = "~/Views/Shared/_PublicLayout.cshtml"; // minerva
+    ViewData["Title"] = "Page Not Found";
+    ViewData["HideNav"] = true;
+}
+
+
+<div class="container text-center" style="margin-top: 100px; margin-bottom: 100px;">
+    <h1 class="display-1 fw-bold text-minerva-accent">404</h1>
+    <h2 class="mb-4">Oops! We can't find that page.</h2>
+    <p class="text-minerva-muted mb-5">
+        The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+    </p>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-primary px-4 py-2">
+        <i class="fa-solid fa-house me-2"></i> Back to Minerva
+    </a>
+</div>

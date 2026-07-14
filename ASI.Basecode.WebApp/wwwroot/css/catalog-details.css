@@ -436,3 +436,23 @@
     .book-meta-cards { justify-content: center; }
     .reviews-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Book Details Inline Extraction (SCR-07)
+   ========================================================================== */
+.details-back-icon { width: 16px; height: 16px; }
+.details-toast-icon { width: 20px; height: 20px; }
+.details-rating-divider { color: rgba(255,255,255,0.4); font-weight: normal; font-size: 14px; }
+.details-meta-icon { width: 20px; height: 20px; }
+.details-btn-icon { width: 18px; height: 18px; }
+.details-modal-content { background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: var(--minerva-text-main); }
+.details-modal-header { border-bottom: 1px solid rgba(255,255,255,0.1); }
+.details-modal-body { font-weight: normal; }
+.details-modal-text { margin-bottom: 0.5rem; }
+.details-modal-subtext { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+.details-modal-footer { border-top: 1px solid rgba(255,255,255,0.1); gap: 0.5rem; }
+.details-modal-btn { flex: none; margin: 0; }
+.details-modal-form { margin: 0; }
+.details-review-icon { width: 16px; height: 16px; }
+.details-loans-info { font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+.details-loans-icon { width: 16px; height: 16px; vertical-align: text-bottom; margin-right: 4px; }

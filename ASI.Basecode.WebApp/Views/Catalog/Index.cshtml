@@ -15,54 +15,54 @@
     string timeBasedGreeting = (currentHour < 12) ? "Good Morning" : (currentHour < 17) ? "Good Afternoon" : "Good Evening";
 }
 
-<!-- ENH-030: Reduced mobile padding from p-4 to p-2 -->
+<!-- TRACING: Main Catalog Container -->
 <div class="container-fluid min-vh-100 bg-minerva-bg text-minerva-main p-2 p-md-5">
-    <div class="mx-auto" style="max-width: 1400px;">
+    <div class="mx-auto catalog-max-width">
 
         <div class="mb-5">
-            <h1 class="fw-bold mb-1" style="font-size: 2.5rem; letter-spacing: -0.02em;">
+            <h1 class="fw-bold mb-1 catalog-greeting">
                 @timeBasedGreeting, <span class="text-minerva-accent">@userFirstName</span>
             </h1>
-            <p class="text-minerva-muted" style="font-size: 1.05rem;">Discover your next great read</p>
+            <p class="text-minerva-muted catalog-subtitle">Discover your next great read</p>
             @if (Model.LoansAvailable.HasValue)
             {
-                <span class="badge rounded-pill bg-minerva-accent text-white px-3 py-2 mt-2 shadow-sm" style="font-size: 0.9rem;">
-                    <i data-lucide="book" style="width: 14px; height: 14px; margin-right: 4px;"></i>
+                <span class="badge rounded-pill bg-minerva-accent text-white px-3 py-2 mt-2 shadow-sm catalog-badge-text">
+                    <i data-lucide="book" class="catalog-badge-icon"></i>
                     @Model.LoansAvailable.Value loan@(Model.LoansAvailable.Value == 1 ? "" : "s") available
                 </span>
                 @if (!string.IsNullOrEmpty(Model.BorrowRestrictionReason))
                 {
-                    <span class="badge rounded-pill bg-danger text-white px-3 py-2 mt-2 ms-2 shadow-sm" style="font-size: 0.9rem;">
-                        <i data-lucide="alert-circle" style="width: 14px; height: 14px; margin-right: 4px;"></i>
+                    <span class="badge rounded-pill bg-danger text-white px-3 py-2 mt-2 ms-2 shadow-sm catalog-badge-text">
+                        <i data-lucide="alert-circle" class="catalog-badge-icon"></i>
                         @Model.BorrowRestrictionReason
                     </span>
                 }
             }
         </div>
 
-        <!-- ENH-025: Search bar style consistency (rounded-3 + border to match admin) -->
+        <!-- TRACING: Search & Filter Form (GET Request to CatalogController.Index) -->
         <div class="mb-5">
             <form asp-controller="Catalog" asp-action="Index" method="get" class="d-flex flex-column flex-md-row gap-3 align-items-stretch">
-                <div class="flex-grow-1 d-flex align-items-center rounded-3 px-3 py-2" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);">
-                    <i data-lucide="search" style="width: 18px; height: 18px; color: rgba(255,255,255,0.4); margin-right: 0.75rem; flex-shrink: 0;"></i>
+                <div class="flex-grow-1 d-flex align-items-center rounded-3 px-3 py-2 catalog-search-wrapper">
+                    <i data-lucide="search" class="catalog-search-icon"></i>
                     <input type="text" name="search" value="@Model.SearchQuery"
                            class="form-control form-control-minerva bg-transparent border-0 text-white shadow-none p-0"
                            placeholder="Search by title or author..." />
                 </div>
 
-                <div class="dropdown" style="min-width: 150px;">
+                <div class="dropdown catalog-dropdown-wrapper">
                     <input type="hidden" name="genreId" id="genreIdInput" value="@Model.ActiveGenreId" />
                     @{
                         var selectedGenre = Model.Genres.FirstOrDefault(g => g.Id == Model.ActiveGenreId)?.Name ?? "Genre";
                     }
-                    <button class="btn dropdown-toggle w-100 d-flex align-items-center justify-content-between rounded-3 px-3 py-2 text-white" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.08);"
+                    <button class="btn dropdown-toggle w-100 d-flex align-items-center justify-content-between rounded-3 px-3 py-2 text-white catalog-dropdown-btn"
                             type="button"
                             id="genreDropdown"
                             data-bs-toggle="dropdown"
                             aria-expanded="false">
                         @selectedGenre
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-dark border-0 shadow mt-2 bg-minerva-surface" aria-labelledby="genreDropdown" style="border-radius: 12px; overflow: hidden;">
+                    <ul class="dropdown-menu dropdown-menu-dark border-0 shadow mt-2 bg-minerva-surface catalog-dropdown-menu-custom" aria-labelledby="genreDropdown">
                         <li><a class="dropdown-item py-2" href="#" onclick="selectGenre('', this)">All Genres</a></li>
                         @foreach (var genre in Model.Genres)
                         {
@@ -79,7 +79,7 @@
             </form>
         </div>
 
-        <!-- ENH-030: Manga-reader grid (2 cols on mobile, tighter gap) -->
+        <!-- TRACING: Book Grid Display -->
         @if (Model.Books != null && Model.Books.Any())
         {
             <div class="row row-cols-2 row-cols-sm-3 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-2 g-md-4 mb-5">
@@ -87,7 +87,7 @@
                 {
                     <div class="col">
                         <a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.BookId" class="text-decoration-none d-block book-card-link group">
-                            <div class="position-relative overflow-hidden rounded-4 mb-3 shadow-sm book-cover-container bg-minerva-surface" style="aspect-ratio: 3/4;">
+                            <div class="position-relative overflow-hidden rounded-4 mb-3 shadow-sm book-cover-container bg-minerva-surface catalog-book-aspect">
                                 @if (!string.IsNullOrEmpty(book.CoverImageURL))
                                 {
                                     <img src="@book.CoverImageURL" class="w-100 h-100 object-fit-cover book-cover-img" alt="@book.Title Cover" />
@@ -101,7 +101,7 @@
                                 }
 
                                 <div class="position-absolute top-0 start-0 m-2">
-                                    <span class="badge rounded-pill d-flex align-items-center gap-1" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); padding: 0.4rem 0.6rem; font-size: 0.75rem; font-weight: 500;">
+                                    <span class="badge rounded-pill d-flex align-items-center gap-1 catalog-availability-badge">
                                         @if (book.AvailableCopies > 0)
                                         {
                                             <span class="text-minerva-success">@book.AvailableCopies/@book.TotalCopies Available</span>
@@ -110,11 +110,11 @@
                                         {
                                             @if (book.EarliestReturnDate.HasValue)
                                             {
-                                                <span class="text-warning" style="opacity: 0.9;">Expected back: @book.EarliestReturnDate.Value.ToString("MMM dd")</span>
+                                                <span class="text-warning catalog-badge-opacity">Expected back: @book.EarliestReturnDate.Value.ToString("MMM dd")</span>
                                             }
                                             else
                                             {
-                                                <span class="text-minerva-muted" style="opacity: 0.9;">0/@book.TotalCopies Available</span>
+                                                <span class="text-minerva-muted catalog-badge-opacity">0/@book.TotalCopies Available</span>
                                             }
                                         }
                                     </span>
@@ -122,7 +122,7 @@
                             </div>
 
                             <div class="px-1">
-                                <h6 class="text-white mb-1 fw-bold text-truncate" style="font-size: 1rem;">@book.Title</h6>
+                                <h6 class="text-white mb-1 fw-bold text-truncate catalog-book-title">@book.Title</h6>
                                 <p class="small text-minerva-muted text-truncate mb-0">@book.Author</p>
                             </div>
                         </a>

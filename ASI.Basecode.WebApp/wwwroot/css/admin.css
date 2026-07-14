@@ -67,3 +67,1310 @@ body {
         border-bottom: 1px solid rgba(255,255,255,0.05);
     }
 }
+
+/* ==========================================================================
+   Admin Dashboard Styles (SCR-10)
+   ========================================================================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.delay-100 {
+    animation-delay: 0.1s;
+}
+/* ==========================================================================
+   Admin Layout Styles
+   ========================================================================== */
+
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+.admin-layout-wrapper {
+    min-height: calc(100vh - 60px);
+}
+
+.admin-navbar {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    min-height: 60px;
+}
+
+.admin-nav-link {
+    color: var(--minerva-text-main);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.admin-nav-link:hover {
+    color: var(--minerva-accent);
+}
+
+.admin-nav-link.active {
+    background-color: rgba(232, 97, 26, 0.15); /* Tint of accent */
+    color: var(--minerva-accent);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes listFadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(16px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.animate-list-item {
+    opacity: 0;
+    animation: listFadeInUp 0.4s ease-out forwards;
+}
+
+/* Mobile Navbar Overlay */
+@media (max-width: 991.98px) {
+    #adminNavbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        margin-top: 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+}
+
+/* ==========================================================================
+   Admin Dashboard Styles (SCR-10)
+   ========================================================================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.delay-100 {
+    animation-delay: 0.1s;
+}
+.delay-200 {
+    animation-delay: 0.2s;
+}
+.delay-300 {
+    animation-delay: 0.3s;
+}
+
+.dashboard-card {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3) !important;
+    border-color: rgba(255,255,255,0.15) !important;
+}
+
+/* ==========================================================================
+   Admin Book Inventory Inline Extraction (SCR-11)
+   ========================================================================== */
+.admin-book-alert-err {
+    background-color: rgba(248, 113, 113, 0.1);
+    color: #f87171;
+    border-radius: 0.75rem;
+}
+.admin-book-alert-icon {
+    width: 20px;
+    height: 20px;
+}
+.admin-book-alert-succ {
+    background-color: rgba(74, 222, 128, 0.1);
+    color: #4ade80;
+    border-radius: 0.75rem;
+}
+.admin-book-title {
+    letter-spacing: -0.02em;
+}
+.admin-book-btn-light {
+    background-color: var(--minerva-surface);
+    border-color: rgba(255,255,255,0.1);
+    border-radius: 0.75rem;
+}
+.admin-book-btn-light-link {
+    background-color: var(--minerva-surface);
+    border-color: rgba(255,255,255,0.1);
+    text-decoration: none;
+    border-radius: 0.75rem;
+}
+.admin-book-btn-icon {
+    width: 16px;
+    height: 16px;
+}
+.admin-book-btn-accent {
+    background-color: var(--minerva-accent);
+    transition: background-color 0.2s;
+    border-radius: 0.75rem;
+}
+.admin-book-search-container {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 0.75rem;
+}
+.admin-book-search-input {
+    font-size: 0.875rem;
+}
+.admin-book-filter-select {
+    background-color: var(--minerva-surface);
+    width: auto;
+    font-size: 0.875rem;
+    cursor: pointer;
+    border-radius: 0.75rem;
+}
+.admin-book-search-btn {
+    background-color: var(--minerva-accent);
+    border-color: rgba(255,255,255,0.05);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0.75rem;
+}
+.admin-book-table-header {
+    background-color: rgba(28, 28, 46, 0.9);
+    backdrop-filter: blur(16px);
+    border-color: rgba(255,255,255,0.05) !important;
+}
+.admin-book-table-header-text {
+    letter-spacing: 0.05em;
+}
+.admin-book-row {
+    cursor: pointer;
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 1rem;
+    transition: background-color 0.2s;
+}
+.admin-book-mobile-label {
+    font-size: 0.7rem;
+}
+.admin-book-genre-badge {
+    background-color: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+}
+.admin-book-genre-icon {
+    width: 12px;
+    height: 12px;
+}
+.admin-book-dot-available {
+    width: 8px;
+    height: 8px;
+    background-color: #4ade80;
+    box-shadow: 0 0 8px rgba(74,222,128,0.8);
+}
+.admin-book-text-available {
+    color: #4ade80;
+}
+.admin-book-dot-borrowed {
+    width: 8px;
+    height: 8px;
+    background-color: var(--minerva-accent);
+    box-shadow: 0 0 8px rgba(232,97,26,0.8);
+}
+.admin-book-text-borrowed {
+    color: var(--minerva-accent);
+}
+.admin-book-dot-discontinued {
+    width: 8px;
+    height: 8px;
+    background-color: #f87171;
+    box-shadow: 0 0 8px rgba(248,113,113,0.8);
+}
+.admin-book-text-discontinued {
+    color: #f87171;
+}
+.admin-book-action-icon {
+    width: 18px;
+    height: 18px;
+}
+.admin-book-empty {
+    background-color: var(--minerva-surface);
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Extracted from JS Hack (SCR-11) */
+select option {
+    background-color: #1c1c2e;
+    color: white;
+}
+
+/* ==========================================================================
+   Admin Book Edit Form Inline Extraction (SCR-12)
+   ========================================================================== */
+.admin-edit-input {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s;
+}
+.admin-edit-icon-sm {
+    width: 16px;
+    height: 16px;
+}
+.admin-edit-title {
+    letter-spacing: -0.02em;
+}
+.admin-edit-card {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+}
+.admin-edit-label {
+    opacity: 0.9;
+    font-size: 0.875rem;
+}
+.admin-edit-upload-btn {
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+.admin-edit-url-btn {
+    background-color: transparent;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    border: none;
+    transition: all 0.2s;
+}
+.admin-edit-dropzone {
+    border: 2px dashed var(--minerva-border);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.admin-edit-upload-icon {
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+    margin-bottom: 0.5rem;
+}
+.admin-edit-filename {
+    transition: all 0.2s;
+}
+.admin-edit-hint {
+    font-size: 0.75rem;
+}
+.admin-edit-select {
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><polyline points=\'6 9 12 15 18 9\'></polyline></svg>');
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+.admin-edit-option {
+    background-color: var(--minerva-surface);
+    color: var(--minerva-text-main);
+}
+.admin-edit-price-input {
+    padding-left: 2rem;
+}
+.admin-edit-textarea {
+    resize: none;
+}
+.admin-edit-submit-btn {
+    background: linear-gradient(to right, var(--minerva-accent), #ff7a2e);
+    border: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 40px rgba(232,97,26,0.6), inset 0 1px 2px rgba(255,255,255,0.3);
+    transition: all 0.3s;
+}
+.admin-edit-cancel-btn {
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+/* Extracted from JS Hack (SCR-12) */
+::placeholder {
+    color: var(--minerva-text-muted) !important;
+    opacity: 0.5 !important;
+}
+
+/* ==========================================================================
+   System Audit Trail Inline Extraction (SCR-13)
+   ========================================================================== */
+.admin-audit-title {
+    font-size: 2.25rem;
+}
+.admin-audit-export-btn {
+    background-color: var(--minerva-accent);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+}
+.admin-audit-icon-md {
+    width: 20px;
+    height: 20px;
+}
+.admin-audit-icon-sm {
+    width: 16px;
+    height: 16px;
+}
+.admin-audit-filter-container {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.admin-audit-filter-input {
+    font-size: 0.875rem;
+}
+.admin-audit-filter-select {
+    background-color: var(--minerva-surface);
+    width: auto;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+.admin-audit-date-input {
+    background-color: rgba(255,255,255,0.1);
+    font-size: 0.875rem;
+    width: 130px;
+    outline: none;
+}
+.admin-audit-search-btn {
+    background-color: var(--minerva-accent);
+    border: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+.admin-audit-table-header {
+    background-color: rgba(28, 28, 46, 0.9);
+    backdrop-filter: blur(16px);
+    border-color: rgba(255,255,255,0.05) !important;
+}
+.admin-audit-table-header-text {
+    letter-spacing: 0.05em;
+}
+.admin-audit-modal-content {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1rem;
+}
+.admin-audit-modal-alert {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.admin-audit-modal-input {
+    background-color: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.875rem;
+}
+.admin-audit-modal-submit {
+    background-color: var(--minerva-accent);
+    border-radius: 0.5rem;
+}
+
+/* Extracted from JS Hack (SCR-13) */
+input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Admin Reports Inline Extraction (SCR-14)
+   ========================================================================== */
+.delay-200 {
+    animation-delay: 0.2s;
+}
+.delay-300 {
+    animation-delay: 0.3s;
+}
+.admin-reports-title {
+    font-size: 1.875rem;
+}
+.admin-reports-card {
+    background-color: #2E3250;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+.admin-reports-card-border {
+    border-color: rgba(255,255,255,0.05) !important;
+}
+.admin-reports-icon-box-orange {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #E8611A;
+    box-shadow: 0 4px 15px rgba(232,97,26,0.3) !important;
+}
+.admin-reports-icon-box-purple {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #9333EA;
+    box-shadow: 0 4px 15px rgba(147,51,234,0.3) !important;
+}
+.admin-reports-icon-box-blue {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #2563EB;
+    box-shadow: 0 4px 15px rgba(37,99,235,0.3) !important;
+}
+.admin-reports-icon-md {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.admin-reports-desc {
+    line-height: 1.5;
+}
+.admin-reports-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.3);
+}
+.admin-reports-input-label {
+    font-size: 0.75rem;
+}
+.admin-reports-input {
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.875rem;
+    color-scheme: dark;
+}
+.admin-reports-btn-orange {
+    background-color: #E8611A;
+    box-shadow: 0 4px 20px rgba(232,97,26,0.35);
+    padding: 0.75rem;
+}
+.admin-reports-btn-purple {
+    background-color: #9333EA;
+    box-shadow: 0 4px 20px rgba(147,51,234,0.35);
+    padding: 0.75rem;
+}
+.admin-reports-btn-blue {
+    background-color: #2563EB;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.35);
+    padding: 0.75rem;
+}
+.admin-reports-icon-sm {
+    width: 1rem;
+    height: 1rem;
+}
+.admin-reports-notice-box {
+    background-color: rgba(37,99,235,0.1);
+    border-color: rgba(37,99,235,0.2) !important;
+}
+.admin-reports-notice-icon {
+    color: #60A5FA;
+    width: 0.875rem;
+    height: 0.875rem;
+}
+.admin-reports-notice-title {
+    color: #93C5FD;
+    font-size: 0.75rem;
+}
+.admin-reports-notice-text {
+    color: rgba(147,197,253,0.6);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Admin Member Management Inline Extraction (SCR-15)
+   ========================================================================== */
+.admin-member-title {
+    font-size: 1.875rem;
+    letter-spacing: -0.025em;
+}
+.admin-member-search-box {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.admin-member-icon-sm {
+    width: 16px;
+    height: 16px;
+}
+.admin-member-input {
+    font-size: 0.875rem;
+}
+.admin-member-filter-wrap {
+    max-width: 100%;
+}
+.admin-member-filter-container {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    gap: 4px;
+}
+.admin-member-sliding-pill {
+    background-color: var(--minerva-accent);
+    width: 100px;
+    height: calc(100% - 8px);
+    top: 4px;
+    left: 4px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+}
+.admin-member-filter-btn {
+    width: 100px;
+    flex-shrink: 0;
+    height: 34px;
+    font-size: 0.875rem;
+    border: none;
+    z-index: 1;
+    transition: color 0.3s;
+}
+.admin-member-table-header {
+    background-color: rgba(28, 28, 46, 0.9);
+    backdrop-filter: blur(16px);
+    border-color: rgba(255,255,255,0.05) !important;
+}
+.admin-member-table-header-text {
+    letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   Admin Settings Inline Extraction (SCR-16)
+   ========================================================================== */
+.admin-settings-section {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.admin-settings-title {
+    font-size: 1.125rem;
+}
+.admin-settings-btn-save {
+    background-color: var(--minerva-accent);
+    border: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.875rem;
+    transition: background-color 0.2s;
+}
+.admin-settings-btn-add {
+    background-color: var(--minerva-accent);
+    border: none;
+    font-size: 0.875rem;
+    transition: background-color 0.2s;
+}
+.admin-settings-icon-sm {
+    width: 16px;
+    height: 16px;
+}
+.admin-settings-alert-error {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+.admin-settings-alert-icon {
+    width: 18px;
+    height: 18px;
+}
+.admin-settings-alert-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+.admin-settings-list-container {
+    padding-right: 0.5rem;
+}
+.admin-settings-border-subtle {
+    border-color: rgba(255,255,255,0.05) !important;
+}
+.admin-settings-modal-content {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1rem;
+}
+.admin-settings-btn-cancel {
+    background-color: rgba(255,255,255,0.05);
+}
+.admin-settings-btn-primary {
+    background-color: var(--minerva-accent);
+    transition: background-color 0.2s;
+}
+.admin-settings-confirm-z {
+    z-index: 1050 !important;
+}
+.admin-settings-confirm-backdrop {
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+}
+.admin-settings-confirm-dialog {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+    width: 100%;
+    max-width: 420px;
+}
+.admin-settings-icon-md {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #f59e0b;
+}
+.admin-settings-btn-outline {
+    background-color: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background-color 0.2s;
+}
+
+/* ==========================================================================
+   Admin Book Details Inline Extraction (SCR-17)
+   ========================================================================== */
+@keyframes adminBookDetailsModalFadeIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+}
+.admin-book-alert-error {
+    background-color: rgba(248, 113, 113, 0.1);
+    color: #f87171;
+    border-radius: 0.75rem;
+}
+.admin-book-alert-success {
+    background-color: rgba(74, 222, 128, 0.1);
+    color: #4ade80;
+    border-radius: 0.75rem;
+}
+.admin-book-icon-md {
+    width: 20px;
+    height: 20px;
+}
+.admin-book-icon-sm {
+    width: 16px;
+    height: 16px;
+}
+.admin-book-icon-xs {
+    width: 12px;
+    height: 12px;
+}
+.admin-book-cover-container {
+    aspect-ratio: 5/7;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
+}
+.admin-book-badge {
+    background-color: rgba(232,97,26,0.15);
+    border: 1px solid rgba(232,97,26,0.3);
+    color: var(--minerva-accent);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.admin-book-title {
+    letter-spacing: -0.02em;
+}
+.admin-book-btn-primary {
+    background-color: var(--minerva-accent);
+    transition: background-color 0.2s;
+}
+.admin-book-btn-warning {
+    background-color: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    transition: all 0.2s;
+}
+.admin-book-desc {
+    line-height: 1.6;
+    max-width: 800px;
+}
+.admin-book-table-container {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation-delay: 0.1s;
+}
+.admin-book-border-subtle {
+    border-color: rgba(255,255,255,0.05) !important;
+}
+.admin-book-table-header {
+    background-color: rgba(255,255,255,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.admin-book-modal-z {
+    z-index: 1050 !important;
+}
+.admin-book-modal-backdrop {
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+}
+.admin-book-modal-dialog {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+    width: 100%;
+    max-width: 400px;
+    animation: adminBookDetailsModalFadeIn 0.2s ease-out;
+}
+.admin-book-text-success {
+    color: #4ade80;
+}
+.admin-book-input {
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.admin-book-btn-outline {
+    background-color: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background-color 0.2s;
+}
+
+/* ==========================================================================
+   Admin Member Details Inline Extraction (SCR-18)
+   ========================================================================== */
+.admin-member-details-back {
+    transition: color 0.2s;
+}
+.admin-member-details-icon-md {
+    width: 18px;
+    height: 18px;
+}
+.admin-member-details-icon-sm {
+    width: 16px;
+    height: 16px;
+}
+.admin-member-details-icon-xs {
+    width: 14px;
+    height: 14px;
+}
+.admin-member-details-icon-transition {
+    transition: transform 0.2s;
+}
+.admin-member-details-avatar {
+    width: 64px;
+    height: 64px;
+    background-color: rgba(232, 97, 26, 0.2);
+    border: 1px solid rgba(232, 97, 26, 0.3);
+    color: var(--minerva-accent);
+    font-size: 1.25rem;
+}
+.admin-member-details-min-w-0 {
+    min-width: 0;
+}
+.admin-member-details-name {
+    font-size: 1.875rem;
+    cursor: pointer;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+.admin-member-details-card {
+    background-color: var(--minerva-surface);
+    border-color: rgba(255,255,255,0.05) !important;
+}
+.admin-member-details-icon-accent {
+    color: var(--minerva-accent);
+}
+.admin-member-details-icon-box {
+    width: 32px;
+    height: 32px;
+    background-color: rgba(255,255,255,0.05);
+}
+.admin-member-details-text-xs {
+    font-size: 0.75rem;
+}
+.admin-member-details-text-sm {
+    font-size: 0.875rem;
+}
+.admin-member-details-text-xxs {
+    font-size: 0.7rem;
+}
+.admin-member-details-loan-container {
+    min-height: 250px;
+}
+.admin-member-details-loan-row {
+    background-color: rgba(255,255,255,0.02);
+    border-color: rgba(255,255,255,0.05) !important;
+}
+.admin-member-details-btn-dropdown {
+    color: var(--minerva-accent);
+    background-color: rgba(232, 97, 26, 0.15);
+    transition: background-color 0.2s;
+}
+.admin-member-details-dropdown-menu {
+    background-color: var(--minerva-surface);
+    border-color: rgba(255,255,255,0.1);
+}
+.admin-member-details-icon-success {
+    color: var(--minerva-success);
+}
+.admin-member-details-icon-danger {
+    color: var(--minerva-danger);
+}
+.admin-member-details-currency {
+    color: var(--minerva-accent);
+    font-size: 18px;
+    line-height: 18px;
+    font-weight: bold;
+}
+.admin-member-details-fine-total {
+    font-size: 3rem;
+    line-height: 1;
+}
+.admin-member-details-fine-container {
+    min-height: 150px;
+}
+.admin-member-details-fine-box {
+    background-color: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.admin-member-details-fine-label {
+    letter-spacing: 0.1em;
+}
+.admin-member-details-fine-border {
+    border-color: rgba(255,255,255,0.1) !important;
+}
+.admin-member-details-btn-gradient {
+    background: linear-gradient(135deg, var(--minerva-accent) 0%, #ff7a2e 100%);
+    box-shadow: 0 8px 32px rgba(232,97,26,0.4);
+}
+
+/* ==========================================================================
+   Admin Profile Inline Extraction (SCR-19)
+   ========================================================================== */
+@keyframes adminProfileFadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+.admin-profile-animate-fade-in {
+    animation: adminProfileFadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.admin-profile-delay-100 {
+    animation-delay: 0.1s;
+}
+.admin-profile-delay-200 {
+    animation-delay: 0.2s;
+}
+.admin-profile-delay-300 {
+    animation-delay: 0.3s;
+}
+
+.admin-profile-success-alert {
+    background-color: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    color: #4ade80;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.admin-profile-icon-md {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.admin-profile-icon-sm {
+    width: 1rem;
+    height: 1rem;
+}
+.admin-profile-icon-xl {
+    width: 3.5rem;
+    height: 3.5rem;
+    color: #E8611A;
+}
+.admin-profile-icon-accent {
+    color: #E8611A;
+}
+.admin-profile-icon-muted {
+    color: rgba(255,255,255,0.4);
+}
+.admin-profile-card {
+    background-color: #2E3250;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.admin-profile-card-avatar {
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.admin-profile-avatar-circle {
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 9999px;
+    background-color: rgba(232, 97, 26, 0.15);
+    margin: 0 auto 1rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(232, 97, 26, 0.3);
+}
+.admin-profile-name {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 0.25rem;
+}
+.admin-profile-email {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.875rem;
+    margin-bottom: 2rem;
+}
+.admin-profile-divider {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.admin-profile-btn-danger {
+    width: 100%;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 0.875rem;
+    transition: background-color 0.2s;
+}
+.admin-profile-section-title {
+    color: white;
+    font-weight: 700;
+    font-size: 1.125rem;
+    margin: 0 0 1.25rem 0;
+}
+.admin-profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 600px;
+}
+.admin-profile-label {
+    display: block;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.375rem;
+}
+.admin-profile-input {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.75rem;
+    color: white;
+    font-size: 0.875rem;
+    outline: none;
+}
+.admin-profile-input-with-icon {
+    padding: 0.625rem 2.5rem 0.625rem 2.5rem;
+}
+.admin-profile-input-confirm {
+    padding: 0.625rem 1rem 0.625rem 2.5rem;
+    transition: border-color 0.3s;
+}
+.admin-profile-input-disabled {
+    background-color: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.5);
+    cursor: not-allowed;
+}
+.admin-profile-validation {
+    color: #f87171;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+    display: block;
+}
+.admin-profile-btn-group {
+    display: flex;
+    gap: 1rem;
+    padding-top: 0.5rem;
+}
+.admin-profile-btn-primary {
+    flex: 1;
+    padding: 0.625rem;
+    background-color: #E8611A;
+    color: white;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border: none;
+}
+.admin-profile-btn-secondary {
+    flex: 1;
+    padding: 0.625rem;
+    background-color: rgba(255,255,255,0.05);
+    color: white;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.admin-profile-btn-secondary-full {
+    width: 100%;
+}
+.admin-profile-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.admin-profile-info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.admin-profile-info-icon-box {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background-color: rgba(232, 97, 26, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.admin-profile-info-label {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.125rem;
+}
+.admin-profile-info-value {
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.admin-profile-flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.admin-profile-flex-center {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.admin-profile-btn-sm {
+    padding: 0.5rem 1rem;
+    background-color: #E8611A;
+    color: white;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border: none;
+}
+.admin-profile-input-wrapper {
+    position: relative;
+}
+.admin-profile-input-icon-left {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.admin-profile-input-icon-right {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   Admin Reports Inline Extraction (SCR-20, SCR-21, SCR-22)
+   ========================================================================== */
+.admin-report-animate-fade-in {
+    animation: adminProfileFadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.admin-report-btn-dl {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+}
+
+.admin-report-paper {
+    width: 794px;
+    height: 1123px;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.22);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.admin-report-paper-inner {
+    padding: 1.5rem 2.5rem;
+}
+
+.admin-report-header-sub {
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    color: #94a3b8;
+}
+.admin-report-header-title {
+    color: #0f172a;
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+.admin-report-header-meta-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    color: #94a3b8;
+}
+.admin-report-header-meta-val {
+    font-size: 0.75rem;
+    color: #334155;
+}
+.admin-report-header-meta-date {
+    font-size: 0.65rem;
+    color: #94a3b8;
+}
+.admin-report-divider-thick {
+    border-bottom: 2px solid #e2e8f0;
+}
+.admin-report-divider-thin {
+    border-top: 1px solid #e2e8f0;
+}
+.admin-report-divider-dashed {
+    border-top: 1px dashed #e2e8f0;
+}
+
+.admin-report-section-title {
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+    color: #94a3b8;
+}
+
+.admin-report-chart-card {
+    border: 1px solid #e2e8f0;
+}
+.admin-report-chart-flex {
+    display: flex;
+    flex-direction: column;
+    height: 240px;
+}
+.admin-report-chart-fixed {
+    height: 240px;
+}
+.admin-report-chart-wide {
+    height: 180px;
+}
+
+.admin-report-legend-dot {
+    width: 0.35rem;
+    height: 0.35rem;
+}
+.admin-report-legend-dot-blue {
+    background-color: #2563eb;
+}
+.admin-report-legend-dot-green {
+    background-color: #16a34a;
+}
+.admin-report-legend-dot-red {
+    background-color: #dc2626;
+}
+.admin-report-legend-label {
+    font-size: 0.55rem;
+    color: #475569;
+}
+.admin-report-legend-val {
+    font-size: 0.55rem;
+    color: #334155;
+}
+
+.admin-report-table {
+    font-size: 0.6rem;
+}
+.admin-report-table-tr {
+    border-bottom: 1px solid #e2e8f0;
+}
+.admin-report-table-th {
+    font-size: 0.45rem;
+    letter-spacing: 0.18em;
+    color: #94a3b8;
+}
+.admin-report-table-w10 {
+    width: 10%;
+}
+.admin-report-table-w15 {
+    width: 15%;
+}
+.admin-report-table-w60 {
+    width: 60%;
+}
+.admin-report-table-td-muted {
+    color: #94a3b8;
+}
+.admin-report-table-td-dark {
+    color: #334155;
+}
+.admin-report-table-td-accent {
+    color: #e8611a;
+}
+.admin-report-table-td-danger {
+    color: #dc2626;
+}
+.admin-report-table-td-slate {
+    color: #475569;
+}
+.admin-report-table-max-w {
+    max-width: 150px;
+}
+.admin-report-table-max-w-sm {
+    max-width: 120px;
+}
+.admin-report-table-empty {
+    font-size: 0.6rem;
+}
+
+.admin-report-footer-divider {
+    border-color: #f1f5f9 !important;
+}
+.admin-report-footer-text {
+    font-size: 0.5rem;
+    color: #cbd5e1;
+}
+
+@media (max-width: 850px) {
+    .admin-report-paper {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+    }
+    .admin-report-paper .row {
+        flex-direction: column;
+    }
+    .admin-report-paper .col-lg-3,
+    .admin-report-paper .col-lg-4,
+    .admin-report-paper .col-lg-5,
+    .admin-report-paper .col-lg-7,
+    .admin-report-paper .col-lg-8,
+    .admin-report-paper .col-sm-6 {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+    .admin-report-paper h1 {
+        font-size: 1rem !important;
+    }
+    .admin-report-paper .d-flex.align-items-start {
+        flex-direction: column !important;
+        gap: 0.5rem;
+    }
+    .admin-report-paper .text-end {
+        text-align: start !important;
+    }
+}
+

@@ -5,82 +5,49 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<style>
-    @@media (max-width: 850px) {
-        .report-paper {
-            width: 100% !important;
-            height: auto !important;
-            min-height: auto !important;
-            overflow: visible !important;
-        }
-        .report-paper .row {
-            flex-direction: column;
-        }
-        .report-paper .col-lg-3,
-        .report-paper .col-lg-4,
-        .report-paper .col-lg-5,
-        .report-paper .col-lg-7,
-        .report-paper .col-lg-8,
-        .report-paper .col-sm-6 {
-            width: 100% !important;
-            max-width: 100% !important;
-            flex: 0 0 100% !important;
-        }
-        .report-paper h1 {
-            font-size: 1rem !important;
-        }
-        .report-paper .d-flex.align-items-start {
-            flex-direction: column !important;
-            gap: 0.5rem;
-        }
-        .report-paper .text-end {
-            text-align: start !important;
-        }
-    }
-</style>
 
-<div class="animate-fade-in-up py-4">
-    <!-- ── Action bar ── -->
+
+<div class="admin-report-animate-fade-in py-4">
     <div class="d-flex align-items-center justify-content-between mb-4">
         <a href="@Url.Action("Index", "AdminReports")" class="btn text-white-50 d-flex align-items-center gap-2 px-0 text-decoration-none" onmouseover="this.classList.add('text-white')" onmouseout="this.classList.remove('text-white')">
             <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
             Back to Reports
         </a>
-        <a href="@Url.Action("ExportMember", "AdminReports", new { startDate = Model?.StartDate, endDate = Model?.EndDate })" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none" style="padding: 0.5rem 1.25rem; font-size: 0.875rem;">
+        <a href="@Url.Action("ExportMember", "AdminReports")" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none admin-report-btn-dl">
             <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
             Download PDF
         </a>
     </div>
 
-    <!-- ── Paper (Strict A4 Size) ── -->
-    <div class="mx-auto bg-white position-relative report-paper" style="width: 794px; height: 1123px; box-shadow: 0 8px 48px rgba(0,0,0,0.22); border-radius: 2px; overflow: hidden;">
+    <!-- TRACING: Paper (Strict A4 Size) -->
+    <div class="mx-auto bg-white position-relative admin-report-paper">
         
-        <div class="d-flex flex-column h-100" style="padding: 2rem 2.5rem;">
+        <div class="d-flex flex-column h-100 admin-report-paper-inner">
 
-            <!-- Header -->
+            <!-- TRACING: Report Header -->
             <div class="d-flex align-items-start justify-content-between mb-1">
                 <div>
-                    <p class="fw-bold mb-1 text-uppercase" style="font-size: 0.5rem; letter-spacing: 0.2em; color: #94a3b8;">
+                    <p class="fw-bold mb-1 text-uppercase admin-report-header-sub">
                         Project Minerva Library System
                     </p>
-                    <h1 class="fw-black mb-0 tracking-tight" style="color: #0f172a; font-size: 1.25rem; font-weight: 900;">
-                        Member Registration & Activity Report
+                    <h1 class="fw-black mb-0 tracking-tight admin-report-header-title">
+                        Member Analytics Report
                     </h1>
                 </div>
                 <div class="text-end">
-                    <p class="mb-1 text-uppercase fw-bold" style="font-size: 0.5rem; letter-spacing: 0.1em; color: #94a3b8;">Report Period</p>
-                    <p class="fw-bold mb-0" style="font-size: 0.75rem; color: #334155;">
-                        @Model?.StartDate.ToString("MMM dd, yyyy") – @Model?.EndDate.ToString("MMM dd, yyyy")
+                    <p class="mb-1 text-uppercase fw-bold admin-report-header-meta-label">Report Date</p>
+                    <p class="fw-bold mb-0 admin-report-header-meta-val">
+                        @Model?.StartDate.ToString("MMM dd, yyyy") - @Model?.EndDate.ToString("MMM dd, yyyy")
                     </p>
-                    <p class="mt-1 mb-0" style="font-size: 0.65rem; color: #94a3b8;">
+                    <p class="mt-1 mb-0 admin-report-header-meta-date">
                         Generated: @DateTime.Now.ToString("MMMM dd, yyyy")
                     </p>
                 </div>
             </div>
-            <div class="mb-3 mt-3" style="border-bottom: 2px solid #e2e8f0;"></div>
+            <div class="my-2 admin-report-divider-thick"></div>
 
-            <!-- Executive Summary -->
-            <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">
+            <!-- TRACING: Executive Summary -->
+            <p class="fw-bold text-uppercase mb-2 admin-report-section-title">
                 Executive Summary
             </p>
             <div class="row g-2 mb-3">
@@ -90,37 +57,50 @@
                 <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "New Registrations", Value = (Model?.NewRegistrations ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-plus" }, { "Color", "#2563eb" }, { "SubText", "registered in selected range" } }' />
             </div>
 
-            <!-- ── Data Visualizations ── -->
+            <!-- TRACING: Data Visualizations -->
             <div>
-                <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">
+                <p class="fw-bold text-uppercase mb-2 admin-report-section-title">
                     Data Visualizations
                 </p>
-                <div class="row g-2 mb-3">
+                <div class="row g-3 mb-3">
                 <div class="col-lg-4">
-                    <div class="rounded p-2" style="border: 1px solid #e2e8f0; display: flex; flex-direction: column; height: 240px;">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberStatusChart", ChartType = "pie", Title = "Member Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Active", "Suspended" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.ActiveMembers ?? 0, Model?.SuspendedMembers ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Current statuses" } }' />
+                    <div class="h-100 rounded p-2 admin-report-chart-card admin-report-chart-flex">
+                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberStatusChart", ChartType = "doughnut", Title = "Member Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Active", "Inactive", "Suspended" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.ActiveMembers ?? 0, (Model?.TotalMembers ?? 0) - (Model?.ActiveMembers ?? 0) - (Model?.SuspendedMembers ?? 0), Model?.SuspendedMembers ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Current distribution" } }' />
+                        <div class="mt-2 pt-2 admin-report-divider-dashed">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot admin-report-legend-dot-green"></div><span class="admin-report-legend-label">Active</span></div>
+                                <div class="fw-bold admin-report-legend-val">@(Model?.ActiveMembers ?? 0)</div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot" style="background-color: #94a3b8;"></div><span class="admin-report-legend-label">Inactive</span></div>
+                                <div class="fw-bold admin-report-legend-val">@((Model?.TotalMembers ?? 0) - (Model?.ActiveMembers ?? 0) - (Model?.SuspendedMembers ?? 0))</div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot admin-report-legend-dot-red"></div><span class="admin-report-legend-label">Suspended</span></div>
+                                <div class="fw-bold admin-report-legend-val">@(Model?.SuspendedMembers ?? 0)</div>
+                            </div>          
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-8">
-                    <div class="rounded p-2" style="border: 1px solid #e2e8f0; height: 240px;">
+                    <div class="h-100 rounded p-2 admin-report-chart-card admin-report-chart-fixed">
                         <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberRegistrationTrend", ChartType = "line", Title = "New Registrations Trend", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Label) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Count) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Monthly new accounts" } }' />
                     </div>
                 </div>
             </div>
             </div>
 
-            <!-- Tables Side-by-Side -->
+            <!-- TRACING: Tables Side-by-Side -->
             <div class="row g-3">
                 <div class="col-lg-7">
-                    <div class="pt-2" style="border-top: 1px solid #e2e8f0;">
-                        <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">Top Borrowers — Detail</p>
-                        <table class="w-100" style="font-size: 0.6rem;">
+                    <div class="pt-2 admin-report-divider-thin">
+                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Most Active Members</p>
+                        <table class="w-100 admin-report-table">
                             <thead>
-                                <tr style="border-bottom: 1px solid #e2e8f0;">
-                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8; width: 10%;">#</th>
-                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8; width: 50%;">Name</th>
-                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8; width: 25%;">ID</th>
-                                    <th class="pb-1 text-center fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8; width: 15%;">Loans</th>
+                                <tr class="admin-report-table-tr">
+                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th admin-report-table-w10">#</th>
+                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th admin-report-table-w60">Name</th>
+                                    <th class="pb-1 text-center fw-bold text-uppercase admin-report-table-th admin-report-table-w15">Loans</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -130,10 +110,9 @@
                                     foreach (var member in Model.TopBorrowers.Take(8))
                                     {
                                         <tr>
-                                            <td class="py-1 pe-2" style="color: #94a3b8;">@rank.ToString("D2")</td>
-                                            <td class="py-1 fw-bold pe-2 text-truncate" style="color: #334155; max-width: 120px;">@member.MemberName</td>
-                                            <td class="py-1 pe-2" style="color: #64748b; font-family: monospace;">-</td>
-                                            <td class="py-1 text-center fw-bold" style="color: #2563eb;">@member.TotalLoans</td>
+                                            <td class="py-1 pe-2 admin-report-table-td-muted">@rank.ToString("D2")</td>
+                                            <td class="py-1 fw-bold pe-2 text-truncate admin-report-table-td-dark admin-report-table-max-w" title="@member.MemberName">@member.MemberName</td>
+                                            <td class="py-1 text-center fw-bold admin-report-table-td-accent">@member.TotalLoans</td>
                                         </tr>
                                         rank++;
                                     }
@@ -141,7 +120,7 @@
                                 else
                                 {
                                     <tr>
-                                        <td colspan="4" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No borrower data available.</td>
+                                        <td colspan="3" class="py-2 text-center text-muted admin-report-table-empty">No active member data.</td>
                                     </tr>
                                 }
                             </tbody>
@@ -150,60 +129,30 @@
                 </div>
 
                 <div class="col-lg-5">
-                    <div class="pt-2" style="border-top: 1px solid #e2e8f0;">
-                        <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">Highest Unpaid Fines</p>
-                        <table class="w-100" style="font-size: 0.6rem;">
+                    <div class="pt-2 admin-report-divider-thin">
+                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Recent Suspensions</p>
+                        <table class="w-100 admin-report-table">
                             <thead>
-                                <tr style="border-bottom: 1px solid #e2e8f0;">
-                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Name</th>
-                                    <th class="pb-1 text-end fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Amount</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model?.TopUnpaidFines != null && Model.TopUnpaidFines.Any())
-                                {
-                                    foreach (var fine in Model.TopUnpaidFines.Take(6))
-                                    {
-                                        <tr>
-                                            <td class="py-1 pe-2 text-truncate" style="color: #334155; max-width: 120px;">@fine.MemberName</td>
-                                            <td class="py-1 text-end fw-bold" style="color: #dc2626;">₱@fine.UnpaidAmount.ToString("N0")</td>
-                                        </tr>
-                                    }
-                                }
-                                else
-                                {
-                                    <tr>
-                                        <td colspan="2" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No unpaid fines.</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                    
-                    <div class="pt-2 mt-3" style="border-top: 1px solid #e2e8f0;">
-                        <p class="fw-bold text-uppercase mb-2" style="font-size: 0.5rem; letter-spacing: 0.18em; color: #94a3b8;">Recent Suspensions</p>
-                        <table class="w-100" style="font-size: 0.6rem;">
-                            <thead>
-                                <tr style="border-bottom: 1px solid #e2e8f0;">
-                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Member</th>
-                                    <th class="pb-1 text-start fw-bold text-uppercase" style="font-size: 0.45rem; letter-spacing: 0.18em; color: #94a3b8;">Reason</th>
+                                <tr class="admin-report-table-tr">
+                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th">Name</th>
+                                    <th class="pb-1 text-end fw-bold text-uppercase admin-report-table-th">Reason</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @if (Model?.RecentSuspensions != null && Model.RecentSuspensions.Any())
                                 {
-                                    foreach (var suspension in Model.RecentSuspensions.Take(3))
+                                    foreach (var member in Model.RecentSuspensions.Take(6))
                                     {
                                         <tr>
-                                            <td class="py-1 pe-2 text-truncate" style="color: #334155; max-width: 120px;" title="@suspension.MemberName">@suspension.MemberName</td>
-                                            <td class="py-1 text-truncate" style="color: #64748b; max-width: 100px;">@suspension.Reason</td>
+                                            <td class="py-1 text-truncate admin-report-table-td-slate admin-report-table-max-w-sm" title="@member.MemberName">@member.MemberName</td>
+                                            <td class="py-1 text-end" style="color: #dc2626;">@member.Reason</td>
                                         </tr>
                                     }
                                 }
                                 else
                                 {
                                     <tr>
-                                        <td colspan="2" class="py-2 text-center text-muted" style="font-size: 0.6rem;">No recent suspensions.</td>
+                                        <td colspan="2" class="py-2 text-center text-muted admin-report-table-empty">No recent suspensions.</td>
                                     </tr>
                                 }
                             </tbody>
@@ -212,11 +161,11 @@
                 </div>
             </div>
 
-            <!-- Paper footer pushes to bottom -->
-            <div class="mt-auto pt-2 border-top" style="border-color: #f1f5f9 !important;">
+            <!-- TRACING: Paper footer pushes to bottom -->
+            <div class="mt-auto pt-2 border-top admin-report-footer-divider">
                 <div class="d-flex align-items-center justify-content-between">
-                    <p class="mb-0" style="font-size: 0.5rem; color: #cbd5e1;">Project Minerva Library System — Confidential</p>
-                    <p class="mb-0" style="font-size: 0.5rem; color: #cbd5e1;">Page 1 of 1</p>
+                    <p class="mb-0 admin-report-footer-text">Project Minerva Library System — Confidential</p>
+                    <p class="mb-0 admin-report-footer-text">Page 1 of 1</p>
                 </div>
             </div>
 

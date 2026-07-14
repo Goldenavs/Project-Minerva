@@ -36,6 +36,7 @@
 html {
     scroll-behavior: smooth;
 }
+
 body {
     font-family: 'Outfit', sans-serif;
 }
@@ -48,37 +49,78 @@ body {
         transform: translateX(-50%);
     }
 }
+
 .nav-link-minerva {
     color: var(--minerva-text-main) !important;
     transition: color 0.3s ease;
     font-weight: 500;
 }
+
 .nav-link-minerva:hover,
 .nav-link-minerva.active {
     color: var(--minerva-accent) !important;
 }
 
 /* ---------- 2. Background Utilities ---------- */
-.bg-minerva-bg      { background-color: var(--minerva-bg) !important; }
-.bg-minerva-surface  { background-color: var(--minerva-surface) !important; }
-.bg-minerva-accent   { background-color: var(--minerva-accent) !important; }
-.bg-minerva-success  { background-color: var(--minerva-success) !important; }
-.bg-minerva-danger   { background-color: var(--minerva-danger) !important; }
-.bg-minerva-warning  { background-color: var(--minerva-warning) !important; }
+.bg-minerva-bg {
+    background-color: var(--minerva-bg) !important;
+}
+
+.bg-minerva-surface {
+    background-color: var(--minerva-surface) !important;
+}
+
+.bg-minerva-accent {
+    background-color: var(--minerva-accent) !important;
+}
+
+.bg-minerva-success {
+    background-color: var(--minerva-success) !important;
+}
+
+.bg-minerva-danger {
+    background-color: var(--minerva-danger) !important;
+}
+
+.bg-minerva-warning {
+    background-color: var(--minerva-warning) !important;
+}
 
 
 /* ---------- 3. Text Utilities ---------- */
-.text-minerva-main   { color: var(--minerva-text-main) !important; }
-.text-minerva-muted  { color: var(--minerva-text-muted) !important; }
-.text-minerva-accent { color: var(--minerva-accent) !important; }
-.text-minerva-success{ color: var(--minerva-success) !important; }
-.text-minerva-danger { color: var(--minerva-danger) !important; }
-.text-minerva-warning{ color: var(--minerva-warning) !important; }
+.text-minerva-main {
+    color: var(--minerva-text-main) !important;
+}
+
+.text-minerva-muted {
+    color: var(--minerva-text-muted) !important;
+}
+
+.text-minerva-accent {
+    color: var(--minerva-accent) !important;
+}
+
+.text-minerva-success {
+    color: var(--minerva-success) !important;
+}
+
+.text-minerva-danger {
+    color: var(--minerva-danger) !important;
+}
+
+.text-minerva-warning {
+    color: var(--minerva-warning) !important;
+}
 
 
 /* ---------- 4. Border Utilities ---------- */
-.border-minerva      { border-color: var(--minerva-border) !important; }
-.border-minerva-accent { border-color: var(--minerva-accent) !important; }
+.border-minerva {
+    border-color: var(--minerva-border) !important;
+}
+
+.border-minerva-accent {
+    border-color: var(--minerva-accent) !important;
+}
 
 
 /* ---------- 5. Bootstrap Button Overrides ---------- */
@@ -89,12 +131,14 @@ body {
     border-color: var(--minerva-accent);
     color: #fff;
 }
+
 .btn-minerva:hover,
 .btn-minerva:focus {
     background-color: var(--minerva-accent-hover);
     border-color: var(--minerva-accent-hover);
     color: #fff;
 }
+
 .btn-minerva:active {
     background-color: #b84a10;
     border-color: #b84a10;
@@ -107,6 +151,7 @@ body {
     border-color: var(--minerva-accent);
     color: var(--minerva-accent);
 }
+
 .btn-outline-minerva:hover,
 .btn-outline-minerva:focus {
     background-color: var(--minerva-accent);
@@ -122,11 +167,13 @@ body {
     border-color: var(--minerva-border);
     color: var(--minerva-text-main);
 }
+
 .card-minerva .card-header {
     background-color: var(--minerva-bg);
     border-bottom-color: var(--minerva-border);
     color: var(--minerva-text-main);
 }
+
 .card-minerva .card-footer {
     background-color: var(--minerva-bg);
     border-top-color: var(--minerva-border);
@@ -141,10 +188,12 @@ body {
     border-color: var(--minerva-border);
     color: var(--minerva-text-main);
 }
+
 .form-control-minerva::placeholder {
     color: var(--minerva-text-muted);
     opacity: 0.6;
 }
+
 .form-control-minerva:focus {
     background-color: var(--minerva-bg);
     border-color: var(--minerva-accent);
@@ -153,42 +202,69 @@ body {
 }
 
 /* Hide standard number input arrows for clean UI */
-input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button { 
-    -webkit-appearance: none; 
-    margin: 0; 
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
+
 input[type=number] {
     -moz-appearance: textfield;
 }
 
 
 /* ---------- 8. Badge Utilities ---------- */
-.badge-minerva       { background-color: var(--minerva-accent); color: #fff; }
-.badge-minerva-success { background-color: var(--minerva-success); color: #1C1C2E; }
-.badge-minerva-danger  { background-color: var(--minerva-danger); color: #fff; }
-.badge-minerva-warning { background-color: var(--minerva-warning); color: #1C1C2E; }
+.badge-minerva {
+    background-color: var(--minerva-accent);
+    color: #fff;
+}
+
+.badge-minerva-success {
+    background-color: var(--minerva-success);
+    color: #1C1C2E;
+}
+
+.badge-minerva-danger {
+    background-color: var(--minerva-danger);
+    color: #fff;
+}
+
+.badge-minerva-warning {
+    background-color: var(--minerva-warning);
+    color: #1C1C2E;
+}
 
 
 /* ---------- 9. Toastr Overrides ---------- */
-#toast-container > div {
+#toast-container>div {
     border-radius: 0.5rem !important;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3) !important;
     font-family: inherit !important;
     opacity: 1 !important;
+    max-width: 400px !important;
+    width: auto !important;
+    padding: 12px 16px 12px 48px !important;
+    min-height: auto !important;
+    align-items: center !important;
+    line-height: 1.2 !important;
 }
-#toast-container > .toast-success {
+
+#toast-container>.toast-success {
     background-color: var(--minerva-success) !important;
 }
-#toast-container > .toast-error {
+
+#toast-container>.toast-error {
     background-color: var(--minerva-danger) !important;
 }
-#toast-container > .toast-warning {
+
+#toast-container>.toast-warning {
     background-color: var(--minerva-warning) !important;
 }
-#toast-container > .toast-info {
+
+#toast-container>.toast-info {
     background-color: var(--minerva-accent) !important;
 }
+
 .toast-progress {
     background-color: rgba(255, 255, 255, 0.4) !important;
 }
@@ -199,6 +275,7 @@ input[type=number] {
     padding: 0.5rem 1.5rem !important;
     transition: all 0.3s ease;
 }
+
 .btn-login:hover {
     background-color: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.4);
@@ -212,8 +289,37 @@ input[type=number] {
     font-weight: 500;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .btn-signup:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(232, 97, 26, 0.4);
 }
 
+/* ---------- 10. Form & Dropdown Enhancements (Dark Theme) ---------- */
+select option {
+    background-color: #1c1c2e;
+    color: white;
+}
+
+/* Style date inputs to fit dark theme */
+input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Dropdown custom styling */
+.dropdown-menu-dark .dropdown-item:hover, .dropdown-menu-dark .dropdown-item:focus {
+    background-color: rgba(255,255,255,0.1);
+}
+.dropdown-menu-dark .dropdown-item.active, .dropdown-menu-dark .dropdown-item:active {
+    background-color: var(--minerva-accent);
+    color: white;
+}

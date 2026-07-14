@@ -1,3 +1,6 @@
+using System;
+using System.IO;
+using System.Text;
 using ASI.Basecode.Data;
 using ASI.Basecode.Resources.Constants;
 using ASI.Basecode.Services.Manager;
@@ -14,9 +17,6 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.IO;
-using System.Text;
 
 namespace ASI.Basecode.WebApp
 {
@@ -96,7 +96,7 @@ namespace ASI.Basecode.WebApp
 
             //Configuration
             services.Configure<TokenAuthentication>(Configuration.GetSection("TokenAuthentication"));
-            
+
             // Session
             services.AddSession(options =>
             {
@@ -136,6 +136,8 @@ namespace ASI.Basecode.WebApp
             {
                 this._app.UseHsts();
             }
+
+            this._app.UseStatusCodePagesWithReExecute("/Home/Error", "?statusCode={0}"); //Error fallback
 
             this.ConfigureLogger();
 

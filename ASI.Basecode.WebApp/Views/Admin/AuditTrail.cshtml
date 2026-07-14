@@ -4,38 +4,31 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Audit Trail";
 
-    // BACKEND DEV NOTE:
-    // - The UI binds to SearchQuery, ActionFilter, StartDate, and EndDate in the filter form.
-    // - The ActionFilter dropdown automatically populates from Html.GetEnumSelectList<Enums.AdminAction>().
-    // - Logs are iterated from Model.Logs. Please ensure the Action string exactly matches the enum names 
-    //   so that the _StatusBadge.cshtml partial can style them correctly.
-    // - Pagination relies on Model.Pagination being populated.
-    
+
     var displayLogs = Model?.Logs ?? new List<ASI.Basecode.Services.ServiceModels.AuditLogItem>();
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
-    <!-- Header -->
+    <!-- TRACING: Page Header -->
     <div class="d-flex align-items-center justify-content-between mb-5">
         <div>
-            <h1 class="text-white fw-black mb-2 tracking-tight" style="font-size: 2.25rem;">Audit Trail</h1>
+            <h1 class="text-white fw-black mb-2 tracking-tight admin-audit-title">Audit Trail</h1>
             <p class="text-white-50 small m-0">Read-only log of all administrative actions</p>
         </div>
-        <button class="btn d-flex align-items-center gap-2 fw-bold text-white border-0" 
-                style="background-color: var(--minerva-accent); padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.2s;"
+        <button class="btn d-flex align-items-center gap-2 fw-bold text-white border-0 admin-audit-export-btn" 
                 onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'"
                 data-bs-toggle="modal" data-bs-target="#exportLogsModal">
-            <i data-lucide="download" style="width: 20px; height: 20px;"></i>
+            <i data-lucide="download" class="admin-audit-icon-md"></i>
             Export Logs
         </button>
     </div>
 
-    <!-- Filters -->
+    <!-- TRACING: Filter Form -->
     <form method="get" asp-action="AuditTrail" class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 mb-4">
         <!-- Search Bar -->
-        <div class="d-flex flex-grow-1 align-items-center gap-2 px-3 py-2 rounded" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">
-            <i data-lucide="search" class="text-white-50 flex-shrink-0" style="width: 16px; height: 16px;"></i>
-            <input type="text" asp-for="SearchQuery" placeholder="Search by action or description..." class="form-control-plaintext text-white p-0 shadow-none w-100" style="font-size: 0.875rem;" />
+        <div class="d-flex flex-grow-1 align-items-center gap-2 px-3 py-2 rounded admin-audit-filter-container">
+            <i data-lucide="search" class="text-white-50 flex-shrink-0 admin-audit-icon-sm"></i>
+            <input type="text" asp-for="SearchQuery" placeholder="Search by action or description..." class="form-control-plaintext text-white p-0 shadow-none w-100 admin-audit-filter-input" />
         </div>
         
         <!-- Action Filter -->
@@ -68,23 +61,23 @@
         </div>
 
         <!-- Date Range Filter -->
-        <div class="d-flex align-items-center gap-2 px-3 py-2 rounded" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05);">
-            <i data-lucide="calendar" class="text-white-50" style="width: 16px; height: 16px;"></i>
-            <input type="date" asp-for="StartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" class="form-control-plaintext text-white rounded px-2" style="background-color: rgba(255,255,255,0.1); font-size: 0.875rem; width: 130px; outline: none;" />
+        <div class="d-flex align-items-center gap-2 px-3 py-2 rounded admin-audit-filter-container">
+            <i data-lucide="calendar" class="text-white-50 admin-audit-icon-sm"></i>
+            <input type="date" asp-for="StartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" class="form-control-plaintext text-white rounded px-2 admin-audit-date-input" />
             <span class="text-white-50 small">-</span>
-            <input type="date" asp-for="EndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" class="form-control-plaintext text-white rounded px-2" style="background-color: rgba(255,255,255,0.1); font-size: 0.875rem; width: 130px; outline: none;" />
+            <input type="date" asp-for="EndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" class="form-control-plaintext text-white rounded px-2 admin-audit-date-input" />
         </div>
 
         <!-- Submit Button -->
-        <button type="submit" class="btn text-white d-flex align-items-center gap-2 py-2 px-3 rounded" style="background-color: var(--minerva-accent); border: 1px solid rgba(255,255,255,0.05); font-size: 0.875rem; font-weight: 500; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
-            <i data-lucide="search" style="width: 16px; height: 16px;"></i>
+        <button type="submit" class="btn text-white d-flex align-items-center gap-2 py-2 px-3 rounded admin-audit-search-btn" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='var(--minerva-accent)'">
+            <i data-lucide="search" class="admin-audit-icon-sm"></i>
             Search
         </button>
     </form>
     
-    <!-- Column Header -->
-    <div class="sticky-top z-3 py-3 px-3 mb-2 border-bottom d-none d-lg-block" style="background-color: rgba(28, 28, 46, 0.9); backdrop-filter: blur(16px); border-color: rgba(255,255,255,0.05) !important;">
-        <div class="row align-items-center text-white-50 small fw-bold m-0" style="letter-spacing: 0.05em;">
+    <!-- TRACING: Data Table Header -->
+    <div class="sticky-top z-3 py-3 px-3 mb-2 border-bottom d-none d-lg-block admin-audit-table-header">
+        <div class="row align-items-center text-white-50 small fw-bold m-0 admin-audit-table-header-text">
             <div class="col-2">TIMESTAMP</div>
             <div class="col-2">ACTION</div>
             <div class="col-5">DESCRIPTION</div>
@@ -92,7 +85,7 @@
         </div>
     </div>
 
-    <!-- Audit Log Rows -->
+    <!-- TRACING: Data Table Rows -->
     <div class="d-flex flex-column gap-1 mb-4">
         @if (displayLogs.Any())
         {
@@ -110,14 +103,14 @@
         }
     </div>
 
-    <!-- Pagination -->
+    <!-- TRACING: Pagination Bar -->
     <partial name="_PaginationBar" model="Model?.Pagination" />
 </div>
 
-<!-- Export Logs Modal -->
+<!-- TRACING: Export Logs Modal -->
 <div class="modal fade" id="exportLogsModal" tabindex="-1" aria-labelledby="exportLogsModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem;">
+        <div class="modal-content admin-audit-modal-content">
             <div class="modal-header border-0 pb-0">
                 <h5 class="modal-title text-white fw-bold" id="exportLogsModalLabel">Export Audit Logs</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -126,29 +119,29 @@
                 <div class="modal-body py-4">
                     <p class="text-white-50 small mb-4">Select a date range to export logs. Leave blank to export all logs.</p>
                     
-                    <div id="exportErrorMsg" class="alert alert-danger d-none small py-2 mb-3" style="background-color: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);">
+                    <div id="exportErrorMsg" class="alert alert-danger d-none small py-2 mb-3 admin-audit-modal-alert">
                         No records exist in the selected date range.
                     </div>
                     
                     <div class="mb-3">
                         <label for="exportStartDate" class="form-label text-white small fw-medium">Start Date</label>
-                        <input type="date" id="exportStartDate" name="exportStartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); font-size: 0.875rem;" />
+                        <input type="date" id="exportStartDate" name="exportStartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" class="form-control text-white shadow-none admin-audit-modal-input" />
                     </div>
                     <div class="mb-3">
                         <label for="exportEndDate" class="form-label text-white small fw-medium">End Date</label>
-                        <input type="date" id="exportEndDate" name="exportEndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); font-size: 0.875rem;" />
+                        <input type="date" id="exportEndDate" name="exportEndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" class="form-control text-white shadow-none admin-audit-modal-input" />
                     </div>
                 </div>
                 <div class="modal-footer border-0 pt-0">
                     <button type="button" class="btn text-white-50 bg-transparent border-0" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn text-white fw-bold" style="background-color: var(--minerva-accent); border-radius: 0.5rem;">Download CSV</button>
+                    <button type="submit" class="btn text-white fw-bold admin-audit-modal-submit">Download CSV</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-<!-- Additional Scripts for UI interactions -->
+<!-- TRACING: Page Scripts -->
 <script>
     document.getElementById('exportLogsForm').addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -173,36 +166,6 @@
         }
     });
 
-    const style = document.createElement('style');
-    style.textContent = `
-        select option {
-            background-color: #1c1c2e;
-            color: white;
-        }
-        /* Style date inputs to fit dark theme */
-        input[type="date"] {
-            color-scheme: dark;
-            cursor: pointer;
-        }
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            opacity: 0.8;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        input[type="date"]::-webkit-calendar-picker-indicator:hover {
-            opacity: 1;
-        }
-        
-        /* Dropdown custom styling */
-        .dropdown-menu-dark .dropdown-item:hover, .dropdown-menu-dark .dropdown-item:focus {
-            background-color: rgba(255,255,255,0.1);
-        }
-        .dropdown-menu-dark .dropdown-item.active, .dropdown-menu-dark .dropdown-item:active {
-            background-color: var(--minerva-accent);
-            color: white;
-        }
-    `;
-    document.head.appendChild(style);
 
     // Handle custom dropdown selection
     document.querySelectorAll('#actionFilterDropdownBtn + .dropdown-menu .dropdown-item').forEach(item => {

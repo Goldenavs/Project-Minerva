@@ -35,91 +35,91 @@
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
     @if (TempData["ErrorMessage"] != null)
     {
-        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 border-0" role="alert" style="background-color: rgba(248, 113, 113, 0.1); color: #f87171; border-radius: 0.75rem;">
-            <i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i>
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 border-0 admin-book-alert-error" role="alert">
+            <i data-lucide="alert-circle" class="admin-book-icon-md"></i>
             <div>@TempData["ErrorMessage"]</div>
             <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
     @if (TempData["SuccessMessage"] != null)
     {
-        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0" role="alert" style="background-color: rgba(74, 222, 128, 0.1); color: #4ade80; border-radius: 0.75rem;">
-            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0 admin-book-alert-success" role="alert">
+            <i data-lucide="check-circle" class="admin-book-icon-md"></i>
             <div>@TempData["SuccessMessage"]</div>
             <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
 
-    <!-- Back -->
+    <!-- TRACING: Back Navigation -->
     <a asp-action="Index" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none mb-4" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
-        <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+        <i data-lucide="arrow-left" class="admin-book-icon-sm"></i>
         <span class="small fw-bold">Back to Book Inventory</span>
     </a>
 
-    <!-- Top — Book Info -->
+    <!-- TRACING: Book Info Container -->
     <div class="row g-4 mb-5">
-        <!-- Cover -->
+        <!-- TRACING: Cover Image -->
         <div class="col-12 col-md-3">
-            <div class="position-relative rounded-4 overflow-hidden w-100" style="aspect-ratio: 5/7; box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);">
+            <div class="position-relative rounded-4 overflow-hidden w-100 admin-book-cover-container">
                 <img src="@coverUrl" alt="@(book?.Title ?? "Unknown Title")" class="w-100 h-100 object-fit-cover" />
             </div>
         </div>
 
-        <!-- Details -->
+        <!-- TRACING: Book Details Section -->
         <div class="col-12 col-md-9 d-flex flex-column justify-content-between">
             <div>
                 <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
                     <div>
-                        <span class="badge rounded-pill d-inline-flex align-items-center gap-1 mb-3" style="background-color: rgba(232,97,26,0.15); border: 1px solid rgba(232,97,26,0.3); color: var(--minerva-accent); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">
-                            <i data-lucide="tag" style="width: 12px; height: 12px;"></i>
+                        <span class="badge rounded-pill d-inline-flex align-items-center gap-1 mb-3 admin-book-badge">
+                            <i data-lucide="tag" class="admin-book-icon-xs"></i>
                             @genre
                         </span>
-                        <h1 class="display-6 fw-bold text-white mb-2" style="letter-spacing: -0.02em;">@(book?.Title ?? "Unknown Title")</h1>
+                        <h1 class="display-6 fw-bold text-white mb-2 admin-book-title">@(book?.Title ?? "Unknown Title")</h1>
                         <p class="fs-5 text-white-50 fw-medium">by @(book?.Author ?? "Unknown Author")</p>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <a asp-action="Edit" asp-route-id="@book?.Id" class="btn text-white fw-bold d-flex align-items-center gap-2 flex-shrink-0" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
-                            <i data-lucide="edit" style="width: 16px; height: 16px;"></i>
+                        <a asp-action="Edit" asp-route-id="@book?.Id" class="btn text-white fw-bold d-flex align-items-center gap-2 flex-shrink-0 admin-book-btn-primary">
+                            <i data-lucide="edit" class="admin-book-icon-sm"></i>
                             Edit Book
                         </a>
-                        <button type="button" class="btn fw-bold d-flex align-items-center gap-2 flex-shrink-0" style="background-color: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.2); transition: all 0.2s;" onmouseover="this.style.backgroundColor='rgba(251, 191, 36, 0.2)'" onmouseout="this.style.backgroundColor='rgba(251, 191, 36, 0.1)'" data-bs-toggle="modal" data-bs-target="#discontinueBookModal" data-id="@book?.Id">
-                            <i data-lucide="archive-x" style="width: 16px; height: 16px;"></i>
+                        <button type="button" class="btn fw-bold d-flex align-items-center gap-2 flex-shrink-0 admin-book-btn-warning" onmouseover="this.style.backgroundColor='rgba(251, 191, 36, 0.2)'" onmouseout="this.style.backgroundColor='rgba(251, 191, 36, 0.1)'" data-bs-toggle="modal" data-bs-target="#discontinueBookModal" data-id="@book?.Id">
+                            <i data-lucide="archive-x" class="admin-book-icon-sm"></i>
                             Discontinue
                         </button>
                     </div>
                 </div>
 
-                <p class="text-white-50 mb-4" style="line-height: 1.6; max-width: 800px;">@(book?.Description ?? "No description available.")</p>
+                <p class="text-white-50 mb-4 admin-book-desc">@(book?.Description ?? "No description available.")</p>
 
-                <!-- Metadata grid -->
+                <!-- TRACING: Metadata Grid -->
                 <partial name="_BookMetaGrid" model="book" />
             </div>
         </div>
     </div>
 
-    <!-- Copies Table -->
-    <div class="rounded-4 overflow-hidden mb-5 animate-list-item" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 20px 60px rgba(0,0,0,0.4); animation-delay: 0.1s;">
-        <!-- Table Header -->
-        <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+    <!-- TRACING: Copies Table Container -->
+    <div class="rounded-4 overflow-hidden mb-5 animate-list-item admin-book-table-container">
+        <!-- TRACING: Table Header -->
+        <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom admin-book-border-subtle">
             <div>
                 <h2 class="h5 text-white fw-bold mb-1">Physical Copies</h2>
                 <p class="text-white-50 small mb-0">@totalCount copies registered &middot; @availableCount available</p>
             </div>
-            <button type="button" onclick="document.getElementById('addCopiesModal').classList.remove('d-none'); document.getElementById('addCopiesModal').classList.add('d-flex');" class="btn text-white fw-bold d-flex align-items-center gap-2" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
-                <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+            <button type="button" onclick="document.getElementById('addCopiesModal').classList.remove('d-none'); document.getElementById('addCopiesModal').classList.add('d-flex');" class="btn text-white fw-bold d-flex align-items-center gap-2 admin-book-btn-primary">
+                <i data-lucide="plus" class="admin-book-icon-sm"></i>
                 Add Copies
             </button>
         </div>
 
-        <!-- Column Labels -->
-        <div class="row d-none d-lg-flex align-items-center px-4 py-2 m-0 text-white-50 small fw-bold" style="background-color: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.05); letter-spacing: 0.1em; text-transform: uppercase;">
+        <!-- TRACING: Table Column Labels -->
+        <div class="row d-none d-lg-flex align-items-center px-4 py-2 m-0 text-white-50 small fw-bold admin-book-table-header">
             <div class="col-3">Accession No.</div>
             <div class="col-3">Status</div>
             <div class="col-4">Condition Remarks</div>
             <div class="col-2 text-end">Change</div>
         </div>
 
-        <!-- Copy Rows -->
+        <!-- TRACING: Table Rows -->
         <div class="d-flex flex-column">
             @if (copies.Any())
             {
@@ -138,23 +138,23 @@
 
         @if (Model.Pagination != null)
         {
-            <div class="px-4 py-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+            <div class="px-4 py-3 border-top admin-book-border-subtle">
                 <partial name="_PaginationBar" model="Model.Pagination" />
             </div>
         }
     </div>
 </div>
 
-<!-- Add Copies Modal -->
-<div id="addCopiesModal" class="d-none position-fixed top-0 start-0 w-100 h-100 z-3 align-items-center justify-content-center px-3" style="z-index: 1050 !important;">
-    <!-- Backdrop -->
-    <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px);" onclick="document.getElementById('addCopiesModal').classList.remove('d-flex'); document.getElementById('addCopiesModal').classList.add('d-none');"></div>
+<!-- TRACING: Add Copies Modal -->
+<div id="addCopiesModal" class="d-none position-fixed top-0 start-0 w-100 h-100 z-3 align-items-center justify-content-center px-3 admin-book-modal-z">
+    <!-- TRACING: Modal Backdrop -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 admin-book-modal-backdrop" onclick="document.getElementById('addCopiesModal').classList.remove('d-flex'); document.getElementById('addCopiesModal').classList.add('d-none');"></div>
     
-    <!-- Modal Content -->
-    <div class="position-relative rounded-4 p-4" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 80px rgba(0,0,0,0.7); width: 100%; max-width: 400px; animation: modalFadeIn 0.2s ease-out;">
+    <!-- TRACING: Modal Content -->
+    <div class="position-relative rounded-4 p-4 admin-book-modal-dialog">
         <h3 class="text-white fw-bold mb-1 fs-5">Add Physical Copies</h3>
         <p class="text-white-50 small mb-4">
-            New accession numbers will be auto-generated and registered as <span class="fw-bold" style="color: #4ade80;">Available</span>.
+            New accession numbers will be auto-generated and registered as <span class="fw-bold admin-book-text-success">Available</span>.
         </p>
         
         <form asp-action="AddCopies" method="post">
@@ -162,14 +162,14 @@
             
             <div class="mb-4">
                 <label class="form-label text-white-50 small fw-bold">Number of copies to add</label>
-                <input type="number" name="addCopiesCount" id="addCopiesCount" min="1" max="50" value="1" class="form-control text-white shadow-none" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <input type="number" name="addCopiesCount" id="addCopiesCount" min="1" max="50" value="1" class="form-control text-white shadow-none admin-book-input">
             </div>
             
             <div class="d-flex gap-2">
-                <button type="submit" class="btn flex-grow-1 text-white fw-bold" style="background-color: var(--minerva-accent); transition: background-color 0.2s;">
+                <button type="submit" class="btn flex-grow-1 text-white fw-bold admin-book-btn-primary">
                     Add Copies
                 </button>
-                <button type="button" onclick="document.getElementById('addCopiesModal').classList.remove('d-flex'); document.getElementById('addCopiesModal').classList.add('d-none');" class="btn flex-grow-1 text-white fw-bold" style="background-color: transparent; border: 1px solid rgba(255,255,255,0.1); transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='transparent'">
+                <button type="button" onclick="document.getElementById('addCopiesModal').classList.remove('d-flex'); document.getElementById('addCopiesModal').classList.add('d-none');" class="btn flex-grow-1 text-white fw-bold admin-book-btn-outline" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='transparent'">
                     Cancel
                 </button>
             </div>
@@ -177,21 +177,8 @@
     </div>
 </div>
 
-<!-- Discontinue Book Confirm Modal -->
+<!-- TRACING: Discontinue Book Confirm Modal -->
 <partial name="_ConfirmModal" model='new { Id = "discontinueBookModal", Title = "Discontinue Book", Body = "Are you sure you want to <span class=\"text-warning fw-bold\">discontinue</span> this book? All non-borrowed copies will be marked as discontinued and removed from circulation. This is the recommended action for retiring a book.", ConfirmText = "Discontinue Book", ConfirmButtonClass = "btn-warning", ActionUrl = Url.Action("Discontinue", "AdminBook") }' />
-
-<style>
-    @@keyframes modalFadeIn {
-        from {
-            opacity: 0;
-            transform: scale(0.95) translateY(10px);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-        }
-    }
-</style>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {

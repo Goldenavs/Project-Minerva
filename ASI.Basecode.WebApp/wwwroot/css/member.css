@@ -8,7 +8,8 @@ body {
 
 /* Layout Structure */
 .member-layout-wrapper {
-    min-height: calc(100vh - 60px); /* Adjust based on navbar height */
+    min-height: calc(100vh - 60px);
+    /* Adjust based on navbar height */
 }
 
 /* Navbar specific */
@@ -33,7 +34,8 @@ body {
 }
 
 .member-nav-link.active {
-    background-color: rgba(232, 97, 26, 0.15); /* Tint of accent */
+    background-color: rgba(232, 97, 26, 0.15);
+    /* Tint of accent */
     color: var(--minerva-accent);
 }
 
@@ -84,8 +86,10 @@ body {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: rgba(232, 97, 26, 0.2); /* Tint of accent */
-    border: 2px solid rgba(232, 97, 26, 0.5); /* Accent border */
+    background-color: rgba(232, 97, 26, 0.2);
+    /* Tint of accent */
+    border: 2px solid rgba(232, 97, 26, 0.5);
+    /* Accent border */
     color: var(--minerva-accent);
     display: flex;
     align-items: center;
@@ -157,7 +161,7 @@ body {
 
 .book-card-link:hover .book-cover-container {
     transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3) !important;
 }
 
 .book-cover-img {
@@ -180,6 +184,7 @@ body {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -190,10 +195,21 @@ body {
     animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
+.delay-100 {
+    animation-delay: 0.1s;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+}
+
+.delay-300 {
+    animation-delay: 0.3s;
+}
+
+.delay-400 {
+    animation-delay: 0.4s;
+}
 
 /* Mobile Navbar Overlay */
 @media (max-width: 991.98px) {
@@ -204,7 +220,7 @@ body {
         right: 0;
         z-index: 1050;
         margin-top: 0 !important;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 }
 
@@ -704,14 +720,17 @@ body {
 .fine-panel-scrollable::-webkit-scrollbar {
     width: 6px;
 }
+
 .fine-panel-scrollable::-webkit-scrollbar-track {
     background: rgba(255, 255, 255, 0.02);
     border-radius: 4px;
 }
+
 .fine-panel-scrollable::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.1);
     border-radius: 4px;
 }
+
 .fine-panel-scrollable::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.2);
 }
@@ -857,9 +876,17 @@ body {
     font-weight: 600;
 }
 
-.days-left.ok { color: var(--minerva-success); }
-.days-left.warning { color: #f59e0b; }
-.days-left.danger { color: #ef4444; }
+.days-left.ok {
+    color: var(--minerva-success);
+}
+
+.days-left.warning {
+    color: #f59e0b;
+}
+
+.days-left.danger {
+    color: #ef4444;
+}
 
 /* Action Buttons */
 .loan-card-actions {
@@ -930,3 +957,105 @@ body {
         gap: 12px;
     }
 }
+
+/* ==========================================================================
+   Catalog Dashboard Extraction (SCR-06)
+   ========================================================================== */
+.catalog-max-width {
+    max-width: 1400px;
+}
+
+.catalog-greeting {
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+}
+
+.catalog-subtitle {
+    font-size: 1.05rem;
+}
+
+.catalog-badge-text {
+    font-size: 0.9rem;
+}
+
+.catalog-badge-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+}
+
+.catalog-search-wrapper {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.catalog-search-icon {
+    width: 18px;
+    height: 18px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+}
+
+.catalog-dropdown-wrapper {
+    min-width: 150px;
+}
+
+.catalog-dropdown-btn {
+    background-color: var(--minerva-surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.catalog-dropdown-menu-custom {
+    border-radius: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.catalog-book-aspect {
+    aspect-ratio: 3/4;
+}
+
+.catalog-availability-badge {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.catalog-badge-opacity {
+    opacity: 0.9;
+}
+
+.catalog-book-title { font-size: 1rem; }
+
+/* ==========================================================================
+   Loans Dashboard Inline Extraction (SCR-08)
+   ========================================================================== */
+.loan-toast-icon { width: 20px; height: 20px; }
+.loan-filter-container { max-width: 100%; }
+.loan-status-container { background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px; }
+.loan-sliding-pill { background-color: var(--minerva-accent); width: 85px; height: calc(100% - 8px); top: 4px; left: 4px; transform: translateX(0); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0; }
+.loan-filter-btn-active { width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; }
+.loan-filter-btn-inactive { width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5); }
+
+/* ==========================================================================
+   Profile Dashboard Inline Extraction (SCR-09)
+   ========================================================================== */
+.profile-toast-icon { width: 1.25rem; height: 1.25rem; }
+.profile-avatar-icon { width: 3.5rem; height: 3.5rem; color: var(--minerva-accent); }
+.profile-stat-icon { width: 1rem; height: 1rem; }
+.profile-signout-icon { width: 1.25rem; height: 1.25rem; }
+.profile-form-container { display: flex; flex-direction: column; gap: 1rem; max-width: 600px; }
+.profile-form-actions { display: flex; gap: 1rem; padding-top: 0.5rem; }
+.profile-info-container { display: flex; flex-direction: column; gap: 1rem; }
+.profile-info-icon-svg { width: 1.25rem; height: 1.25rem; color: var(--minerva-accent); }
+.profile-edit-action { padding-top: 0.5rem; }
+.profile-security-icon { width: 1.25rem; height: 1.25rem; color: var(--minerva-accent); }
+.profile-input-wrapper { position: relative; }
+.profile-input-icon { width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4); z-index: 1; }
+.profile-input-padded { padding-left: 2.5rem; transition: border-color 0.3s; }
+.profile-input-confirm { padding-left: 2.5rem; padding-right: 1rem; transition: border-color 0.3s; }
+.profile-toggle-icon { width: 1.25rem; height: 1.25rem; }

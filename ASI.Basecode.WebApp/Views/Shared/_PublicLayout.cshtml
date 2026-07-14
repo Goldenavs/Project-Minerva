@@ -17,10 +17,13 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="public-layout" data-bs-spy="scroll" data-bs-target="#publicNavbar" tabindex="0">
-    <header class="fixed-top" style="z-index: 1030;">
-        <!-- Public Navigation -->
-        @await Html.PartialAsync("_PublicNav")
-    </header>
+    @if (ViewData["HideNav"] as bool? != true)
+    {
+        <header class="fixed-top" style="z-index: 1030;">
+            <!-- Public Navigation -->
+            @await Html.PartialAsync("_PublicNav")
+        </header>
+    }
 
     <main role="main">
         @RenderBody()
