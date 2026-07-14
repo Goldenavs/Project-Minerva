@@ -75,9 +75,6 @@ namespace ASI.Basecode.WebApp.Controllers
                 // Assign the featured books here (assuming GetFeaturedBooks returns List<BookViewModel>)
                 FeaturedBooks = _bookService.GetFeaturedBooks(3)
             };
-
-            Console.WriteLine("DEBUG: FeaturedBooks Count = " + (viewModel.FeaturedBooks?.Count ?? 0));
-
             return View(viewModel);
         }
     }
