@@ -124,15 +124,11 @@ namespace ASI.Basecode.WebApp.Controllers
                 return NotFound();
             }
 
-            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-            {
-                _adminLogService.LogAction(
-                    adminId, 
-                    AdminAction.LoanMarkedReturned, 
-                    result.UserFullName, 
-                    id.ToString()
-                );
-            }
+            _adminLogService.LogAction(
+                AdminAction.LoanMarkedReturned, 
+                result.UserFullName, 
+                id.ToString()
+            );
 
             return RedirectToAction("Details", new { id = result.UserId });
         }
@@ -146,15 +142,11 @@ namespace ASI.Basecode.WebApp.Controllers
                 return NotFound();
             }
 
-            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-            {
-                _adminLogService.LogAction(
-                    adminId, 
-                    AdminAction.LoanMarkedLost, 
-                    result.UserFullName ?? "Unknown User", 
-                    id.ToString()
-                );
-            }
+            _adminLogService.LogAction(
+                AdminAction.LoanMarkedLost, 
+                result.UserFullName ?? "Unknown User", 
+                id.ToString()
+            );
             return RedirectToAction("Details", new { id = result.UserId });
         }
 
@@ -167,15 +159,11 @@ namespace ASI.Basecode.WebApp.Controllers
                 return NotFound();
             }
 
-            if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-            {
-                _adminLogService.LogAction(
-                    adminId, 
-                    AdminAction.MemberFinesCleared, 
-                    result.UserFullName, 
-                    id.ToString()
-                );
-            }
+            _adminLogService.LogAction(
+                AdminAction.MemberFinesCleared, 
+                result.UserFullName, 
+                id.ToString()
+            );
 
             return RedirectToAction("Details", new { id });
         }

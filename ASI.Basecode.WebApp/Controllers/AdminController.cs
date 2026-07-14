@@ -138,10 +138,7 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 _systemSettingsService.UpdateSystemSetting(model.SystemSettings);
 
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.SystemSettingsUpdated, "System Configuration", "N/A");
-                }
+                _adminLogService.LogAction(ASI.Basecode.Resources.Constants.Enums.AdminAction.SystemSettingsUpdated, "System Configuration", "N/A");
 
                 TempData["SuccessMessage"] = "System settings updated successfully.";
             }
@@ -165,10 +162,7 @@ namespace ASI.Basecode.WebApp.Controllers
                     genreData.Id = model.Id.Value;
                     _genreService.UpdateGenre(genreData);
 
-                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                    {
-                        _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.GenreUpdated, model.Name, model.Id.Value.ToString());
-                    }
+                    _adminLogService.LogAction(ASI.Basecode.Resources.Constants.Enums.AdminAction.GenreUpdated, model.Name, model.Id.Value.ToString());
 
                     TempData["SuccessMessage"] = "Genre updated successfully.";
                 }
@@ -176,10 +170,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 {
                     _genreService.AddGenre(genreData);
 
-                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                    {
-                        _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.GenreCreated, model.Name, "N/A");
-                    }
+                    _adminLogService.LogAction(ASI.Basecode.Resources.Constants.Enums.AdminAction.GenreCreated, model.Name, "N/A");
 
                     TempData["SuccessMessage"] = "Genre added successfully.";
                 }
@@ -198,10 +189,7 @@ namespace ASI.Basecode.WebApp.Controllers
 
                 _genreService.DeleteGenre(id);
 
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.GenreDeleted, genreName, id.ToString());
-                }
+                _adminLogService.LogAction(ASI.Basecode.Resources.Constants.Enums.AdminAction.GenreDeleted, genreName, id.ToString());
 
                 return Json(new { success = true, message = "Genre deleted successfully." });
             }
@@ -340,10 +328,7 @@ namespace ASI.Basecode.WebApp.Controllers
             
             if (success)
             {
-                if (Guid.TryParse(userIdString, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, ASI.Basecode.Resources.Constants.Enums.AdminAction.ProfileUpdated, "Admin Profile", userIdString);
-                }
+                _adminLogService.LogAction(ASI.Basecode.Resources.Constants.Enums.AdminAction.ProfileUpdated, "Admin Profile", userIdString);
 
                 TempData["SuccessMessage"] = "Profile updated successfully.";
             }

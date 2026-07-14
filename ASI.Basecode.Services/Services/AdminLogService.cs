@@ -10,6 +10,7 @@ using CsvHelper;
 using CsvHelper.Configuration;
 using System.IO;
 using System.Globalization;
+using Microsoft.AspNetCore.Http;
 using static ASI.Basecode.Resources.Constants.Enums;
 
 namespace ASI.Basecode.Services.Services
@@ -25,24 +26,30 @@ namespace ASI.Basecode.Services.Services
     public class AdminLogService : IAdminLogService
     {
         private readonly IAdminLogRepository _adminLogRepository;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public AdminLogService(IAdminLogRepository adminLogRepository)
+        public AdminLogService(IAdminLogRepository adminLogRepository, IHttpContextAccessor httpContextAccessor)
         {
             _adminLogRepository = adminLogRepository;
+            _httpContextAccessor = httpContextAccessor;
         }
 
-        public void LogAction(Guid adminId, AdminAction action, string targetEntity, string targetId)
+        public void LogAction(AdminAction action, string targetEntity, string targetId)
         {
-            var log = new AdminLog
+            var userIdClaim = _httpContextAccessor.HttpContext?.User.FindFirst("UserId")?.Value;
+            if (Guid.TryParse(userIdClaim, out var adminId))
             {
-                UserId = adminId,
-                Action = action.ToString(),
-                TargetEntity = targetEntity ?? "System",
-                TargetID = targetId ?? "N/A",
-                Timestamp = DateTime.UtcNow
-            };
+                var log = new AdminLog
+                {
+                    UserId = adminId,
+                    Action = action.ToString(),
+                    TargetEntity = targetEntity ?? "System",
+                    TargetID = targetId ?? "N/A",
+                    Timestamp = DateTime.UtcNow
+                };
 
-            _adminLogRepository.AddLog(log);
+                _adminLogRepository.AddLog(log);
+            }
         }
 
         public (List<AuditLogItem> Data, int TotalCount, int TotalPages) GetAuditLogs(string searchQuery, string actionFilter, DateTime? startDate, DateTime? endDate, int page, int pageSize)
