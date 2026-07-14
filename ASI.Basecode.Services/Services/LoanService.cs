@@ -80,6 +80,7 @@ namespace ASI.Basecode.Services.Services
         public (List<LoanViewModel> Loans, int TotalCount) GetLoansByUserIdPaginated(Guid userId, string tab, string filter, int page, int pageSize)
         {
             var query = _loanRepository.GetLoans()
+                .IgnoreQueryFilters()
                 .Include(l => l.PhysicalBook)
                 .ThenInclude(pb => pb.Book)
                 .Where(l => l.UserId == userId);
