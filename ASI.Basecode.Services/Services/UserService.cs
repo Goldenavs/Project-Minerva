@@ -228,6 +228,25 @@ namespace ASI.Basecode.Services.Services
             return (memberSummaries, totalPages, totalCount);
         }
 
+        public (int TotalMembers, int TotalSuspended, int TotalUnverified) GetMemberStatistics()
+        {
+            var stats = _repository.GetUsers()
+                .Where(u => u.Role == UserRole.Member)
+                .GroupBy(u => 1)
+                .Select(g => new
+                {
+                    TotalMembers = g.Count(),
+                    TotalSuspended = g.Count(u => !u.IsActive),
+                    TotalUnverified = g.Count(u => u.IsActive && !u.IsEmailVerified)
+                })
+                .FirstOrDefault();
+
+            return stats != null 
+                ? (stats.TotalMembers, stats.TotalSuspended, stats.TotalUnverified) 
+                : (0, 0, 0);
+        }
+
+
         public User GetUserById(Guid userId)
         {
             return _repository.GetUsers().FirstOrDefault(u => u.Id == userId);

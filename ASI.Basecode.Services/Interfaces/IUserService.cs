@@ -16,6 +16,7 @@ namespace ASI.Basecode.Services.Interfaces
         bool VerifyEmail(string email, string plainToken);
 
         (IEnumerable<MemberSummaryItem> Data, int TotalPages, int TotalCount) GetMembers(string search, string statusFilter, int page, int pageSize = 10);
+        (int TotalMembers, int TotalSuspended, int TotalUnverified) GetMemberStatistics();
         User GetUserById(Guid userId);
         bool ChangePassword(Guid userId, string currentPassword, string newPassword);
         bool UpdateUserProfile(Guid userId, UserViewModel model);

@@ -47,9 +47,7 @@ namespace ASI.Basecode.WebApp.Controllers
             int pageSize = _configuration.GetValue<int>("AppSettings:PageSize", 10);
             var result = _userService.GetMembers(searchQuery, statusFilter, page, pageSize);
             
-            var totalMembers = _dbContext.Users.Count(u => u.Role == UserRole.Member);
-            var totalSuspended = _dbContext.Users.Count(u => u.Role == UserRole.Member && !u.IsActive);
-            var totalUnverified = _dbContext.Users.Count(u => u.Role == UserRole.Member && u.IsActive && !u.IsEmailVerified);
+            var stats = _userService.GetMemberStatistics();
 
             var memberListViewModel = new MemberListViewModel
             {
@@ -64,9 +62,9 @@ namespace ASI.Basecode.WebApp.Controllers
                     ItemsPerPage = pageSize,
                     PageParameterName = "page"
                 },
-                TotalMembers = totalMembers,
-                TotalSuspended = totalSuspended,
-                TotalUnverified = totalUnverified
+                TotalMembers = stats.TotalMembers,
+                TotalSuspended = stats.TotalSuspended,
+                TotalUnverified = stats.TotalUnverified
             };
 
             return View(memberListViewModel);
