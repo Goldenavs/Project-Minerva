@@ -88,12 +88,6 @@ namespace ASI.Basecode.Data.Repositories
             return this.GetDbSet<Review>().FirstOrDefault(x => x.UserId == userId && x.BookId == bookId);
         }
 
-        public void UpdateReview(Review review)
-        {
-            this.GetDbSet<Review>().Update(review);
-            UnitOfWork.SaveChanges();
-        }
-
         public int GetTotalUniqueTitles()
         {
             return this.GetDbSet<Book>().Count(x => !x.IsDeleted);

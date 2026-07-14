@@ -23,6 +23,7 @@ namespace ASI.Basecode.Services.Services
     public class BookService : IBookService
     {
         private readonly IBookRepository _bookRepository;
+        private readonly IReviewRepository _reviewRepository;
         private readonly IGenreRepository _genreRepository;
         private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
@@ -32,9 +33,10 @@ namespace ASI.Basecode.Services.Services
         private readonly IUserRepository _userRepository;
         private readonly IEmailService _emailService;
 
-        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService, IUserRepository userRepository, IEmailService emailService)
+        public BookService(IBookRepository bookRepository, IReviewRepository reviewRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService, IUserRepository userRepository, IEmailService emailService)
         {
             _bookRepository = bookRepository;
+            _reviewRepository = reviewRepository;
             _genreRepository = genreRepository;
             _configuration = configuration;
             _mapper = mapper;
@@ -130,7 +132,7 @@ namespace ASI.Basecode.Services.Services
 
             if (book == null) return null;
 
-            var reviewsQuery = _bookRepository.GetReviewsByBookId(bookId);
+            var reviewsQuery = _reviewRepository.GetReviewsByBookId(bookId);
             var totalReviewCount = reviewsQuery.Count();
             var averageRating = totalReviewCount > 0 ? reviewsQuery.Average(r => (double)r.Rating) : 0;
 
@@ -168,7 +170,7 @@ namespace ASI.Basecode.Services.Services
 
         public List<ReviewViewModel> GetBookReviews(int bookId, int skip, int take)
         {
-            return _bookRepository.GetReviewsByBookId(bookId)
+            return _reviewRepository.GetReviewsByBookId(bookId)
                 .Include(r => r.Student)
                 .OrderByDescending(r => r.CreatedAt)
                 .ThenByDescending(r => r.Id)
@@ -191,7 +193,7 @@ namespace ASI.Basecode.Services.Services
             if (model == null)
                 throw new ArgumentNullException(nameof(model));
 
-            bool reviewExists = _bookRepository.GetReviewByUserAndBook(model.UserId, model.BookId) != null;
+            bool reviewExists = _reviewRepository.GetReviewByUserAndBook(model.UserId, model.BookId) != null;
 
             if(reviewExists)
             {
@@ -199,12 +201,12 @@ namespace ASI.Basecode.Services.Services
             }
 
             var reviewEntity = _mapper.Map<Review>(model);
-            _bookRepository.AddReview(reviewEntity);
+            _reviewRepository.AddReview(reviewEntity);
         }
 
         public ReviewViewModel GetReviewByUserAndBook(Guid userId, int bookId)
         {
-            var review = _bookRepository.GetReviewByUserAndBook(userId, bookId);
+            var review = _reviewRepository.GetReviewByUserAndBook(userId, bookId);
             var reviewViewModel = _mapper.Map<ReviewViewModel>(review);
             return reviewViewModel;
         }
@@ -215,12 +217,12 @@ namespace ASI.Basecode.Services.Services
             {
                 throw new ArgumentNullException(nameof(review));
             }
-            var existingReview = _bookRepository.GetReviewByUserAndBook(review.UserId, review.BookId);
+            var existingReview = _reviewRepository.GetReviewByUserAndBook(review.UserId, review.BookId);
             if (existingReview != null)
             {
                 existingReview.Rating = review.Rating;
                 existingReview.Comment = review.Comment;
-                _bookRepository.UpdateReview(existingReview);
+                _reviewRepository.UpdateReview(existingReview);
             }
         }
 
