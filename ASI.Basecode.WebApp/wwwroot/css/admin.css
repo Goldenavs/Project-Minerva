@@ -350,3 +350,34 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .admin-book-text-success { color: #4ade80; }
 .admin-book-input { background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
 .admin-book-btn-outline { background-color: transparent; border: 1px solid rgba(255,255,255,0.1); transition: background-color 0.2s; }
+
+/* ==========================================================================
+   Admin Member Details Inline Extraction (SCR-18)
+   ========================================================================== */
+.admin-member-details-back { transition: color 0.2s; }
+.admin-member-details-icon-md { width: 18px; height: 18px; }
+.admin-member-details-icon-sm { width: 16px; height: 16px; }
+.admin-member-details-icon-xs { width: 14px; height: 14px; }
+.admin-member-details-icon-transition { transition: transform 0.2s; }
+.admin-member-details-avatar { width: 64px; height: 64px; background-color: rgba(232, 97, 26, 0.2); border: 1px solid rgba(232, 97, 26, 0.3); color: var(--minerva-accent); font-size: 1.25rem; }
+.admin-member-details-min-w-0 { min-width: 0; }
+.admin-member-details-name { font-size: 1.875rem; cursor: pointer; word-break: break-word; overflow-wrap: break-word; }
+.admin-member-details-card { background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.05) !important; }
+.admin-member-details-icon-accent { color: var(--minerva-accent); }
+.admin-member-details-icon-box { width: 32px; height: 32px; background-color: rgba(255,255,255,0.05); }
+.admin-member-details-text-xs { font-size: 0.75rem; }
+.admin-member-details-text-sm { font-size: 0.875rem; }
+.admin-member-details-text-xxs { font-size: 0.7rem; }
+.admin-member-details-loan-container { min-height: 250px; }
+.admin-member-details-loan-row { background-color: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.05) !important; }
+.admin-member-details-btn-dropdown { color: var(--minerva-accent); background-color: rgba(232, 97, 26, 0.15); transition: background-color 0.2s; }
+.admin-member-details-dropdown-menu { background-color: var(--minerva-surface); border-color: rgba(255,255,255,0.1); }
+.admin-member-details-icon-success { color: var(--minerva-success); }
+.admin-member-details-icon-danger { color: var(--minerva-danger); }
+.admin-member-details-currency { color: var(--minerva-accent); font-size: 18px; line-height: 18px; font-weight: bold; }
+.admin-member-details-fine-total { font-size: 3rem; line-height: 1; }
+.admin-member-details-fine-container { min-height: 150px; }
+.admin-member-details-fine-box { background-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); }
+.admin-member-details-fine-label { letter-spacing: 0.1em; }
+.admin-member-details-fine-border { border-color: rgba(255,255,255,0.1) !important; }
+.admin-member-details-btn-gradient { background: linear-gradient(135deg, var(--minerva-accent) 0%, #ff7a2e 100%); box-shadow: 0 8px 32px rgba(232,97,26,0.4); }
