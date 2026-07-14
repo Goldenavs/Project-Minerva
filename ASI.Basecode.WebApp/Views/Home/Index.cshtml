@@ -143,9 +143,13 @@
                     {
                         foreach (var book in Model.FeaturedBooks.Take(3))
                         {
+                            var carouselCoverUrl = !string.IsNullOrEmpty(book.CoverImageURL)
+                                ? book.CoverImageURL
+                                : Url.Content("~/images/book-covers/placeholder.png");
                             <div class="carousel-book">
-                                <img src="@book.CoverImageURL"
-                                     alt="@book.Title" />
+                                <img src="@carouselCoverUrl"
+                                     alt="@book.Title"
+                                     onerror="this.onerror=null;this.src='/images/book-covers/placeholder.png';" />
                             </div>
                         }
                     }

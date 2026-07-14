@@ -88,17 +88,15 @@
                     <div class="col">
                         <a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.BookId" class="text-decoration-none d-block book-card-link group">
                             <div class="position-relative overflow-hidden rounded-4 mb-3 shadow-sm book-cover-container bg-minerva-surface" style="aspect-ratio: 3/4;">
-                                @if (!string.IsNullOrEmpty(book.CoverImageURL))
-                                {
-                                    <img src="@book.CoverImageURL" class="w-100 h-100 object-fit-cover book-cover-img" alt="@book.Title Cover" />
+                                @{
+                                    var catalogCoverUrl = !string.IsNullOrEmpty(book.CoverImageURL)
+                                        ? book.CoverImageURL
+                                        : "/images/book-covers/placeholder.png";
                                 }
-                                else
-                                {
-                                    <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-minerva-muted">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
-                                        <small>No Cover</small>
-                                    </div>
-                                }
+                                <img src="@catalogCoverUrl"
+                                     class="w-100 h-100 object-fit-cover book-cover-img"
+                                     alt="@book.Title Cover"
+                                     onerror="this.onerror=null;this.src='/images/book-covers/placeholder.png';" />
 
                                 <div class="position-absolute top-0 start-0 m-2">
                                     <span class="badge rounded-pill d-flex align-items-center gap-1" style="background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); padding: 0.4rem 0.6rem; font-size: 0.75rem; font-weight: 500;">

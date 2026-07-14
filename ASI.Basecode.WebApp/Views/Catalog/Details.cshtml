@@ -34,7 +34,14 @@
         <div class="book-hero">
             <!-- Cover Image -->
             <div class="book-cover-wrapper">
-                <img src="@Model.BookDetails.CoverImageURL" alt="@Model.BookDetails.Title" />
+                @{
+                    var detailCoverUrl = !string.IsNullOrEmpty(Model.BookDetails.CoverImageURL)
+                        ? Model.BookDetails.CoverImageURL
+                        : Url.Content("~/images/book-covers/placeholder.png");
+                }
+                <img src="@detailCoverUrl"
+                     alt="@Model.BookDetails.Title"
+                     onerror="this.onerror=null;this.src='/images/book-covers/placeholder.png';" />
                 <div class="book-availability">
                     @if (Model.IsAvailable)
                     {
@@ -189,7 +196,7 @@
                         </button>
                     }
                 </div>
-                
+
                 @if (Model.LoansAvailable.HasValue)
                 {
                     <div class="mt-3" style="font-size: 0.95rem; color: rgba(255,255,255,0.7);">
@@ -210,75 +217,75 @@
 
     @await Component.InvokeAsync("ReviewList", new { bookId = Model.BookDetails.Id, bookTitle = Model.BookDetails.Title, reviews = Model.Reviews, totalReviewCount = Model.TotalReviewCount, userReview = Model.UserReview })
 
-@section Scripts {
-    <script>
-        // Review Modal
-        function openReviewModal() {
-            document.getElementById('reviewModal').classList.add('show');
-            document.body.style.overflow = 'hidden';
-        }
+    @section Scripts {
+        <script>
+                // Review Modal
+                function openReviewModal() {
+                    document.getElementById('reviewModal').classList.add('show');
+                    document.body.style.overflow = 'hidden';
+                }
 
-        function closeReviewModal() {
-            document.getElementById('reviewModal').classList.remove('show');
-            document.body.style.overflow = '';
-        }
+                function closeReviewModal() {
+                    document.getElementById('reviewModal').classList.remove('show');
+                    document.body.style.overflow = '';
+                }
 
-        // Close modal on overlay click
-        document.getElementById('reviewModal').addEventListener('click', function (e) {
-            if (e.target === this) closeReviewModal();
-        });
+                // Close modal on overlay click
+                document.getElementById('reviewModal').addEventListener('click', function (e) {
+                    if (e.target === this) closeReviewModal();
+                });
 
-        // Close modal on Escape key
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') closeReviewModal();
-        });
+                // Close modal on Escape key
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') closeReviewModal();
+                });
 
-        // Star Rating Input
-        var starRating = document.getElementById('starRating');
-        var ratingInput = document.getElementById('ratingValue');
-        var stars = starRating.querySelectorAll('.star-wrapper');
+                // Star Rating Input
+                var starRating = document.getElementById('starRating');
+                var ratingInput = document.getElementById('ratingValue');
+                var stars = starRating.querySelectorAll('.star-wrapper');
 
-        stars.forEach(function (star) {
-            star.addEventListener('click', function () {
-                var value = parseInt(this.getAttribute('data-value'));
-                ratingInput.value = value;
-                updateStars(value);
-            });
+                stars.forEach(function (star) {
+                    star.addEventListener('click', function () {
+                        var value = parseInt(this.getAttribute('data-value'));
+                        ratingInput.value = value;
+                        updateStars(value);
+                    });
 
-            star.addEventListener('mouseenter', function () {
-                var value = parseInt(this.getAttribute('data-value'));
-                highlightStars(value);
-            });
-        });
+                    star.addEventListener('mouseenter', function () {
+                        var value = parseInt(this.getAttribute('data-value'));
+                        highlightStars(value);
+                    });
+                });
 
-        starRating.addEventListener('mouseleave', function () {
-            updateStars(parseInt(ratingInput.value));
-        });
+                starRating.addEventListener('mouseleave', function () {
+                    updateStars(parseInt(ratingInput.value));
+                });
 
-        function updateStars(rating) {
-            stars.forEach(function (star) {
-                var val = parseInt(star.getAttribute('data-value'));
-                star.classList.toggle('active', val <= rating);
-            });
-        }
+                function updateStars(rating) {
+                    stars.forEach(function (star) {
+                        var val = parseInt(star.getAttribute('data-value'));
+                        star.classList.toggle('active', val <= rating);
+                    });
+                }
 
-        function highlightStars(rating) {
-            stars.forEach(function (star) {
-                var val = parseInt(star.getAttribute('data-value'));
-                star.classList.toggle('active', val <= rating);
-            });
-        }
+                function highlightStars(rating) {
+                    stars.forEach(function (star) {
+                        var val = parseInt(star.getAttribute('data-value'));
+                        star.classList.toggle('active', val <= rating);
+                    });
+                }
 
-        // Client-side validation for rating before submit
-        document.querySelector('#reviewModal form').addEventListener('submit', function (e) {
-            var rating = parseInt(ratingInput.value);
-            var ratingError = document.getElementById('ratingError');
-            if (rating < 1 || rating > 5) {
-                e.preventDefault();
-                ratingError.textContent = 'Please select a rating (1-5 stars).';
-            } else {
-                ratingError.textContent = '';
-            }
-        });
-    </script>
-}
+                // Client-side validation for rating before submit
+                document.querySelector('#reviewModal form').addEventListener('submit', function (e) {
+                    var rating = parseInt(ratingInput.value);
+                    var ratingError = document.getElementById('ratingError');
+                    if (rating < 1 || rating > 5) {
+                        e.preventDefault();
+                        ratingError.textContent = 'Please select a rating (1-5 stars).';
+                    } else {
+                        ratingError.textContent = '';
+                    }
+                });
+        </script>
+    }
