@@ -127,8 +127,7 @@ namespace ASI.Basecode.Services.Services
 
             if (book == null) return null;
 
-            //Can be optimized to utilize GetBookReviews method
-            var reviewsQuery = _bookRepository.GetBooks().SelectMany(b => b.Reviews).Where(r => r.BookId == bookId);
+            var reviewsQuery = _bookRepository.GetReviewsByBookId(bookId);
             var totalReviewCount = reviewsQuery.Count();
             var averageRating = totalReviewCount > 0 ? reviewsQuery.Average(r => (double)r.Rating) : 0;
 
@@ -166,9 +165,7 @@ namespace ASI.Basecode.Services.Services
 
         public List<ReviewViewModel> GetBookReviews(int bookId, int skip, int take)
         {
-            return _bookRepository.GetBooks()
-                .SelectMany(b => b.Reviews)
-                .Where(r => r.BookId == bookId)
+            return _bookRepository.GetReviewsByBookId(bookId)
                 .Include(r => r.Student)
                 .OrderByDescending(r => r.CreatedAt)
                 .ThenByDescending(r => r.Id)

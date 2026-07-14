@@ -67,6 +67,11 @@ namespace ASI.Basecode.Data.Repositories
         }
 
         // --- REVIEWS ---
+        public IQueryable<Review> GetReviewsByBookId(int bookId)
+        {
+            return this.GetDbSet<Review>().Where(x => x.BookId == bookId);
+        }
+
         public void AddReview(Review review)
         {
             this.GetDbSet<Review>().Add(review);
