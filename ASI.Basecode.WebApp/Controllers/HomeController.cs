@@ -64,7 +64,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 }
             }
 
-            var (_, _, totalMembers) = _userService.GetMembers(null, "Active", 1, int.MaxValue);
+            var totalMembers = _userService.GetActiveMemberCount();
 
             var viewModel = new LandingPageViewModel
             {

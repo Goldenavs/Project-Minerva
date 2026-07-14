@@ -228,6 +228,11 @@ namespace ASI.Basecode.Services.Services
             return (memberSummaries, totalPages, totalCount);
         }
 
+        public int GetActiveMemberCount()
+        {
+            return _repository.GetUsers().Count(u => u.Role == UserRole.Member && u.IsActive && u.IsEmailVerified);
+        }
+
         public (int TotalMembers, int TotalSuspended, int TotalUnverified) GetMemberStatistics()
         {
             var stats = _repository.GetUsers()
