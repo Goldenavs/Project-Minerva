@@ -16,6 +16,7 @@ using System.Linq;
 using System.Web;
 using Microsoft.AspNetCore.Http;
 using static ASI.Basecode.Resources.Constants.Enums;
+using System.Threading.Tasks;
 
 namespace ASI.Basecode.Services.Services
 {
@@ -29,8 +30,9 @@ namespace ASI.Basecode.Services.Services
         private readonly ISystemSettingsService _systemSettingsService;
         private readonly IFineService _fineService;
         private readonly IUserRepository _userRepository;
+        private readonly IEmailService _emailService;
 
-        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService, IUserRepository userRepository)
+        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService, IUserRepository userRepository, IEmailService emailService)
         {
             _bookRepository = bookRepository;
             _genreRepository = genreRepository;
@@ -40,6 +42,7 @@ namespace ASI.Basecode.Services.Services
             _systemSettingsService = systemSettingsService;
             _fineService = fineService;
             _userRepository = userRepository;
+            _emailService = emailService;
         }
 
         private IQueryable<Book> ApplyBookFilters(IQueryable<Book> query, string search, int? genreId, BookAvailabilityStatus? status)
@@ -221,40 +224,28 @@ namespace ASI.Basecode.Services.Services
             }
         }
 
-        public (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId)
+        public async Task<BorrowBookResult> BorrowBook(int bookId, Guid userId)
         {
             var systemSettings = _systemSettingsService.GetSystemSettings();
             
             var user = _userRepository.GetUsers().FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
-                return (false, "User not found.");
+                return new BorrowBookResult { Success = false, ErrorMessage = "User not found." };
             }
             if (!user.IsActive)
             {
-                return (false, "You cannot borrow books because your account is suspended.");
+                return new BorrowBookResult { Success = false, ErrorMessage = "You cannot borrow books because your account is suspended." };
             }
             if (!user.IsEmailVerified)
             {
-                return (false, "You must verify your email address before you can borrow books.");
+                return new BorrowBookResult { Success = false, ErrorMessage = "You must verify your email address before you can borrow books." };
             }
             
-            var unpaidFines = _fineService.GetFinesByUserId(userId, FineStatus.Unpaid);
-            if (unpaidFines.Any())
+            var eligibility = _loanService.GetBorrowEligibility(userId);
+            if (!eligibility.CanBorrow)
             {
-                return (false, "You cannot borrow books while you have unpaid fines.");
-            }
-
-            var overdueLoans = _loanService.GetLoansByUserId(userId, LoanStatus.Overdue);
-            if (overdueLoans.Any())
-            {
-                return (false, "You cannot borrow books while you have overdue loans.");
-            }
-
-            var activeLoans = _loanService.GetLoansByUserId(userId, LoanStatus.Active);
-            if (activeLoans.Count >= systemSettings.MaxLoanLimit)
-            {
-                return (false, "You have reached your maximum active loan limit.");
+                return new BorrowBookResult { Success = false, ErrorMessage = eligibility.RestrictionReason };
             }
 
             var book = _bookRepository.GetBooks()
@@ -262,13 +253,13 @@ namespace ASI.Basecode.Services.Services
                 .FirstOrDefault(b => b.Id == bookId);
 
             if (book == null)
-                return (false, "Book not found.");
+                return new BorrowBookResult { Success = false, ErrorMessage = "Book not found." };
 
             var availableCopy = book.Copies?
                 .FirstOrDefault(c => c.Status == BookStatus.Available && !c.IsDeleted);
 
             if (availableCopy == null)
-                return (false, "Sorry, this book is currently out of stock.");
+                return new BorrowBookResult { Success = false, ErrorMessage = "Sorry, this book is currently out of stock." };
 
             availableCopy.Status = BookStatus.Borrowed;
             availableCopy.UpdatedAt = DateTime.UtcNow;
@@ -288,7 +279,32 @@ namespace ASI.Basecode.Services.Services
             
             _loanService.CreateLoan(loanModel);
 
-            return (true, null);
+            // Send Email Notification
+            if (!string.IsNullOrEmpty(user.Email))
+            {
+                var details = new System.Collections.Generic.Dictionary<string, string>
+                {
+                    { "Book Title", book.Title },
+                    { "Borrow Date", loanModel.BorrowDate.ToString("MMMM dd, yyyy") },
+                    { "Due Date", loanModel.DueDate.ToString("MMMM dd, yyyy") }
+                };
+
+                var emailBody = ASI.Basecode.Services.Helpers.EmailTemplateHelper.GetStyledEmailTemplate(
+                    "Book Borrowed Successfully",
+                    "You have successfully borrowed a book. Please remember to return it on or before the due date to avoid fines.",
+                    details
+                );
+
+                await _emailService.SendEmailAsync(user.Email, "Book Borrowed Successfully — Project Minerva", emailBody);
+            }
+
+            return new BorrowBookResult 
+            { 
+                Success = true, 
+                BookTitle = book.Title,
+                BorrowDate = loanModel.BorrowDate,
+                DueDate = loanModel.DueDate
+            };
         }
 
         public void CreateBook(EditBookViewModel model)

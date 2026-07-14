@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using static ASI.Basecode.Resources.Constants.Enums;
 using Microsoft.AspNetCore.Http;
+using System.Threading.Tasks;
 
 namespace ASI.Basecode.Services.Interfaces
 {
@@ -27,9 +28,7 @@ namespace ASI.Basecode.Services.Interfaces
         ReviewViewModel GetReviewByUserAndBook(Guid userId, int bookId);
         void UpdateReview(ReviewViewModel review);
         string UploadCoverImage(IFormFile file, string webRootPath);
-
-        (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId);
-
+        Task<BorrowBookResult> BorrowBook(int bookId, Guid userId);
         int GetTotalUniqueTitles();
         int GetTotalPhysicalCopies();
         (int Available, int Borrowed) GetInventoryStatusOverview();

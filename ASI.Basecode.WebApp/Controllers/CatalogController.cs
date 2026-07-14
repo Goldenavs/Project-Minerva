@@ -207,40 +207,16 @@ namespace ASI.Basecode.WebApp.Controllers
                 return Unauthorized();
             }
 
-            var borrowResult = _bookService.BorrowBook(bookId, loggedInUserId);
+            var borrowResult = await _bookService.BorrowBook(bookId, loggedInUserId);
 
             if (!borrowResult.Success)
             {
                 TempData["ErrorMessage"] = borrowResult.ErrorMessage ?? "Sorry, this book is currently out of stock, or you have reached your loan limit.";
-                return RedirectToAction(nameof(Details), new { id = bookId });
             }
-
-            // --- EMAIL NOTIFICATION logic ---
-            var user = _userService.GetUserById(loggedInUserId);
-            if (user != null && !string.IsNullOrEmpty(user.Email))
+            else
             {
-                var systemSettings = _systemSettingsService.GetSystemSettings();
-                var dueDate = DateTime.UtcNow.AddDays(systemSettings.StandardLoanDays);
-                var bookDetails = _bookService.GetBookDetails(bookId);
-                var bookTitle = bookDetails?.Book?.Title ?? "N/A";
-
-                var details = new Dictionary<string, string>
-                {
-                    { "Book Title", bookTitle },
-                    { "Borrow Date", DateTime.UtcNow.ToString("MMMM dd, yyyy") },
-                    { "Due Date", dueDate.ToString("MMMM dd, yyyy") }
-                };
-
-                var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                    "Book Borrowed Successfully",
-                    "You have successfully borrowed a book. Please remember to return it on or before the due date to avoid fines.",
-                    details
-                );
-
-                await _emailService.SendEmailAsync(user.Email, "Book Borrowed Successfully — Project Minerva", emailBody);
+                TempData["SuccessMessage"] = "Book successfully borrowed! Enjoy your read.";
             }
-
-            TempData["SuccessMessage"] = "Book successfully borrowed! Enjoy your read.";
 
             return RedirectToAction(nameof(Details), new { id = bookId });
         }
