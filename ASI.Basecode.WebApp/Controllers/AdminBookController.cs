@@ -164,11 +164,13 @@ namespace ASI.Basecode.WebApp.Controllers
                 {
                     _bookService.UpdateBook(serviceModel);
                     _adminLogService.LogAction(Enums.AdminAction.BookUpdated, model.Title, model.Id.Value.ToString());
+                    TempData["SuccessMessage"] = "Book updated successfully.";
                 }
                 else
                 {
                     _bookService.CreateBook(serviceModel);
                     _adminLogService.LogAction(Enums.AdminAction.BookCreated, model.Title, "N/A");
+                    TempData["SuccessMessage"] = "Book added successfully.";
                 }
                 return RedirectToAction("Index");
             }

@@ -10,13 +10,7 @@
 <partial name="_PageHeader" model='(dynamic)new { Title = "My Profile", Subtitle = "Manage your admin account details" }' />
 
 <div class="admin-profile-container mt-4">
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="admin-profile-success-alert">
-            <lucide-icon name="check-circle" class="admin-profile-icon-md"></lucide-icon>
-            @TempData["SuccessMessage"]
-        </div>
-    }
+
 
     <div class="row g-4">
         <!-- TRACING: Left — Avatar card -->

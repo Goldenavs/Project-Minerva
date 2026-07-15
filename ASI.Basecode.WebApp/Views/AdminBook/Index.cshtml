@@ -6,22 +6,7 @@
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 border-0 admin-book-alert-err" role="alert">
-            <i data-lucide="alert-circle" class="admin-book-alert-icon"></i>
-            <div>@TempData["ErrorMessage"]</div>
-            <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0 admin-book-alert-succ" role="alert">
-            <i data-lucide="check-circle" class="admin-book-alert-icon"></i>
-            <div>@TempData["SuccessMessage"]</div>
-            <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
+
 
     <!-- Header -->
     <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4 gap-3 gap-md-0">

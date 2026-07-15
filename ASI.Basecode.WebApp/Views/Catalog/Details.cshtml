@@ -16,19 +16,7 @@
             <i data-lucide="arrow-left" class="details-back-icon"></i> Back to Catalog
         </a>
 
-        <!-- TRACING: Toast Messages -->
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="toast-message success">
-                <i data-lucide="check-circle" class="details-toast-icon"></i> @TempData["SuccessMessage"]
-            </div>
-        }
-        @if (TempData["ErrorMessage"] != null)
-        {
-            <div class="toast-message error">
-                <i data-lucide="alert-circle" class="details-toast-icon"></i> @TempData["ErrorMessage"]
-            </div>
-        }
+
 
         <!-- TRACING: Book Hero Section -->
         <div class="book-hero">

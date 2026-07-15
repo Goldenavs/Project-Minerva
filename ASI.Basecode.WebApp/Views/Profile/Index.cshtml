@@ -10,13 +10,7 @@
 
 <div class="member-profile-container mt-4">
 
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="profile-success-alert">
-            <i data-lucide="check-circle" class="profile-toast-icon"></i>
-            @TempData["SuccessMessage"]
-        </div>
-    }
+
 
     <partial name="_SuspensionBanner" model="Model.TotalUnpaidFines" />
 
