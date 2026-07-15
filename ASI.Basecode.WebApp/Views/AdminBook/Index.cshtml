@@ -150,13 +150,13 @@
 
                         <!-- Actions -->
                         <div class="col-6 col-lg-2 d-flex align-items-center justify-content-start justify-content-lg-end gap-3 mt-2 mt-lg-0" onclick="event.stopPropagation();">
-                            <a asp-controller="AdminBook" asp-action="Edit" asp-route-id="@book.BookId" class="text-white-50 text-decoration-none" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')" title="Edit Book">
+                            <a asp-controller="AdminBook" asp-action="Edit" asp-route-id="@book.BookId" class="text-decoration-none admin-book-btn-edit" title="Edit Book">
                                 <i data-lucide="edit" class="admin-book-action-icon"></i>
                             </a>
-                            <button type="button" class="btn btn-link text-white-50 p-0 border-0 text-decoration-none" onmouseover="this.style.color='#fbbf24'" onmouseout="this.style.color=''" data-bs-toggle="modal" data-bs-target="#discontinueBookModal" data-id="@book.BookId" title="Discontinue Book">
+                            <button type="button" class="btn btn-link p-0 border-0 text-decoration-none admin-book-btn-discontinue" data-bs-toggle="modal" data-bs-target="#discontinueBookModal" data-id="@book.BookId" title="Discontinue Book">
                                 <i data-lucide="archive-x" class="admin-book-action-icon"></i>
                             </button>
-                            <button type="button" class="btn btn-link text-white-50 p-0 border-0 text-decoration-none" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color=''" data-bs-toggle="modal" data-bs-target="#deleteBookModal" data-id="@book.BookId" title="Delete Book">
+                            <button type="button" class="btn btn-link p-0 border-0 text-decoration-none admin-book-btn-delete" data-bs-toggle="modal" data-bs-target="#deleteBookModal" data-id="@book.BookId" title="Delete Book">
                                 <i data-lucide="trash-2" class="admin-book-action-icon"></i>
                             </button>
                         </div>
