@@ -451,11 +451,32 @@ namespace ASI.Basecode.Services.Services
         {
             if (file == null || file.Length == 0) return null;
 
+            var allowedExtensionsString = _configuration["AppSettings:AllowedCoverImageExtensions"] ?? ".jpg,.jpeg,.png";
+            var allowedExtensions = allowedExtensionsString.Split(',').Select(e => e.Trim().ToLowerInvariant()).ToArray();
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+            if (!allowedExtensions.Contains(extension))
+            {
+                throw new InvalidDataException($"Only {allowedExtensionsString} files are allowed.");
+            }
+
+            var allowedMimeTypesString = _configuration["AppSettings:AllowedCoverImageMimeTypes"] ?? "image/jpeg,image/png";
+            var allowedMimeTypes = allowedMimeTypesString.Split(',').Select(e => e.Trim().ToLowerInvariant()).ToArray();
+            if (!allowedMimeTypes.Contains(file.ContentType.ToLowerInvariant()))
+            {
+                throw new InvalidDataException("Invalid file type.");
+            }
+
+            int maxSizeMB = int.Parse(_configuration["AppSettings:MaxCoverImageSizeMB"] ?? "5");
+            if (file.Length > maxSizeMB * 1024 * 1024)
+            {
+                throw new InvalidDataException($"File size exceeds the {maxSizeMB}MB limit.");
+            }
+
             var uploadsFolder = Path.Combine(webRootPath, "images", "book-covers");
             if (!Directory.Exists(uploadsFolder))
                 Directory.CreateDirectory(uploadsFolder);
 
-            var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+            var uniqueFileName = Guid.NewGuid().ToString() + extension;
             var filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
             using (var fileStream = new FileStream(filePath, FileMode.Create))

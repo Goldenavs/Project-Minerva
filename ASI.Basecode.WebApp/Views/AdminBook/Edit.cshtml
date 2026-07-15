@@ -52,16 +52,17 @@
                 </div>
 
                 <div id="coverUploadArea">
-                    <label class="d-block w-100 rounded-4 p-5 text-center text-minerva-muted bg-minerva-surface admin-edit-dropzone" onmouseover="this.style.borderColor='var(--minerva-accent)'" onmouseout="this.style.borderColor='var(--minerva-border)'">
-                        <input type="file" name="CoverImageFile" accept="image/*" class="d-none" onchange="updateFileName(this)" />
+                    <label id="dropzoneLabel" class="d-block w-100 rounded-4 p-5 text-center text-minerva-muted bg-minerva-surface admin-edit-dropzone" onmouseover="if(this.style.borderColor !== 'red') this.style.borderColor='var(--minerva-accent)'" onmouseout="if(this.style.borderColor !== 'red') this.style.borderColor='var(--minerva-border)'">
+                        <input type="file" name="CoverImageFile" accept="@Configuration["AppSettings:AllowedCoverImageExtensions"]" data-max-size-mb="@Configuration["AppSettings:MaxCoverImageSizeMB"]" class="d-none" onchange="validateAndUpload(this)" />
                         <i data-lucide="upload" class="admin-edit-upload-icon"></i>
                         <p id="fileNameDisplay" class="mb-1 small admin-edit-filename">Click to upload or drag and drop</p>
-                        <p class="mb-0 text-minerva-muted admin-edit-hint">PNG, JPG up to 5MB</p>
+                        <p class="mb-0 text-minerva-muted admin-edit-hint">@Configuration["AppSettings:AllowedCoverImageExtensions"] up to @Configuration["AppSettings:MaxCoverImageSizeMB"]MB</p>
                     </label>
+                    <span id="coverUploadError" class="text-danger small mt-1 d-none"></span>
                 </div>
 
                 <div id="coverUrlArea" class="d-none">
-                    <input type="url" asp-for="CoverImageURL" placeholder="https://example.com/book-cover.jpg" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
+                    <input type="text" asp-for="CoverImageURL" placeholder="https://example.com/book-cover.jpg" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                     <span asp-validation-for="CoverImageURL" class="text-danger small mt-1"></span>
                 </div>
             </div>
@@ -174,13 +175,50 @@
 </div>
 
 <script>
-    function updateFileName(input) {
+    function validateAndUpload(input) {
         var display = document.getElementById('fileNameDisplay');
+        var errorDisplay = document.getElementById('coverUploadError');
+        var dropzoneLabel = document.getElementById('dropzoneLabel');
+        
+        errorDisplay.classList.add('d-none');
+        errorDisplay.textContent = '';
+        dropzoneLabel.style.borderColor = 'var(--minerva-border)';
+        
         if (input.files && input.files.length > 0) {
-            display.textContent = input.files[0].name;
+            var file = input.files[0];
+            
+            var maxSizeMB = parseFloat(input.getAttribute('data-max-size-mb')) || 5;
+            if (file.size > maxSizeMB * 1024 * 1024) {
+                showError('File size exceeds the ' + maxSizeMB + 'MB limit.');
+                input.value = '';
+                return;
+            }
+            
+            var accept = input.getAttribute('accept');
+            if (accept) {
+                var allowedExts = accept.split(',').map(e => e.trim().toLowerCase());
+                var fileName = file.name.toLowerCase();
+                var hasValidExt = allowedExts.some(ext => fileName.endsWith(ext));
+                if (!hasValidExt) {
+                    showError('Only ' + accept + ' files are allowed.');
+                    input.value = '';
+                    return;
+                }
+            }
+            
+            display.textContent = file.name;
             display.style.opacity = '1';
             display.style.color = '#4ade80';
         } else {
+            display.textContent = 'Click to upload or drag and drop';
+            display.style.opacity = '0.6';
+            display.style.color = '';
+        }
+        
+        function showError(msg) {
+            errorDisplay.textContent = msg;
+            errorDisplay.classList.remove('d-none');
+            dropzoneLabel.style.borderColor = 'red';
             display.textContent = 'Click to upload or drag and drop';
             display.style.opacity = '0.6';
             display.style.color = '';

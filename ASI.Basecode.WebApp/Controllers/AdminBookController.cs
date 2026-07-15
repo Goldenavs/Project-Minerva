@@ -136,9 +136,33 @@ namespace ASI.Basecode.WebApp.Controllers
                 return View(model);
             }
 
-            if (model.CoverImageFile != null && model.CoverImageFile.Length > 0)
+            try
             {
-                model.CoverImageURL = _bookService.UploadCoverImage(model.CoverImageFile, _env.WebRootPath);
+                if (model.CoverImageFile != null && model.CoverImageFile.Length > 0)
+                {
+                    model.CoverImageURL = _bookService.UploadCoverImage(model.CoverImageFile, _env.WebRootPath);
+                }
+                else if (model.Id.HasValue && model.Id.Value > 0)
+                {
+                    var existingBook = _bookService.GetBookDetails(model.Id.Value);
+                    if (existingBook != null && existingBook.Book != null)
+                    {
+                        if (string.IsNullOrEmpty(model.CoverImageURL) || model.CoverImageURL == existingBook.Book.CoverImageURL || model.CoverImageURL.Contains("fakepath"))
+                        {
+                            model.CoverImageURL = existingBook.Book.CoverImageURL;
+                        }
+                    }
+                }
+            }
+            catch (System.IO.InvalidDataException ex)
+            {
+                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
+                { 
+                    Value = g.Id.ToString(), 
+                    Label = g.Name 
+                }).ToList();
+                ModelState.AddModelError("CoverImageFile", ex.Message);
+                return View(model);
             }
 
 
