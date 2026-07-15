@@ -1,10 +1,11 @@
 using System;
-using Microsoft.AspNetCore.Mvc;
+using System.IO;
+using System.Linq;
+using ASI.Basecode.Resources.Constants;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.WebApp.Models.AdminBook;
 using ASI.Basecode.WebApp.Models.Shared;
-using System.Linq;
-using ASI.Basecode.Resources.Constants;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
@@ -42,10 +43,10 @@ namespace ASI.Basecode.WebApp.Controllers
                 SearchQuery = searchQuery,
                 GenreFilterId = genreFilterId,
                 StatusFilter = statusFilter,
-                GenreOptions = serviceModel.Genres.Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
-                { 
-                    Value = g.Id.ToString(), 
-                    Label = g.Name 
+                GenreOptions = serviceModel.Genres.Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
                 }).ToList(),
                 Pagination = new PaginationMeta
                 {
@@ -91,10 +92,10 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             var viewModel = new EditBookViewModel
             {
-                GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
-                { 
-                    Value = g.Id.ToString(), 
-                    Label = g.Name 
+                GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
                 }).ToList()
             };
 
@@ -128,10 +129,10 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
-                { 
-                    Value = g.Id.ToString(), 
-                    Label = g.Name 
+                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
                 }).ToList();
                 return View(model);
             }
@@ -154,12 +155,12 @@ namespace ASI.Basecode.WebApp.Controllers
                     }
                 }
             }
-            catch (System.IO.InvalidDataException ex)
+            catch (InvalidDataException ex)
             {
-                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
-                { 
-                    Value = g.Id.ToString(), 
-                    Label = g.Name 
+                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
                 }).ToList();
                 ModelState.AddModelError("CoverImageFile", ex.Message);
                 return View(model);
@@ -198,10 +199,10 @@ namespace ASI.Basecode.WebApp.Controllers
             }
             catch (Exception)
             {
-                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
-                { 
-                    Value = g.Id.ToString(), 
-                    Label = g.Name 
+                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
                 }).ToList();
                 ModelState.AddModelError("", "An error occurred while saving the book.");
                 return View(model);
@@ -213,7 +214,7 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             var bookTitle = _bookService.GetBookDetails(id)?.Book?.Title ?? "Unknown Book";
             var result = _bookService.DeleteBook(id);
-            
+
             if (result.Success)
             {
                 _adminLogService.LogAction(Enums.AdminAction.BookDeleted, bookTitle, id.ToString());
@@ -261,7 +262,7 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             var bookTitle = _bookService.GetBookDetails(bookId)?.Book?.Title ?? "Unknown Book";
             var result = _bookService.UpdateBookCopyStatus(copyId, status);
-            
+
             if (result.Success)
             {
                 _adminLogService.LogAction(Enums.AdminAction.BookStatusChanged, bookTitle, copyId.ToString());

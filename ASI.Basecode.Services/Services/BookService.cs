@@ -1,3 +1,10 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Web;
 using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.Interfaces;
@@ -5,18 +12,11 @@ using ASI.Basecode.Services.ServiceModels;
 using AutoMapper;
 using CsvHelper;
 using CsvHelper.Configuration;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using NuGet.Protocol.Core.Types;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Web;
-using Microsoft.AspNetCore.Http;
 using static ASI.Basecode.Resources.Constants.Enums;
-using System.Threading.Tasks;
 
 namespace ASI.Basecode.Services.Services
 {
@@ -86,7 +86,7 @@ namespace ASI.Basecode.Services.Services
 
         public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null)
         {
-            var booksQuery = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
+            var booksQuery = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).OrderByDescending(b => b.UpdatedAt).AsQueryable();
 
             booksQuery = ApplyBookFilters(booksQuery, search, genreId, status);
 
@@ -195,7 +195,7 @@ namespace ASI.Basecode.Services.Services
 
             bool reviewExists = _reviewRepository.GetReviewByUserAndBook(model.UserId, model.BookId) != null;
 
-            if(reviewExists)
+            if (reviewExists)
             {
                 return;
             }
@@ -213,7 +213,7 @@ namespace ASI.Basecode.Services.Services
 
         public void UpdateReview(ReviewViewModel review)
         {
-            if(review == null)
+            if (review == null)
             {
                 throw new ArgumentNullException(nameof(review));
             }
@@ -229,7 +229,7 @@ namespace ASI.Basecode.Services.Services
         public async Task<BorrowBookResult> BorrowBook(int bookId, Guid userId)
         {
             var systemSettings = _systemSettingsService.GetSystemSettings();
-            
+
             var user = _userRepository.GetUsers().FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
@@ -243,7 +243,7 @@ namespace ASI.Basecode.Services.Services
             {
                 return new BorrowBookResult { Success = false, ErrorMessage = "You must verify your email address before you can borrow books." };
             }
-            
+
             var eligibility = _loanService.GetBorrowEligibility(userId);
             if (!eligibility.CanBorrow)
             {
@@ -278,7 +278,7 @@ namespace ASI.Basecode.Services.Services
                 ReminderStatus = ReminderStatus.None,
                 RenewalCount = 0
             };
-            
+
             _loanService.CreateLoan(loanModel);
 
             if (!string.IsNullOrEmpty(user.Email))
@@ -286,9 +286,9 @@ namespace ASI.Basecode.Services.Services
                 await _emailService.SendBookBorrowedEmailAsync(user.Email, book.Title, loanModel.BorrowDate, loanModel.DueDate);
             }
 
-            return new BorrowBookResult 
-            { 
-                Success = true, 
+            return new BorrowBookResult
+            {
+                Success = true,
                 BookTitle = book.Title,
                 BorrowDate = loanModel.BorrowDate,
                 DueDate = loanModel.DueDate
@@ -360,11 +360,11 @@ namespace ASI.Basecode.Services.Services
             }
 
             _bookRepository.DeleteBook(book);
-            
+
             var copies = book.Copies?.Where(c => !c.IsDeleted).ToList();
             if (copies != null && copies.Any())
             {
-                foreach(var copy in copies)
+                foreach (var copy in copies)
                 {
                     copy.IsDeleted = true;
                     copy.DeletedAt = DateTime.UtcNow;
