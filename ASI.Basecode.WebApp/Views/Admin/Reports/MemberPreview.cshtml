@@ -8,167 +8,101 @@
 
 
 <div class="admin-report-animate-fade-in py-4">
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <a href="@Url.Action("Index", "AdminReports")" class="btn text-white-50 d-flex align-items-center gap-2 px-0 text-decoration-none" onmouseover="this.classList.add('text-white')" onmouseout="this.classList.remove('text-white')">
+    <div class="mb-3">
+        <a href="@Url.Action("Index", "AdminReports")" class="btn text-white-50 d-flex align-items-center gap-2 px-0 text-decoration-none d-inline-flex" onmouseover="this.classList.add('text-white')" onmouseout="this.classList.remove('text-white')">
             <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
             Back to Reports
         </a>
-        <a href="@Url.Action("ExportMember", "AdminReports")" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none admin-report-btn-dl">
+    </div>
+    <div class="d-flex align-items-start justify-content-between mb-4">
+        <partial name="_PageHeader" model='(dynamic)new { Title = "Member Analytics Report", Subtitle = "Project Minerva Library System | " + Model?.StartDate.ToString("MMM dd, yyyy") + " - " + Model?.EndDate.ToString("MMM dd, yyyy") }' />
+        <a href="@Url.Action("ExportMember", "AdminReports")" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none">
             <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
             Download PDF
         </a>
     </div>
 
-    <!-- TRACING: Paper (Strict A4 Size) -->
-    <div class="mx-auto bg-white position-relative admin-report-paper">
-        
-        <div class="d-flex flex-column h-100 admin-report-paper-inner">
-
-            <!-- TRACING: Report Header -->
-            <div class="d-flex align-items-start justify-content-between mb-1">
-                <div>
-                    <p class="fw-bold mb-1 text-uppercase admin-report-header-sub">
-                        Project Minerva Library System
-                    </p>
-                    <h1 class="fw-black mb-0 tracking-tight admin-report-header-title">
-                        Member Analytics Report
-                    </h1>
-                </div>
-                <div class="text-end">
-                    <p class="mb-1 text-uppercase fw-bold admin-report-header-meta-label">Report Date</p>
-                    <p class="fw-bold mb-0 admin-report-header-meta-val">
-                        @Model?.StartDate.ToString("MMM dd, yyyy") - @Model?.EndDate.ToString("MMM dd, yyyy")
-                    </p>
-                    <p class="mt-1 mb-0 admin-report-header-meta-date">
-                        Generated: @DateTime.Now.ToString("MMMM dd, yyyy")
-                    </p>
-                </div>
+    <div class="mt-4">
+        <div class="row g-4">
+            <!-- Executive Summary (KPIs) -->
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "TOTAL MEMBERS", Value = Model?.TotalMembers ?? 0, Subtitle = "all active accounts", SubtitleColor = "rgba(255,255,255,0.4)" }' />
             </div>
-            <div class="my-2 admin-report-divider-thick"></div>
-
-            <!-- TRACING: Executive Summary -->
-            <p class="fw-bold text-uppercase mb-2 admin-report-section-title">
-                Executive Summary
-            </p>
-            <div class="row g-2 mb-3">
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Total Members", Value = (Model?.TotalMembers ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "users" }, { "Color", "#475569" }, { "SubText", "all active accounts" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Active Period", Value = (Model?.ActiveMembers ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "activity" }, { "Color", "#16a34a" }, { "SubText", "interacted in range" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Suspended", Value = (Model?.SuspendedMembers ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "alert-circle" }, { "Color", "#dc2626" }, { "SubText", "accounts currently suspended" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "New Registrations", Value = (Model?.NewRegistrations ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "user-plus" }, { "Color", "#2563eb" }, { "SubText", "registered in selected range" } }' />
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "ACTIVE PERIOD", Value = Model?.ActiveMembers ?? 0, Subtitle = "interacted in range", SubtitleColor = "#4ade80" }' />
+            </div>
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "SUSPENDED", Value = Model?.SuspendedMembers ?? 0, Subtitle = "accounts currently suspended", SubtitleColor = "#f87171" }' />
+            </div>
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "NEW REGISTRATIONS", Value = Model?.NewRegistrations ?? 0, Subtitle = "registered in selected range", SubtitleColor = "#60a5fa" }' />
             </div>
 
-            <!-- TRACING: Data Visualizations -->
-            <div>
-                <p class="fw-bold text-uppercase mb-2 admin-report-section-title">
-                    Data Visualizations
-                </p>
-                <div class="row g-3 mb-3">
-                <div class="col-lg-4">
-                    <div class="h-100 rounded p-2 admin-report-chart-card admin-report-chart-flex">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberStatusChart", ChartType = "doughnut", Title = "Member Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Active", "Inactive", "Suspended" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.ActiveMembers ?? 0, (Model?.TotalMembers ?? 0) - (Model?.ActiveMembers ?? 0) - (Model?.SuspendedMembers ?? 0), Model?.SuspendedMembers ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Current distribution" } }' />
-                        <div class="mt-2 pt-2 admin-report-divider-dashed">
-                            <div class="d-flex align-items-center justify-content-between mb-1">
-                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot admin-report-legend-dot-green"></div><span class="admin-report-legend-label">Active</span></div>
-                                <div class="fw-bold admin-report-legend-val">@(Model?.ActiveMembers ?? 0)</div>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between mb-1">
-                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot" style="background-color: #94a3b8;"></div><span class="admin-report-legend-label">Inactive</span></div>
-                                <div class="fw-bold admin-report-legend-val">@((Model?.TotalMembers ?? 0) - (Model?.ActiveMembers ?? 0) - (Model?.SuspendedMembers ?? 0))</div>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between mb-1">
-                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot admin-report-legend-dot-red"></div><span class="admin-report-legend-label">Suspended</span></div>
-                                <div class="fw-bold admin-report-legend-val">@(Model?.SuspendedMembers ?? 0)</div>
-                            </div>          
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-8">
-                    <div class="h-100 rounded p-2 admin-report-chart-card admin-report-chart-fixed">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberRegistrationTrend", ChartType = "line", Title = "New Registrations Trend", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Label) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Count) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Monthly new accounts" } }' />
-                    </div>
+            <!-- Visualizations -->
+            <div class="col-lg-4">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem;">
+                    <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberStatusChart", ChartType = "doughnut", Title = "Member Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Active", "Inactive", "Suspended" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.ActiveMembers ?? 0, (Model?.TotalMembers ?? 0) - (Model?.ActiveMembers ?? 0) - (Model?.SuspendedMembers ?? 0), Model?.SuspendedMembers ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Current distribution" } }' />
                 </div>
             </div>
+            <div class="col-lg-8">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem;">
+                    <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "memberRegistrationTrend", ChartType = "line", Title = "New Registrations Trend", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Label) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.RegistrationTrend?.Select(t => t.Count) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Monthly new accounts" } }' />
+                </div>
             </div>
 
-            <!-- TRACING: Tables Side-by-Side -->
-            <div class="row g-3">
-                <div class="col-lg-7">
-                    <div class="pt-2 admin-report-divider-thin">
-                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Most Active Members</p>
-                        <table class="w-100 admin-report-table">
-                            <thead>
-                                <tr class="admin-report-table-tr">
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th admin-report-table-w10">#</th>
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th admin-report-table-w60">Name</th>
-                                    <th class="pb-1 text-center fw-bold text-uppercase admin-report-table-th admin-report-table-w15">Loans</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model?.TopBorrowers != null && Model.TopBorrowers.Any())
-                                {
-                                    int rank = 1;
-                                    foreach (var member in Model.TopBorrowers.Take(8))
-                                    {
-                                        <tr>
-                                            <td class="py-1 pe-2 admin-report-table-td-muted">@rank.ToString("D2")</td>
-                                            <td class="py-1 fw-bold pe-2 text-truncate admin-report-table-td-dark admin-report-table-max-w" title="@member.MemberName">@member.MemberName</td>
-                                            <td class="py-1 text-center fw-bold admin-report-table-td-accent">@member.TotalLoans</td>
-                                        </tr>
-                                        rank++;
-                                    }
-                                }
-                                else
-                                {
-                                    <tr>
-                                        <td colspan="3" class="py-2 text-center text-muted admin-report-table-empty">No active member data.</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="col-lg-5">
-                    <div class="pt-2 admin-report-divider-thin">
-                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Recent Suspensions</p>
-                        <table class="w-100 admin-report-table">
-                            <thead>
-                                <tr class="admin-report-table-tr">
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th">Name</th>
-                                    <th class="pb-1 text-end fw-bold text-uppercase admin-report-table-th">Reason</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model?.RecentSuspensions != null && Model.RecentSuspensions.Any())
-                                {
-                                    foreach (var member in Model.RecentSuspensions.Take(6))
-                                    {
-                                        <tr>
-                                            <td class="py-1 text-truncate admin-report-table-td-slate admin-report-table-max-w-sm" title="@member.MemberName">@member.MemberName</td>
-                                            <td class="py-1 text-end" style="color: #dc2626;">@member.Reason</td>
-                                        </tr>
-                                    }
-                                }
-                                else
-                                {
-                                    <tr>
-                                        <td colspan="2" class="py-2 text-center text-muted admin-report-table-empty">No recent suspensions.</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
+            <!-- Tables -->
+            <div class="col-lg-6">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column;">
+                    <h3 style="color: rgba(255,255,255,0.6); font-weight: 700; font-size: 0.75rem; margin-bottom: 1rem; letter-spacing: -0.025em; text-transform: uppercase;">
+                        Most Active Members
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; overflow-y: auto;" class="custom-scrollbar">
+                        @if (Model?.TopBorrowers != null && Model.TopBorrowers.Any())
+                        {
+                            int rank = 1;
+                            foreach (var member in Model.TopBorrowers.Take(8))
+                            {
+                                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <span style="color: rgba(255,255,255,0.4); font-family: monospace;">#@rank</span>
+                                        <span style="color: white; font-weight: 500;" title="@member.MemberName">@member.MemberName</span>
+                                    </div>
+                                    <span style="color: #4ade80; font-weight: 700;">@member.TotalLoans loans</span>
+                                </div>
+                                rank++;
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center text-white-50" style="font-size: 0.75rem;">No active member data.</div>
+                        }
                     </div>
                 </div>
             </div>
 
-            <!-- TRACING: Paper footer pushes to bottom -->
-            <div class="mt-auto pt-2 border-top admin-report-footer-divider">
-                <div class="d-flex align-items-center justify-content-between">
-                    <p class="mb-0 admin-report-footer-text">Project Minerva Library System — Confidential</p>
-                    <p class="mb-0 admin-report-footer-text">Page 1 of 1</p>
+            <div class="col-lg-6">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column;">
+                    <h3 style="color: rgba(255,255,255,0.6); font-weight: 700; font-size: 0.75rem; margin-bottom: 1rem; letter-spacing: -0.025em; text-transform: uppercase;">
+                        Recent Suspensions
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; overflow-y: auto;" class="custom-scrollbar">
+                        @if (Model?.RecentSuspensions != null && Model.RecentSuspensions.Any())
+                        {
+                            foreach (var member in Model.RecentSuspensions.Take(6))
+                            {
+                                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;">
+                                    <span style="color: white; font-weight: 500;" title="@member.MemberName">@member.MemberName</span>
+                                    <span style="color: #f87171; font-weight: 700;">@member.Reason</span>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center text-white-50" style="font-size: 0.75rem;">No recent suspensions.</div>
+                        }
+                    </div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
