@@ -323,3 +323,34 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     background-color: var(--minerva-accent);
     color: white;
 }
+
+/* ---------- Toastr Custom Overrides ---------- */
+#toast-container.toast-top-center {
+    top: 80px !important; /* Clears the fixed navbar */
+}
+
+#toast-container > .toast {
+    width: max-content !important; /* Perfectly shrink-wraps to text */
+    min-width: 200px;
+    max-width: 500px;
+    padding: 12px 20px 12px 50px !important; /* Tighter, less massive padding */
+    border-radius: 8px !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 14px !important; /* Slightly smaller text to match */
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3) !important;
+    background-position: 15px center !important;
+}
+
+#toast-container > .toast-success {
+    background-color: var(--minerva-surface) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-left: 4px solid var(--minerva-success) !important;
+    color: var(--minerva-text-main) !important;
+}
+
+#toast-container > .toast-error {
+    background-color: var(--minerva-surface) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-left: 4px solid var(--minerva-danger) !important;
+    color: var(--minerva-text-main) !important;
+}
