@@ -48,7 +48,7 @@
             <!-- TRACING: Submits to [HttpPost] ResendVerification(ResendVerificationViewModel model) in AccountController -->
             <form method="post" asp-controller="Account" asp-action="ResendVerification" id="resendVerificationForm">
                 <div class="auth-field">
-                    <label class="auth-label" for="resendEmail">Email Address</label>
+                    <label class="auth-label" for="resendEmail">Email Address<span class="required-star text-danger" aria-hidden="true">*</span></label>
                     <div class="auth-input-wrapper">
                         <lucide-icon name="mail" size="18" class="auth-input-icon"></lucide-icon>
                         <input type="email" id="resendEmail" class="auth-input"
