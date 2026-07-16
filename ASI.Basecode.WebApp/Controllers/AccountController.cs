@@ -70,7 +70,13 @@ namespace ASI.Basecode.WebApp.Controllers
             TempData["returnUrl"] = System.Net.WebUtility.UrlDecode(HttpContext.Request.Query["ReturnUrl"]);
             this._sessionManager.Clear();
             this._session.SetString("SessionId", System.Guid.NewGuid().ToString());
-            return this.View();
+            
+            var model = new LoginViewModel();
+            if (TempData["Email"] != null)
+            {
+                model.Email = TempData["Email"].ToString();
+            }
+            return this.View(model);
         }
 
         [HttpPost]
@@ -97,19 +103,22 @@ namespace ASI.Basecode.WebApp.Controllers
             else if (loginResult == LoginResult.EmailNotVerified)
             {
                 TempData["ErrorMessage"] = "Please verify your email address. If you need a new link, click 'Resend Verification Email' below.";
-                return View(model);
+                TempData["Email"] = model.Email;
+                return RedirectToAction("Login", new { ReturnUrl = returnUrl });
             }
             else if (loginResult == LoginResult.LockedOut)
             {
                 TempData["ErrorMessage"] = "Your account has been locked due to too many failed attempts. Please use Forgot Password to reset it.";
-                return View(model);
+                TempData["Email"] = model.Email;
+                return RedirectToAction("Login", new { ReturnUrl = returnUrl });
             }
             else
             {
                 TempData["ErrorMessage"] = remainingAttempts > 0
      ? $"Incorrect Email or Password. {remainingAttempts} attempt{(remainingAttempts == 1 ? "" : "s")} remaining before your account is locked."
      : "Incorrect Email or Password.";
-                return View(model);
+                TempData["Email"] = model.Email;
+                return RedirectToAction("Login", new { ReturnUrl = returnUrl });
             }
         }
 

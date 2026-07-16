@@ -16,25 +16,13 @@
             <i data-lucide="arrow-left" class="details-back-icon"></i> Back to Catalog
         </a>
 
-        <!-- TRACING: Toast Messages -->
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="toast-message success">
-                <i data-lucide="check-circle" class="details-toast-icon"></i> @TempData["SuccessMessage"]
-            </div>
-        }
-        @if (TempData["ErrorMessage"] != null)
-        {
-            <div class="toast-message error">
-                <i data-lucide="alert-circle" class="details-toast-icon"></i> @TempData["ErrorMessage"]
-            </div>
-        }
+
 
         <!-- TRACING: Book Hero Section -->
         <div class="book-hero">
             <!-- Cover Image -->
             <div class="book-cover-wrapper">
-                <img src="@Model.BookDetails.CoverImageURL" alt="@Model.BookDetails.Title" />
+                <img src="@(string.IsNullOrEmpty(Model.BookDetails.CoverImageURL) ? Url.Content("~/images/placeholder.png") : Model.BookDetails.CoverImageURL)" alt="@Model.BookDetails.Title" onerror="this.src='@Url.Content("~/images/placeholder.png")'" />
                 <div class="book-availability">
                     @if (Model.IsAvailable)
                     {
@@ -151,7 +139,7 @@
                                     </div>
                                     <div class="modal-footer details-modal-footer">
                                         <button type="button" class="btn-profile-cancel px-4 details-modal-btn" data-bs-dismiss="modal">Cancel</button>
-                                        <form asp-action="Borrow" asp-controller="Catalog" method="post" class="details-modal-form">
+                                        <form asp-action="Borrow" asp-controller="Catalog" method="post" class="details-modal-form" onsubmit="var btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.innerHTML = 'Borrowing...';">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="bookId" value="@Model.BookDetails.Id" />
                                             <button type="submit" class="btn-profile-save px-4 details-modal-btn">Confirm Borrow</button>

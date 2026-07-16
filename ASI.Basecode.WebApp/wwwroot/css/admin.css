@@ -306,6 +306,28 @@ body {
     width: 18px;
     height: 18px;
 }
+
+.admin-book-btn-edit,
+.admin-book-btn-discontinue,
+.admin-book-btn-delete {
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.admin-book-btn-edit:hover {
+    color: #ffffff !important;
+    transform: scale(1.1);
+}
+
+.admin-book-btn-discontinue:hover {
+    color: #fbbf24 !important;
+    transform: scale(1.1);
+}
+
+.admin-book-btn-delete:hover {
+    color: #f87171 !important;
+    transform: scale(1.1);
+}
 .admin-book-empty {
     background-color: var(--minerva-surface);
     border-radius: 0.5rem;

@@ -10,13 +10,7 @@
 <partial name="_PageHeader" model='(dynamic)new { Title = "My Profile", Subtitle = "Manage your admin account details" }' />
 
 <div class="admin-profile-container mt-4">
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="admin-profile-success-alert">
-            <lucide-icon name="check-circle" class="admin-profile-icon-md"></lucide-icon>
-            @TempData["SuccessMessage"]
-        </div>
-    }
+
 
     <div class="row g-4">
         <!-- TRACING: Left — Avatar card -->
@@ -45,12 +39,12 @@
                 {
                     <form method="post" action="/Admin/UpdateProfile" class="admin-profile-form">
                         <div>
-                            <label class="admin-profile-label">First Name</label>
+                            <label class="admin-profile-label">First Name<span class="text-danger ms-1" aria-hidden="true">*</span></label>
                             <input type="text" name="ProfileInfo.FirstName" value="@Model?.ProfileInfo?.FirstName" maxlength="50" class="admin-profile-input" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
                             <span asp-validation-for="ProfileInfo.FirstName" class="admin-profile-validation"></span>
                         </div>
                         <div>
-                            <label class="admin-profile-label">Last Name</label>
+                            <label class="admin-profile-label">Last Name<span class="text-danger ms-1" aria-hidden="true">*</span></label>
                             <input type="text" name="ProfileInfo.LastName" value="@Model?.ProfileInfo?.LastName" maxlength="50" class="admin-profile-input" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
                             <span asp-validation-for="ProfileInfo.LastName" class="admin-profile-validation"></span>
                         </div>
@@ -118,7 +112,7 @@
                 <div id="password-form-container" class="admin-profile-divider" style="display: @(showPasswordForm ? "block" : "none");">
                     <form method="post" action="/Admin/ChangePassword" class="admin-profile-form">
                         <div>
-                            <label class="admin-profile-label">Current Password</label>
+                            <label class="admin-profile-label">Current Password<span class="text-danger ms-1" aria-hidden="true">*</span></label>
                             <div class="admin-profile-input-wrapper">
                                 <lucide-icon name="lock" class="admin-profile-icon-sm admin-profile-icon-muted admin-profile-input-icon-left"></lucide-icon>
                                 <input id="CurrentPassword" asp-for="ChangePasswordForm.CurrentPassword" type="password" placeholder="••••••••" class="admin-profile-input admin-profile-input-with-icon" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
@@ -127,7 +121,7 @@
                             <span asp-validation-for="ChangePasswordForm.CurrentPassword" class="admin-profile-validation"></span>
                         </div>
                         <div>
-                            <label class="admin-profile-label">New Password</label>
+                            <label class="admin-profile-label">New Password<span class="text-danger ms-1" aria-hidden="true">*</span></label>
                             <div class="admin-profile-input-wrapper">
                                 <lucide-icon name="lock" class="admin-profile-icon-sm admin-profile-icon-muted admin-profile-input-icon-left"></lucide-icon>
                                 <input id="NewPassword" asp-for="ChangePasswordForm.NewPassword" type="password" placeholder="••••••••" class="admin-profile-input admin-profile-input-with-icon" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" style="transition: border-color 0.3s;" />
@@ -154,7 +148,7 @@
                             </div>
                         </div>
                         <div>
-                            <label class="admin-profile-label">Confirm New Password</label>
+                            <label class="admin-profile-label">Confirm New Password<span class="text-danger ms-1" aria-hidden="true">*</span></label>
                             <div class="admin-profile-input-wrapper">
                                 <lucide-icon name="shield-check" class="admin-profile-icon-sm admin-profile-icon-muted admin-profile-input-icon-left"></lucide-icon>
                                 <input id="ConfirmPassword" asp-for="ChangePasswordForm.ConfirmPassword" type="password" placeholder="••••••••" class="admin-profile-input admin-profile-input-confirm" />

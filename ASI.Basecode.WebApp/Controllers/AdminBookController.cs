@@ -127,6 +127,14 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpPost]
         public IActionResult Edit(EditBookViewModel model)
         {
+            if (!model.Id.HasValue || model.Id.Value == 0)
+            {
+                if (model.InitialCopyCount < 1)
+                {
+                    ModelState.AddModelError("InitialCopyCount", "You must add at least 1 copy when adding a book.");
+                }
+            }
+
             if (!ModelState.IsValid)
             {
                 model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
@@ -189,11 +197,13 @@ namespace ASI.Basecode.WebApp.Controllers
                 {
                     _bookService.UpdateBook(serviceModel);
                     _adminLogService.LogAction(Enums.AdminAction.BookUpdated, model.Title, model.Id.Value.ToString());
+                    TempData["SuccessMessage"] = "Book updated successfully.";
                 }
                 else
                 {
                     _bookService.CreateBook(serviceModel);
                     _adminLogService.LogAction(Enums.AdminAction.BookCreated, model.Title, "N/A");
+                    TempData["SuccessMessage"] = "Book added successfully.";
                 }
                 return RedirectToAction("Index");
             }

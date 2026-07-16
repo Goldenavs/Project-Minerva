@@ -194,9 +194,16 @@
     cursor: pointer;
     transition: all 0.2s;
 }
-.btn-leave-review:hover {
+.btn-leave-review:not(:disabled):hover {
     border-color: var(--minerva-accent);
     color: var(--minerva-accent);
+}
+.btn-leave-review:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--minerva-surface);
+    color: var(--minerva-text-muted);
+    border-color: var(--minerva-border);
 }
 
 /* Toast Messages */

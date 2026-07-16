@@ -14,19 +14,7 @@
         <h1>My Loans</h1>
         <p class="page-subtitle">Track your current loans and borrowing history</p>
 
-        <!-- Toast Messages -->
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="toast-message success">
-                <i data-lucide="check-circle" class="loan-toast-icon"></i> @TempData["SuccessMessage"]
-            </div>
-        }
-        @if (TempData["ErrorMessage"] != null)
-        {
-            <div class="toast-message error">
-                <i data-lucide="alert-circle" class="loan-toast-icon"></i> @TempData["ErrorMessage"]
-            </div>
-        }
+
 
         @if (Model == null)
         {

@@ -33,22 +33,7 @@
 }
 
 <div class="max-w-7xl mx-auto animate-list-item" style="animation-delay: 0s;">
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 border-0 admin-book-alert-error" role="alert">
-            <i data-lucide="alert-circle" class="admin-book-icon-md"></i>
-            <div>@TempData["ErrorMessage"]</div>
-            <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0 admin-book-alert-success" role="alert">
-            <i data-lucide="check-circle" class="admin-book-icon-md"></i>
-            <div>@TempData["SuccessMessage"]</div>
-            <button type="button" class="btn-close btn-close-white opacity-50" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
+
 
     <!-- TRACING: Back Navigation -->
     <a asp-action="Index" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none mb-4" onmouseover="this.classList.replace('text-white-50', 'text-white')" onmouseout="this.classList.replace('text-white', 'text-white-50')">
@@ -61,7 +46,7 @@
         <!-- TRACING: Cover Image -->
         <div class="col-12 col-md-3">
             <div class="position-relative rounded-4 overflow-hidden w-100 admin-book-cover-container">
-                <img src="@coverUrl" alt="@(book?.Title ?? "Unknown Title")" class="w-100 h-100 object-fit-cover" />
+                <img src="@coverUrl" alt="@(book?.Title ?? "Unknown Title")" class="w-100 h-100 object-fit-cover" onerror="this.src='@Url.Content("~/images/placeholder.png")'" />
             </div>
         </div>
 
