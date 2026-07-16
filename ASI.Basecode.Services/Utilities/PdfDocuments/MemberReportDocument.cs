@@ -104,10 +104,26 @@ namespace ASI.Basecode.Services.Utilities.PdfDocuments
                             col.Item().Image(MemberStatusChart);
                     });
                     
-                    row.RelativeItem().Border(1).BorderColor("#e2e8f0").Padding(5).Column(col => {
-                        if (RegistrationTrendChart != null)
-                            col.Item().Image(RegistrationTrendChart);
+                    row.RelativeItem().Border(1).BorderColor("#e2e8f0").Padding(10).Column(col => {
+                        col.Item().Text("Member Status Breakdown").FontSize(9).Bold().FontColor("#334155");
+                        col.Item().PaddingTop(5).Row(r => {
+                            r.RelativeItem().Text("Active").FontSize(9).FontColor("#64748b");
+                            r.ConstantItem(40).Text((Model?.ActiveMembers ?? 0).ToString("N0")).FontSize(9).Bold().FontColor("#16a34a").AlignRight();
+                        });
+                        col.Item().Row(r => {
+                            r.RelativeItem().Text("Suspended").FontSize(9).FontColor("#64748b");
+                            r.ConstantItem(40).Text((Model?.SuspendedMembers ?? 0).ToString("N0")).FontSize(9).Bold().FontColor("#dc2626").AlignRight();
+                        });
+                        col.Item().Row(r => {
+                            r.RelativeItem().Text("Total").FontSize(9).FontColor("#64748b");
+                            r.ConstantItem(40).Text((Model?.TotalMembers ?? 0).ToString("N0")).FontSize(9).Bold().FontColor("#334155").AlignRight();
+                        });
                     });
+                });
+
+                column.Item().Border(1).BorderColor("#e2e8f0").Padding(5).Column(col => {
+                    if (RegistrationTrendChart != null)
+                        col.Item().Image(RegistrationTrendChart);
                 });
 
                 column.Item().Row(row =>

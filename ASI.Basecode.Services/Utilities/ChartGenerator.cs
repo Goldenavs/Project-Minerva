@@ -7,8 +7,26 @@ namespace ASI.Basecode.Services.Utilities
 {
     public static class ChartGenerator
     {
+        private static byte[] GenerateEmptyPlaceholder(string title, int width, int height)
+        {
+            var plt = new Plot();
+            plt.Title(title);
+            var annotation = plt.Add.Annotation("No data available for this period");
+            annotation.LabelFontSize = 14;
+            annotation.LabelFontColor = Color.FromHex("#94a3b8");
+            annotation.LabelBorderColor = Colors.Transparent;
+            annotation.LabelBackgroundColor = Colors.Transparent;
+            annotation.Alignment = Alignment.MiddleCenter;
+            plt.HideGrid();
+            plt.Axes.Frameless();
+            return plt.GetImageBytes(width, height, ImageFormat.Png);
+        }
+
         public static byte[] GenerateDoughnutChart(string[] labels, double[] values, string title, string[] hexColors, int width = 400, int height = 300)
         {
+            if (values == null || values.Length == 0 || values.All(v => v == 0))
+                return GenerateEmptyPlaceholder(title, width, height);
+
             var plt = new Plot();
             
             List<PieSlice> slices = new List<PieSlice>();
@@ -36,6 +54,9 @@ namespace ASI.Basecode.Services.Utilities
 
         public static byte[] GenerateBarChart(string[] labels, double[] values, string title, bool horizontal = false, string hexColor = "#2563eb", int width = 600, int height = 300)
         {
+            if (values == null || values.Length == 0)
+                return GenerateEmptyPlaceholder(title, width, height);
+
             var plt = new Plot();
 
             List<Bar> bars = new List<Bar>();
@@ -71,6 +92,9 @@ namespace ASI.Basecode.Services.Utilities
 
         public static byte[] GenerateLineChart(string[] labels, double[] values, string title, string hexColor = "#2563eb", int width = 600, int height = 300)
         {
+            if (values == null || values.Length == 0)
+                return GenerateEmptyPlaceholder(title, width, height);
+
             var plt = new Plot();
 
             double[] xs = Enumerable.Range(0, values.Length).Select(x => (double)x).ToArray();
