@@ -1,6 +1,6 @@
 ![Minerva Banner](ASI.Basecode.WebApp/wwwroot/img/Minerva%20Banner.png)
 
-Project Minerva is a modern, comprehensive online library management system designed to streamline book inventory, borrowing cycles, and member engagement. Beyond basic cataloging, the system empowers members to browse the collection, track their loan history, and interact with titles through a community-driven book review and rating system, all delivered via a responsive, premium user interface. For library administrators, Minerva provides a robust secure backend to manage inventory, automate overdue fine calculations, and enforce role-based access control. Additionally, it offers a powerful administrative dashboard equipped with real-time analytics, activity audit logs, and downloadable PDF reports to support data-driven library management.
+Project Minerva is a modern, comprehensive online library management system designed to streamline book inventory, borrowing cycles, and member engagement. Developed as a project for the Alliance Summer Bridge Training Program, this system goes beyond basic cataloging to empower members to browse the collection, track their loan history, and interact with titles through a community-driven book review and rating system, all delivered via a responsive, premium user interface. For library administrators, Minerva provides a robust secure backend to manage inventory, automate overdue fine calculations, and enforce role-based access control. Additionally, it offers a powerful administrative dashboard equipped with real-time analytics, activity audit logs, and downloadable PDF reports to support data-driven library management.
 
 ## Features
 
@@ -69,6 +69,14 @@ Clean and ReBuild the solution. Press `F5` to run the application.
     - This project contains the services and other processing logics before connecting to the repository.
 - `ASI.Basecode.WebApp`
     - This project contains the main codes especially the `Controllers` and `Views`.
+
+## Acknowledgements
+
+**C# BaseCode (ASI Bridge/JumpStart Program BaseCode)**
+This project was built upon the foundational basecode provided during the bridge and jumpstart program.
+
+**Summer Bridge Training Program**
+Alliance's internship program offers students hands-on experience in software development, opportunities to work with global clients, and exposure to industry best practices. Interns gain valuable skills through real-world projects and receive mentorship from experienced professionals, along with an internship allowance to support their learning journey.
 
 ## Developer Profiles
 
