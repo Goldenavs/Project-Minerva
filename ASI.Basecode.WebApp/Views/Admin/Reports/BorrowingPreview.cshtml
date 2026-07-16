@@ -8,176 +8,106 @@
 
 
 <div class="admin-report-animate-fade-in py-4">
-    <!-- TRACING: Action bar -->
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <a href="@Url.Action("Index", "AdminReports")" class="btn text-white-50 d-flex align-items-center gap-2 px-0 text-decoration-none" onmouseover="this.classList.add('text-white')" onmouseout="this.classList.remove('text-white')">
+    <div class="mb-3">
+        <a href="@Url.Action("Index", "AdminReports")" class="btn text-white-50 d-flex align-items-center gap-2 px-0 text-decoration-none d-inline-flex" onmouseover="this.classList.add('text-white')" onmouseout="this.classList.remove('text-white')">
             <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
             Back to Reports
         </a>
-        <a href="@Url.Action("ExportBorrowing", "AdminReports", new { startDate = Model?.StartDate, endDate = Model?.EndDate })" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none admin-report-btn-dl">
+    </div>
+    <div class="d-flex align-items-start justify-content-between mb-4">
+        <partial name="_PageHeader" model='(dynamic)new { Title = "Borrowing Activity Report", Subtitle = "Project Minerva Library System | " + Model?.StartDate.ToString("MMM dd, yyyy") + " - " + Model?.EndDate.ToString("MMM dd, yyyy") }' />
+        <a href="@Url.Action("ExportBorrowing", "AdminReports", new { startDate = Model?.StartDate, endDate = Model?.EndDate })" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none">
             <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
             Download PDF
         </a>
     </div>
 
-    <!-- TRACING: Paper (Strict A4 Size) -->
-    <div class="mx-auto bg-white position-relative admin-report-paper">
-        
-        <div class="d-flex flex-column h-100 admin-report-paper-inner">
-
-            <!-- TRACING: Report Header -->
-            <div class="d-flex align-items-start justify-content-between mb-1">
-                <div>
-                    <p class="fw-bold mb-1 text-uppercase admin-report-header-sub">
-                        Project Minerva Library System
-                    </p>
-                    <h1 class="fw-black mb-0 tracking-tight admin-report-header-title">
-                        Borrowing Activity Report
-                    </h1>
-                </div>
-                <div class="text-end">
-                    <p class="mb-1 text-uppercase fw-bold admin-report-header-meta-label">Report Period</p>
-                    <p class="fw-bold mb-0 admin-report-header-meta-val">
-                        @Model?.StartDate.ToString("MMM dd, yyyy") – @Model?.EndDate.ToString("MMM dd, yyyy")
-                    </p>
-                    <p class="mt-1 mb-0 admin-report-header-meta-date">
-                        Generated: @DateTime.Now.ToString("MMMM dd, yyyy")
-                    </p>
-                </div>
+    <div class="mt-4">
+        <div class="row g-4">
+            <!-- Executive Summary (KPIs) -->
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "TOTAL LOANS", Value = Model?.TotalLoans ?? 0, Subtitle = "in selected period", SubtitleColor = "rgba(255,255,255,0.4)" }' />
             </div>
-            
-            <div class="my-2 admin-report-divider-thick"></div>
-
-            <!-- TRACING: Executive Summary -->
-            <p class="fw-bold text-uppercase mb-2 admin-report-section-title">
-                Executive Summary
-            </p>
-            <div class="row g-2 mb-3">
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Total Loans", Value = Model?.TotalLoans.ToString() ?? "0" }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "trending-up" }, { "Color", "#E8611A" }, { "SubText", "in selected period" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Return Rate", Value = (Model?.OnTimeReturnRate ?? 0).ToString("0.0") + "%" }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "check-circle-2" }, { "Color", "#16a34a" }, { "SubText", "returned on time" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Overdue Rate", Value = (Model?.OverdueRate ?? 0).ToString("0.0") + "%" }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "alert-circle" }, { "Color", "#dc2626" }, { "SubText", "overdue loans" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Fines Collected", Value = "₱" + (Model?.FinesCollected ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "philippine-peso" }, { "Color", "#ea580c" }, { "SubText", "total period fines" } }' />
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "RETURN RATE", Value = (Model?.OnTimeReturnRate ?? 0).ToString("0.0") + "%", Subtitle = "returned on time", SubtitleColor = "#4ade80" }' />
+            </div>
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "OVERDUE RATE", Value = (Model?.OverdueRate ?? 0).ToString("0.0") + "%", Subtitle = "overdue loans", SubtitleColor = "#f87171" }' />
+            </div>
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "FINES COLLECTED", Value = "₱" + (Model?.FinesCollected ?? 0).ToString("N0"), Subtitle = "total period fines", SubtitleColor = "#E8611A" }' />
             </div>
 
-            <!-- TRACING: Data Visualizations -->
-            <div>
-                <p class="fw-bold text-uppercase mb-2 admin-report-section-title">
-                    Data Visualizations
-                </p>
-                <div class="row g-3 mb-3">
-                <div class="col-lg-4">
-                    <div class="h-100 rounded p-2 admin-report-chart-card admin-report-chart-flex">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "loanStatusChart", ChartType = "doughnut", Title = "Loan Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Returned", "Active", "Overdue", "Lost" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.LoanStatusDistribution?.Returned ?? 0, Model?.LoanStatusDistribution?.Active ?? 0, Model?.LoanStatusDistribution?.Overdue ?? 0, Model?.LoanStatusDistribution?.Lost ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", (Model?.TotalLoans ?? 0) + " total loans" } }' />
-                        <div class="mt-2 pt-2 admin-report-divider-dashed">
-                            <div class="d-flex align-items-center justify-content-between mb-1">
-                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot admin-report-legend-dot-blue"></div><span class="admin-report-legend-label">Returned</span></div>
-                                <div class="fw-bold admin-report-legend-val">@(Model?.LoanStatusDistribution?.Returned ?? 0)</div>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between mb-1">
-                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot admin-report-legend-dot-green"></div><span class="admin-report-legend-label">Active</span></div>
-                                <div class="fw-bold admin-report-legend-val">@(Model?.LoanStatusDistribution?.Active ?? 0)</div>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between mb-1">
-                                <div class="d-flex align-items-center gap-1"><div class="rounded-circle admin-report-legend-dot admin-report-legend-dot-red"></div><span class="admin-report-legend-label">Overdue</span></div>
-                                <div class="fw-bold admin-report-legend-val">@(Model?.LoanStatusDistribution?.Overdue ?? 0)</div>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Visualizations -->
+            <div class="col-lg-4">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem;">
+                    <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "loanStatusChart", ChartType = "doughnut", Title = "Loan Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Returned", "Active", "Overdue", "Lost" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.LoanStatusDistribution?.Returned ?? 0, Model?.LoanStatusDistribution?.Active ?? 0, Model?.LoanStatusDistribution?.Overdue ?? 0, Model?.LoanStatusDistribution?.Lost ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", (Model?.TotalLoans ?? 0) + " total loans" } }' />
                 </div>
-                <div class="col-lg-8">
-                    <div class="h-100 rounded p-2 admin-report-chart-card admin-report-chart-fixed">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "genreChart", ChartType = "bar", Title = "Top 10 Most Borrowed", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.Title) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.BorrowCount) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "By loan count in selected period" }, { "IndexAxis", "y" } }' />
+            </div>
+            <div class="col-lg-8">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem;">
+                    <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "genreChart", ChartType = "bar", Title = "Top 10 Most Borrowed", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.Title) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.TopBorrowedBooks?.Select(b => b.BorrowCount) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "By loan count in selected period" }, { "IndexAxis", "y" } }' />
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem; height: 300px;">
+                    <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "monthlyTrendChart", ChartType = "line", Title = "Monthly Borrowing Trend", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Label) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Count) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Total loans per month" } }' />
+                </div>
+            </div>
+
+            <!-- Tables -->
+            <div class="col-lg-6">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column;">
+                    <h3 style="color: rgba(255,255,255,0.6); font-weight: 700; font-size: 0.75rem; margin-bottom: 1rem; letter-spacing: -0.025em; text-transform: uppercase;">
+                        Top Borrowed — Detail
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; overflow-y: auto;" class="custom-scrollbar">
+                        @if (Model?.TopBorrowedBooks != null && Model.TopBorrowedBooks.Any())
+                        {
+                            int rank = 1;
+                            foreach (var book in Model.TopBorrowedBooks.Take(5))
+                            {
+                                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <span style="color: rgba(255,255,255,0.4); font-family: monospace;">#@rank</span>
+                                        <span style="color: white; font-weight: 500;">@book.Title</span>
+                                    </div>
+                                    <span style="color: #E8611A; font-weight: 700;">@book.BorrowCount&times;</span>
+                                </div>
+                                rank++;
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center text-white-50" style="font-size: 0.75rem;">No borrowing data available.</div>
+                        }
                     </div>
                 </div>
             </div>
 
-            <div class="row mb-3">
-                <div class="col-12">
-                    <div class="rounded p-2 admin-report-chart-card admin-report-chart-wide">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "monthlyTrendChart", ChartType = "line", Title = "Monthly Borrowing Trend", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Label) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.BorrowingTrend?.Select(t => t.Count) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Total loans per month" } }' />
+            <div class="col-lg-6">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column;">
+                    <h3 style="color: rgba(255,255,255,0.6); font-weight: 700; font-size: 0.75rem; margin-bottom: 1rem; letter-spacing: -0.025em; text-transform: uppercase;">
+                        Recent Overdue Loans
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; overflow-y: auto;" class="custom-scrollbar">
+                        @if (Model?.RecentOverdueLoans != null && Model.RecentOverdueLoans.Any())
+                        {
+                            foreach (var loan in Model.RecentOverdueLoans.Take(4))
+                            {
+                                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;">
+                                    <span style="color: white; font-weight: 500;">@loan.BorrowerName</span>
+                                    <span style="color: #f87171; font-weight: 700;">@loan.DaysOverdue days</span>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center text-white-50" style="font-size: 0.75rem;">No overdue loans found.</div>
+                        }
                     </div>
                 </div>
             </div>
-
-            <!-- TRACING: Tables Side-by-Side -->
-            <div class="row g-3">
-                <div class="col-lg-7">
-                    <div class="pt-2 admin-report-divider-thin">
-                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Top Borrowed — Detail</p>
-                        <table class="w-100 admin-report-table">
-                            <thead>
-                                <tr class="admin-report-table-tr">
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th admin-report-table-w10">#</th>
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th admin-report-table-w60">Title</th>
-                                    <th class="pb-1 text-center fw-bold text-uppercase admin-report-table-th admin-report-table-w15">Loans</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model?.TopBorrowedBooks != null && Model.TopBorrowedBooks.Any())
-                                {
-                                    int rank = 1;
-                                    foreach (var book in Model.TopBorrowedBooks.Take(5))
-                                    {
-                                        <tr>
-                                            <td class="py-1 pe-2 admin-report-table-td-muted">@rank.ToString("D2")</td>
-                                            <td class="py-1 fw-bold pe-2 text-truncate admin-report-table-td-dark admin-report-table-max-w">@book.Title</td>
-                                            <td class="py-1 text-center fw-bold admin-report-table-td-accent">@book.BorrowCount</td>
-                                        </tr>
-                                        rank++;
-                                    }
-                                }
-                                else
-                                {
-                                    <tr>
-                                        <td colspan="3" class="py-2 text-center text-muted admin-report-table-empty">No borrowing data available.</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="col-lg-5">
-                    <div class="pt-2 admin-report-divider-thin">
-                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Recent Overdue Loans</p>
-                        <table class="w-100 admin-report-table">
-                            <thead>
-                                <tr class="admin-report-table-tr">
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th">Borrower</th>
-                                    <th class="pb-1 text-end fw-bold text-uppercase admin-report-table-th">Days</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model?.RecentOverdueLoans != null && Model.RecentOverdueLoans.Any())
-                                {
-                                    foreach (var loan in Model.RecentOverdueLoans.Take(4))
-                                    {
-                                        <tr>
-                                            <td class="py-1 text-truncate admin-report-table-td-slate admin-report-table-max-w-sm" title="@loan.Title">@loan.BorrowerName</td>
-                                            <td class="py-1 text-end fw-bold admin-report-table-td-danger">@loan.DaysOverdue</td>
-                                        </tr>
-                                    }
-                                }
-                                else
-                                {
-                                    <tr>
-                                        <td colspan="2" class="py-2 text-center text-muted admin-report-table-empty">No overdue loans found.</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TRACING: Paper footer pushes to bottom -->
-            <div class="mt-auto pt-2 border-top admin-report-footer-divider">
-                <div class="d-flex align-items-center justify-content-between">
-                    <p class="mb-0 admin-report-footer-text">Project Minerva Library System — Confidential</p>
-                    <p class="mb-0 admin-report-footer-text">Page 1 of 1</p>
-                </div>
-            </div>
-
         </div>
     </div>
 </div>

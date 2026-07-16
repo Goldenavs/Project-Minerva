@@ -1,3 +1,10 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Web;
 using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.Interfaces;
@@ -5,24 +12,18 @@ using ASI.Basecode.Services.ServiceModels;
 using AutoMapper;
 using CsvHelper;
 using CsvHelper.Configuration;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using NuGet.Protocol.Core.Types;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Web;
-using Microsoft.AspNetCore.Http;
 using static ASI.Basecode.Resources.Constants.Enums;
-using System.Threading.Tasks;
 
 namespace ASI.Basecode.Services.Services
 {
     public class BookService : IBookService
     {
         private readonly IBookRepository _bookRepository;
+        private readonly IReviewRepository _reviewRepository;
         private readonly IGenreRepository _genreRepository;
         private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
@@ -32,9 +33,10 @@ namespace ASI.Basecode.Services.Services
         private readonly IUserRepository _userRepository;
         private readonly IEmailService _emailService;
 
-        public BookService(IBookRepository bookRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService, IUserRepository userRepository, IEmailService emailService)
+        public BookService(IBookRepository bookRepository, IReviewRepository reviewRepository, IGenreRepository genreRepository, IConfiguration configuration, IMapper mapper, ILoanService loanService, ISystemSettingsService systemSettingsService, IFineService fineService, IUserRepository userRepository, IEmailService emailService)
         {
             _bookRepository = bookRepository;
+            _reviewRepository = reviewRepository;
             _genreRepository = genreRepository;
             _configuration = configuration;
             _mapper = mapper;
@@ -84,7 +86,7 @@ namespace ASI.Basecode.Services.Services
 
         public BookListViewModel GetBookList(string search, int? genreId, BookAvailabilityStatus? status, int page, int? pageSize = null)
         {
-            var booksQuery = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).AsQueryable();
+            var booksQuery = _bookRepository.GetBooks().Include(b => b.Copies).Include(b => b.Genre).OrderByDescending(b => b.UpdatedAt).AsQueryable();
 
             booksQuery = ApplyBookFilters(booksQuery, search, genreId, status);
 
@@ -130,7 +132,7 @@ namespace ASI.Basecode.Services.Services
 
             if (book == null) return null;
 
-            var reviewsQuery = _bookRepository.GetReviewsByBookId(bookId);
+            var reviewsQuery = _reviewRepository.GetReviewsByBookId(bookId);
             var totalReviewCount = reviewsQuery.Count();
             var averageRating = totalReviewCount > 0 ? reviewsQuery.Average(r => (double)r.Rating) : 0;
 
@@ -168,7 +170,7 @@ namespace ASI.Basecode.Services.Services
 
         public List<ReviewViewModel> GetBookReviews(int bookId, int skip, int take)
         {
-            return _bookRepository.GetReviewsByBookId(bookId)
+            return _reviewRepository.GetReviewsByBookId(bookId)
                 .Include(r => r.Student)
                 .OrderByDescending(r => r.CreatedAt)
                 .ThenByDescending(r => r.Id)
@@ -191,43 +193,43 @@ namespace ASI.Basecode.Services.Services
             if (model == null)
                 throw new ArgumentNullException(nameof(model));
 
-            bool reviewExists = _bookRepository.GetReviewByUserAndBook(model.UserId, model.BookId) != null;
+            bool reviewExists = _reviewRepository.GetReviewByUserAndBook(model.UserId, model.BookId) != null;
 
-            if(reviewExists)
+            if (reviewExists)
             {
                 return;
             }
 
             var reviewEntity = _mapper.Map<Review>(model);
-            _bookRepository.AddReview(reviewEntity);
+            _reviewRepository.AddReview(reviewEntity);
         }
 
         public ReviewViewModel GetReviewByUserAndBook(Guid userId, int bookId)
         {
-            var review = _bookRepository.GetReviewByUserAndBook(userId, bookId);
+            var review = _reviewRepository.GetReviewByUserAndBook(userId, bookId);
             var reviewViewModel = _mapper.Map<ReviewViewModel>(review);
             return reviewViewModel;
         }
 
         public void UpdateReview(ReviewViewModel review)
         {
-            if(review == null)
+            if (review == null)
             {
                 throw new ArgumentNullException(nameof(review));
             }
-            var existingReview = _bookRepository.GetReviewByUserAndBook(review.UserId, review.BookId);
+            var existingReview = _reviewRepository.GetReviewByUserAndBook(review.UserId, review.BookId);
             if (existingReview != null)
             {
                 existingReview.Rating = review.Rating;
                 existingReview.Comment = review.Comment;
-                _bookRepository.UpdateReview(existingReview);
+                _reviewRepository.UpdateReview(existingReview);
             }
         }
 
         public async Task<BorrowBookResult> BorrowBook(int bookId, Guid userId)
         {
             var systemSettings = _systemSettingsService.GetSystemSettings();
-            
+
             var user = _userRepository.GetUsers().FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
@@ -241,7 +243,7 @@ namespace ASI.Basecode.Services.Services
             {
                 return new BorrowBookResult { Success = false, ErrorMessage = "You must verify your email address before you can borrow books." };
             }
-            
+
             var eligibility = _loanService.GetBorrowEligibility(userId);
             if (!eligibility.CanBorrow)
             {
@@ -276,7 +278,7 @@ namespace ASI.Basecode.Services.Services
                 ReminderStatus = ReminderStatus.None,
                 RenewalCount = 0
             };
-            
+
             _loanService.CreateLoan(loanModel);
 
             if (!string.IsNullOrEmpty(user.Email))
@@ -284,9 +286,9 @@ namespace ASI.Basecode.Services.Services
                 await _emailService.SendBookBorrowedEmailAsync(user.Email, book.Title, loanModel.BorrowDate, loanModel.DueDate);
             }
 
-            return new BorrowBookResult 
-            { 
-                Success = true, 
+            return new BorrowBookResult
+            {
+                Success = true,
                 BookTitle = book.Title,
                 BorrowDate = loanModel.BorrowDate,
                 DueDate = loanModel.DueDate
@@ -358,11 +360,11 @@ namespace ASI.Basecode.Services.Services
             }
 
             _bookRepository.DeleteBook(book);
-            
+
             var copies = book.Copies?.Where(c => !c.IsDeleted).ToList();
             if (copies != null && copies.Any())
             {
-                foreach(var copy in copies)
+                foreach (var copy in copies)
                 {
                     copy.IsDeleted = true;
                     copy.DeletedAt = DateTime.UtcNow;
@@ -449,11 +451,32 @@ namespace ASI.Basecode.Services.Services
         {
             if (file == null || file.Length == 0) return null;
 
+            var allowedExtensionsString = _configuration["AppSettings:AllowedCoverImageExtensions"] ?? ".jpg,.jpeg,.png";
+            var allowedExtensions = allowedExtensionsString.Split(',').Select(e => e.Trim().ToLowerInvariant()).ToArray();
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+            if (!allowedExtensions.Contains(extension))
+            {
+                throw new InvalidDataException($"Only {allowedExtensionsString} files are allowed.");
+            }
+
+            var allowedMimeTypesString = _configuration["AppSettings:AllowedCoverImageMimeTypes"] ?? "image/jpeg,image/png";
+            var allowedMimeTypes = allowedMimeTypesString.Split(',').Select(e => e.Trim().ToLowerInvariant()).ToArray();
+            if (!allowedMimeTypes.Contains(file.ContentType.ToLowerInvariant()))
+            {
+                throw new InvalidDataException("Invalid file type.");
+            }
+
+            int maxSizeMB = int.Parse(_configuration["AppSettings:MaxCoverImageSizeMB"] ?? "5");
+            if (file.Length > maxSizeMB * 1024 * 1024)
+            {
+                throw new InvalidDataException($"File size exceeds the {maxSizeMB}MB limit.");
+            }
+
             var uploadsFolder = Path.Combine(webRootPath, "images", "book-covers");
             if (!Directory.Exists(uploadsFolder))
                 Directory.CreateDirectory(uploadsFolder);
 
-            var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+            var uniqueFileName = Guid.NewGuid().ToString() + extension;
             var filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
             using (var fileStream = new FileStream(filePath, FileMode.Create))
