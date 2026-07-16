@@ -1,9 +1,10 @@
-using ASI.Basecode.Data.Interfaces;
-using ASI.Basecode.Data.Models;
-using Basecode.Data.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Models;
+using ASI.Basecode.Resources.Constants;
+using Basecode.Data.Repositories;
 
 namespace ASI.Basecode.Data.Repositories
 {
@@ -72,22 +73,6 @@ namespace ASI.Basecode.Data.Repositories
             this.UnitOfWork.SaveChanges();
         }
 
-        public IQueryable<Review> GetReviewsByBookId(int bookId)
-        {
-            return this.GetDbSet<Review>().Where(x => x.BookId == bookId);
-        }
-
-        public void AddReview(Review review)
-        {
-            this.GetDbSet<Review>().Add(review);
-            UnitOfWork.SaveChanges();
-        }
-
-        public Review GetReviewByUserAndBook(Guid userId, int bookId)
-        {
-            return this.GetDbSet<Review>().FirstOrDefault(x => x.UserId == userId && x.BookId == bookId);
-        }
-
         public int GetTotalUniqueTitles()
         {
             return this.GetDbSet<Book>().Count(x => !x.IsDeleted);
@@ -101,9 +86,9 @@ namespace ASI.Basecode.Data.Repositories
         public (int Available, int Borrowed) GetInventoryStatusOverview()
         {
             var copies = this.GetDbSet<BookCopy>().Where(x => !x.IsDeleted);
-            var available = copies.Count(x => x.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Available);
-            var borrowed = copies.Count(x => x.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Borrowed);
-            
+            var available = copies.Count(x => x.Status == Enums.BookStatus.Available);
+            var borrowed = copies.Count(x => x.Status == Enums.BookStatus.Borrowed);
+
             return (available, borrowed);
         }
     }

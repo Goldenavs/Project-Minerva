@@ -1,7 +1,7 @@
-using ASI.Basecode.Data.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ASI.Basecode.Data.Models;
 
 namespace ASI.Basecode.Data.Interfaces
 {
@@ -18,9 +18,6 @@ namespace ASI.Basecode.Data.Interfaces
         void UpdateBookCopy(BookCopy copy);
         void UpdateBookCopies(IEnumerable<BookCopy> copies);
 
-        IQueryable<Review> GetReviewsByBookId(int bookId);
-        void AddReview(Review review);
-        Review GetReviewByUserAndBook(Guid userId, int bookId);
         int GetTotalUniqueTitles();
         int GetTotalPhysicalCopies();
         (int Available, int Borrowed) GetInventoryStatusOverview();
