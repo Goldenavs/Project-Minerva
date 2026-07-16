@@ -62,8 +62,9 @@
                 </div>
 
                 <div id="coverUrlArea" class="d-none">
-                    <input type="text" asp-for="CoverImageURL" placeholder="https://example.com/book-cover.jpg" class="@inputClass" style="@inputStyle" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
+                    <input type="url" asp-for="CoverImageURL" placeholder="https://example.com/book-cover.jpg" class="@inputClass" style="@inputStyle" oninput="validateCoverUrl(this)" onfocus="this.style.borderColor='var(--minerva-accent)'; this.style.boxShadow='0 0 0 2px rgba(232,97,26,0.2)'" onblur="this.style.borderColor='var(--minerva-border)'; this.style.boxShadow='none'" />
                     <span asp-validation-for="CoverImageURL" class="text-danger small mt-1"></span>
+                    <span id="coverUrlError" class="text-danger small mt-1 d-none"></span>
                 </div>
             </div>
 
@@ -236,6 +237,13 @@
             urlBtn.classList.replace('text-white', 'text-white-50');
             uploadArea.classList.remove('d-none');
             urlArea.classList.add('d-none');
+
+            // Clear URL input so it doesn't compete with a future file upload
+            var urlInput = urlArea.querySelector('input[type="url"]');
+            if (urlInput) urlInput.value = '';
+            // Clear URL errors
+            var urlError = document.getElementById('coverUrlError');
+            if (urlError) { urlError.classList.add('d-none'); urlError.textContent = ''; }
         } else {
             urlBtn.style.backgroundColor = 'var(--minerva-accent)';
             urlBtn.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
@@ -245,6 +253,71 @@
             uploadBtn.classList.replace('text-white', 'text-white-50');
             urlArea.classList.remove('d-none');
             uploadArea.classList.add('d-none');
+
+            // Clear file input so it doesn't compete with the URL
+            var fileInput = uploadArea.querySelector('input[type="file"]');
+            if (fileInput) fileInput.value = '';
+            // Reset dropzone display text
+            var display = document.getElementById('fileNameDisplay');
+            if (display) {
+                display.textContent = 'Click to upload or drag and drop';
+                display.style.opacity = '0.6';
+                display.style.color = '';
+            }
+        }
+    }
+
+    var _coverUrlTimer = null;
+    var _coverUrlRequestId = 0;
+
+    function validateCoverUrl(input) {
+        // Debounce: wait 400ms after the user stops typing
+        clearTimeout(_coverUrlTimer);
+        _coverUrlTimer = setTimeout(function () {
+            _runCoverUrlValidation(input);
+        }, 400);
+    }
+
+    function _runCoverUrlValidation(input) {
+        var errorEl = document.getElementById('coverUrlError');
+        var value = input.value.trim();
+
+        errorEl.classList.add('d-none');
+        errorEl.textContent = '';
+
+        if (!value) return;
+
+        // Basic URL format check
+        try {
+            var url = new URL(value);
+            if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+                showUrlError('URL must start with http:// or https://');
+                return;
+            }
+        } catch (e) {
+            showUrlError('Please enter a valid URL');
+            return;
+        }
+
+        // Increment request ID so stale callbacks are ignored
+        var currentRequestId = ++_coverUrlRequestId;
+
+        // Try loading as image to validate
+        var testImg = new Image();
+        testImg.onload = function () {
+            if (currentRequestId !== _coverUrlRequestId) return;
+            errorEl.classList.add('d-none');
+            errorEl.textContent = '';
+        };
+        testImg.onerror = function () {
+            if (currentRequestId !== _coverUrlRequestId) return;
+            showUrlError('Could not load image from this URL. Please verify the link points to a valid image.');
+        };
+        testImg.src = value;
+
+        function showUrlError(msg) {
+            errorEl.textContent = msg;
+            errorEl.classList.remove('d-none');
         }
     }
 </script>

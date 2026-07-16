@@ -40,6 +40,7 @@ namespace ASI.Basecode.WebApp.Models.AdminBook
         [Display(Name = "Genre")]
         public int GenreId { get; set; }
 
+        [Url(ErrorMessage = "Please enter a valid URL (e.g., https://example.com/cover.jpg).")]
         public string CoverImageURL { get; set; }
 
         public Microsoft.AspNetCore.Http.IFormFile CoverImageFile { get; set; }
