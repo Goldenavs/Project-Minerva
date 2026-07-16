@@ -1,16 +1,16 @@
+using System;
+using System.Linq;
+using System.Security.Claims;
+using System.Threading.Tasks;
+using ASI.Basecode.Services.Helpers;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.ServiceModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Linq;
-using System.Security.Claims;
-using ASI.Basecode.Services.Helpers;
-using System.Threading.Tasks;
-using System;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Member")]
     public class ProfileController : Controller
     {
         private readonly IMemberService _memberService;

@@ -1,17 +1,17 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Claims;
 using ASI.Basecode.Resources.Constants;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.ServiceModels;
 using ASI.Basecode.WebApp.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Claims;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Member")]
     public class LoanController : Controller
     {
         private readonly ILoanService _loanService;
@@ -72,7 +72,7 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             var result = _loanService.RenewLoan(loanId, userId);
-            
+
             if (result.Success)
             {
                 TempData["SuccessMessage"] = "Loan renewed successfully.";

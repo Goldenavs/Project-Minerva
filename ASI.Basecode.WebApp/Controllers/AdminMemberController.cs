@@ -1,22 +1,24 @@
-using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using ASI.Basecode.WebApp.Models.AdminMember;
-using ASI.Basecode.Services.ServiceModels;
-using ASI.Basecode.Services.Interfaces;
-using ASI.Basecode.Services.Helpers;
-using ASI.Basecode.WebApp.Models.Shared;
-using AutoMapper;
-using Microsoft.Extensions.Configuration;
-using static ASI.Basecode.Resources.Constants.Enums;
 using ASI.Basecode.Data;
 using ASI.Basecode.Data.Models;
+using ASI.Basecode.Services.Helpers;
+using ASI.Basecode.Services.Interfaces;
+using ASI.Basecode.Services.ServiceModels;
+using ASI.Basecode.WebApp.Models.AdminMember;
+using ASI.Basecode.WebApp.Models.Shared;
+using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using static ASI.Basecode.Resources.Constants.Enums;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AdminMemberController : Controller
     {
         private readonly IUserService _userService;
@@ -41,12 +43,12 @@ namespace ASI.Basecode.WebApp.Controllers
             _dbContext = dbContext;
             _adminLogService = adminLogService;
         }
-        
+
         public IActionResult Index(string searchQuery = null, string statusFilter = null, int page = 1)
         {
             int pageSize = _configuration.GetValue<int>("AppSettings:PageSize", 10);
             var result = _userService.GetMembers(searchQuery, statusFilter, page, pageSize);
-            
+
             var stats = _userService.GetMemberStatistics();
 
             var memberListViewModel = new MemberListViewModel
@@ -73,7 +75,7 @@ namespace ASI.Basecode.WebApp.Controllers
         public IActionResult Details(Guid id, int loanPage = 1, int finePage = 1)
         {
             var member = _userService.GetUserById(id);
-            if(member == null)
+            if (member == null)
             {
                 return NotFound();
             }
@@ -82,7 +84,7 @@ namespace ASI.Basecode.WebApp.Controllers
 
             // Using "Current" tab for active loans (which gets Active + Overdue)
             var (activeLoans, totalLoans) = _loanService.GetLoansByUserIdPaginated(id, "Current", "All", loanPage, pageSize);
-            
+
             // Fines
             var (fines, totalFines) = _fineService.GetFinesByUserIdPaginated(id, FineStatus.Unpaid, finePage, pageSize);
 
@@ -125,8 +127,8 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             _adminLogService.LogAction(
-                AdminAction.LoanMarkedReturned, 
-                result.UserFullName, 
+                AdminAction.LoanMarkedReturned,
+                result.UserFullName,
                 id.ToString()
             );
 
@@ -137,14 +139,14 @@ namespace ASI.Basecode.WebApp.Controllers
         public async Task<IActionResult> MarkLost(Guid id)
         {
             var result = await _loanService.MarkAsLost(id);
-            if(!result.Success)
+            if (!result.Success)
             {
                 return NotFound();
             }
 
             _adminLogService.LogAction(
-                AdminAction.LoanMarkedLost, 
-                result.UserFullName ?? "Unknown User", 
+                AdminAction.LoanMarkedLost,
+                result.UserFullName ?? "Unknown User",
                 id.ToString()
             );
             return RedirectToAction("Details", new { id = result.UserId });
@@ -160,8 +162,8 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             _adminLogService.LogAction(
-                AdminAction.MemberFinesCleared, 
-                result.UserFullName, 
+                AdminAction.MemberFinesCleared,
+                result.UserFullName,
                 id.ToString()
             );
 

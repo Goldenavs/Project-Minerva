@@ -1,14 +1,16 @@
-using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using ASI.Basecode.Services.Helpers;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.WebApp.Models.Admin;
 using ASI.Basecode.WebApp.Models.Shared;
-using System;
-using System.Linq;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
-using ASI.Basecode.Services.Helpers;
-using System.Threading.Tasks;
 namespace ASI.Basecode.WebApp.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private readonly IAdminLogService _adminLogService;
@@ -20,7 +22,7 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly IDashboardService _dashboardService;
 
         public AdminController(
-            IAdminLogService adminLogService, 
+            IAdminLogService adminLogService,
             IConfiguration configuration,
             ISystemSettingsService systemSettingsService,
             IGenreService genreService,
@@ -319,7 +321,7 @@ namespace ASI.Basecode.WebApp.Controllers
             }
 
             var success = _userService.UpdateUserProfile(userId, model.ProfileInfo);
-            
+
             if (success)
             {
                 _adminLogService.LogAction(ASI.Basecode.Resources.Constants.Enums.AdminAction.ProfileUpdated, "Admin Profile", userIdString);

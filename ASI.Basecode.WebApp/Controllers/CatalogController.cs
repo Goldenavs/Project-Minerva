@@ -1,4 +1,10 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Claims; // Required for User Identity
+using System.Threading.Tasks;
 using ASI.Basecode.Resources.Constants;
+using ASI.Basecode.Services.Helpers;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.ServiceModels;
 using ASI.Basecode.WebApp.Models;
@@ -6,17 +12,11 @@ using ASI.Basecode.WebApp.Models.Shared;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
-using System;
-using System.Linq;
-using System.Security.Claims; // Required for User Identity
-using System.Threading.Tasks;
-using System.Collections.Generic;
-using ASI.Basecode.Services.Helpers;
 using static ASI.Basecode.Resources.Constants.Enums;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Member")]
     public class CatalogController : Controller
     {
         private readonly IBookService _bookService;
@@ -28,10 +28,10 @@ namespace ASI.Basecode.WebApp.Controllers
         private readonly IEmailService _emailService;
 
         public CatalogController(
-            IBookService bookService, 
-            ILoanService loanService, 
-            ISystemSettingsService systemSettingsService, 
-            IFineService fineService, 
+            IBookService bookService,
+            ILoanService loanService,
+            ISystemSettingsService systemSettingsService,
+            IFineService fineService,
             IConfiguration configuration,
             IUserService userService,
             IEmailService emailService)
@@ -73,7 +73,7 @@ namespace ASI.Basecode.WebApp.Controllers
                     CoverImageURL = b.CoverImageURL,
                     TotalCopies = b.Quantity,
                     AvailableCopies = b.AvailableCopies,
-                    AverageRating = 0, // Not fully implemented yet
+                    AverageRating = 0,
                     EarliestReturnDate = b.EarliestReturnDate
                 }).ToList(),
                 Genres = catalogData.Genres,

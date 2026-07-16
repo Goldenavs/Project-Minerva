@@ -5,10 +5,12 @@ using ASI.Basecode.Resources.Constants;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.WebApp.Models.AdminBook;
 using ASI.Basecode.WebApp.Models.Shared;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AdminBookController : Controller
     {
         private readonly IBookService _bookService;
@@ -59,7 +61,6 @@ namespace ASI.Basecode.WebApp.Controllers
 
             return View(viewModel);
         }
-
         public IActionResult Details(int id, int page = 1)
         {
             int pageSize = 10;

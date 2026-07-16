@@ -1,13 +1,15 @@
 using System;
-using Microsoft.AspNetCore.Mvc;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.Services.ServiceModels;
 using ASI.Basecode.WebApp.Models.Admin;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
     // You can use [Route("Admin/Reports/[action]")] if you want to override default routing
     // For now, adhering to standard MVC convention: /AdminReports/Index
+    [Authorize(Roles = "Admin")]
     public class AdminReportsController : Controller
     {
         private readonly IReportService _reportService;
@@ -23,15 +25,15 @@ namespace ASI.Basecode.WebApp.Controllers
             // Set default date ranges for the hub forms
             var model = new ReportsHubViewModel
             {
-                BorrowingRequest = new ReportRequestModel 
-                { 
-                    StartDate = DateTime.Today.AddMonths(-1), 
-                    EndDate = DateTime.Today 
+                BorrowingRequest = new ReportRequestModel
+                {
+                    StartDate = DateTime.Today.AddMonths(-1),
+                    EndDate = DateTime.Today
                 },
-                MemberRequest = new ReportRequestModel 
-                { 
-                    StartDate = DateTime.Today.AddMonths(-1), 
-                    EndDate = DateTime.Today 
+                MemberRequest = new ReportRequestModel
+                {
+                    StartDate = DateTime.Today.AddMonths(-1),
+                    EndDate = DateTime.Today
                 }
             };
             return View("~/Views/Admin/Reports/Index.cshtml", model);
@@ -74,6 +76,7 @@ namespace ASI.Basecode.WebApp.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult ExportMember(DateTime startDate, DateTime endDate)
         {
             var endOfDay = endDate.Date.AddDays(1).AddTicks(-1);
