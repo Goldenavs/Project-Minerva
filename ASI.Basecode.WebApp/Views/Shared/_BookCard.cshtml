@@ -4,7 +4,7 @@
     var bookUrl = Url.Action("Details", "Catalog", new { id = Model.Id });
     var coverImageUrl = !string.IsNullOrEmpty(Model.CoverImageURL)
         ? Model.CoverImageURL
-        : "/images/book-covers/placeholder.png";
+        : "/images/placeholder.png";
 }
 
 <div class="book-card h-100" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; overflow: hidden; transition: all 0.3s ease; cursor: pointer;"
@@ -17,7 +17,7 @@
             <img src="@coverImageUrl"
                  alt="@Model.Title"
                  style="width: 100%; height: 100%; object-fit: cover;"
-                 onerror="this.src='/images/book-covers/placeholder.png'">
+                 onerror="this.src='/images/placeholder.png'">
 
             <!-- Availability Badge -->
             @if (Model.AvailableCopies > 0)

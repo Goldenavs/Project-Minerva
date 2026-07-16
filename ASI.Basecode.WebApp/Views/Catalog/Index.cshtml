@@ -90,14 +90,11 @@
                             <div class="position-relative overflow-hidden rounded-4 mb-3 shadow-sm book-cover-container bg-minerva-surface catalog-book-aspect">
                                 @if (!string.IsNullOrEmpty(book.CoverImageURL))
                                 {
-                                    <img src="@book.CoverImageURL" class="w-100 h-100 object-fit-cover book-cover-img" alt="@book.Title Cover" />
+                                    <img src="@book.CoverImageURL" class="w-100 h-100 object-fit-cover book-cover-img" alt="@book.Title Cover" onerror="this.src='@Url.Content("~/images/placeholder.png")'" />
                                 }
                                 else
                                 {
-                                    <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-minerva-muted">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
-                                        <small>No Cover</small>
-                                    </div>
+                                    <img src="~/images/placeholder.png" class="w-100 h-100 object-fit-cover book-cover-img" alt="@book.Title Cover Placeholder" />
                                 }
 
                                 <div class="position-absolute top-0 start-0 m-2">

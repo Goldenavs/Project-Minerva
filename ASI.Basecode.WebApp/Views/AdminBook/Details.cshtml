@@ -46,7 +46,7 @@
         <!-- TRACING: Cover Image -->
         <div class="col-12 col-md-3">
             <div class="position-relative rounded-4 overflow-hidden w-100 admin-book-cover-container">
-                <img src="@coverUrl" alt="@(book?.Title ?? "Unknown Title")" class="w-100 h-100 object-fit-cover" />
+                <img src="@coverUrl" alt="@(book?.Title ?? "Unknown Title")" class="w-100 h-100 object-fit-cover" onerror="this.src='@Url.Content("~/images/placeholder.png")'" />
             </div>
         </div>
 

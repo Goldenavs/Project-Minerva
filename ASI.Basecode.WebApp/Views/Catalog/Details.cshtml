@@ -22,7 +22,7 @@
         <div class="book-hero">
             <!-- Cover Image -->
             <div class="book-cover-wrapper">
-                <img src="@Model.BookDetails.CoverImageURL" alt="@Model.BookDetails.Title" />
+                <img src="@(string.IsNullOrEmpty(Model.BookDetails.CoverImageURL) ? Url.Content("~/images/placeholder.png") : Model.BookDetails.CoverImageURL)" alt="@Model.BookDetails.Title" onerror="this.src='@Url.Content("~/images/placeholder.png")'" />
                 <div class="book-availability">
                     @if (Model.IsAvailable)
                     {
