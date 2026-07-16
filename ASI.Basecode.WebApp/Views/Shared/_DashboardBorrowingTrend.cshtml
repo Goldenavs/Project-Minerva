@@ -27,7 +27,7 @@
         </div>
         <div style="text-align: right;">
             <div style="font-size: 1.875rem; font-weight: 900; color: white; letter-spacing: -0.025em; line-height: 1; margin-bottom: 0.25rem;">
-                @(Model.BorrowingTrendPercentageChange > 0 ? "+" : "")@Math.Round(Model.BorrowingTrendPercentageChange, 1)%
+                @(Model.BorrowingTrendPercentageChange > 0 ? "+" : "")@Model.BorrowingTrendPercentageChange.ToString("N1")%
             </div>
             <div style="color: @(Model.BorrowingTrendIsPositive ? "#4ade80" : "#f87171"); font-size: 0.75rem; font-weight: 700;">
                 @(Model.BorrowingTrendIsPositive ? "↑" : "↓") vs last period
@@ -86,13 +86,34 @@
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { display: false }
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y.toLocaleString();
+                                }
+                                return label;
+                            }
+                        }
+                    }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
                         grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
-                        ticks: { color: 'rgba(255,255,255,0.4)', font: { size: 11 }, stepSize: 400 }
+                        ticks: { 
+                            color: 'rgba(255,255,255,0.4)', 
+                            font: { size: 11 }, 
+                            stepSize: 400,
+                            callback: function(value) {
+                                return value.toLocaleString();
+                            }
+                        }
                     },
                     x: {
                         grid: { display: false, drawBorder: false },
