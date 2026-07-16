@@ -21,7 +21,7 @@ namespace ASI.Basecode.Services.Services
         public DashboardViewModel GetDashboardData(int topN = 5, int trendMonths = 6)
         {
             var inventoryOverview = _bookService.GetInventoryStatusOverview();
-            
+
             var end = DateTime.UtcNow;
             var start = end.AddMonths(-trendMonths);
             var currentTrend = _loanService.GetBorrowingTrends(start, end, "Monthly");
@@ -48,7 +48,7 @@ namespace ASI.Basecode.Services.Services
                 TotalPhysicalCopies = _bookService.GetTotalPhysicalCopies(),
                 ActiveLoans = _loanService.GetActiveLoansCount(),
                 OverdueItems = _loanService.GetOverdueItemsCount(),
-                
+
                 InventoryStatus = new InventoryStatusStat
                 {
                     AvailableCount = inventoryOverview.Available,
@@ -59,7 +59,7 @@ namespace ASI.Basecode.Services.Services
                 BorrowingTrendIsPositive = percentageChange >= 0,
                 TopBorrowedBooks = _loanService.GetTopBorrowedBooks(topN),
                 RecentActivity = _adminLogService.GetRecentActivity(5),
-                
+
                 SelectedTopN = topN,
                 SelectedTrendMonths = trendMonths
             };

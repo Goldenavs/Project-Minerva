@@ -209,6 +209,16 @@
         function closeReviewModal() {
             document.getElementById('reviewModal').classList.remove('show');
             document.body.style.overflow = '';
+
+            // Reset form fields to their original server-rendered values
+            ratingInput.value = originalRating;
+            document.querySelector('#reviewModal .review-textarea').value = originalComment;
+            updateStars(originalRating);
+
+            // Clear any validation errors
+            document.getElementById('ratingError').textContent = '';
+            var commentError = document.getElementById('commentError');
+            if (commentError) commentError.textContent = '';
         }
 
         // Close modal on overlay click
@@ -238,6 +248,10 @@
                 highlightStars(value);
             });
         });
+
+        // Capture original server-rendered values for reset on cancel
+        var originalRating = parseInt(ratingInput.value) || 0;
+        var originalComment = document.querySelector('#reviewModal .review-textarea').value;
 
         starRating.addEventListener('mouseleave', function () {
             updateStars(parseInt(ratingInput.value));
