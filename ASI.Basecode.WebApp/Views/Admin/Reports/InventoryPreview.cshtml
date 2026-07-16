@@ -8,150 +8,96 @@
 
 
 <div class="admin-report-animate-fade-in py-4">
-    <!-- TRACING: Action bar -->
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <a href="@Url.Action("Index", "AdminReports")" class="btn text-white-50 d-flex align-items-center gap-2 px-0 text-decoration-none" onmouseover="this.classList.add('text-white')" onmouseout="this.classList.remove('text-white')">
+    <div class="mb-3">
+        <a href="@Url.Action("Index", "AdminReports")" class="btn text-white-50 d-flex align-items-center gap-2 px-0 text-decoration-none d-inline-flex" onmouseover="this.classList.add('text-white')" onmouseout="this.classList.remove('text-white')">
             <i data-lucide="arrow-left" style="width: 1rem; height: 1rem;"></i>
             Back to Reports
         </a>
-        <a href="@Url.Action("ExportInventory", "AdminReports")" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none admin-report-btn-dl">
+    </div>
+    <div class="d-flex align-items-start justify-content-between mb-4">
+        <partial name="_PageHeader" model='(dynamic)new { Title = "Inventory Snapshot Report", Subtitle = "Project Minerva Library System | Generated: " + Model?.GeneratedAt.ToString("MMM dd, yyyy") }' />
+        <a href="@Url.Action("ExportInventory", "AdminReports")" class="btn btn-minerva d-flex align-items-center gap-2 text-white fw-bold shadow-sm rounded-3 text-decoration-none">
             <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
             Download PDF
         </a>
     </div>
 
-    <!-- TRACING: Paper (Strict A4 Size) -->
-    <div class="mx-auto bg-white position-relative admin-report-paper">
-        
-        <div class="d-flex flex-column h-100 admin-report-paper-inner">
-
-            <!-- TRACING: Report Header -->
-            <div class="d-flex align-items-start justify-content-between mb-1">
-                <div>
-                    <p class="fw-bold mb-1 text-uppercase admin-report-header-sub">
-                        Project Minerva Library System
-                    </p>
-                    <h1 class="fw-black mb-0 tracking-tight admin-report-header-title">
-                        Inventory Snapshot Report
-                    </h1>
-                </div>
-                <div class="text-end">
-                    <p class="mb-1 text-uppercase fw-bold admin-report-header-meta-label">Report Date</p>
-                    <p class="fw-bold mb-0 admin-report-header-meta-val">
-                        @Model?.GeneratedAt.ToString("MMMM dd, yyyy")
-                    </p>
-                    <p class="mt-1 mb-0 admin-report-header-meta-date">
-                        Generated: @DateTime.Now.ToString("MMMM dd, yyyy")
-                    </p>
-                </div>
+    <div class="mt-4">
+        <div class="row g-4">
+            <!-- Executive Summary (KPIs) -->
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "UNIQUE TITLES", Value = Model?.UniqueTitles ?? 0, Subtitle = "books in catalog", SubtitleColor = "rgba(255,255,255,0.4)" }' />
             </div>
-            <div class="mb-3 mt-3 admin-report-divider-thick"></div>
-
-            <!-- TRACING: Executive Summary -->
-            <p class="fw-bold text-uppercase mb-2 admin-report-section-title">
-                Executive Summary
-            </p>
-            <div class="row g-2 mb-3">
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Unique Titles", Value = (Model?.UniqueTitles ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "book" }, { "Color", "#475569" }, { "SubText", "books in catalog" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Total Copies", Value = (Model?.PhysicalCopies ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "layers" }, { "Color", "#2563eb" }, { "SubText", "physical items tracked" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Available", Value = (Model?.StatusDistribution?.Available ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "check-circle" }, { "Color", "#16a34a" }, { "SubText", "on shelves right now" } }' />
-                <partial name="_ReportKpiCard" model='new ReportKpiCardModel { Label = "Avg Price", Value = "₱" + (Model?.AverageReplacementPrice ?? 0).ToString("N0") }' view-data='new ViewDataDictionary(ViewData) { { "Icon", "philippine-peso" }, { "Color", "#d97706" }, { "SubText", "average replacement price" } }' />
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "TOTAL COPIES", Value = Model?.PhysicalCopies ?? 0, Subtitle = "physical items tracked", SubtitleColor = "rgba(255,255,255,0.4)" }' />
+            </div>
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "AVAILABLE", Value = Model?.StatusDistribution?.Available ?? 0, Subtitle = "on shelves right now", SubtitleColor = "#4ade80" }' />
+            </div>
+            <div class="col-xl-3 col-sm-6">
+                <partial name="_DashboardStatCard" model='(dynamic)new { Title = "AVG PRICE", Value = "₱" + (Model?.AverageReplacementPrice ?? 0).ToString("N0"), Subtitle = "average replacement price", SubtitleColor = "#eab308" }' />
             </div>
 
-            <!-- TRACING: Data Visualizations -->
-            <div>
-                <p class="fw-bold text-uppercase mb-2 admin-report-section-title">
-                    Data Visualizations
-                </p>
-                <div class="row g-2 mb-3">
-                <div class="col-lg-4">
-                    <div class="rounded p-2 admin-report-chart-card admin-report-chart-flex">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "copyStatusChart", ChartType = "doughnut", Title = "Copy Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Available", "Borrowed", "Maintenance", "Discontinued", "Lost" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.StatusDistribution?.Available ?? 0, Model?.StatusDistribution?.Borrowed ?? 0, Model?.StatusDistribution?.Maintenance ?? 0, Model?.StatusDistribution?.Discontinued ?? 0, Model?.StatusDistribution?.Lost ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Distribution" } }' />
-                    </div>
-                </div>
-                <div class="col-lg-8">
-                    <div class="rounded p-2 admin-report-chart-card admin-report-chart-fixed">
-                        <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "genreDistributionChart", ChartType = "bar", Title = "Genre Distribution", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.BooksPerGenre?.Select(g => g.Genre) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.BooksPerGenre?.Select(g => g.TitleCount) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Books per category" }, { "IndexAxis", "y" } }' />
-                    </div>
+            <!-- Visualizations -->
+            <div class="col-lg-4">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem;">
+                    <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "copyStatusChart", ChartType = "doughnut", Title = "Copy Status", LabelsJson = System.Text.Json.JsonSerializer.Serialize(new[] { "Available", "Borrowed", "Maintenance", "Discontinued", "Lost" }), DataJson = System.Text.Json.JsonSerializer.Serialize(new[] { Model?.StatusDistribution?.Available ?? 0, Model?.StatusDistribution?.Borrowed ?? 0, Model?.StatusDistribution?.Maintenance ?? 0, Model?.StatusDistribution?.Discontinued ?? 0, Model?.StatusDistribution?.Lost ?? 0 }) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Distribution" } }' />
                 </div>
             </div>
+            <div class="col-lg-8">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem;">
+                    <partial name="_ReportChartRenderer" model='new ReportChartModel { CanvasId = "genreDistributionChart", ChartType = "bar", Title = "Genre Distribution", LabelsJson = System.Text.Json.JsonSerializer.Serialize(Model?.BooksPerGenre?.Select(g => g.Genre) ?? new List<string>()), DataJson = System.Text.Json.JsonSerializer.Serialize(Model?.BooksPerGenre?.Select(g => g.TitleCount) ?? new List<int>()) }' view-data='new ViewDataDictionary(ViewData) { { "Subtitle", "Books per category" }, { "IndexAxis", "y" } }' />
+                </div>
             </div>
 
-            <!-- TRACING: Additional Tables -->
-            <div class="row g-3">
-                <div class="col-lg-7">
-                    <div class="pt-2 admin-report-divider-thin">
-                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Inventory Health Actions Required</p>
-                        <table class="w-100 admin-report-table">
-                            <thead>
-                                <tr class="admin-report-table-tr">
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th">Issue</th>
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th">Items Affected</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model?.DiscontinuedCopies != null && Model.DiscontinuedCopies.Any())
-                                {
-                                    foreach (var copy in Model.DiscontinuedCopies.Take(4))
-                                    {
-                                        <tr>
-                                            <td class="py-1 pe-2 admin-report-table-td-dark">Discontinued: @copy.Title</td>
-                                            <td class="py-1 fw-bold" style="color: #ea580c;">Barcode @copy.AccessionNumber</td>
-                                        </tr>
-                                    }
-                                }
-                                else
-                                {
-                                    <tr>
-                                        <td colspan="2" class="py-2 text-center text-muted admin-report-table-empty">No health issues reported.</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="col-lg-5">
-                    <div class="pt-2 admin-report-divider-thin">
-                        <p class="fw-bold text-uppercase mb-2 admin-report-section-title">Newly Cataloged Books</p>
-                        <table class="w-100 admin-report-table">
-                            <thead>
-                                <tr class="admin-report-table-tr">
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th">Title</th>
-                                    <th class="pb-1 text-start fw-bold text-uppercase admin-report-table-th">Date Added</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model?.RecentAdditions != null && Model.RecentAdditions.Any())
-                                {
-                                    foreach (var addition in Model.RecentAdditions.Take(4))
-                                    {
-                                        <tr>
-                                            <td class="py-1 pe-2 text-truncate admin-report-table-td-dark admin-report-table-max-w-sm" title="@addition.Title">@addition.Title</td>
-                                            <td class="py-1" style="color: #16a34a;">@addition.DateAdded.ToString("MMM dd")</td>
-                                        </tr>
-                                    }
-                                }
-                                else
-                                {
-                                    <tr>
-                                        <td colspan="2" class="py-2 text-center text-muted admin-report-table-empty">No recent additions.</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
+            <!-- Tables -->
+            <div class="col-lg-6">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column;">
+                    <h3 style="color: rgba(255,255,255,0.6); font-weight: 700; font-size: 0.75rem; margin-bottom: 1rem; letter-spacing: -0.025em; text-transform: uppercase;">
+                        Inventory Health Actions Required
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; overflow-y: auto;" class="custom-scrollbar">
+                        @if (Model?.DiscontinuedCopies != null && Model.DiscontinuedCopies.Any())
+                        {
+                            foreach (var copy in Model.DiscontinuedCopies.Take(4))
+                            {
+                                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;">
+                                    <span style="color: white; font-weight: 500;">Discontinued: @copy.Title</span>
+                                    <span style="color: #E8611A; font-weight: 700;">Barcode @copy.AccessionNumber</span>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center text-white-50" style="font-size: 0.75rem;">No health issues reported.</div>
+                        }
                     </div>
                 </div>
             </div>
 
-            <!-- TRACING: Paper footer pushes to bottom -->
-            <div class="mt-auto pt-2 border-top admin-report-footer-divider">
-                <div class="d-flex align-items-center justify-content-between">
-                    <p class="mb-0 admin-report-footer-text">Project Minerva Library System — Confidential</p>
-                    <p class="mb-0 admin-report-footer-text">Page 1 of 1</p>
+            <div class="col-lg-6">
+                <div class="h-100 dashboard-card" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column;">
+                    <h3 style="color: rgba(255,255,255,0.6); font-weight: 700; font-size: 0.75rem; margin-bottom: 1rem; letter-spacing: -0.025em; text-transform: uppercase;">
+                        Newly Cataloged Books
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; overflow-y: auto;" class="custom-scrollbar">
+                        @if (Model?.RecentAdditions != null && Model.RecentAdditions.Any())
+                        {
+                            foreach (var addition in Model.RecentAdditions.Take(4))
+                            {
+                                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;">
+                                    <span style="color: white; font-weight: 500;" title="@addition.Title">@addition.Title</span>
+                                    <span style="color: #4ade80; font-weight: 700;">@addition.DateAdded.ToString("MMM dd")</span>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center text-white-50" style="font-size: 0.75rem;">No recent additions.</div>
+                        }
+                    </div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>

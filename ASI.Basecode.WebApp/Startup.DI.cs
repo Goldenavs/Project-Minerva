@@ -55,6 +55,7 @@ namespace ASI.Basecode.WebApp
             this._services.AddScoped<IAdminLogRepository, AdminLogRepository>();
             this._services.AddScoped<ISystemSettingsRepository, SystemSettingsRepository>();
             this._services.AddScoped<IReportRepository, ReportRepository>();
+            this._services.AddScoped<IReviewRepository, ReviewRepository>();
 
             // Manager Class
             this._services.AddScoped<SignInManager>();
