@@ -110,13 +110,24 @@ namespace ASI.Basecode.Data.Repositories
                 return result;
             }
 
-            return baseQuery
+            // Default to Daily
+            var dailyActuals = baseQuery
                 .GroupBy(l => l.BorrowDate.Date)
                 .Select(g => new { Date = g.Key, Count = g.Count() })
                 .ToList()
-                .Select(x => (x.Date, x.Count))
-                .OrderBy(x => x.Item1)
-                .ToList();
+                .ToDictionary(x => x.Date, x => x.Count);
+
+            var dailyResult = new List<(DateTime Date, int BorrowCount)>();
+            var currentDay = startDate.Date;
+            var lastDay = endDate.Date;
+
+            while (currentDay <= lastDay)
+            {
+                dailyResult.Add((currentDay, dailyActuals.TryGetValue(currentDay, out var count) ? count : 0));
+                currentDay = currentDay.AddDays(1);
+            }
+
+            return dailyResult;
         }
         
         public List<(int BookId, string Title, int BorrowCount)> GetTopBorrowedBooks(int topN)

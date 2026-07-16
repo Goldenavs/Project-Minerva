@@ -84,29 +84,36 @@ namespace ASI.Basecode.Data.Repositories
                 .Select(g => new { Date = g.Key, Count = g.Count() })
                 .ToList();
 
+            var aggregatedData = new Dictionary<string, int>();
+
             if (timeBinning == "Day")
             {
-                return dailyCounts.Select(g => new TimeTrendData { TimeLabel = g.Date.ToString("yyyy-MM-dd"), Count = g.Count })
-                                  .OrderBy(x => x.TimeLabel).ToList();
+                aggregatedData = dailyCounts.GroupBy(d => d.Date.ToString("yyyy-MM-dd"))
+                                            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
             }
             else if (timeBinning == "Week")
             {
-                return dailyCounts.GroupBy(d => d.Date.AddDays(-(int)d.Date.DayOfWeek).ToString("yyyy-MM-dd"))
-                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
-                                  .OrderBy(x => x.TimeLabel).ToList();
+                aggregatedData = dailyCounts.GroupBy(d => d.Date.AddDays(-(int)d.Date.DayOfWeek).ToString("yyyy-MM-dd"))
+                                            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
             }
             else if (timeBinning == "Month")
             {
-                return dailyCounts.GroupBy(d => d.Date.ToString("yyyy-MM"))
-                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
-                                  .OrderBy(x => x.TimeLabel).ToList();
+                aggregatedData = dailyCounts.GroupBy(d => d.Date.ToString("yyyy-MM"))
+                                            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
             }
             else
             {
-                return dailyCounts.GroupBy(d => d.Date.ToString("yyyy"))
-                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
-                                  .OrderBy(x => x.TimeLabel).ToList();
+                aggregatedData = dailyCounts.GroupBy(d => d.Date.ToString("yyyy"))
+                                            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
             }
+
+            var expectedLabels = GenerateTimeLabels(startDate, endDate, timeBinning);
+            
+            return expectedLabels.Select(label => new TimeTrendData 
+            { 
+                TimeLabel = label, 
+                Count = aggregatedData.TryGetValue(label, out var count) ? count : 0 
+            }).ToList();
         }
 
         public int GetUniqueTitlesCount()
@@ -241,29 +248,36 @@ namespace ASI.Basecode.Data.Repositories
                 .Select(g => new { Date = g.Key, Count = g.Count() })
                 .ToList();
 
+            var aggregatedData = new Dictionary<string, int>();
+
             if (timeBinning == "Day")
             {
-                return dailyCounts.Select(g => new TimeTrendData { TimeLabel = g.Date.ToString("yyyy-MM-dd"), Count = g.Count })
-                                  .OrderBy(x => x.TimeLabel).ToList();
+                aggregatedData = dailyCounts.GroupBy(d => d.Date.ToString("yyyy-MM-dd"))
+                                            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
             }
             else if (timeBinning == "Week")
             {
-                return dailyCounts.GroupBy(d => d.Date.AddDays(-(int)d.Date.DayOfWeek).ToString("yyyy-MM-dd"))
-                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
-                                  .OrderBy(x => x.TimeLabel).ToList();
+                aggregatedData = dailyCounts.GroupBy(d => d.Date.AddDays(-(int)d.Date.DayOfWeek).ToString("yyyy-MM-dd"))
+                                            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
             }
             else if (timeBinning == "Month")
             {
-                return dailyCounts.GroupBy(d => d.Date.ToString("yyyy-MM"))
-                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
-                                  .OrderBy(x => x.TimeLabel).ToList();
+                aggregatedData = dailyCounts.GroupBy(d => d.Date.ToString("yyyy-MM"))
+                                            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
             }
             else
             {
-                return dailyCounts.GroupBy(d => d.Date.ToString("yyyy"))
-                                  .Select(g => new TimeTrendData { TimeLabel = g.Key, Count = g.Sum(x => x.Count) })
-                                  .OrderBy(x => x.TimeLabel).ToList();
+                aggregatedData = dailyCounts.GroupBy(d => d.Date.ToString("yyyy"))
+                                            .ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
             }
+
+            var expectedLabels = GenerateTimeLabels(startDate, endDate, timeBinning);
+            
+            return expectedLabels.Select(label => new TimeTrendData 
+            { 
+                TimeLabel = label, 
+                Count = aggregatedData.TryGetValue(label, out var count) ? count : 0 
+            }).ToList();
         }
 
         public List<TopFinesData> GetTopUnpaidFines(int topN)
@@ -329,6 +343,54 @@ namespace ASI.Basecode.Data.Repositories
                 })
                 .Take(limit)
                 .ToList();
+        }
+
+        private List<string> GenerateTimeLabels(DateTime start, DateTime end, string binning)
+        {
+            var labels = new List<string>();
+            var current = start.Date;
+            var endDate = end.Date;
+
+            if (binning == "Day")
+            {
+                while (current <= endDate)
+                {
+                    labels.Add(current.ToString("yyyy-MM-dd"));
+                    current = current.AddDays(1);
+                }
+            }
+            else if (binning == "Week")
+            {
+                var currentWeekStart = current.AddDays(-(int)current.DayOfWeek);
+                var endWeekStart = endDate.AddDays(-(int)endDate.DayOfWeek);
+                while (currentWeekStart <= endWeekStart)
+                {
+                    labels.Add(currentWeekStart.ToString("yyyy-MM-dd"));
+                    currentWeekStart = currentWeekStart.AddDays(7);
+                }
+            }
+            else if (binning == "Month")
+            {
+                var currentMonth = new DateTime(current.Year, current.Month, 1);
+                var endMonth = new DateTime(endDate.Year, endDate.Month, 1);
+                while (currentMonth <= endMonth)
+                {
+                    labels.Add(currentMonth.ToString("yyyy-MM"));
+                    currentMonth = currentMonth.AddMonths(1);
+                }
+            }
+            else // Year
+            {
+                var currentYear = new DateTime(current.Year, 1, 1);
+                var endYear = new DateTime(endDate.Year, 1, 1);
+                while (currentYear <= endYear)
+                {
+                    labels.Add(currentYear.ToString("yyyy"));
+                    currentYear = currentYear.AddYears(1);
+                }
+            }
+
+            return labels.Distinct().ToList();
         }
     }
 }

@@ -23,12 +23,14 @@ namespace ASI.Basecode.Services.Services
             var inventoryOverview = _bookService.GetInventoryStatusOverview();
 
             var end = DateTime.UtcNow;
-            var start = end.AddMonths(-trendMonths);
+            var startTemp = end.AddMonths(-trendMonths + 1);
+            var start = new DateTime(startTemp.Year, startTemp.Month, 1);
             var currentTrend = _loanService.GetBorrowingTrends(start, end, "Monthly");
             var currentTotal = currentTrend.Sum(t => t.BorrowCount);
 
-            var previousStart = start.AddMonths(-trendMonths);
-            var previousEnd = start;
+            var previousStartTemp = start.AddMonths(-trendMonths);
+            var previousStart = new DateTime(previousStartTemp.Year, previousStartTemp.Month, 1);
+            var previousEnd = start.AddDays(-1);
             var previousTrend = _loanService.GetBorrowingTrends(previousStart, previousEnd, "Monthly");
             var previousTotal = previousTrend.Sum(t => t.BorrowCount);
 
