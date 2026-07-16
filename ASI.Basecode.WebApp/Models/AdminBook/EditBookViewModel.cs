@@ -44,6 +44,7 @@ namespace ASI.Basecode.WebApp.Models.AdminBook
 
         public Microsoft.AspNetCore.Http.IFormFile CoverImageFile { get; set; }
 
+        [Required(ErrorMessage = "Initial copy count is required.")]
         [Display(Name = "Initial Copy Count")]
         public int InitialCopyCount { get; set; }
 
