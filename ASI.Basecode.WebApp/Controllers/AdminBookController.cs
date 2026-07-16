@@ -297,6 +297,13 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             if (file != null && file.Length > 0)
             {
+                var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+                if (extension != ".csv")
+                {
+                    TempData["ErrorMessage"] = "Invalid file type. Please upload a valid CSV file.";
+                    return RedirectToAction("Index");
+                }
+
                 try
                 {
                     using (var stream = file.OpenReadStream())

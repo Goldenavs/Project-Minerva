@@ -493,16 +493,71 @@ namespace ASI.Basecode.Services.Services
         {
             var config = new CsvConfiguration(CultureInfo.InvariantCulture)
             {
-                HasHeaderRecord = true,
-                HeaderValidated = null,
-                MissingFieldFound = null,
+                HasHeaderRecord = true
             };
 
             using var reader = new StreamReader(csvStream);
             using var csv = new CsvReader(reader, config);
 
-            var records = csv.GetRecords<BookCsvRecord>().ToList();
+            List<BookCsvRecord> records;
+            try
+            {
+                records = csv.GetRecords<BookCsvRecord>().ToList();
+                
+                int rowIndex = 2; // Assuming row 1 is header
+                foreach (var record in records)
+                {
+                    if (string.IsNullOrWhiteSpace(record.Title)) throw new InvalidDataException($"Row {rowIndex}: 'Title' cannot be empty.");
+                    if (string.IsNullOrWhiteSpace(record.Author)) throw new InvalidDataException($"Row {rowIndex}: 'Author' cannot be empty.");
+                    if (string.IsNullOrWhiteSpace(record.ISBN)) throw new InvalidDataException($"Row {rowIndex}: 'ISBN' cannot be empty.");
+                    if (string.IsNullOrWhiteSpace(record.Publisher)) throw new InvalidDataException($"Row {rowIndex}: 'Publisher' cannot be empty.");
+                    if (record.PublicationYear == null) throw new InvalidDataException($"Row {rowIndex}: 'PublicationYear' cannot be empty.");
+                    if (string.IsNullOrWhiteSpace(record.GenreName)) throw new InvalidDataException($"Row {rowIndex}: 'GenreName' cannot be empty.");
+                    rowIndex++;
+                }
+            }
+            catch (HeaderValidationException)
+            {
+                throw new InvalidDataException("Missing required column(s) in CSV header. Please ensure all mandatory columns are present.");
+            }
+            catch (CsvHelper.MissingFieldException ex)
+            {
+                throw new InvalidDataException($"Row {ex.Context?.Parser?.Row ?? -1}: Missing value for a required field.");
+            }
+            catch (CsvHelper.TypeConversion.TypeConverterException ex)
+            {
+                throw new InvalidDataException($"Row {ex.Context?.Parser?.Row ?? -1}: Invalid data format.");
+            }
+            catch (CsvHelperException ex)
+            {
+                throw new InvalidDataException($"CSV parsing error at row {ex.Context?.Parser?.Row ?? -1}. Please check the file format.");
+            }
+
             if (!records.Any()) return;
+
+            // Check for duplicates in the CSV
+            var duplicateIsbnsInCsv = records
+                .GroupBy(r => r.ISBN)
+                .Where(g => g.Count() > 1)
+                .Select(g => g.Key)
+                .ToList();
+
+            if (duplicateIsbnsInCsv.Any())
+            {
+                throw new InvalidDataException($"The CSV contains duplicate ISBNs: {string.Join(", ", duplicateIsbnsInCsv)}.");
+            }
+
+            // Check for existing ISBNs in the database
+            var csvIsbns = records.Select(r => r.ISBN).Distinct().ToList();
+            var existingIsbns = _bookRepository.GetBooks()
+                .Where(b => csvIsbns.Contains(b.ISBN))
+                .Select(b => b.ISBN)
+                .ToList();
+
+            if (existingIsbns.Any())
+            {
+                throw new InvalidDataException($"Books with the following ISBNs already exist in the database: {string.Join(", ", existingIsbns)}.");
+            }
 
             var existingGenres = _genreRepository.GetGenres().ToList();
             var booksToAdd = new List<Book>();
