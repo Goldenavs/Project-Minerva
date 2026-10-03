@@ -31,7 +31,6 @@ namespace ASI.Basecode.Data.Models
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
 
-        // Navigation Property
         public List<Fine> Fines { get; set; } = new();
     }
 }

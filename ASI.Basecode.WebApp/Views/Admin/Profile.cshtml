@@ -5,163 +5,129 @@
     ViewData["Title"] = "My Profile";
 }
 
-<style>
-    @Html.Raw("@") keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
 
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .animate-fade-in-up {
-        animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .delay-100 {
-        animation-delay: 0.1s;
-    }
-
-    .delay-200 {
-        animation-delay: 0.2s;
-    }
-
-    .delay-300 {
-        animation-delay: 0.3s;
-    }
-</style>
 
 <partial name="_PageHeader" model='(dynamic)new { Title = "My Profile", Subtitle = "Manage your admin account details" }' />
 
 <div class="admin-profile-container mt-4">
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div style="background-color: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.3); color: #4ade80; padding: 1rem; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
-            <lucide-icon name="check-circle" style="width: 1.25rem; height: 1.25rem;"></lucide-icon>
-            @TempData["SuccessMessage"]
-        </div>
-    }
+
 
     <div class="row g-4">
-        <!-- Left — Avatar card -->
+        <!-- TRACING: Left — Avatar card -->
         <div class="col-lg-4">
-            <div class="animate-fade-in-up delay-100" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4); text-align: center;">
-                <div style="width: 7.5rem; height: 7.5rem; border-radius: 9999px; background-color: rgba(232, 97, 26, 0.15); margin: 0 auto 1rem auto; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(232, 97, 26, 0.3);">
-                    <lucide-icon name="user" style="width: 3.5rem; height: 3.5rem; color: #E8611A;"></lucide-icon>
+            <div class="admin-profile-animate-fade-in admin-profile-delay-100 admin-profile-card admin-profile-card-avatar">
+                <div class="admin-profile-avatar-circle">
+                    <lucide-icon name="user" class="admin-profile-icon-xl"></lucide-icon>
                 </div>
-                <h2 style="color: white; font-size: 1.5rem; font-weight: 900; margin-bottom: 0.25rem;">@Model?.ProfileInfo?.FirstName @Model?.ProfileInfo?.LastName</h2>
-                <div style="color: rgba(255,255,255,0.6); font-size: 0.875rem; margin-bottom: 2rem;">@Model?.ProfileInfo?.Email</div>
-                <div style="padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
-                    <button type="button" onclick="window.location.href='/Account/SignOutUser'" style="width: 100%; padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 0.75rem; border: 1px solid rgba(239, 68, 68, 0.3); background-color: rgba(239, 68, 68, 0.1); color: #ef4444; font-weight: 700; font-size: 0.875rem; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='rgba(239, 68, 68, 0.2)'" onmouseout="this.style.backgroundColor='rgba(239, 68, 68, 0.1)'">
-                        <lucide-icon name="log-out" style="width: 1.25rem; height: 1.25rem;"></lucide-icon>
+                <h2 class="admin-profile-name">@Model?.ProfileInfo?.FirstName @Model?.ProfileInfo?.LastName</h2>
+                <div class="admin-profile-email">@Model?.ProfileInfo?.Email</div>
+                <div class="admin-profile-divider">
+                    <button type="button" onclick="window.location.href='/Account/SignOutUser'" class="admin-profile-btn-danger" onmouseover="this.style.backgroundColor='rgba(239, 68, 68, 0.2)'" onmouseout="this.style.backgroundColor='rgba(239, 68, 68, 0.1)'">
+                        <lucide-icon name="log-out" class="admin-profile-icon-md"></lucide-icon>
                         Sign Out
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Right — Details -->
+        <!-- TRACING: Right — Details -->
         <div class="col-lg-8">
-            <div class="animate-fade-in-up delay-200" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4); margin-bottom: 1.5rem;">
-                <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Personal & Contact Information</h3>
+            <div class="admin-profile-animate-fade-in admin-profile-delay-200 admin-profile-card mb-4">
+                <h3 class="admin-profile-section-title">Personal & Contact Information</h3>
 
                 @if (Model?.IsEditMode ?? false)
                 {
-                    <form method="post" action="/Admin/UpdateProfile" style="display: flex; flex-direction: column; gap: 1rem; max-width: 600px;">
+                    <form method="post" action="/Admin/UpdateProfile" class="admin-profile-form">
                         <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">First Name</label>
-                            <input type="text" name="ProfileInfo.FirstName" value="@Model?.ProfileInfo?.FirstName" maxlength="50" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                            <span asp-validation-for="ProfileInfo.FirstName" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
+                            <label class="admin-profile-label">First Name<span class="text-danger ms-1" aria-hidden="true">*</span></label>
+                            <input type="text" name="ProfileInfo.FirstName" value="@Model?.ProfileInfo?.FirstName" maxlength="50" class="admin-profile-input" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                            <span asp-validation-for="ProfileInfo.FirstName" class="admin-profile-validation"></span>
                         </div>
                         <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Last Name</label>
-                            <input type="text" name="ProfileInfo.LastName" value="@Model?.ProfileInfo?.LastName" maxlength="50" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                            <span asp-validation-for="ProfileInfo.LastName" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
+                            <label class="admin-profile-label">Last Name<span class="text-danger ms-1" aria-hidden="true">*</span></label>
+                            <input type="text" name="ProfileInfo.LastName" value="@Model?.ProfileInfo?.LastName" maxlength="50" class="admin-profile-input" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                            <span asp-validation-for="ProfileInfo.LastName" class="admin-profile-validation"></span>
                         </div>
                         <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Email</label>
-                            <input type="email" value="@Model?.ProfileInfo?.Email" disabled style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 0.75rem; color: rgba(255,255,255,0.5); font-size: 0.875rem; cursor: not-allowed;" />
+                            <label class="admin-profile-label">Email</label>
+                            <input type="email" value="@Model?.ProfileInfo?.Email" disabled class="admin-profile-input admin-profile-input-disabled" />
                         </div>
                         <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Phone Number</label>
-                            <input type="text" name="ProfileInfo.PhoneNumber" value="@Model?.ProfileInfo?.PhoneNumber" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                            <label class="admin-profile-label">Phone Number</label>
+                            <input type="text" name="ProfileInfo.PhoneNumber" value="@Model?.ProfileInfo?.PhoneNumber" class="admin-profile-input" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
                         </div>
                         <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Address</label>
-                            <input type="text" name="ProfileInfo.Address" value="@Model?.ProfileInfo?.Address" style="width: 100%; padding: 0.625rem 1rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                            <label class="admin-profile-label">Address</label>
+                            <input type="text" name="ProfileInfo.Address" value="@Model?.ProfileInfo?.Address" class="admin-profile-input" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
                         </div>
-                        <div style="display: flex; gap: 1rem; padding-top: 0.5rem;">
-                            <button type="submit" style="flex: 1; padding: 0.625rem; background-color: #E8611A; color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; border: none;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">Save Changes</button>
-                            <button type="button" onclick="window.location.href='/Admin/Profile'" style="flex: 1; padding: 0.625rem; background-color: rgba(255,255,255,0.05); color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; border: 1px solid rgba(255,255,255,0.1);" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'">Cancel</button>
+                        <div class="admin-profile-btn-group">
+                            <button type="submit" class="admin-profile-btn-primary" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">Save Changes</button>
+                            <button type="button" onclick="window.location.href='/Admin/Profile'" class="admin-profile-btn-secondary" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'">Cancel</button>
                         </div>
                     </form>
                 }
                 else
                 {
-                    <div style="display: flex; flex-direction: column; gap: 1rem;">
-                        <div style="display: flex; align-items: center; gap: 1rem;">
-                            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background-color: rgba(232, 97, 26, 0.1); display: flex; align-items: center; justify-content: center;"><lucide-icon name="user" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon></div>
-                            <div><div style="color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.125rem;">Full Name</div><div style="color: white; font-size: 0.875rem; font-weight: 500;">@Model?.ProfileInfo?.FirstName @Model?.ProfileInfo?.LastName</div></div>
+                    <div class="admin-profile-info-list">
+                        <div class="admin-profile-info-item">
+                            <div class="admin-profile-info-icon-box"><lucide-icon name="user" class="admin-profile-icon-md admin-profile-icon-accent"></lucide-icon></div>
+                            <div><div class="admin-profile-info-label">Full Name</div><div class="admin-profile-info-value">@Model?.ProfileInfo?.FirstName @Model?.ProfileInfo?.LastName</div></div>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 1rem;">
-                            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background-color: rgba(232, 97, 26, 0.1); display: flex; align-items: center; justify-content: center;"><lucide-icon name="mail" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon></div>
-                            <div><div style="color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.125rem;">Email</div><div style="color: white; font-size: 0.875rem; font-weight: 500;">@Model?.ProfileInfo?.Email</div></div>
+                        <div class="admin-profile-info-item">
+                            <div class="admin-profile-info-icon-box"><lucide-icon name="mail" class="admin-profile-icon-md admin-profile-icon-accent"></lucide-icon></div>
+                            <div><div class="admin-profile-info-label">Email</div><div class="admin-profile-info-value">@Model?.ProfileInfo?.Email</div></div>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 1rem;">
-                            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background-color: rgba(232, 97, 26, 0.1); display: flex; align-items: center; justify-content: center;"><lucide-icon name="phone" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon></div>
-                            <div><div style="color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.125rem;">Phone</div><div style="color: white; font-size: 0.875rem; font-weight: 500;">@(string.IsNullOrEmpty(Model?.ProfileInfo?.PhoneNumber) ? "N/A" : Model.ProfileInfo.PhoneNumber)</div></div>
+                        <div class="admin-profile-info-item">
+                            <div class="admin-profile-info-icon-box"><lucide-icon name="phone" class="admin-profile-icon-md admin-profile-icon-accent"></lucide-icon></div>
+                            <div><div class="admin-profile-info-label">Phone</div><div class="admin-profile-info-value">@(string.IsNullOrEmpty(Model?.ProfileInfo?.PhoneNumber) ? "N/A" : Model.ProfileInfo.PhoneNumber)</div></div>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 1rem;">
-                            <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background-color: rgba(232, 97, 26, 0.1); display: flex; align-items: center; justify-content: center;"><lucide-icon name="map-pin" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon></div>
-                            <div><div style="color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.125rem;">Address</div><div style="color: white; font-size: 0.875rem; font-weight: 500;">@(string.IsNullOrEmpty(Model?.ProfileInfo?.Address) ? "N/A" : Model.ProfileInfo.Address)</div></div>
+                        <div class="admin-profile-info-item">
+                            <div class="admin-profile-info-icon-box"><lucide-icon name="map-pin" class="admin-profile-icon-md admin-profile-icon-accent"></lucide-icon></div>
+                            <div><div class="admin-profile-info-label">Address</div><div class="admin-profile-info-value">@(string.IsNullOrEmpty(Model?.ProfileInfo?.Address) ? "N/A" : Model.ProfileInfo.Address)</div></div>
                         </div>
-                        <div style="padding-top: 0.5rem;">
-                            <button type="button" onclick="window.location.href='?edit=true'" style="width: 100%; padding: 0.625rem; background-color: rgba(255,255,255,0.05); color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; border: 1px solid rgba(255,255,255,0.1);" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'">Edit Information</button>
+                        <div class="pt-2">
+                            <button type="button" onclick="window.location.href='?edit=true'" class="admin-profile-btn-secondary admin-profile-btn-secondary-full" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'">Edit Information</button>
                         </div>
                     </div>
                 }
             </div>
 
-            <div class="animate-fade-in-up delay-300" style="background-color: #2E3250; border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4);">
-                <h3 style="color: white; font-weight: 700; font-size: 1.125rem; margin: 0 0 1.25rem 0;">Security</h3>
-                <div style="display: flex; align-items: center; justify-content: space-between;">
-                    <div style="display: flex; align-items: center; gap: 0.75rem;">
-                        <lucide-icon name="lock" style="width: 1.25rem; height: 1.25rem; color: #E8611A;"></lucide-icon>
+            <div class="admin-profile-animate-fade-in admin-profile-delay-300 admin-profile-card">
+                <h3 class="admin-profile-section-title">Security</h3>
+                <div class="admin-profile-flex-between">
+                    <div class="admin-profile-flex-center">
+                        <lucide-icon name="lock" class="admin-profile-icon-md admin-profile-icon-accent"></lucide-icon>
                         <div>
-                            <div style="color: white; font-weight: 500; font-size: 0.875rem;">Password</div>
-                            <div style="color: rgba(255,255,255,0.4); font-size: 0.75rem;">Secure your account by updating your password</div>
+                            <div class="admin-profile-info-value">Password</div>
+                            <div class="admin-profile-info-label" style="margin:0;">Secure your account by updating your password</div>
                         </div>
                     </div>
-                    <button type="button" onclick="togglePasswordForm()" style="padding: 0.5rem 1rem; background-color: #E8611A; color: white; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 700; border: none;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">Change</button>
+                    <button type="button" onclick="togglePasswordForm()" class="admin-profile-btn-sm" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">Change</button>
                 </div>
 
                 @{
                     bool showPasswordForm = !ViewData.ModelState.IsValid;
                 }
 
-                <div id="password-form-container" style="display: @(showPasswordForm ? "block" : "none"); padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
-                    <form method="post" action="/Admin/ChangePassword" style="display: flex; flex-direction: column; gap: 1rem; max-width: 600px;">
+                <div id="password-form-container" class="admin-profile-divider" style="display: @(showPasswordForm ? "block" : "none");">
+                    <form method="post" action="/Admin/ChangePassword" class="admin-profile-form">
                         <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Current Password</label>
-                            <div style="position: relative;">
-                                <lucide-icon name="lock" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4);"></lucide-icon>
-                                <input id="CurrentPassword" asp-for="ChangePasswordForm.CurrentPassword" type="password" placeholder="••••••••" style="width: 100%; padding: 0.625rem 2.5rem 0.625rem 2.5rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                                <button type="button" onclick="toggleVisibility('CurrentPassword', 'eyeIconCurrent')" style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer;"><lucide-icon id="eyeIconCurrent" name="eye-off" style="width: 1.25rem; height: 1.25rem;"></lucide-icon></button>
+                            <label class="admin-profile-label">Current Password<span class="text-danger ms-1" aria-hidden="true">*</span></label>
+                            <div class="admin-profile-input-wrapper">
+                                <lucide-icon name="lock" class="admin-profile-icon-sm admin-profile-icon-muted admin-profile-input-icon-left"></lucide-icon>
+                                <input id="CurrentPassword" asp-for="ChangePasswordForm.CurrentPassword" type="password" placeholder="••••••••" class="admin-profile-input admin-profile-input-with-icon" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
+                                <button type="button" onclick="toggleVisibility('CurrentPassword', 'eyeIconCurrent')" class="admin-profile-input-icon-right"><lucide-icon id="eyeIconCurrent" name="eye-off" class="admin-profile-icon-md"></lucide-icon></button>
                             </div>
-                            <span asp-validation-for="ChangePasswordForm.CurrentPassword" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
+                            <span asp-validation-for="ChangePasswordForm.CurrentPassword" class="admin-profile-validation"></span>
                         </div>
                         <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">New Password</label>
-                            <div style="position: relative;">
-                                <lucide-icon name="lock" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4);"></lucide-icon>
-                                <input id="NewPassword" asp-for="ChangePasswordForm.NewPassword" type="password" placeholder="••••••••" style="width: 100%; padding: 0.625rem 2.5rem 0.625rem 2.5rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: border-color 0.3s;" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                                <button type="button" onclick="toggleVisibility('NewPassword', 'eyeIconNew')" style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer;"><lucide-icon id="eyeIconNew" name="eye-off" style="width: 1.25rem; height: 1.25rem;"></lucide-icon></button>
+                            <label class="admin-profile-label">New Password<span class="text-danger ms-1" aria-hidden="true">*</span></label>
+                            <div class="admin-profile-input-wrapper">
+                                <lucide-icon name="lock" class="admin-profile-icon-sm admin-profile-icon-muted admin-profile-input-icon-left"></lucide-icon>
+                                <input id="NewPassword" asp-for="ChangePasswordForm.NewPassword" type="password" placeholder="••••••••" class="admin-profile-input admin-profile-input-with-icon" onfocus="this.style.borderColor='#E8611A'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" style="transition: border-color 0.3s;" />
+                                <button type="button" onclick="toggleVisibility('NewPassword', 'eyeIconNew')" class="admin-profile-input-icon-right"><lucide-icon id="eyeIconNew" name="eye-off" class="admin-profile-icon-md"></lucide-icon></button>
                             </div>
-                            <span asp-validation-for="ChangePasswordForm.NewPassword" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
+                            <span asp-validation-for="ChangePasswordForm.NewPassword" class="admin-profile-validation"></span>
 
                             <div class="password-strength-wrapper" id="strengthWrapper">
                                 <div class="strength-bar-track strength-0" id="strengthBar">
@@ -182,16 +148,16 @@
                             </div>
                         </div>
                         <div>
-                            <label style="display: block; color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.375rem;">Confirm New Password</label>
-                            <div style="position: relative;">
-                                <lucide-icon name="shield-check" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4);"></lucide-icon>
-                                <input id="ConfirmPassword" asp-for="ChangePasswordForm.ConfirmPassword" type="password" placeholder="••••••••" style="width: 100%; padding: 0.625rem 1rem 0.625rem 2.5rem; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 0.875rem; outline: none; transition: border-color 0.3s;" />
+                            <label class="admin-profile-label">Confirm New Password<span class="text-danger ms-1" aria-hidden="true">*</span></label>
+                            <div class="admin-profile-input-wrapper">
+                                <lucide-icon name="shield-check" class="admin-profile-icon-sm admin-profile-icon-muted admin-profile-input-icon-left"></lucide-icon>
+                                <input id="ConfirmPassword" asp-for="ChangePasswordForm.ConfirmPassword" type="password" placeholder="••••••••" class="admin-profile-input admin-profile-input-confirm" />
                             </div>
-                            <span asp-validation-for="ChangePasswordForm.ConfirmPassword" style="color: #f87171; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; display: block;"></span>
+                            <span asp-validation-for="ChangePasswordForm.ConfirmPassword" class="admin-profile-validation"></span>
                         </div>
-                        <div style="padding-top: 0.5rem; display: flex; gap: 1rem;">
-                            <button type="submit" style="flex: 1; padding: 0.625rem; background-color: #E8611A; color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; border: none;" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">Update Password</button>
-                            <button type="button" onclick="togglePasswordForm()" style="flex: 1; padding: 0.625rem; background-color: rgba(255,255,255,0.05); color: white; border-radius: 0.75rem; font-weight: 700; font-size: 0.875rem; border: 1px solid rgba(255,255,255,0.1);" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'">Cancel</button>
+                        <div class="admin-profile-btn-group">
+                            <button type="submit" class="admin-profile-btn-primary" onmouseover="this.style.backgroundColor='#d05515'" onmouseout="this.style.backgroundColor='#E8611A'">Update Password</button>
+                            <button type="button" onclick="togglePasswordForm()" class="admin-profile-btn-secondary" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.1)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.05)'">Cancel</button>
                         </div>
                     </form>
                 </div>

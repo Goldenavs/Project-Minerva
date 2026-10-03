@@ -10,57 +10,51 @@
 
 <div class="member-profile-container mt-4">
 
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="profile-success-alert">
-            <i data-lucide="check-circle" style="width: 1.25rem; height: 1.25rem;"></i>
-            @TempData["SuccessMessage"]
-        </div>
-    }
+
 
     <partial name="_SuspensionBanner" model="Model.TotalUnpaidFines" />
 
     <div class="row g-4">
-        <!-- Left — Avatar card -->
+        <!-- TRACING: User Avatar and Stats Card -->
         <div class="col-lg-4">
             <div class="animate-fade-in-up delay-100 profile-avatar-card">
                 <div class="profile-avatar-circle">
-                    <i data-lucide="user" style="width: 3.5rem; height: 3.5rem; color: var(--minerva-accent);"></i>
+                    <i data-lucide="user" class="profile-avatar-icon"></i>
                 </div>
                 <h2 class="profile-name">@Model?.FullName</h2>
                 <div class="profile-member-since">Member since @(Model?.User?.CreatedTime.ToString("MMMM yyyy") ?? "N/A")</div>
                 <div class="profile-stat-row">
                     <div class="profile-stat-label">
-                        <i data-lucide="book" style="width: 1rem; height: 1rem;"></i>
+                        <i data-lucide="book" class="profile-stat-icon"></i>
                         <span>Active Loans</span>
                     </div>
                     <div class="profile-stat-value">@Model?.ActiveLoanCount</div>
                 </div>
                 <div class="profile-signout-section">
                     <button type="button" onclick="window.location.href='/Account/SignOutUser'" class="btn-signout">
-                        <i data-lucide="log-out" style="width: 1.25rem; height: 1.25rem;"></i>
+                        <i data-lucide="log-out" class="profile-signout-icon"></i>
                         Sign Out
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Right — Details -->
+        <!-- TRACING: Profile Information and Settings Form (Submits to ProfileController) -->
         <div class="col-lg-8">
             <div class="animate-fade-in-up delay-200 profile-section-card">
                 <h3 class="profile-section-title">Personal & Contact Information</h3>
 
                 @if (Model?.IsEditMode ?? false)
                 {
-                    <form method="post" action="/Profile/UpdateProfile" style="display: flex; flex-direction: column; gap: 1rem; max-width: 600px;">
+                    <form method="post" action="/Profile/UpdateProfile" class="profile-form-container">
                         @Html.AntiForgeryToken()
                         <div>
-                            <label class="profile-form-label">First Name</label>
+                            <label class="profile-form-label">First Name<span class="text-danger ms-1" aria-hidden="true">*</span></label>
                             <input type="text" name="User.FirstName" value="@Model?.User?.FirstName" class="profile-form-input" maxlength="50" />
                             <span asp-validation-for="User.FirstName" class="profile-validation-error"></span>
                         </div>
                         <div>
-                            <label class="profile-form-label">Last Name</label>
+                            <label class="profile-form-label">Last Name<span class="text-danger ms-1" aria-hidden="true">*</span></label>
                             <input type="text" name="User.LastName" value="@Model?.User?.LastName" class="profile-form-input" maxlength="50" />
                             <span asp-validation-for="User.LastName" class="profile-validation-error"></span>
                         </div>
@@ -76,7 +70,7 @@
                             <label class="profile-form-label">Address</label>
                             <input type="text" name="User.Address" value="@Model?.User?.Address" class="profile-form-input" />
                         </div>
-                        <div style="display: flex; gap: 1rem; padding-top: 0.5rem;">
+                        <div class="profile-form-actions">
                             <button type="submit" class="btn-profile-save">Save Changes</button>
                             <button type="button" onclick="window.location.href='/Profile'" class="btn-profile-cancel">Cancel</button>
                         </div>
@@ -84,24 +78,24 @@
                 }
                 else
                 {
-                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="profile-info-container">
                         <div class="profile-info-row">
-                            <div class="profile-info-icon"><i data-lucide="user" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i></div>
+                            <div class="profile-info-icon"><i data-lucide="user" class="profile-info-icon-svg"></i></div>
                             <div><div class="profile-info-label">Full Name</div><div class="profile-info-value">@Model?.FullName</div></div>
                         </div>
                         <div class="profile-info-row">
-                            <div class="profile-info-icon"><i data-lucide="mail" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i></div>
+                            <div class="profile-info-icon"><i data-lucide="mail" class="profile-info-icon-svg"></i></div>
                             <div><div class="profile-info-label">Email</div><div class="profile-info-value">@Model?.User?.Email</div></div>
                         </div>
                         <div class="profile-info-row">
-                            <div class="profile-info-icon"><i data-lucide="phone" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i></div>
+                            <div class="profile-info-icon"><i data-lucide="phone" class="profile-info-icon-svg"></i></div>
                             <div><div class="profile-info-label">Phone</div><div class="profile-info-value">@(string.IsNullOrEmpty(Model?.User?.PhoneNumber) ? "N/A" : Model.User.PhoneNumber)</div></div>
                         </div>
                         <div class="profile-info-row">
-                            <div class="profile-info-icon"><i data-lucide="map-pin" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i></div>
+                            <div class="profile-info-icon"><i data-lucide="map-pin" class="profile-info-icon-svg"></i></div>
                             <div><div class="profile-info-label">Address</div><div class="profile-info-value">@(string.IsNullOrEmpty(Model?.User?.Address) ? "N/A" : Model.User.Address)</div></div>
                         </div>
-                        <div style="padding-top: 0.5rem;">
+                        <div class="profile-edit-action">
                             <button type="button" onclick="window.location.href='?edit=true'" class="btn-profile-edit">Edit Information</button>
                         </div>
                     </div>
@@ -112,7 +106,7 @@
                 <h3 class="profile-section-title">Security</h3>
                 <div class="security-row">
                     <div class="security-info">
-                        <i data-lucide="lock" style="width: 1.25rem; height: 1.25rem; color: var(--minerva-accent);"></i>
+                        <i data-lucide="lock" class="profile-security-icon"></i>
                         <div>
                             <div class="security-label">Password</div>
                             <div class="security-hint">Secure your account by updating your password</div>
@@ -126,26 +120,26 @@
                 }
 
                 <div id="password-form-container" class="password-form-container" style="display: @(showPasswordForm ? "block" : "none");">
-                    <form method="post" action="/Profile/ChangePassword" style="display: flex; flex-direction: column; gap: 1rem; max-width: 600px;">
+                    <form method="post" action="/Profile/ChangePassword" class="profile-form-container">
                         @Html.AntiForgeryToken()
                         <div>
-                            <label class="profile-form-label">Current Password</label>
-                            <div style="position: relative;">
-                                <i data-lucide="lock" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4); z-index: 1;"></i>
-                                <input id="CurrentPassword" asp-for="ChangePasswordForm.CurrentPassword" type="password" placeholder="••••••••" class="profile-form-input-password" style="padding-left: 2.5rem;" />
+                            <label class="profile-form-label">Current Password<span class="text-danger ms-1" aria-hidden="true">*</span></label>
+                            <div class="profile-input-wrapper">
+                                <i data-lucide="lock" class="profile-input-icon"></i>
+                                <input id="CurrentPassword" asp-for="ChangePasswordForm.CurrentPassword" type="password" placeholder="••••••••" class="profile-form-input-password profile-input-padded" />
                                 <button type="button" onclick="toggleVisibility('CurrentPassword', 'eyeIconCurrent')" class="password-toggle-btn">
-                                    <i data-lucide="eye-off" id="eyeIconCurrent" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <i data-lucide="eye-off" id="eyeIconCurrent" class="profile-toggle-icon"></i>
                                 </button>
                             </div>
                             <span asp-validation-for="ChangePasswordForm.CurrentPassword" class="profile-validation-error"></span>
                         </div>
                         <div>
-                            <label class="profile-form-label">New Password</label>
-                            <div style="position: relative;">
-                                <i data-lucide="lock" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4); z-index: 1;"></i>
-                                <input id="NewPassword" asp-for="ChangePasswordForm.NewPassword" type="password" placeholder="••••••••" class="profile-form-input-password" style="padding-left: 2.5rem; transition: border-color 0.3s;" />
+                            <label class="profile-form-label">New Password<span class="text-danger ms-1" aria-hidden="true">*</span></label>
+                            <div class="profile-input-wrapper">
+                                <i data-lucide="lock" class="profile-input-icon"></i>
+                                <input id="NewPassword" asp-for="ChangePasswordForm.NewPassword" type="password" placeholder="••••••••" class="profile-form-input-password profile-input-padded" />
                                 <button type="button" onclick="toggleVisibility('NewPassword', 'eyeIconNew')" class="password-toggle-btn">
-                                    <i data-lucide="eye-off" id="eyeIconNew" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <i data-lucide="eye-off" id="eyeIconNew" class="profile-toggle-icon"></i>
                                 </button>
                             </div>
                             <span asp-validation-for="ChangePasswordForm.NewPassword" class="profile-validation-error"></span>
@@ -169,14 +163,14 @@
                             </div>
                         </div>
                         <div>
-                            <label class="profile-form-label">Confirm New Password</label>
-                            <div style="position: relative;">
-                                <i data-lucide="shield-check" style="width: 1rem; height: 1rem; position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4); z-index: 1;"></i>
-                                <input id="ConfirmPassword" asp-for="ChangePasswordForm.ConfirmPassword" type="password" placeholder="••••••••" class="profile-form-input-password" style="padding-left: 2.5rem; padding-right: 1rem; transition: border-color 0.3s;" />
+                            <label class="profile-form-label">Confirm New Password<span class="text-danger ms-1" aria-hidden="true">*</span></label>
+                            <div class="profile-input-wrapper">
+                                <i data-lucide="shield-check" class="profile-input-icon"></i>
+                                <input id="ConfirmPassword" asp-for="ChangePasswordForm.ConfirmPassword" type="password" placeholder="••••••••" class="profile-form-input-password profile-input-confirm" />
                             </div>
                             <span asp-validation-for="ChangePasswordForm.ConfirmPassword" class="profile-validation-error"></span>
                         </div>
-                        <div style="padding-top: 0.5rem; display: flex; gap: 1rem;">
+                        <div class="profile-form-actions">
                             <button type="submit" class="btn-profile-save">Update Password</button>
                             <button type="button" onclick="togglePasswordForm()" class="btn-profile-cancel">Cancel</button>
                         </div>

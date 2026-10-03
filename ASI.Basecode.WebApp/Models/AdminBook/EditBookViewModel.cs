@@ -40,10 +40,12 @@ namespace ASI.Basecode.WebApp.Models.AdminBook
         [Display(Name = "Genre")]
         public int GenreId { get; set; }
 
+        [Url(ErrorMessage = "Please enter a valid URL (e.g., https://example.com/cover.jpg).")]
         public string CoverImageURL { get; set; }
 
         public Microsoft.AspNetCore.Http.IFormFile CoverImageFile { get; set; }
 
+        [Required(ErrorMessage = "Initial copy count is required.")]
         [Display(Name = "Initial Copy Count")]
         public int InitialCopyCount { get; set; }
 

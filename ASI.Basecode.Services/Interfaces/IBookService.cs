@@ -3,6 +3,8 @@ using ASI.Basecode.Services.ServiceModels;
 using System;
 using System.Collections.Generic;
 using static ASI.Basecode.Resources.Constants.Enums;
+using Microsoft.AspNetCore.Http;
+using System.Threading.Tasks;
 
 namespace ASI.Basecode.Services.Interfaces
 {
@@ -21,16 +23,12 @@ namespace ASI.Basecode.Services.Interfaces
         void BulkImportBooks(System.IO.Stream csvStream);
         byte[] ExportBooksCsv(string search, int? genreId, BookAvailabilityStatus? status);
 
-        // --- ADDED FOR THE REVIEWS BACKEND COMPONENT ---
         List<ReviewViewModel> GetBookReviews(int bookId, int skip, int take);
         void AddBookReview(ReviewViewModel model);
         ReviewViewModel GetReviewByUserAndBook(Guid userId, int bookId);
         void UpdateReview(ReviewViewModel review);
-
-        // --- ADDED FOR THE BORROWING SYSTEM TRANSCRIPTIONS ---
-        (bool Success, string ErrorMessage) BorrowBook(int bookId, Guid userId);
-
-        // --- DASHBOARD ---
+        string UploadCoverImage(IFormFile file, string webRootPath);
+        Task<BorrowBookResult> BorrowBook(int bookId, Guid userId);
         int GetTotalUniqueTitles();
         int GetTotalPhysicalCopies();
         (int Available, int Borrowed) GetInventoryStatusOverview();

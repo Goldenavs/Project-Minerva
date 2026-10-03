@@ -64,7 +64,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 }
             }
 
-            var (_, _, totalMembers) = _userService.GetMembers(null, "Active", 1, int.MaxValue);
+            var totalMembers = _userService.GetActiveMemberCount();
 
             var viewModel = new LandingPageViewModel
             {
@@ -72,13 +72,25 @@ namespace ASI.Basecode.WebApp.Controllers
                 TotalPhysicalCopies = _bookService.GetTotalPhysicalCopies(),
                 TotalActiveMembers = totalMembers,
                 TotalGenres = _genreService.GetGenres().Count,
-                // Assign the featured books here (assuming GetFeaturedBooks returns List<BookViewModel>)
                 FeaturedBooks = _bookService.GetFeaturedBooks(3)
             };
-
-            Console.WriteLine("DEBUG: FeaturedBooks Count = " + (viewModel.FeaturedBooks?.Count ?? 0));
-
             return View(viewModel);
         }
+
+        /// <summary>
+        /// Handles HTTP Error Status Codes
+        /// </summary>
+        [AllowAnonymous]
+        public IActionResult Error(int statusCode)
+        {
+            if (statusCode == 404)
+            {
+                // If it's a 404, return the specific NotFound view
+                return View("NotFound");
+            }
+
+            return View("Error"); //other errors
+        }
+
     }
 }

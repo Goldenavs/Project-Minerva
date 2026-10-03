@@ -5,31 +5,23 @@
     ViewData["Title"] = "Sign Up";
 }
 
-<style>
-    /* Required indicator */
-    .auth-label .required-star {
-        color: #e8611a;
-        margin-left: 2px;
-        font-size: 0.85em;
-    }
-</style>
-
 <!-- Added Link to Unified Password Strength CSS -->
 <link rel="stylesheet" href="~/css/password-strength.css" />
 
 <div class="auth-wrapper">
     <div class="auth-card">
-        <!-- Brand -->
+        <!-- Branding Header -->
         <div class="auth-brand">
             <img src="~/img/Minerva Plain Word Long.png" alt="Minerva Logo" style="max-height: 45px; width: auto;" />
         </div>
 
-        <!-- Heading -->
+        <!-- Welcome Text -->
         <h1 class="auth-heading">Create Account</h1>
         <p class="auth-subheading">Join the Minerva community today</p>
 
-        <!-- Signup Form -->
+        <!-- TRACING: Submits to [HttpPost] Signup(SignupViewModel model) in AccountController -->
         <form method="post" action="/Account/Signup" id="signupForm">
+            @Html.AntiForgeryToken()
             <div class="auth-field">
                 <label class="auth-label" for="signupEmail">
                     Email Address<span class="required-star" aria-hidden="true">*</span>

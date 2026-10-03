@@ -7,7 +7,7 @@ namespace ASI.Basecode.Data.Models
     public class AdminLog
     {
         [Key]
-        public long Id { get; set; } // BigInt for high-volume logs
+        public long Id { get; set; } 
 
         public Guid UserId { get; set; }
         [ForeignKey(nameof(UserId))]

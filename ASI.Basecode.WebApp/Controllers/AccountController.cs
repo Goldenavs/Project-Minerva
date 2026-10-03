@@ -70,7 +70,13 @@ namespace ASI.Basecode.WebApp.Controllers
             TempData["returnUrl"] = System.Net.WebUtility.UrlDecode(HttpContext.Request.Query["ReturnUrl"]);
             this._sessionManager.Clear();
             this._session.SetString("SessionId", System.Guid.NewGuid().ToString());
-            return this.View();
+            
+            var model = new LoginViewModel();
+            if (TempData["Email"] != null)
+            {
+                model.Email = TempData["Email"].ToString();
+            }
+            return this.View(model);
         }
 
         [HttpPost]
@@ -97,19 +103,22 @@ namespace ASI.Basecode.WebApp.Controllers
             else if (loginResult == LoginResult.EmailNotVerified)
             {
                 TempData["ErrorMessage"] = "Please verify your email address. If you need a new link, click 'Resend Verification Email' below.";
-                return View(model);
+                TempData["Email"] = model.Email;
+                return RedirectToAction("Login", new { ReturnUrl = returnUrl });
             }
             else if (loginResult == LoginResult.LockedOut)
             {
                 TempData["ErrorMessage"] = "Your account has been locked due to too many failed attempts. Please use Forgot Password to reset it.";
-                return View(model);
+                TempData["Email"] = model.Email;
+                return RedirectToAction("Login", new { ReturnUrl = returnUrl });
             }
             else
             {
                 TempData["ErrorMessage"] = remainingAttempts > 0
      ? $"Incorrect Email or Password. {remainingAttempts} attempt{(remainingAttempts == 1 ? "" : "s")} remaining before your account is locked."
      : "Incorrect Email or Password.";
-                return View(model);
+                TempData["Email"] = model.Email;
+                return RedirectToAction("Login", new { ReturnUrl = returnUrl });
             }
         }
 
@@ -131,14 +140,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 var token = _userService.AddUser(user, model.Password);
                 
                 var verifyLink = Url.Action("VerifyEmail", "Account", new { email = model.Email, token = token }, Request.Scheme);
-                var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                    "Verify Your Email", 
-                    "Welcome to Project Minerva! Please verify your email address to activate your account and begin your journey.", 
-                    verifyLink, 
-                    "Verify Email"
-                );
-                
-                await _emailService.SendEmailAsync(model.Email, "Verify Your Email - Project Minerva", emailBody);
+                await _emailService.SendVerifyEmailAsync(model.Email, verifyLink);
                 
                 TempData["SuccessMessage"] = "Account created successfully. Please check your email to verify your account.";
                 return RedirectToAction("Login", "Account");
@@ -180,13 +182,7 @@ namespace ASI.Basecode.WebApp.Controllers
                     if (!string.IsNullOrEmpty(plainToken))
                     {
                         var resetLink = Url.Action("ResetPassword", "Account", new { email = model.Email, token = plainToken }, Request.Scheme);
-                        var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                            "Reset Your Password",
-                            "We received a request to reset the password for your Project Minerva account. Click the button below to securely choose a new one.",
-                            resetLink,
-                            "Reset Password"
-                        );
-                        await _emailService.SendEmailAsync(model.Email, "Reset Your Password - Project Minerva", emailBody);
+                        await _emailService.SendPasswordResetEmailAsync(model.Email, resetLink);
                     }
                     model.EmailSent = true;
                 }
@@ -220,13 +216,7 @@ namespace ASI.Basecode.WebApp.Controllers
                 if (success)
                 {
                     var loginLink = Url.Action("Login", "Account", null, Request.Scheme);
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Password Changed Successfully",
-                        "Your password has been changed successfully. If you did not make this change, please contact support immediately.",
-                        loginLink,
-                        "Log In"
-                    );
-                    await _emailService.SendEmailAsync(model.Email, "Password Changed Successfully - Project Minerva", emailBody);
+                    await _emailService.SendPasswordChangedEmailAsync(model.Email, loginLink);
 
                     TempData["SuccessMessage"] = "Your password has been reset successfully. Please log in.";
                     return RedirectToAction("Login", "Account");
@@ -276,17 +266,9 @@ namespace ASI.Basecode.WebApp.Controllers
                 if (!string.IsNullOrEmpty(token))
                 {
                     var verifyLink = Url.Action("VerifyEmail", "Account", new { email = model.Email, token = token }, Request.Scheme);
-                    var emailBody = EmailTemplateHelper.GetStyledEmailTemplate(
-                        "Verify Your Email", 
-                        "We received a request to resend your verification link. Please verify your email address to activate your account and begin your journey.", 
-                        verifyLink, 
-                        "Verify Email"
-                    );
-                    
-                    await _emailService.SendEmailAsync(model.Email, "Verify Your Email - Project Minerva", emailBody);
+                    await _emailService.SendVerifyEmailAsync(model.Email, verifyLink);
                 }
                 
-                // Always set EmailSent = true to prevent email enumeration
                 model.EmailSent = true;
             }
             return View(model);

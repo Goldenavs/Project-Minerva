@@ -1,9 +1,10 @@
-using ASI.Basecode.Data.Interfaces;
-using ASI.Basecode.Data.Models;
-using Basecode.Data.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Models;
+using ASI.Basecode.Resources.Constants;
+using Basecode.Data.Repositories;
 
 namespace ASI.Basecode.Data.Repositories
 {
@@ -66,32 +67,12 @@ namespace ASI.Basecode.Data.Repositories
             UnitOfWork.SaveChanges();
         }
 
-        // --- REVIEWS ---
-        public void AddReview(Review review)
+        public void UpdateBookCopies(IEnumerable<BookCopy> copies)
         {
-            this.GetDbSet<Review>().Add(review);
-            UnitOfWork.SaveChanges();
+            this.GetDbSet<BookCopy>().UpdateRange(copies);
+            this.UnitOfWork.SaveChanges();
         }
 
-        public Review GetReviewByUserAndBook(Guid userId, int bookId)
-        {
-            return this.GetDbSet<Review>().FirstOrDefault(x => x.UserId == userId && x.BookId == bookId);
-        }
-
-        public void UpdateReview(Review review)
-        {
-            this.GetDbSet<Review>().Update(review);
-            UnitOfWork.SaveChanges();
-        }
-
-        // --- MY LOANS ---
-        public IQueryable<Loan> GetLoans()
-        {
-            // Returns the collection of loans from your DbContext
-            return this.GetDbSet<Loan>();
-        }
-
-        // --- DASHBOARD ---
         public int GetTotalUniqueTitles()
         {
             return this.GetDbSet<Book>().Count(x => !x.IsDeleted);
@@ -105,9 +86,9 @@ namespace ASI.Basecode.Data.Repositories
         public (int Available, int Borrowed) GetInventoryStatusOverview()
         {
             var copies = this.GetDbSet<BookCopy>().Where(x => !x.IsDeleted);
-            var available = copies.Count(x => x.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Available);
-            var borrowed = copies.Count(x => x.Status == ASI.Basecode.Resources.Constants.Enums.BookStatus.Borrowed);
-            
+            var available = copies.Count(x => x.Status == Enums.BookStatus.Available);
+            var borrowed = copies.Count(x => x.Status == Enums.BookStatus.Borrowed);
+
             return (available, borrowed);
         }
     }

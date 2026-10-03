@@ -81,7 +81,18 @@
     {
         <div class="loan-card-actions">
             <!-- Trigger Button -->
-            <button type="button" class="btn-renew" data-bs-toggle="modal" data-bs-target="#renewModal-@Model.Id">Renew</button>
+            @if (daysLeft == 0)
+            {
+                <button type="button" class="btn-renew" data-bs-toggle="modal" data-bs-target="#renewModal-@Model.Id">Renew</button>
+            }
+            else if (daysLeft > 0)
+            {
+                <button type="button" class="btn-renew" disabled>Renewable on @Model.DueDate.ToString("MMM dd")</button>
+            }
+            else
+            {
+                <button type="button" class="btn-renew" disabled>Cannot Renew</button>
+            }
 
             <!-- Confirmation Modal -->
             <div class="modal fade" id="renewModal-@Model.Id" tabindex="-1" aria-hidden="true">

@@ -35,7 +35,6 @@ namespace ASI.Basecode.Data.Models
         public DateTime UpdatedAt { get; set; }
         public DateTime? LastLoginAt { get; set; }
 
-        // Navigation Properties
         public List<Loan> LoanHistory { get; set; } = new();
         public List<Fine> Fines { get; set; } = new();
         public List<Review> Reviews { get; set; } = new();

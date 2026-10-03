@@ -11,30 +11,18 @@
 <div class="book-details-page">
     <div class="container py-4">
 
-        <!-- Back Link -->
+        <!-- TRACING: Back Link -->
         <a href="@Url.Action("Index", "Catalog")" class="back-to-catalog mb-3 d-inline-block">
-            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Back to Catalog
+            <i data-lucide="arrow-left" class="details-back-icon"></i> Back to Catalog
         </a>
 
-        <!-- Toast Messages -->
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="toast-message success">
-                <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i> @TempData["SuccessMessage"]
-            </div>
-        }
-        @if (TempData["ErrorMessage"] != null)
-        {
-            <div class="toast-message error">
-                <i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i> @TempData["ErrorMessage"]
-            </div>
-        }
 
-        <!-- Book Hero Section -->
+
+        <!-- TRACING: Book Hero Section -->
         <div class="book-hero">
             <!-- Cover Image -->
             <div class="book-cover-wrapper">
-                <img src="@Model.BookDetails.CoverImageURL" alt="@Model.BookDetails.Title" />
+                <img src="@(string.IsNullOrEmpty(Model.BookDetails.CoverImageURL) ? Url.Content("~/images/placeholder.png") : Model.BookDetails.CoverImageURL)" alt="@Model.BookDetails.Title" onerror="this.src='@Url.Content("~/images/placeholder.png")'" />
                 <div class="book-availability">
                     @if (Model.IsAvailable)
                     {
@@ -86,7 +74,7 @@
                             }
                         }
                     </div>
-                    <span class="rating-value">@avgRating.ToString("0.0") <span style="color: rgba(255,255,255,0.4); font-weight: normal; font-size: 14px;">/ 5</span></span>
+                    <span class="rating-value">@avgRating.ToString("0.0") <span class="details-rating-divider">/ 5</span></span>
                 </div>
 
                 <p class="book-description">@Model.BookDetails.Description</p>
@@ -94,28 +82,28 @@
                 <!-- Meta Cards -->
                 <div class="book-meta-cards">
                     <div class="meta-card">
-                        <div class="meta-card-icon"><i data-lucide="hash" style="width: 20px; height: 20px;"></i></div>
+                        <div class="meta-card-icon"><i data-lucide="hash" class="details-meta-icon"></i></div>
                         <div class="meta-content">
                             <span class="meta-label">ISBN</span>
                             <span class="meta-value">@Model.BookDetails.ISBN</span>
                         </div>
                     </div>
                     <div class="meta-card">
-                        <div class="meta-card-icon"><i data-lucide="building" style="width: 20px; height: 20px;"></i></div>
+                        <div class="meta-card-icon"><i data-lucide="building" class="details-meta-icon"></i></div>
                         <div class="meta-content">
                             <span class="meta-label">Publisher</span>
                             <span class="meta-value">@Model.BookDetails.Publisher</span>
                         </div>
                     </div>
                     <div class="meta-card">
-                        <div class="meta-card-icon"><i data-lucide="calendar" style="width: 20px; height: 20px;"></i></div>
+                        <div class="meta-card-icon"><i data-lucide="calendar" class="details-meta-icon"></i></div>
                         <div class="meta-content">
                             <span class="meta-label">Published</span>
                             <span class="meta-value">@(Model.BookDetails.PublicationYear?.ToString() ?? "—")</span>
                         </div>
                     </div>
                     <div class="meta-card">
-                        <div class="meta-card-icon"><i data-lucide="layers" style="width: 20px; height: 20px;"></i></div>
+                        <div class="meta-card-icon"><i data-lucide="layers" class="details-meta-icon"></i></div>
                         <div class="meta-content">
                             <span class="meta-label">Edition</span>
                             <span class="meta-value">@(string.IsNullOrEmpty(Model.BookDetails.Edition) ? "—" : Model.BookDetails.Edition)</span>
@@ -128,7 +116,7 @@
                     @if (!string.IsNullOrEmpty(Model.BorrowRestrictionReason))
                     {
                         <button class="btn-borrow" disabled title="@Model.BorrowRestrictionReason">
-                            <i data-lucide="ban" style="width: 18px; height: 18px;"></i> Borrowing Restricted
+                            <i data-lucide="ban" class="details-btn-icon"></i> Borrowing Restricted
                         </button>
                     }
                     else if (Model.IsAvailable)
@@ -137,24 +125,24 @@
                             Borrow This Book
                         </button>
 
-                        <!-- Borrow Confirmation Modal -->
+                        <!-- TRACING: Borrow Confirmation Modal (Submits to CatalogController.Borrow) -->
                         <div class="modal fade" id="borrowModal" tabindex="-1" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: var(--minerva-text-main);">
-                                    <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <div class="modal-content details-modal-content">
+                                    <div class="modal-header details-modal-header">
                                         <h5 class="modal-title fw-bold">Confirm Borrowing</h5>
                                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
-                                    <div class="modal-body text-start" style="font-weight: normal;">
-                                        <p style="margin-bottom: 0.5rem;">Are you sure you want to borrow <strong>@Model.BookDetails.Title</strong>?</p>
-                                        <p class="mb-0" style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Make sure to return it within the standard loan duration.</p>
+                                    <div class="modal-body text-start details-modal-body">
+                                        <p class="details-modal-text">Are you sure you want to borrow <strong>@Model.BookDetails.Title</strong>?</p>
+                                        <p class="mb-0 details-modal-subtext">Make sure to return it within the standard loan duration.</p>
                                     </div>
-                                    <div class="modal-footer" style="border-top: 1px solid rgba(255,255,255,0.1); gap: 0.5rem;">
-                                        <button type="button" class="btn-profile-cancel px-4" style="flex: none; margin: 0;" data-bs-dismiss="modal">Cancel</button>
-                                        <form asp-action="Borrow" asp-controller="Catalog" method="post" style="margin: 0;">
+                                    <div class="modal-footer details-modal-footer">
+                                        <button type="button" class="btn-profile-cancel px-4 details-modal-btn" data-bs-dismiss="modal">Cancel</button>
+                                        <form asp-action="Borrow" asp-controller="Catalog" method="post" class="details-modal-form" onsubmit="var btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.innerHTML = 'Borrowing...';">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="bookId" value="@Model.BookDetails.Id" />
-                                            <button type="submit" class="btn-profile-save px-4" style="flex: none; margin: 0;">Confirm Borrow</button>
+                                            <button type="submit" class="btn-profile-save px-4 details-modal-btn">Confirm Borrow</button>
                                         </form>
                                     </div>
                                 </div>
@@ -172,33 +160,33 @@
                         @if (Model.UserReview != null)
                         {
                             <button type="button" class="btn-leave-review" onclick="openReviewModal()">
-                                <i data-lucide="edit" style="width: 16px; height: 16px;"></i> Edit Review
+                                <i data-lucide="edit" class="details-review-icon"></i> Edit Review
                             </button>
                         }
                         else
                         {
                             <button type="button" class="btn-leave-review" onclick="openReviewModal()">
-                                <i data-lucide="star" style="width: 16px; height: 16px;"></i> Leave a Review
+                                <i data-lucide="star" class="details-review-icon"></i> Leave a Review
                             </button>
                         }
                     }
                     else
                     {
                         <button class="btn-leave-review" disabled title="You must borrow this book before you can leave a review.">
-                            <i data-lucide="star" style="width: 16px; height: 16px;"></i> Must Borrow to Review
+                            <i data-lucide="star" class="details-review-icon"></i> Must Borrow to Review
                         </button>
                     }
                 </div>
                 
                 @if (Model.LoansAvailable.HasValue)
                 {
-                    <div class="mt-3" style="font-size: 0.95rem; color: rgba(255,255,255,0.7);">
-                        <i data-lucide="book" style="width: 16px; height: 16px; vertical-align: text-bottom; margin-right: 4px;"></i>
+                    <div class="mt-3 details-loans-info">
+                        <i data-lucide="book" class="details-loans-icon"></i>
                         You have <strong class="text-white">@Model.LoansAvailable</strong> loans available.
                         @if (!string.IsNullOrEmpty(Model.BorrowRestrictionReason))
                         {
                             <div class="text-danger mt-1">
-                                <i data-lucide="alert-circle" style="width: 16px; height: 16px; vertical-align: text-bottom; margin-right: 4px;"></i>
+                                <i data-lucide="alert-circle" class="details-loans-icon"></i>
                                 @Model.BorrowRestrictionReason
                             </div>
                         }
@@ -221,6 +209,16 @@
         function closeReviewModal() {
             document.getElementById('reviewModal').classList.remove('show');
             document.body.style.overflow = '';
+
+            // Reset form fields to their original server-rendered values
+            ratingInput.value = originalRating;
+            document.querySelector('#reviewModal .review-textarea').value = originalComment;
+            updateStars(originalRating);
+
+            // Clear any validation errors
+            document.getElementById('ratingError').textContent = '';
+            var commentError = document.getElementById('commentError');
+            if (commentError) commentError.textContent = '';
         }
 
         // Close modal on overlay click
@@ -250,6 +248,10 @@
                 highlightStars(value);
             });
         });
+
+        // Capture original server-rendered values for reset on cancel
+        var originalRating = parseInt(ratingInput.value) || 0;
+        var originalComment = document.querySelector('#reviewModal .review-textarea').value;
 
         starRating.addEventListener('mouseleave', function () {
             updateStars(parseInt(ratingInput.value));

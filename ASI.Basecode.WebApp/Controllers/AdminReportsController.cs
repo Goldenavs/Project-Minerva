@@ -61,7 +61,8 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpGet]
         public IActionResult ExportBorrowing(DateTime startDate, DateTime endDate)
         {
-            var pdfBytes = _reportService.GenerateBorrowingReportPdf(startDate, endDate);
+            var endOfDay = endDate.Date.AddDays(1).AddTicks(-1);
+            var pdfBytes = _reportService.GenerateBorrowingReportPdf(startDate, endOfDay);
             return File(pdfBytes, "application/pdf", $"BorrowingReport_{DateTime.Now:yyyyMMddHHmmss}.pdf");
         }
 
@@ -75,7 +76,8 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpGet]
         public IActionResult ExportMember(DateTime startDate, DateTime endDate)
         {
-            var pdfBytes = _reportService.GenerateMemberReportPdf(startDate, endDate);
+            var endOfDay = endDate.Date.AddDays(1).AddTicks(-1);
+            var pdfBytes = _reportService.GenerateMemberReportPdf(startDate, endOfDay);
             return File(pdfBytes, "application/pdf", $"MemberReport_{DateTime.Now:yyyyMMddHHmmss}.pdf");
         }
     }

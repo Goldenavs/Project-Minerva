@@ -1,10 +1,11 @@
 using System;
-using Microsoft.AspNetCore.Mvc;
+using System.IO;
+using System.Linq;
+using ASI.Basecode.Resources.Constants;
 using ASI.Basecode.Services.Interfaces;
 using ASI.Basecode.WebApp.Models.AdminBook;
 using ASI.Basecode.WebApp.Models.Shared;
-using System.Linq;
-using ASI.Basecode.Resources.Constants;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ASI.Basecode.WebApp.Controllers
 {
@@ -42,10 +43,10 @@ namespace ASI.Basecode.WebApp.Controllers
                 SearchQuery = searchQuery,
                 GenreFilterId = genreFilterId,
                 StatusFilter = statusFilter,
-                GenreOptions = serviceModel.Genres.Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
-                { 
-                    Value = g.Id.ToString(), 
-                    Label = g.Name 
+                GenreOptions = serviceModel.Genres.Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
                 }).ToList(),
                 Pagination = new PaginationMeta
                 {
@@ -91,10 +92,10 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             var viewModel = new EditBookViewModel
             {
-                GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
-                { 
-                    Value = g.Id.ToString(), 
-                    Label = g.Name 
+                GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
                 }).ToList()
             };
 
@@ -126,34 +127,53 @@ namespace ASI.Basecode.WebApp.Controllers
         [HttpPost]
         public IActionResult Edit(EditBookViewModel model)
         {
+            if (!model.Id.HasValue || model.Id.Value == 0)
+            {
+                if (model.InitialCopyCount < 1)
+                {
+                    ModelState.AddModelError("InitialCopyCount", "You must add at least 1 copy when adding a book.");
+                }
+            }
+
             if (!ModelState.IsValid)
             {
-                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
-                { 
-                    Value = g.Id.ToString(), 
-                    Label = g.Name 
+                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
                 }).ToList();
                 return View(model);
             }
 
-            if (model.CoverImageFile != null && model.CoverImageFile.Length > 0)
+            try
             {
-                var uploadsFolder = System.IO.Path.Combine(_env.WebRootPath, "images", "book-covers");
-                if (!System.IO.Directory.Exists(uploadsFolder))
+                if (model.CoverImageFile != null && model.CoverImageFile.Length > 0)
                 {
-                    System.IO.Directory.CreateDirectory(uploadsFolder);
+                    model.CoverImageURL = _bookService.UploadCoverImage(model.CoverImageFile, _env.WebRootPath);
                 }
-
-                var uniqueFileName = Guid.NewGuid().ToString() + System.IO.Path.GetExtension(model.CoverImageFile.FileName);
-                var filePath = System.IO.Path.Combine(uploadsFolder, uniqueFileName);
-
-                using (var fileStream = new System.IO.FileStream(filePath, System.IO.FileMode.Create))
+                else if (model.Id.HasValue && model.Id.Value > 0)
                 {
-                    model.CoverImageFile.CopyTo(fileStream);
+                    var existingBook = _bookService.GetBookDetails(model.Id.Value);
+                    if (existingBook != null && existingBook.Book != null)
+                    {
+                        if (string.IsNullOrEmpty(model.CoverImageURL) || model.CoverImageURL == existingBook.Book.CoverImageURL || model.CoverImageURL.Contains("fakepath"))
+                        {
+                            model.CoverImageURL = existingBook.Book.CoverImageURL;
+                        }
+                    }
                 }
-
-                model.CoverImageURL = "/images/book-covers/" + uniqueFileName;
             }
+            catch (InvalidDataException ex)
+            {
+                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
+                }).ToList();
+                ModelState.AddModelError("CoverImageFile", ex.Message);
+                return View(model);
+            }
+
 
             var serviceModel = new ASI.Basecode.Services.ServiceModels.EditBookViewModel
             {
@@ -176,27 +196,23 @@ namespace ASI.Basecode.WebApp.Controllers
                 if (model.Id.HasValue && model.Id.Value > 0)
                 {
                     _bookService.UpdateBook(serviceModel);
-                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                    {
-                        _adminLogService.LogAction(adminId, Enums.AdminAction.BookUpdated, model.Title, model.Id.Value.ToString());
-                    }
+                    _adminLogService.LogAction(Enums.AdminAction.BookUpdated, model.Title, model.Id.Value.ToString());
+                    TempData["SuccessMessage"] = "Book updated successfully.";
                 }
                 else
                 {
                     _bookService.CreateBook(serviceModel);
-                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                    {
-                        _adminLogService.LogAction(adminId, Enums.AdminAction.BookCreated, model.Title, "N/A");
-                    }
+                    _adminLogService.LogAction(Enums.AdminAction.BookCreated, model.Title, "N/A");
+                    TempData["SuccessMessage"] = "Book added successfully.";
                 }
                 return RedirectToAction("Index");
             }
             catch (Exception)
             {
-                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem 
-                { 
-                    Value = g.Id.ToString(), 
-                    Label = g.Name 
+                model.GenreOptions = _genreService.GetGenres().Select(g => new ASI.Basecode.WebApp.Models.SelectListItem
+                {
+                    Value = g.Id.ToString(),
+                    Label = g.Name
                 }).ToList();
                 ModelState.AddModelError("", "An error occurred while saving the book.");
                 return View(model);
@@ -208,13 +224,10 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             var bookTitle = _bookService.GetBookDetails(id)?.Book?.Title ?? "Unknown Book";
             var result = _bookService.DeleteBook(id);
-            
+
             if (result.Success)
             {
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.BookDeleted, bookTitle, id.ToString());
-                }
+                _adminLogService.LogAction(Enums.AdminAction.BookDeleted, bookTitle, id.ToString());
                 TempData["SuccessMessage"] = "Book deleted successfully.";
             }
             else
@@ -232,10 +245,7 @@ namespace ASI.Basecode.WebApp.Controllers
 
             if (result.Success)
             {
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.BookStatusChanged, $"{bookTitle} (Discontinued)", id.ToString());
-                }
+                _adminLogService.LogAction(Enums.AdminAction.BookStatusChanged, $"{bookTitle} (Discontinued)", id.ToString());
                 TempData["SuccessMessage"] = "Book copies successfully marked as Discontinued.";
             }
             else
@@ -252,10 +262,7 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 var bookTitle = _bookService.GetBookDetails(bookId)?.Book?.Title ?? "Unknown Book";
                 _bookService.AddBookCopies(bookId, addCopiesCount);
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.CopiesAdded, $"{bookTitle} ({addCopiesCount} copies)", bookId.ToString());
-                }
+                _adminLogService.LogAction(Enums.AdminAction.CopiesAdded, $"{bookTitle} ({addCopiesCount} copies)", bookId.ToString());
             }
             return RedirectToAction("Details", new { id = bookId });
         }
@@ -265,13 +272,10 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             var bookTitle = _bookService.GetBookDetails(bookId)?.Book?.Title ?? "Unknown Book";
             var result = _bookService.UpdateBookCopyStatus(copyId, status);
-            
+
             if (result.Success)
             {
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.BookStatusChanged, bookTitle, copyId.ToString());
-                }
+                _adminLogService.LogAction(Enums.AdminAction.BookStatusChanged, bookTitle, copyId.ToString());
                 TempData["SuccessMessage"] = "Copy status updated successfully.";
             }
             else
@@ -293,16 +297,20 @@ namespace ASI.Basecode.WebApp.Controllers
         {
             if (file != null && file.Length > 0)
             {
+                var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+                if (extension != ".csv")
+                {
+                    TempData["ErrorMessage"] = "Invalid file type. Please upload a valid CSV file.";
+                    return RedirectToAction("Index");
+                }
+
                 try
                 {
                     using (var stream = file.OpenReadStream())
                     {
                         _bookService.BulkImportBooks(stream);
                     }
-                    if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                    {
-                        _adminLogService.LogAction(adminId, Enums.AdminAction.BulkBooksImported, file.FileName, "N/A");
-                    }
+                    _adminLogService.LogAction(Enums.AdminAction.BulkBooksImported, file.FileName, "N/A");
                     TempData["SuccessMessage"] = "Books imported successfully.";
                 }
                 catch (Exception ex)
@@ -319,10 +327,7 @@ namespace ASI.Basecode.WebApp.Controllers
             {
                 var fileBytes = _bookService.ExportBooksCsv(searchQuery, genreFilterId, statusFilter);
                 var fileName = $"BookInventory_{DateTime.UtcNow:yyyyMMddHHmmss}.csv";
-                if (Guid.TryParse(User.FindFirst("UserId")?.Value, out var adminId))
-                {
-                    _adminLogService.LogAction(adminId, Enums.AdminAction.CatalogExported, fileName, "N/A");
-                }
+                _adminLogService.LogAction(Enums.AdminAction.CatalogExported, fileName, "N/A");
                 return File(fileBytes, "text/csv", fileName);
             }
             catch (Exception ex)

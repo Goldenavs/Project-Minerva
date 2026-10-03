@@ -14,19 +14,7 @@
         <h1>My Loans</h1>
         <p class="page-subtitle">Track your current loans and borrowing history</p>
 
-        <!-- Toast Messages -->
-        @if (TempData["SuccessMessage"] != null)
-        {
-            <div class="toast-message success">
-                <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i> @TempData["SuccessMessage"]
-            </div>
-        }
-        @if (TempData["ErrorMessage"] != null)
-        {
-            <div class="toast-message error">
-                <i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i> @TempData["ErrorMessage"]
-            </div>
-        }
+
 
         @if (Model == null)
         {
@@ -34,7 +22,7 @@
         }
         else
         {
-            <!-- Header Controls -->
+            <!-- TRACING: Tab and Filter Controls -->
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
                 <div class="loan-tabs mb-0">
                     <button type="button" class="loan-tab @(isCurrentTab ? "active" : "inactive")" id="tabCurrent" onclick="switchTab('current')">
@@ -48,26 +36,26 @@
                 <!-- Filter -->
                 <div class="loan-filter">
                     <!-- Filter for Current Loans -->
-                    <div class="overflow-x-auto custom-scrollbar @(isCurrentTab ? "" : "d-none")" style="max-width: 100%;">
-                        <div id="statusFilterCurrentContainer" class="d-inline-flex flex-nowrap align-items-center rounded p-1 position-relative" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px;">
+                    <div class="overflow-x-auto custom-scrollbar @(isCurrentTab ? "" : "d-none") loan-filter-container">
+                        <div id="statusFilterCurrentContainer" class="d-inline-flex flex-nowrap align-items-center rounded p-1 position-relative loan-status-container">
                             <input type="hidden" id="statusFilterCurrent" value="All" />
-                            <div id="slidingPillCurrent" class="position-absolute rounded" style="background-color: var(--minerva-accent); width: 85px; height: calc(100% - 8px); top: 4px; left: 4px; transform: translateX(0); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0;"></div>
+                            <div id="slidingPillCurrent" class="position-absolute rounded loan-sliding-pill"></div>
                             
-                            <button type="button" onclick="setFilter('current', 'All', 0)" class="filter-btn-current btn rounded fw-bold p-0 position-relative text-white text-nowrap" style="width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s;" onmouseover="if(document.getElementById('statusFilterCurrent').value !== 'All') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterCurrent').value !== 'All') this.style.color='rgba(255,255,255,0.5)'">All</button>
-                            <button type="button" onclick="setFilter('current', 'Active', 1)" class="filter-btn-current btn rounded fw-bold p-0 position-relative text-nowrap" style="width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5);" onmouseover="if(document.getElementById('statusFilterCurrent').value !== 'Active') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterCurrent').value !== 'Active') this.style.color='rgba(255,255,255,0.5)'">Active</button>
-                            <button type="button" onclick="setFilter('current', 'Overdue', 2)" class="filter-btn-current btn rounded fw-bold p-0 position-relative text-nowrap" style="width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5);" onmouseover="if(document.getElementById('statusFilterCurrent').value !== 'Overdue') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterCurrent').value !== 'Overdue') this.style.color='rgba(255,255,255,0.5)'">Overdue</button>
+                            <button type="button" onclick="setFilter('current', 'All', 0)" class="filter-btn-current btn rounded fw-bold p-0 position-relative text-white text-nowrap loan-filter-btn-active" onmouseover="if(document.getElementById('statusFilterCurrent').value !== 'All') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterCurrent').value !== 'All') this.style.color='rgba(255,255,255,0.5)'">All</button>
+                            <button type="button" onclick="setFilter('current', 'Active', 1)" class="filter-btn-current btn rounded fw-bold p-0 position-relative text-nowrap loan-filter-btn-inactive" onmouseover="if(document.getElementById('statusFilterCurrent').value !== 'Active') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterCurrent').value !== 'Active') this.style.color='rgba(255,255,255,0.5)'">Active</button>
+                            <button type="button" onclick="setFilter('current', 'Overdue', 2)" class="filter-btn-current btn rounded fw-bold p-0 position-relative text-nowrap loan-filter-btn-inactive" onmouseover="if(document.getElementById('statusFilterCurrent').value !== 'Overdue') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterCurrent').value !== 'Overdue') this.style.color='rgba(255,255,255,0.5)'">Overdue</button>
                         </div>
                     </div>
                     
                     <!-- Filter for Loan History -->
-                    <div class="overflow-x-auto custom-scrollbar @(isCurrentTab ? "d-none" : "")" style="max-width: 100%;">
-                        <div id="statusFilterHistoryContainer" class="d-inline-flex flex-nowrap align-items-center rounded p-1 position-relative" style="background-color: var(--minerva-surface); border: 1px solid rgba(255,255,255,0.05); gap: 4px;">
+                    <div class="overflow-x-auto custom-scrollbar @(isCurrentTab ? "d-none" : "") loan-filter-container">
+                        <div id="statusFilterHistoryContainer" class="d-inline-flex flex-nowrap align-items-center rounded p-1 position-relative loan-status-container">
                             <input type="hidden" id="statusFilterHistory" value="All" />
-                            <div id="slidingPillHistory" class="position-absolute rounded" style="background-color: var(--minerva-accent); width: 85px; height: calc(100% - 8px); top: 4px; left: 4px; transform: translateX(0); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0;"></div>
+                            <div id="slidingPillHistory" class="position-absolute rounded loan-sliding-pill"></div>
                             
-                            <button type="button" onclick="setFilter('history', 'All', 0)" class="filter-btn-history btn rounded fw-bold p-0 position-relative text-white text-nowrap" style="width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s;" onmouseover="if(document.getElementById('statusFilterHistory').value !== 'All') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterHistory').value !== 'All') this.style.color='rgba(255,255,255,0.5)'">All</button>
-                            <button type="button" onclick="setFilter('history', 'Returned', 1)" class="filter-btn-history btn rounded fw-bold p-0 position-relative text-nowrap" style="width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5);" onmouseover="if(document.getElementById('statusFilterHistory').value !== 'Returned') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterHistory').value !== 'Returned') this.style.color='rgba(255,255,255,0.5)'">Returned</button>
-                            <button type="button" onclick="setFilter('history', 'Lost', 2)" class="filter-btn-history btn rounded fw-bold p-0 position-relative text-nowrap" style="width: 85px; flex-shrink: 0; height: 34px; font-size: 0.875rem; border: none; z-index: 1; transition: color 0.3s; color: rgba(255,255,255,0.5);" onmouseover="if(document.getElementById('statusFilterHistory').value !== 'Lost') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterHistory').value !== 'Lost') this.style.color='rgba(255,255,255,0.5)'">Lost</button>
+                            <button type="button" onclick="setFilter('history', 'All', 0)" class="filter-btn-history btn rounded fw-bold p-0 position-relative text-white text-nowrap loan-filter-btn-active" onmouseover="if(document.getElementById('statusFilterHistory').value !== 'All') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterHistory').value !== 'All') this.style.color='rgba(255,255,255,0.5)'">All</button>
+                            <button type="button" onclick="setFilter('history', 'Returned', 1)" class="filter-btn-history btn rounded fw-bold p-0 position-relative text-nowrap loan-filter-btn-inactive" onmouseover="if(document.getElementById('statusFilterHistory').value !== 'Returned') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterHistory').value !== 'Returned') this.style.color='rgba(255,255,255,0.5)'">Returned</button>
+                            <button type="button" onclick="setFilter('history', 'Lost', 2)" class="filter-btn-history btn rounded fw-bold p-0 position-relative text-nowrap loan-filter-btn-inactive" onmouseover="if(document.getElementById('statusFilterHistory').value !== 'Lost') this.style.color='white'" onmouseout="if(document.getElementById('statusFilterHistory').value !== 'Lost') this.style.color='rgba(255,255,255,0.5)'">Lost</button>
                         </div>
                     </div>
                 </div>
